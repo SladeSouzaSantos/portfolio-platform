@@ -1,0 +1,292 @@
+{
+  "AI_APP_LOADING": {
+    "title": "Carregando Portfolio AI",
+    "message": "Preparando a interface. Aguarde.",
+    "action_label": ""
+  },
+  "AI_EMPTY_CONVERSATION": {
+    "title": "Conheça Pedro Santos",
+    "message": "Explore a trajetória profissional, os projetos e a formação. Escolha uma pergunta sugerida ou escreva a sua.",
+    "action_label": ""
+  },
+  "AI_NEW_CONVERSATION_SUCCESS": {
+    "title": "Nova conversa iniciada",
+    "message": "O contexto desta conversa é independente das anteriores. Faça uma pergunta para começar.",
+    "action_label": ""
+  },
+  "AI_HISTORY_LOADING": {
+    "title": "Carregando conversas",
+    "message": "Aguarde enquanto o histórico de conversas é consultado.",
+    "action_label": ""
+  },
+  "AI_HISTORY_EMPTY": {
+    "title": "Nenhuma conversa salva",
+    "message": "Inicie uma conversa para conhecer o portfólio.",
+    "action_label": "Inicie uma conversa"
+  },
+  "AI_HISTORY_ERROR": {
+    "title": "Histórico indisponível",
+    "message": "Não foi possível carregar o histórico de conversas. Tente atualizar o painel ou continue em uma nova conversa.",
+    "action_label": "Atualize o histórico"
+  },
+  "AI_HISTORY_SUCCESS": {
+    "title": "Histórico disponível",
+    "message": "Selecione uma conversa para continuar.",
+    "action_label": "Selecione uma conversa"
+  },
+  "AI_HISTORY_UNAVAILABLE": {
+    "title": "Histórico não disponível",
+    "message": "O histórico de conversas não está disponível nesta versão. Inicie uma nova conversa.",
+    "action_label": "Inicie uma conversa"
+  },
+  "AI_CONVERSATION_OPENED": {
+    "title": "Conversa aberta",
+    "message": "Continue a conversa com uma nova pergunta.",
+    "action_label": ""
+  },
+  "AI_CONVERSATION_LOAD_ERROR": {
+    "title": "Conversa indisponível",
+    "message": "Não foi possível abrir esta conversa. Volte ao histórico e selecione uma conversa disponível.",
+    "action_label": "Volte ao histórico"
+  },
+  "AI_SESSION_EXPIRED": {
+    "title": "Sessão expirada",
+    "message": "Esta sessão expirou. Inicie uma nova conversa para continuar.",
+    "action_label": "Inicie uma conversa"
+  },
+  "AI_ACCESS_DENIED": {
+    "title": "Acesso não autorizado",
+    "message": "Não foi possível autorizar este acesso. Volte à página inicial e inicie uma conversa.",
+    "action_label": "Volte ao início"
+  },
+  "AI_COMPOSER_READY": {
+    "title": "Faça uma pergunta",
+    "message": "Escreva uma pergunta sobre a trajetória profissional, os projetos ou a formação de Pedro Santos.",
+    "action_label": ""
+  },
+  "AI_INPUT_EMPTY": {
+    "title": "Escreva uma pergunta",
+    "message": "Insira uma pergunta com texto antes de enviar.",
+    "action_label": "Escreva a pergunta"
+  },
+  "AI_INPUT_TOO_LONG": {
+    "title": "Mensagem muito longa",
+    "message": "A mensagem ultrapassa o limite permitido. Reduza o texto antes de enviar.",
+    "action_label": "Reduza o texto"
+  },
+  "AI_PRIVACY_WARNING": {
+    "title": "Proteja suas informações",
+    "message": "Evite incluir dados pessoais, senhas ou informações de terceiros. Revise a pergunta antes de enviar.",
+    "action_label": "Revise a pergunta"
+  },
+  "AI_MESSAGE_SENDING": {
+    "title": "Enviando mensagem",
+    "message": "Aguarde o envio da sua pergunta.",
+    "action_label": ""
+  },
+  "AI_DUPLICATE_SEND": {
+    "title": "Envio em andamento",
+    "message": "Já existe um envio para esta interação. Aguarde o resultado antes de enviar novamente.",
+    "action_label": ""
+  },
+  "AI_RESPONSE_LOADING": {
+    "title": "Preparando a resposta",
+    "message": "Aguarde enquanto a resposta é preparada.",
+    "action_label": ""
+  },
+  "AI_RESPONSE_DELAYED": {
+    "title": "Resposta demorando mais",
+    "message": "A preparação da resposta está levando mais tempo que o habitual. A solicitação continua em andamento.",
+    "action_label": ""
+  },
+  "AI_RESPONSE_STREAMING": {
+    "title": "Resposta em andamento",
+    "message": "O texto exibido ainda está incompleto. Aguarde a conclusão da resposta.",
+    "action_label": ""
+  },
+  "AI_OFFLINE": {
+    "title": "Sem conexão",
+    "message": "Não há conexão disponível. Verifique a internet antes de enviar a pergunta.",
+    "action_label": "Verifique a conexão"
+  },
+  "AI_NETWORK_INTERRUPTED": {
+    "title": "Conexão interrompida",
+    "message": "A conexão foi interrompida após o envio. Verifique a internet e o estado da conversa antes de enviar novamente.",
+    "action_label": "Verifique a conexão"
+  },
+  "AI_RESPONSE_TIMEOUT": {
+    "title": "Tempo de espera excedido",
+    "message": "A resposta não chegou no prazo. O processamento pode continuar. Confira o estado da conversa antes de enviar novamente.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_RESPONSE_UNKNOWN": {
+    "title": "Resposta não confirmada",
+    "message": "Não foi possível confirmar o resultado da pergunta anterior. Confira a conversa antes de decidir se deve reenviar.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_LOCAL_WAIT_STOPPED": {
+    "title": "Espera interrompida",
+    "message": "A espera nesta tela terminou. O processamento pode continuar. Não reenvie sem verificar o estado da conversa.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_RECOVERY_UNKNOWN": {
+    "title": "Conversa reaberta",
+    "message": "O resultado da pergunta anterior não foi confirmado. Confira as mensagens disponíveis antes de enviar novamente.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_POLICY_BLOCKED": {
+    "title": "Pergunta não permitida",
+    "message": "Não foi possível responder a esta pergunta. Reformule-a para tratar de informações profissionais disponíveis.",
+    "action_label": "Reformule a pergunta"
+  },
+  "AI_SERVER_VALIDATION_ERROR": {
+    "title": "Revise a pergunta",
+    "message": "A pergunta não atende aos requisitos de envio. Confira o texto e os limites indicados.",
+    "action_label": "Revise a pergunta"
+  },
+  "AI_RATE_LIMIT": {
+    "title": "Limite de utilização atingido",
+    "message": "O limite de utilização foi atingido. Aguarde antes de enviar outra pergunta.",
+    "action_label": ""
+  },
+  "AI_RATE_LIMIT_RETRY_AFTER": {
+    "title": "Limite de utilização atingido",
+    "message": "Aguarde o prazo informado pelo serviço antes de enviar outra pergunta.",
+    "action_label": ""
+  },
+  "AI_RETRY_BLOCKED": {
+    "title": "Novo envio indisponível",
+    "message": "Ainda não é possível enviar novamente. Aguarde a liberação indicada ou confira o estado da conversa.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_SERVICE_UNAVAILABLE": {
+    "title": "Serviço indisponível",
+    "message": "Não foi possível preparar a resposta neste momento. Tente novamente quando o serviço estiver disponível.",
+    "action_label": "Tente novamente"
+  },
+  "AI_DEPENDENCY_UNAVAILABLE": {
+    "title": "Consulta indisponível",
+    "message": "Não foi possível consultar as informações necessárias. Tente novamente quando a consulta estiver disponível.",
+    "action_label": "Tente novamente"
+  },
+  "AI_RESPONSE_INVALID": {
+    "title": "Resposta incompleta",
+    "message": "Não foi possível interpretar a resposta recebida. Confira a conversa antes de enviar a pergunta novamente.",
+    "action_label": "Confira a conversa"
+  },
+  "AI_RESPONSE_RENDER_ERROR": {
+    "title": "Resposta não exibida",
+    "message": "Não foi possível exibir este conteúdo com segurança. Volte à conversa para continuar com outra pergunta.",
+    "action_label": "Volte à conversa"
+  },
+  "AI_NO_EVIDENCE": {
+    "title": "Informação não documentada",
+    "message": "Não há informação documentada suficiente para esta pergunta. Explore outro projeto ou experiência relacionada.",
+    "action_label": "Escolha outra pergunta"
+  },
+  "AI_PROFESSIONAL_ASSOCIATION_ABSENT": {
+    "title": "Vínculo não documentado",
+    "message": "Não há associação profissional registrada para esta tecnologia. Isso não exclui conhecimentos adquiridos em outros contextos.",
+    "action_label": ""
+  },
+  "AI_OUT_OF_SCOPE": {
+    "title": "Explore o portfólio",
+    "message": "Esta pergunta está fora do escopo do assistente. Pergunte sobre projetos, formação ou experiência profissional.",
+    "action_label": "Reformule a pergunta"
+  },
+  "AI_CLARIFICATION_REQUIRED": {
+    "title": "Detalhe sua pergunta",
+    "message": "Não foi possível identificar o assunto com clareza. Especifique o projeto, a tecnologia ou a experiência desejada.",
+    "action_label": "Detalhe a pergunta"
+  },
+  "AI_RESPONSE_DEGRADED": {
+    "title": "Resposta com informação limitada",
+    "message": "Parte das informações não pôde ser consultada. Considere apenas o conteúdo disponível nesta resposta.",
+    "action_label": ""
+  },
+  "AI_CONTEXT_LIMITED": {
+    "title": "Contexto limitado",
+    "message": "Parte do contexto anterior não está disponível. Inclua os detalhes relevantes na próxima pergunta ou inicie uma nova conversa.",
+    "action_label": "Inicie uma conversa"
+  },
+  "AI_REFERENCES_UNAVAILABLE": {
+    "title": "Referências indisponíveis",
+    "message": "Não foi possível disponibilizar as referências desta resposta. Consulte o conteúdo textual disponível.",
+    "action_label": ""
+  },
+  "AI_RESPONSE_SUCCESS": {
+    "title": "Resposta disponível",
+    "message": "Leia a resposta e, se desejar, faça outra pergunta sobre o portfólio.",
+    "action_label": ""
+  },
+  "AI_COPY_SUCCESS": {
+    "title": "Resposta copiada",
+    "message": "O conteúdo selecionado foi copiado para a área de transferência.",
+    "action_label": ""
+  },
+  "AI_COPY_ERROR": {
+    "title": "Não foi possível copiar",
+    "message": "A cópia não foi concluída. Selecione o texto da resposta e copie manualmente.",
+    "action_label": "Selecione o texto"
+  },
+  "AI_LINK_BLOCKED": {
+    "title": "Link não disponível",
+    "message": "Este link não pode ser aberto com segurança. Volte à resposta para consultar outras informações.",
+    "action_label": "Volte à resposta"
+  },
+  "AI_LINK_UNAVAILABLE": {
+    "title": "Referência indisponível",
+    "message": "Não foi possível acessar o destino da referência. Volte à resposta e consulte os links disponíveis.",
+    "action_label": "Volte à resposta"
+  },
+  "AI_LINK_SUCCESS": {
+    "title": "Referência acessada",
+    "message": "O acesso à referência foi confirmado.",
+    "action_label": ""
+  },
+  "AI_DELETE_UNAVAILABLE": {
+    "title": "Exclusão indisponível",
+    "message": "A exclusão de conversas não está disponível neste contexto. Volte ao histórico.",
+    "action_label": "Volte ao histórico"
+  },
+  "AI_DELETE_CONFIRM_LOCAL": {
+    "title": "Remover conversa deste dispositivo?",
+    "message": "A conversa será removida do histórico local. Isso não confirma a exclusão de dados mantidos no servidor.",
+    "action_label": "Remova a conversa"
+  },
+  "AI_DELETE_CONFIRM_SERVER": {
+    "title": "Excluir conversa?",
+    "message": "Confira o escopo de exclusão informado antes de confirmar. Uma nova conversa não apaga automaticamente o histórico.",
+    "action_label": "Confirme a exclusão"
+  },
+  "AI_DELETE_LOADING": {
+    "title": "Excluindo conversa",
+    "message": "Aguarde a confirmação da exclusão.",
+    "action_label": ""
+  },
+  "AI_DELETE_SUCCESS_LOCAL": {
+    "title": "Conversa removida do histórico",
+    "message": "A conversa foi removida do histórico deste dispositivo.",
+    "action_label": ""
+  },
+  "AI_DELETE_SUCCESS_SERVER": {
+    "title": "Exclusão confirmada",
+    "message": "A conversa foi excluída no escopo confirmado pelo serviço.",
+    "action_label": ""
+  },
+  "AI_DELETE_ERROR": {
+    "title": "Não foi possível excluir",
+    "message": "A exclusão não foi concluída. Consulte o histórico antes de tentar novamente.",
+    "action_label": "Consulte o histórico"
+  },
+  "AI_DELETE_UNKNOWN": {
+    "title": "Exclusão não confirmada",
+    "message": "Não foi possível confirmar a exclusão. Consulte o histórico antes de solicitar outra remoção.",
+    "action_label": "Consulte o histórico"
+  },
+  "AI_DEMO_MODE": {
+    "title": "Modo demonstração",
+    "message": "As informações desta interface são demonstrativas e não representam respostas do assistente integrado.",
+    "action_label": ""
+  }
+}

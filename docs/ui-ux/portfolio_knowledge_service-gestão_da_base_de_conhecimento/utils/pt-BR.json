@@ -1,0 +1,722 @@
+{
+  "KS_APP_LOADING": {
+    "title": "Carregando Knowledge Studio",
+    "message": "Preparando a interface administrativa.",
+    "action_label": ""
+  },
+  "KS_AUTH_REQUIRED": {
+    "title": "Acesso administrativo",
+    "message": "Autentique-se pelo mecanismo autorizado para consultar o catálogo.",
+    "action_label": "Autentique-se"
+  },
+  "KS_AUTH_ERROR": {
+    "title": "Falha de autenticação",
+    "message": "Não foi possível autenticar o acesso. Confira os dados solicitados e tente novamente.",
+    "action_label": "Tente novamente"
+  },
+  "KS_AUTH_UNAVAILABLE": {
+    "title": "Autenticação indisponível",
+    "message": "O serviço de autenticação está indisponível. Tente acessar novamente quando o serviço estiver disponível.",
+    "action_label": "Tente novamente"
+  },
+  "KS_ACCESS_DENIED": {
+    "title": "Acesso não autorizado",
+    "message": "Não há autorização para esta consulta ou operação. Volte à área disponível.",
+    "action_label": "Volte"
+  },
+  "KS_SESSION_EXPIRED": {
+    "title": "Sessão expirada",
+    "message": "A sessão não está mais válida. Autentique-se novamente pelo mecanismo autorizado.",
+    "action_label": "Autentique-se"
+  },
+  "KS_ACCESS_REVOKED": {
+    "title": "Acesso indisponível",
+    "message": "A autorização necessária não está mais disponível. Volte à área permitida ou autentique-se novamente.",
+    "action_label": "Volte"
+  },
+  "KS_DASHBOARD_LOADING": {
+    "title": "Carregando indicadores",
+    "message": "Consultando os indicadores autorizados do catálogo.",
+    "action_label": ""
+  },
+  "KS_DASHBOARD_SUCCESS": {
+    "title": "Indicadores disponíveis",
+    "message": "Consulte os valores, unidades e escopos informados para cada indicador.",
+    "action_label": ""
+  },
+  "KS_DASHBOARD_EMPTY": {
+    "title": "Catálogo sem registros",
+    "message": "Nenhum registro autorizado foi encontrado no catálogo. Consulte as áreas disponíveis.",
+    "action_label": "Explore o catálogo"
+  },
+  "KS_DASHBOARD_EMPTY_CREATE": {
+    "title": "Catálogo sem registros",
+    "message": "Ainda não há registros disponíveis. Utilize o cadastro autorizado para adicionar um registro.",
+    "action_label": "Cadastre um registro"
+  },
+  "KS_DASHBOARD_ERROR": {
+    "title": "Indicadores indisponíveis",
+    "message": "Não foi possível carregar os indicadores. Atualize a consulta para verificar a disponibilidade.",
+    "action_label": "Atualize a consulta"
+  },
+  "KS_DASHBOARD_PARTIAL_ERROR": {
+    "title": "Indicadores parcialmente disponíveis",
+    "message": "Alguns indicadores não puderam ser consultados. Os demais permanecem disponíveis. Atualize a seção afetada.",
+    "action_label": "Atualize a seção"
+  },
+  "KS_INDICATOR_UNAVAILABLE": {
+    "title": "Indicador indisponível",
+    "message": "Não foi possível consultar este indicador. A indisponibilidade não representa valor zero.",
+    "action_label": "Atualize o indicador"
+  },
+  "KS_DASHBOARD_STALE": {
+    "title": "Dados desatualizados",
+    "message": "Os dados exibidos são de uma consulta anterior. Confira a última atualização conhecida e atualize a consulta.",
+    "action_label": "Atualize a consulta"
+  },
+  "KS_INDICATOR_SCOPE_DIFFERENCE": {
+    "title": "Escopos diferentes",
+    "message": "Os valores podem diferir por filtros, unidades ou regras de contagem. Confira o escopo de cada indicador.",
+    "action_label": ""
+  },
+  "KS_COURSE_COUNT_SCOPE": {
+    "title": "Contagem de cursos livres",
+    "message": "O total considera cursos únicos conforme a regra do catálogo. Associações por trilha podem incluir o mesmo curso.",
+    "action_label": ""
+  },
+  "KS_EXPERIENCE_DURATION_SCOPE": {
+    "title": "Duração de vínculos profissionais",
+    "message": "O indicador representa períodos de calendário conforme a regra documentada, não dedicação exclusiva ou senioridade.",
+    "action_label": ""
+  },
+  "KS_RECORDS_LOADING": {
+    "title": "Carregando registros",
+    "message": "Consultando os registros autorizados do domínio selecionado.",
+    "action_label": ""
+  },
+  "KS_RECORDS_SUCCESS": {
+    "title": "Registros disponíveis",
+    "message": "Consulte os registros retornados ou ajuste os filtros para refinar a listagem.",
+    "action_label": ""
+  },
+  "KS_RECORDS_EMPTY": {
+    "title": "Nenhum registro disponível",
+    "message": "Não há registros disponíveis neste domínio. Explore outra área do catálogo.",
+    "action_label": "Explore o catálogo"
+  },
+  "KS_RECORDS_EMPTY_CREATE": {
+    "title": "Nenhum registro disponível",
+    "message": "Não há registros neste domínio. O cadastro está disponível para adicionar um registro autorizado.",
+    "action_label": "Cadastre um registro"
+  },
+  "KS_EMPTY_FILTER_RESULTS": {
+    "title": "Nenhum resultado encontrado",
+    "message": "Nenhum registro corresponde aos filtros atuais. Ajuste ou limpe os filtros.",
+    "action_label": "Limpe os filtros"
+  },
+  "KS_RECORDS_REFRESHING": {
+    "title": "Atualizando resultados",
+    "message": "Consultando os registros conforme os filtros, a ordenação e a página selecionada.",
+    "action_label": ""
+  },
+  "KS_RECORDS_ERROR": {
+    "title": "Falha ao carregar registros",
+    "message": "Não foi possível consultar os registros. Atualize a listagem para tentar novamente.",
+    "action_label": "Atualize a listagem"
+  },
+  "KS_RECORDS_TIMEOUT": {
+    "title": "Tempo de consulta excedido",
+    "message": "A consulta dos registros não foi concluída no prazo. Tente carregar a listagem novamente.",
+    "action_label": "Atualize a listagem"
+  },
+  "KS_RECORDS_STALE": {
+    "title": "Listagem desatualizada",
+    "message": "Os registros exibidos são de uma consulta anterior. Atualize a listagem antes de tomar uma decisão.",
+    "action_label": "Atualize a listagem"
+  },
+  "KS_PAGINATION_INCOMPLETE": {
+    "title": "Listagem parcial",
+    "message": "A listagem representa apenas os registros retornados. O total global não está disponível.",
+    "action_label": ""
+  },
+  "KS_DETAIL_LOADING": {
+    "title": "Carregando registro",
+    "message": "Consultando os detalhes autorizados do registro selecionado.",
+    "action_label": ""
+  },
+  "KS_DETAIL_SUCCESS": {
+    "title": "Detalhes disponíveis",
+    "message": "Consulte os atributos, relacionamentos e evidências disponíveis para este registro.",
+    "action_label": ""
+  },
+  "KS_DETAIL_UNAVAILABLE": {
+    "title": "Registro indisponível",
+    "message": "Não foi possível disponibilizar este registro. Volte à listagem e selecione um registro disponível.",
+    "action_label": "Volte à listagem"
+  },
+  "KS_DETAIL_NOT_FOUND": {
+    "title": "Registro não encontrado",
+    "message": "O registro não está mais disponível na consulta autorizada. Atualize a listagem.",
+    "action_label": "Atualize a listagem"
+  },
+  "KS_DETAIL_ERROR": {
+    "title": "Falha ao carregar detalhes",
+    "message": "Não foi possível consultar os detalhes. Tente carregar o registro novamente.",
+    "action_label": "Atualize os detalhes"
+  },
+  "KS_DETAIL_TIMEOUT": {
+    "title": "Tempo de consulta excedido",
+    "message": "Os detalhes não chegaram no prazo. Tente consultar o registro novamente.",
+    "action_label": "Atualize os detalhes"
+  },
+  "KS_VALUE_MISSING": {
+    "title": "Não informado",
+    "message": "Não há valor informado para este campo no registro.",
+    "action_label": ""
+  },
+  "KS_VALUE_UNKNOWN": {
+    "title": "Não confirmado",
+    "message": "O valor deste campo não está confirmado pelas informações disponíveis.",
+    "action_label": ""
+  },
+  "KS_VALUE_NOT_APPLICABLE": {
+    "title": "Não aplicável",
+    "message": "Este campo não se aplica ao registro.",
+    "action_label": ""
+  },
+  "KS_EVIDENCE_DECLARED": {
+    "title": "Evidência declarada",
+    "message": "A informação está registrada no catálogo e não representa verificação independente de competência.",
+    "action_label": ""
+  },
+  "KS_ACADEMIC_TOPIC": {
+    "title": "Tópico curricular",
+    "message": "Este conteúdo está associado à formação, mas não está registrado como componente curricular aprovado.",
+    "action_label": ""
+  },
+  "KS_ACADEMIC_PENDING": {
+    "title": "Componente pendente",
+    "message": "O componente curricular está registrado como pendente. Consulte a situação e as evidências disponíveis.",
+    "action_label": ""
+  },
+  "KS_ACADEMIC_APPROVED": {
+    "title": "Componente aprovado",
+    "message": "A aprovação deste componente curricular está registrada conforme a evidência disponível.",
+    "action_label": ""
+  },
+  "KS_EDUCATION_PENDING": {
+    "title": "Conclusão pendente",
+    "message": "A formação possui pendências de conclusão. Consulte a situação e as evidências registradas.",
+    "action_label": ""
+  },
+  "KS_EDUCATION_IN_PROGRESS": {
+    "title": "Formação em andamento",
+    "message": "A formação está em andamento conforme o registro. A conclusão ainda não está confirmada.",
+    "action_label": ""
+  },
+  "KS_EDUCATION_ESTIMATED_END": {
+    "title": "Previsão de conclusão",
+    "message": "A data exibida é uma estimativa, não uma confirmação de conclusão da formação.",
+    "action_label": ""
+  },
+  "KS_TECHNOLOGY_ASSOCIATION": {
+    "title": "Tecnologia associada",
+    "message": "A associação está registrada no catálogo. Consulte seu nível de evidência para interpretar o vínculo.",
+    "action_label": ""
+  },
+  "KS_TECHNOLOGY_TEST_NOTE": {
+    "title": "Nota de teste",
+    "message": "A tecnologia aparece em uma nota de teste. Isso não equivale a uma associação estruturada confirmada.",
+    "action_label": ""
+  },
+  "KS_TECHNOLOGY_TEXT_MENTION": {
+    "title": "Menção à tecnologia",
+    "message": "A tecnologia aparece no conteúdo textual, sem associação estruturada confirmada neste registro.",
+    "action_label": ""
+  },
+  "KS_RELATIONSHIPS_LOADING": {
+    "title": "Carregando relacionamentos",
+    "message": "Consultando as entidades associadas ao registro selecionado.",
+    "action_label": ""
+  },
+  "KS_RELATIONSHIPS_EMPTY": {
+    "title": "Nenhuma associação registrada",
+    "message": "A consulta foi concluída sem relacionamentos registrados neste escopo.",
+    "action_label": ""
+  },
+  "KS_RELATIONSHIPS_ERROR": {
+    "title": "Relacionamentos indisponíveis",
+    "message": "Não foi possível consultar esta seção. Os detalhes já disponíveis permanecem acessíveis.",
+    "action_label": "Atualize a seção"
+  },
+  "KS_RELATIONSHIPS_SUCCESS": {
+    "title": "Relacionamentos disponíveis",
+    "message": "Consulte as associações autorizadas e seus níveis de evidência.",
+    "action_label": ""
+  },
+  "KS_SOURCE_RESTRICTED": {
+    "title": "Fonte com acesso restrito",
+    "message": "O conteúdo não está disponível neste contexto. Consulte somente os metadados autorizados, quando disponíveis.",
+    "action_label": ""
+  },
+  "KS_SOURCE_LOADING": {
+    "title": "Carregando fonte",
+    "message": "Consultando o conteúdo autorizado da fonte selecionada.",
+    "action_label": ""
+  },
+  "KS_SOURCE_MISSING": {
+    "title": "Documento indisponível",
+    "message": "O documento não está disponível na fonte consultada. Volte aos detalhes do registro.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_SOURCE_ERROR": {
+    "title": "Falha ao consultar fonte",
+    "message": "Não foi possível consultar a fonte externa. Tente novamente quando estiver disponível.",
+    "action_label": "Tente novamente"
+  },
+  "KS_SOURCE_BLOCKED": {
+    "title": "Conteúdo não disponível",
+    "message": "Não foi possível apresentar este conteúdo com segurança. Volte aos detalhes e consulte as evidências permitidas.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_SOURCE_SUCCESS": {
+    "title": "Evidência disponível",
+    "message": "O conteúdo autorizado da fonte está disponível para consulta.",
+    "action_label": ""
+  },
+  "KS_WRITE_UNAVAILABLE": {
+    "title": "Operação indisponível",
+    "message": "Esta operação de escrita não está disponível nesta versão. Consulte os registros existentes.",
+    "action_label": "Volte à listagem"
+  },
+  "KS_WRITE_DENIED": {
+    "title": "Alteração não autorizada",
+    "message": "Não há autorização para alterar este registro. Volte à listagem de registros disponíveis.",
+    "action_label": "Volte à listagem"
+  },
+  "KS_FORM_LOADING": {
+    "title": "Carregando formulário",
+    "message": "Preparando os campos e os dados autorizados para esta operação.",
+    "action_label": ""
+  },
+  "KS_FORM_LOAD_ERROR": {
+    "title": "Formulário indisponível",
+    "message": "Não foi possível carregar o formulário. Volte à listagem e consulte o registro novamente.",
+    "action_label": "Volte à listagem"
+  },
+  "KS_FORM_READY": {
+    "title": "Formulário disponível",
+    "message": "Preencha os campos conforme as regras do registro e revise as informações antes de salvar.",
+    "action_label": ""
+  },
+  "KS_UNSAVED_CHANGES": {
+    "title": "Alterações não salvas",
+    "message": "Há alterações pendentes neste formulário. Continue a edição ou descarte as mudanças antes de sair.",
+    "action_label": "Continue a edição"
+  },
+  "KS_DISCARD_CHANGES_CONFIRM": {
+    "title": "Descartar alterações?",
+    "message": "As alterações ainda não salvas serão descartadas. Confirme somente se não precisar delas.",
+    "action_label": "Descarte as alterações"
+  },
+  "KS_DISCARD_CHANGES_SUCCESS": {
+    "title": "Alterações descartadas",
+    "message": "As alterações locais não salvas foram descartadas.",
+    "action_label": ""
+  },
+  "KS_FIELD_REQUIRED": {
+    "title": "Campo obrigatório",
+    "message": "Preencha o campo indicado para continuar.",
+    "action_label": "Preencha o campo"
+  },
+  "KS_FIELD_FORMAT_ERROR": {
+    "title": "Formato não reconhecido",
+    "message": "Confira o formato esperado para o campo indicado e ajuste o valor.",
+    "action_label": "Revise o campo"
+  },
+  "KS_FIELD_VALIDATION_ERROR": {
+    "title": "Revise os campos indicados",
+    "message": "Alguns campos não atendem às regras do formulário. Confira as orientações de cada campo.",
+    "action_label": "Revise os campos"
+  },
+  "KS_PERIOD_INVALID": {
+    "title": "Período incompatível",
+    "message": "A data final não pode ser anterior à data inicial. Revise as datas informadas.",
+    "action_label": "Revise as datas"
+  },
+  "KS_STATUS_INCONSISTENT": {
+    "title": "Situação incompatível",
+    "message": "A situação selecionada não é compatível com os demais dados do registro. Confira os campos indicados.",
+    "action_label": "Revise a situação"
+  },
+  "KS_RELATIONSHIP_INVALID": {
+    "title": "Relacionamento incompatível",
+    "message": "A associação não atende às regras do catálogo. Confira as entidades e os campos indicados.",
+    "action_label": "Revise a associação"
+  },
+  "KS_BUSINESS_VALIDATION_ERROR": {
+    "title": "Regra de negócio não atendida",
+    "message": "O registro não atende às regras de negócio aplicáveis. Revise as informações indicadas antes de salvar.",
+    "action_label": "Revise o registro"
+  },
+  "KS_SERVER_VALIDATION_ERROR": {
+    "title": "Salvamento não aceito",
+    "message": "O servidor não aceitou os dados enviados. Corrija os campos indicados antes de salvar novamente.",
+    "action_label": "Revise os campos"
+  },
+  "KS_CONCURRENCY_UNAVAILABLE": {
+    "title": "Edição indisponível",
+    "message": "Não há controle de concorrência suficiente para esta operação. Consulte o registro sem alterá-lo.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_DUPLICATE_SAVE": {
+    "title": "Salvamento em andamento",
+    "message": "Já existe um salvamento para esta alteração. Aguarde a confirmação antes de enviar novamente.",
+    "action_label": ""
+  },
+  "KS_SAVE_LOADING": {
+    "title": "Salvando registro",
+    "message": "Aguarde a confirmação do salvamento no catálogo.",
+    "action_label": ""
+  },
+  "KS_SAVE_DUPLICATE": {
+    "title": "Registro duplicado",
+    "message": "Já existe um registro com o identificador ou os dados sujeitos à regra de unicidade. Revise os campos indicados.",
+    "action_label": "Revise o registro"
+  },
+  "KS_SAVE_VERSION_CONFLICT": {
+    "title": "Conflito de edição",
+    "message": "Este registro foi alterado durante a edição. Consulte a versão atual antes de salvar novamente.",
+    "action_label": "Consulte a versão atual"
+  },
+  "KS_SAVE_COMPARE_VERSIONS": {
+    "title": "Versões diferentes",
+    "message": "Revise as diferenças entre a versão atual e suas alterações antes de decidir o que manter.",
+    "action_label": "Compare as versões"
+  },
+  "KS_SAVE_MANUAL_REVIEW": {
+    "title": "Revise a versão atual",
+    "message": "A comparação automática não está disponível. Confira os dados atuais antes de reaplicar as alterações.",
+    "action_label": "Revise o registro"
+  },
+  "KS_SAVE_ERROR": {
+    "title": "Falha ao salvar registro",
+    "message": "O salvamento não foi concluído. Revise os dados do formulário antes de tentar novamente.",
+    "action_label": "Revise o formulário"
+  },
+  "KS_SAVE_UNKNOWN": {
+    "title": "Salvamento não confirmado",
+    "message": "Não foi possível confirmar o salvamento. Consulte o estado atual do registro antes de reenviar a alteração.",
+    "action_label": "Consulte o registro"
+  },
+  "KS_MUTATION_PENDING": {
+    "title": "Verificação pendente",
+    "message": "O resultado da operação ainda não foi confirmado. Não repita a alteração até verificar seu estado.",
+    "action_label": ""
+  },
+  "KS_SAVE_SUCCESS": {
+    "title": "Registro salvo",
+    "message": "O salvamento no catálogo foi confirmado. Consulte separadamente o estado da sincronização, quando aplicável.",
+    "action_label": ""
+  },
+  "KS_REVIEW_UNAVAILABLE": {
+    "title": "Revisão indisponível",
+    "message": "O fluxo de revisão persistida não está disponível. Consulte os dados do registro para realizar uma inspeção.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_DELETE_UNAVAILABLE": {
+    "title": "Exclusão indisponível",
+    "message": "A exclusão não está disponível nesta versão. Consulte os detalhes do registro.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_DELETE_DENIED": {
+    "title": "Exclusão não autorizada",
+    "message": "Não há autorização para excluir este registro. Volte à área disponível.",
+    "action_label": "Volte"
+  },
+  "KS_DELETE_DEPENDENCIES_LOADING": {
+    "title": "Consultando dependências",
+    "message": "Verificando as relações necessárias para avaliar a exclusão.",
+    "action_label": ""
+  },
+  "KS_DELETE_DEPENDENCIES_UNKNOWN": {
+    "title": "Dependências não verificadas",
+    "message": "Não foi possível verificar as dependências do registro. Consulte novamente antes de solicitar a exclusão.",
+    "action_label": "Consulte as dependências"
+  },
+  "KS_DELETE_BLOCKED": {
+    "title": "Exclusão bloqueada",
+    "message": "As relações ou regras do catálogo impedem a exclusão. Revise as dependências autorizadas.",
+    "action_label": "Revise as dependências"
+  },
+  "KS_DELETE_CONFIRM": {
+    "title": "Excluir registro?",
+    "message": "Confira o registro selecionado, as dependências e as consequências informadas antes de confirmar a exclusão.",
+    "action_label": "Confirme a exclusão"
+  },
+  "KS_DELETE_LOADING": {
+    "title": "Excluindo registro",
+    "message": "Aguarde a confirmação da exclusão no catálogo.",
+    "action_label": ""
+  },
+  "KS_DELETE_DUPLICATE": {
+    "title": "Exclusão em andamento",
+    "message": "Já existe uma solicitação de exclusão para este registro. Aguarde a confirmação antes de repetir.",
+    "action_label": ""
+  },
+  "KS_DELETE_ERROR": {
+    "title": "Falha ao excluir registro",
+    "message": "A exclusão não foi concluída. Confira o estado atual do registro antes de solicitar outra exclusão.",
+    "action_label": "Consulte o registro"
+  },
+  "KS_DELETE_UNKNOWN": {
+    "title": "Exclusão não confirmada",
+    "message": "Não foi possível confirmar a exclusão. Atualize a consulta do registro antes de repetir a operação.",
+    "action_label": "Consulte o registro"
+  },
+  "KS_DELETE_SUCCESS": {
+    "title": "Registro excluído",
+    "message": "A exclusão no catálogo foi confirmada no escopo solicitado. A sincronização possui estado próprio.",
+    "action_label": ""
+  },
+  "KS_VISIBILITY_UNAVAILABLE": {
+    "title": "Visibilidade indisponível",
+    "message": "A alteração de visibilidade não está disponível nesta versão ou neste contexto. Volte aos detalhes.",
+    "action_label": "Volte aos detalhes"
+  },
+  "KS_VISIBILITY_REVIEW_EXPOSURE": {
+    "title": "Revise a exposição de dados",
+    "message": "Confira as fontes, os relacionamentos e as informações que poderão ficar acessíveis após a mudança.",
+    "action_label": "Revise a visibilidade"
+  },
+  "KS_VISIBILITY_EXPOSURE_BLOCKED": {
+    "title": "Publicação bloqueada",
+    "message": "A publicação não atende à política de privacidade aplicável. Revise a visibilidade e as evidências permitidas.",
+    "action_label": "Revise a visibilidade"
+  },
+  "KS_VISIBILITY_REVOCATION_BLOCKED": {
+    "title": "Alteração de acesso bloqueada",
+    "message": "A alteração exige revogação segura nos consumidores. Revise a configuração autorizada antes de prosseguir.",
+    "action_label": ""
+  },
+  "KS_VISIBILITY_CONFIRM": {
+    "title": "Alterar visibilidade?",
+    "message": "Confira a nova visibilidade e o impacto informado no MCP e no Portfolio AI antes de confirmar.",
+    "action_label": "Confirme a alteração"
+  },
+  "KS_VISIBILITY_LOADING": {
+    "title": "Alterando visibilidade",
+    "message": "Aguarde a confirmação da alteração de visibilidade no catálogo.",
+    "action_label": ""
+  },
+  "KS_VISIBILITY_ERROR": {
+    "title": "Falha ao alterar visibilidade",
+    "message": "A alteração não foi concluída. Consulte a visibilidade atual antes de solicitar nova alteração.",
+    "action_label": "Consulte o registro"
+  },
+  "KS_VISIBILITY_UNKNOWN": {
+    "title": "Visibilidade não confirmada",
+    "message": "Não foi possível confirmar a alteração. Consulte o estado atual sem ampliar o acesso nem repetir a operação.",
+    "action_label": "Consulte o registro"
+  },
+  "KS_VISIBILITY_SUCCESS": {
+    "title": "Visibilidade alterada",
+    "message": "A alteração no catálogo foi confirmada. Quando aplicável, verifique separadamente a revogação nos consumidores.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOTS_LOADING": {
+    "title": "Carregando snapshots",
+    "message": "Consultando os documentos e os metadados de snapshots autorizados.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOTS_ERROR": {
+    "title": "Snapshots indisponíveis",
+    "message": "Não foi possível consultar os snapshots. Atualize a consulta para verificar a disponibilidade.",
+    "action_label": "Atualize a consulta"
+  },
+  "KS_SNAPSHOTS_EMPTY": {
+    "title": "Nenhum snapshot disponível",
+    "message": "A consulta foi concluída sem snapshots disponíveis neste escopo.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOTS_SUCCESS": {
+    "title": "Snapshots disponíveis",
+    "message": "Consulte os documentos, versões e metadados efetivamente disponíveis.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOT_INTEGRITY_UNKNOWN": {
+    "title": "Integridade não verificável",
+    "message": "Os metadados disponíveis não permitem verificar a integridade do snapshot. Consulte as informações disponíveis.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOT_HASH_MISMATCH": {
+    "title": "Divergência de integridade",
+    "message": "O hash verificado diverge do valor esperado. Revise os metadados antes de utilizar este snapshot.",
+    "action_label": "Revise o snapshot"
+  },
+  "KS_SNAPSHOT_INTEGRITY_SUCCESS": {
+    "title": "Integridade verificada",
+    "message": "A integridade do snapshot foi confirmada no escopo da verificação realizada. Isso não confirma a ingestão.",
+    "action_label": ""
+  },
+  "KS_SNAPSHOT_STALE": {
+    "title": "Snapshot desatualizado",
+    "message": "A versão do snapshot não corresponde à versão atual do catálogo. Consulte os metadados antes de utilizá-lo.",
+    "action_label": "Consulte os snapshots"
+  },
+  "KS_SNAPSHOT_VERSION_UNKNOWN": {
+    "title": "Atualização não verificável",
+    "message": "Os metadados não permitem comparar as versões do catálogo e do snapshot. Consulte as informações disponíveis.",
+    "action_label": ""
+  },
+  "KS_CATALOG_OPERATION_SUCCESS": {
+    "title": "Operação concluída",
+    "message": "A operação no catálogo foi confirmada no escopo solicitado.",
+    "action_label": ""
+  },
+  "KS_PROPAGATION_PENDING": {
+    "title": "Propagação pendente",
+    "message": "A alteração no catálogo foi confirmada. A atualização dos consumidores ainda está pendente.",
+    "action_label": "Consulte o status"
+  },
+  "KS_PROPAGATION_ERROR": {
+    "title": "Falha na sincronização",
+    "message": "A alteração foi salva no catálogo, mas a sincronização falhou. Consulte o status antes de iniciar outra operação.",
+    "action_label": "Consulte o status"
+  },
+  "KS_PROPAGATION_UNKNOWN": {
+    "title": "Sincronização não verificável",
+    "message": "Não há confirmação disponível sobre a atualização dos consumidores. Não considere a propagação concluída.",
+    "action_label": ""
+  },
+  "KS_REVOCATION_PENDING": {
+    "title": "Revogação ainda não confirmada",
+    "message": "A alteração no catálogo foi confirmada. Não considere o acesso revogado nos consumidores até confirmação verificável.",
+    "action_label": "Consulte o status"
+  },
+  "KS_PROPAGATION_SUCCESS": {
+    "title": "Sincronização confirmada",
+    "message": "A atualização dos consumidores foi confirmada no escopo informado pelo serviço.",
+    "action_label": ""
+  },
+  "KS_SYNC_UNAVAILABLE": {
+    "title": "Sincronização manual indisponível",
+    "message": "Esta versão não permite solicitar a sincronização manual. Consulte os metadados de snapshots disponíveis.",
+    "action_label": "Consulte os snapshots"
+  },
+  "KS_SYNC_CONFIRM": {
+    "title": "Confirme a sincronização",
+    "message": "Confira a operação, o snapshot e os consumidores informados antes de confirmar.",
+    "action_label": "Confirme a sincronização"
+  },
+  "KS_SYNC_LOADING": {
+    "title": "Sincronização em andamento",
+    "message": "Aguarde a confirmação das etapas de atualização informadas pelo serviço.",
+    "action_label": ""
+  },
+  "KS_SYNC_DUPLICATE": {
+    "title": "Sincronização já solicitada",
+    "message": "Existe uma operação de sincronização em andamento. Consulte seu estado antes de iniciar outra.",
+    "action_label": "Consulte o status"
+  },
+  "KS_GENERATION_LOADING": {
+    "title": "Gerando snapshot",
+    "message": "Aguarde a confirmação da geração do snapshot.",
+    "action_label": ""
+  },
+  "KS_GENERATION_ERROR": {
+    "title": "Falha ao gerar snapshot",
+    "message": "A geração do snapshot não foi concluída. Consulte o estado da operação antes de solicitar nova geração.",
+    "action_label": "Consulte o status"
+  },
+  "KS_GENERATION_SUCCESS": {
+    "title": "Snapshot gerado",
+    "message": "A geração do snapshot foi confirmada. A ingestão nos consumidores ainda não está confirmada.",
+    "action_label": ""
+  },
+  "KS_SYNC_TIMEOUT": {
+    "title": "Sincronização não confirmada",
+    "message": "A confirmação não chegou no prazo. Consulte o status da operação antes de solicitar outra sincronização.",
+    "action_label": "Consulte o status"
+  },
+  "KS_INGESTION_PENDING": {
+    "title": "Ingestão pendente",
+    "message": "O snapshot está disponível, mas a ingestão nos consumidores ainda não foi confirmada.",
+    "action_label": "Consulte o status"
+  },
+  "KS_INGESTION_ERROR": {
+    "title": "Falha na ingestão",
+    "message": "O snapshot está disponível, mas a ingestão falhou. Consulte o estado dos consumidores antes de repetir a operação.",
+    "action_label": "Consulte o status"
+  },
+  "KS_INGESTION_SUCCESS": {
+    "title": "Ingestão confirmada",
+    "message": "A ingestão foi confirmada nos consumidores informados, dentro do escopo retornado pelo serviço.",
+    "action_label": ""
+  },
+  "KS_AUDIT_UNAVAILABLE": {
+    "title": "Auditoria indisponível",
+    "message": "A consulta de auditoria não está disponível nesta versão. Volte ao catálogo.",
+    "action_label": "Volte ao catálogo"
+  },
+  "KS_AUDIT_DENIED": {
+    "title": "Auditoria não autorizada",
+    "message": "Não há autorização para consultar os eventos de auditoria. Volte à área disponível.",
+    "action_label": "Volte"
+  },
+  "KS_AUDIT_LOADING": {
+    "title": "Carregando auditoria",
+    "message": "Consultando os eventos de auditoria autorizados.",
+    "action_label": ""
+  },
+  "KS_AUDIT_ERROR": {
+    "title": "Falha ao consultar auditoria",
+    "message": "Não foi possível carregar os eventos de auditoria. Atualize a consulta para tentar novamente.",
+    "action_label": "Atualize a consulta"
+  },
+  "KS_AUDIT_EMPTY": {
+    "title": "Nenhum evento registrado",
+    "message": "A consulta de auditoria foi concluída sem eventos disponíveis neste escopo.",
+    "action_label": ""
+  },
+  "KS_AUDIT_METADATA_INCOMPLETE": {
+    "title": "Evento com dados incompletos",
+    "message": "Parte dos metadados de auditoria não está disponível. Considere somente os campos informados.",
+    "action_label": ""
+  },
+  "KS_AUDIT_SUCCESS": {
+    "title": "Eventos de auditoria disponíveis",
+    "message": "Consulte os eventos retornados pelo serviço e seus metadados autorizados.",
+    "action_label": ""
+  },
+  "KS_PREFERENCES_READY": {
+    "title": "Preferências de visualização",
+    "message": "Ajuste o tema, a visualização de tabelas e os filtros permitidos.",
+    "action_label": ""
+  },
+  "KS_PREFERENCES_RESET": {
+    "title": "Preferências restauradas",
+    "message": "As configurações anteriores não eram compatíveis. As preferências padrão foram restauradas.",
+    "action_label": "Revise as preferências"
+  },
+  "KS_PREFERENCES_ERROR": {
+    "title": "Preferências não salvas",
+    "message": "Não foi possível salvar as preferências. Revise as configurações antes de tentar novamente.",
+    "action_label": "Revise as preferências"
+  },
+  "KS_PREFERENCES_SUCCESS": {
+    "title": "Preferências atualizadas",
+    "message": "As preferências de visualização foram salvas.",
+    "action_label": ""
+  },
+  "KS_LOGOUT_SUCCESS": {
+    "title": "Sessão encerrada",
+    "message": "A sessão administrativa foi encerrada. Autentique-se para acessar novamente.",
+    "action_label": "Autentique-se"
+  },
+  "KS_DEMO_MODE": {
+    "title": "Modo demonstração",
+    "message": "Os dados e operações desta interface são demonstrativos. Nenhuma alteração é apresentada como persistida no catálogo real.",
+    "action_label": ""
+  }
+}

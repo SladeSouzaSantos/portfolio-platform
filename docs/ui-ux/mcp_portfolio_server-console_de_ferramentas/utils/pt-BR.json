@@ -1,0 +1,427 @@
+{
+  "MCP_APP_LOADING": {
+    "title": "Carregando console",
+    "message": "Preparando a interface do MCP Portfolio Console.",
+    "action_label": ""
+  },
+  "MCP_AUTH_REQUIRED": {
+    "title": "Acesso administrativo",
+    "message": "Autentique-se pelo mecanismo autorizado para acessar o console.",
+    "action_label": "Autentique-se"
+  },
+  "MCP_AUTH_ERROR": {
+    "title": "Falha de autenticação",
+    "message": "Não foi possível autenticar o acesso. Confira os dados solicitados e tente novamente.",
+    "action_label": "Tente novamente"
+  },
+  "MCP_ACCESS_DENIED": {
+    "title": "Acesso não autorizado",
+    "message": "Não há autorização para esta ação. Volte à área disponível ou utilize uma sessão autorizada.",
+    "action_label": "Volte"
+  },
+  "MCP_OVERVIEW_READY": {
+    "title": "Console disponível",
+    "message": "Selecione um ambiente autorizado para estabelecer uma conexão com o servidor MCP.",
+    "action_label": "Selecione o ambiente"
+  },
+  "MCP_DISCONNECTED": {
+    "title": "Servidor MCP desconectado",
+    "message": "Nenhuma sessão MCP está ativa. Selecione um ambiente autorizado e estabeleça a conexão.",
+    "action_label": "Conecte-se"
+  },
+  "MCP_DESTINATION_BLOCKED": {
+    "title": "Ambiente não permitido",
+    "message": "A conexão com o destino solicitado não é permitida. Selecione um ambiente autorizado.",
+    "action_label": "Selecione o ambiente"
+  },
+  "MCP_CONNECTING": {
+    "title": "Conectando ao servidor MCP",
+    "message": "Aguarde o estabelecimento da conexão.",
+    "action_label": ""
+  },
+  "MCP_CONNECTION_DUPLICATE": {
+    "title": "Conexão em andamento",
+    "message": "Já existe uma tentativa de conexão. Aguarde o resultado antes de iniciar outra.",
+    "action_label": ""
+  },
+  "MCP_CONNECTION_ERROR": {
+    "title": "Falha de conexão",
+    "message": "Não foi possível estabelecer a conexão. Confira a rede e o ambiente selecionado.",
+    "action_label": "Confira a conexão"
+  },
+  "MCP_CONNECTION_TIMEOUT": {
+    "title": "Tempo de conexão excedido",
+    "message": "O servidor MCP não concluiu a conexão no prazo. Confira a rede antes de reconectar.",
+    "action_label": "Reconecte-se"
+  },
+  "MCP_INITIALIZING": {
+    "title": "Negociando protocolo",
+    "message": "Aguarde a inicialização da sessão MCP.",
+    "action_label": ""
+  },
+  "MCP_PROTOCOL_INCOMPATIBLE": {
+    "title": "Protocolo incompatível",
+    "message": "O protocolo, o transporte ou as capacidades não são compatíveis. Revise o ambiente selecionado.",
+    "action_label": "Revise o ambiente"
+  },
+  "MCP_INITIALIZATION_ERROR": {
+    "title": "Falha na inicialização",
+    "message": "A conexão foi estabelecida, mas a sessão MCP não foi inicializada. Reconecte-se ao ambiente autorizado.",
+    "action_label": "Reconecte-se"
+  },
+  "MCP_CONNECTED": {
+    "title": "Sessão MCP conectada",
+    "message": "A inicialização foi confirmada. Consulte o catálogo de ferramentas do ambiente selecionado.",
+    "action_label": ""
+  },
+  "MCP_SESSION_EXPIRED": {
+    "title": "Sessão MCP expirada",
+    "message": "A sessão não está mais válida. Reconecte-se e atualize o catálogo antes de executar ferramentas.",
+    "action_label": "Reconecte-se"
+  },
+  "MCP_DISCONNECT_SUCCESS": {
+    "title": "Sessão MCP encerrada",
+    "message": "A desconexão foi confirmada. Conecte-se novamente para executar ferramentas.",
+    "action_label": "Conecte-se"
+  },
+  "MCP_DISCOVERY_LOADING": {
+    "title": "Carregando ferramentas",
+    "message": "Consultando o catálogo de ferramentas autorizadas.",
+    "action_label": ""
+  },
+  "MCP_DISCOVERY_ERROR": {
+    "title": "Catálogo indisponível",
+    "message": "A sessão está ativa, mas a descoberta de ferramentas não foi concluída. Atualize o catálogo.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_DISCOVERY_REFRESHING": {
+    "title": "Atualizando catálogo",
+    "message": "Aguarde a atualização da lista de ferramentas e dos respectivos schemas.",
+    "action_label": ""
+  },
+  "MCP_CATALOG_PARTIAL": {
+    "title": "Catálogo parcial",
+    "message": "Nem todas as páginas do catálogo foram carregadas. Atualize a descoberta antes de usar a lista completa.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_CATALOG_STALE": {
+    "title": "Catálogo desatualizado",
+    "message": "A lista pode não refletir as ferramentas disponíveis. Atualize o catálogo antes de executar.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_EMPTY_TOOLS": {
+    "title": "Nenhuma ferramenta disponível",
+    "message": "A descoberta foi concluída sem ferramentas autorizadas para este ambiente. Atualize o catálogo se necessário.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_EMPTY_FILTER_RESULTS": {
+    "title": "Nenhuma ferramenta encontrada",
+    "message": "Nenhuma ferramenta corresponde à pesquisa ou aos filtros atuais. Ajuste ou limpe os filtros.",
+    "action_label": "Limpe os filtros"
+  },
+  "MCP_TOOLS_LOADED": {
+    "title": "Catálogo disponível",
+    "message": "A descoberta das ferramentas autorizadas foi concluída. Selecione uma ferramenta para consultar seu schema.",
+    "action_label": ""
+  },
+  "MCP_NO_TOOL_SELECTED": {
+    "title": "Selecione uma ferramenta",
+    "message": "Escolha uma ferramenta do catálogo para consultar os parâmetros e preparar uma execução.",
+    "action_label": "Selecione uma ferramenta"
+  },
+  "MCP_TOOL_SCHEMA_CHANGED": {
+    "title": "Schema atualizado",
+    "message": "A ferramenta possui um schema diferente do anterior. Atualize o catálogo e revise os parâmetros.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_TOOL_STALE": {
+    "title": "Ferramenta desatualizada",
+    "message": "A disponibilidade da ferramenta mudou. Atualize o catálogo antes de executar.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_TOOL_NOT_FOUND": {
+    "title": "Ferramenta indisponível",
+    "message": "A ferramenta não está disponível para execução. Atualize o catálogo autorizado.",
+    "action_label": "Atualize o catálogo"
+  },
+  "MCP_FORM_READY": {
+    "title": "Parâmetros da ferramenta",
+    "message": "Preencha os campos conforme o JSON Schema da ferramenta selecionada.",
+    "action_label": ""
+  },
+  "MCP_JSON_EDITOR_READY": {
+    "title": "Editor JSON",
+    "message": "Informe os parâmetros em JSON, respeitando o schema da ferramenta selecionada.",
+    "action_label": ""
+  },
+  "MCP_FORM_SCHEMA_UNSUPPORTED": {
+    "title": "Formulário incompatível",
+    "message": "O formulário não representa todos os recursos deste schema. Utilize o editor JSON quando disponível.",
+    "action_label": "Utilize o editor JSON"
+  },
+  "MCP_SCHEMA_VALIDATION_UNSUPPORTED": {
+    "title": "Validação não suportada",
+    "message": "Não é possível validar este schema com segurança. A execução está indisponível. Selecione outra ferramenta.",
+    "action_label": "Selecione outra ferramenta"
+  },
+  "MCP_EDITOR_CONVERSION_ERROR": {
+    "title": "Conversão não concluída",
+    "message": "A alternância de editor não preservaria todos os parâmetros. Revise o JSON no editor atual antes de alternar.",
+    "action_label": "Revise o JSON"
+  },
+  "MCP_JSON_SYNTAX_ERROR": {
+    "title": "Sintaxe JSON não reconhecida",
+    "message": "Confira a estrutura do JSON, incluindo aspas, vírgulas e delimitadores, antes de executar.",
+    "action_label": "Revise o JSON"
+  },
+  "MCP_SCHEMA_VALIDATION_ERROR": {
+    "title": "Parâmetros incompatíveis",
+    "message": "Os parâmetros não atendem ao JSON Schema. Revise os campos e caminhos indicados.",
+    "action_label": "Revise os parâmetros"
+  },
+  "MCP_REQUIRED_FIELD_MISSING": {
+    "title": "Campo obrigatório",
+    "message": "Preencha o campo obrigatório indicado conforme o JSON Schema.",
+    "action_label": "Preencha o campo"
+  },
+  "MCP_FIELD_TYPE_MISMATCH": {
+    "title": "Tipo de parâmetro incompatível",
+    "message": "Confira o tipo exigido pelo schema para o campo indicado.",
+    "action_label": "Revise o campo"
+  },
+  "MCP_FIELD_ENUM_MISMATCH": {
+    "title": "Valor não permitido",
+    "message": "Selecione um dos valores previstos no schema para o campo indicado.",
+    "action_label": "Revise o campo"
+  },
+  "MCP_FIELD_RANGE_ERROR": {
+    "title": "Valor fora dos limites",
+    "message": "Ajuste o valor do campo indicado aos limites definidos no schema.",
+    "action_label": "Ajuste o valor"
+  },
+  "MCP_FIELD_STRUCTURE_ERROR": {
+    "title": "Estrutura não reconhecida",
+    "message": "Revise os objetos, arrays ou campos indicados conforme a estrutura definida no JSON Schema.",
+    "action_label": "Revise os parâmetros"
+  },
+  "MCP_PARAMETERS_VALID": {
+    "title": "Parâmetros válidos",
+    "message": "Os parâmetros atendem ao schema. Execute somente se a sessão e a autorização continuarem válidas.",
+    "action_label": ""
+  },
+  "MCP_SERVER_VALIDATION_ERROR": {
+    "title": "Execução rejeitada",
+    "message": "O servidor não aceitou os parâmetros ou a operação. Revise os campos indicados e a ferramenta selecionada.",
+    "action_label": "Revise os parâmetros"
+  },
+  "MCP_EXECUTION_CONFIRM": {
+    "title": "Confirme a execução",
+    "message": "Confira a ferramenta, o ambiente, os parâmetros e os efeitos informados antes de executar.",
+    "action_label": "Confirme a execução"
+  },
+  "MCP_EXECUTION_DUPLICATE": {
+    "title": "Execução em andamento",
+    "message": "Já existe uma execução para esta interação. Aguarde o resultado antes de iniciar outra.",
+    "action_label": ""
+  },
+  "MCP_EXECUTION_LOADING": {
+    "title": "Executando ferramenta",
+    "message": "Aguarde o resultado da execução solicitada.",
+    "action_label": ""
+  },
+  "MCP_LOCAL_WAIT_STOPPED": {
+    "title": "Espera interrompida",
+    "message": "A espera local terminou. A execução remota pode continuar. Verifique seu estado antes de repetir.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_EXECUTION_TIMEOUT": {
+    "title": "Tempo de execução excedido",
+    "message": "A resposta não chegou no prazo. A execução pode ter ocorrido. Verifique seu estado antes de repetir.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_NETWORK_ERROR": {
+    "title": "Conexão interrompida",
+    "message": "A conexão foi interrompida durante a execução. Confira a rede e o estado da execução antes de repetir.",
+    "action_label": "Verifique a conexão"
+  },
+  "MCP_RATE_LIMIT": {
+    "title": "Limite de requisições atingido",
+    "message": "O limite de requisições foi atingido. Aguarde antes de solicitar outra execução.",
+    "action_label": ""
+  },
+  "MCP_RATE_LIMIT_RETRY_AFTER": {
+    "title": "Limite de requisições atingido",
+    "message": "Respeite o prazo informado pelo servidor antes de solicitar outra execução.",
+    "action_label": ""
+  },
+  "MCP_SERVER_ERROR": {
+    "title": "Falha no servidor MCP",
+    "message": "O servidor não concluiu a solicitação normalmente. Verifique o estado da execução antes de repetir.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_DEPENDENCY_ERROR": {
+    "title": "Serviço de conhecimento indisponível",
+    "message": "Não foi possível consultar o Portfolio Knowledge Service. Verifique o estado da execução antes de repetir.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_PROTOCOL_RESPONSE_ERROR": {
+    "title": "Resposta de protocolo incompatível",
+    "message": "Não foi possível interpretar a resposta MCP. Confira a sessão e o estado da execução antes de repetir.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_JSON_RPC_ERROR": {
+    "title": "Erro de protocolo JSON-RPC",
+    "message": "A resposta JSON-RPC informou uma falha. Revise a mensagem disponível e o estado da execução.",
+    "action_label": "Revise a execução"
+  },
+  "MCP_TOOL_EXECUTION_ERROR": {
+    "title": "Falha na ferramenta",
+    "message": "A ferramenta informou um erro de execução. Consulte o resultado disponível e revise os parâmetros.",
+    "action_label": "Revise a execução"
+  },
+  "MCP_EXECUTION_UNKNOWN": {
+    "title": "Execução não confirmada",
+    "message": "Não foi possível confirmar o resultado remoto. Verifique o estado da operação antes de iniciar outra execução.",
+    "action_label": "Verifique a execução"
+  },
+  "MCP_RETRY_BLOCKED": {
+    "title": "Nova execução indisponível",
+    "message": "O resultado anterior ainda não foi confirmado. Não repita a operação até verificar seu estado.",
+    "action_label": ""
+  },
+  "MCP_RESULT_BLOCKED": {
+    "title": "Resultado não disponível",
+    "message": "Não foi possível apresentar este resultado com segurança. Volte ao catálogo de ferramentas.",
+    "action_label": "Volte ao catálogo"
+  },
+  "MCP_RESULT_REDACTED": {
+    "title": "Resultado com campos restritos",
+    "message": "A visualização contém apenas os dados autorizados. Campos restritos não estão disponíveis para cópia.",
+    "action_label": ""
+  },
+  "MCP_RESULT_EMPTY": {
+    "title": "Execução sem registros",
+    "message": "A ferramenta concluiu a consulta sem retornar registros. Ajuste os parâmetros se desejar outra consulta.",
+    "action_label": "Revise os parâmetros"
+  },
+  "MCP_RESULT_TRUNCATED": {
+    "title": "Resultado truncado",
+    "message": "Parte do conteúdo excede o limite de visualização. Consulte apenas o trecho disponível, que não representa o resultado completo.",
+    "action_label": ""
+  },
+  "MCP_RESULT_FORMAT_UNSUPPORTED": {
+    "title": "Formato não suportado",
+    "message": "O formato retornado não possui visualização compatível. Consulte a representação textual segura, se disponível.",
+    "action_label": ""
+  },
+  "MCP_RESULT_SUCCESS": {
+    "title": "Execução concluída",
+    "message": "A ferramenta retornou um resultado válido. Consulte o conteúdo no painel de resultados.",
+    "action_label": ""
+  },
+  "MCP_ENVIRONMENT_RESULT_ISOLATED": {
+    "title": "Resultado de outro ambiente",
+    "message": "A execução pertence ao ambiente anterior. Consulte o histórico autorizado desse ambiente, quando disponível.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_LOADING": {
+    "title": "Carregando histórico",
+    "message": "Consultando o histórico local de execuções permitido.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_EMPTY": {
+    "title": "Nenhuma execução registrada",
+    "message": "O histórico local não possui registros disponíveis para este contexto.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_SUCCESS": {
+    "title": "Histórico disponível",
+    "message": "Consulte as execuções registradas por ambiente e ferramenta.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_SAVED": {
+    "title": "Execução registrada",
+    "message": "O registro da execução foi salvo no histórico local autorizado.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_UNAVAILABLE": {
+    "title": "Histórico indisponível",
+    "message": "O histórico local não está disponível neste contexto. Consulte o resultado atual, se disponível.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_READ_ERROR": {
+    "title": "Falha ao carregar histórico",
+    "message": "Não foi possível ler o histórico local. Tente atualizar a consulta ou continue sem o histórico.",
+    "action_label": "Atualize o histórico"
+  },
+  "MCP_HISTORY_WRITE_ERROR": {
+    "title": "Execução não registrada",
+    "message": "Não foi possível salvar a execução no histórico local. Consulte o resultado atual, se disponível.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_CLEAR_CONFIRM": {
+    "title": "Limpar histórico local?",
+    "message": "Esta ação remove os registros locais no escopo selecionado. Não exclui logs nem registros remotos.",
+    "action_label": "Confirme a limpeza"
+  },
+  "MCP_HISTORY_CLEAR_LOADING": {
+    "title": "Limpando histórico local",
+    "message": "Aguarde a confirmação da remoção dos registros locais.",
+    "action_label": ""
+  },
+  "MCP_HISTORY_CLEAR_ERROR": {
+    "title": "Falha ao limpar histórico",
+    "message": "Não foi possível confirmar a limpeza. Consulte o histórico antes de solicitar outra remoção.",
+    "action_label": "Consulte o histórico"
+  },
+  "MCP_HISTORY_CLEAR_SUCCESS": {
+    "title": "Histórico local removido",
+    "message": "A remoção dos registros locais no escopo confirmado foi concluída.",
+    "action_label": ""
+  },
+  "MCP_COPY_DENIED": {
+    "title": "Cópia não permitida",
+    "message": "Este conteúdo não está disponível para cópia. Consulte apenas os dados autorizados no painel.",
+    "action_label": "Volte ao resultado"
+  },
+  "MCP_COPY_SUCCESS": {
+    "title": "Conteúdo copiado",
+    "message": "O conteúdo autorizado foi copiado para a área de transferência.",
+    "action_label": ""
+  },
+  "MCP_COPY_ERROR": {
+    "title": "Falha ao copiar",
+    "message": "Não foi possível copiar o conteúdo. Selecione o texto autorizado e copie manualmente.",
+    "action_label": "Selecione o texto"
+  },
+  "MCP_ENVIRONMENT_CHANGE_CONFIRM": {
+    "title": "Alterar ambiente?",
+    "message": "A sessão e o catálogo anteriores serão invalidados. Confira o ambiente de destino antes de confirmar.",
+    "action_label": "Confirme a alteração"
+  },
+  "MCP_ENVIRONMENT_CHANGED": {
+    "title": "Ambiente selecionado",
+    "message": "O ambiente foi alterado. Estabeleça uma nova sessão MCP antes de executar ferramentas.",
+    "action_label": "Conecte-se"
+  },
+  "MCP_SETTINGS_PENDING": {
+    "title": "Alterações não aplicadas",
+    "message": "As alterações de conexão ainda não foram aplicadas. Revise o ambiente antes de confirmar.",
+    "action_label": "Revise as configurações"
+  },
+  "MCP_PREFERENCES_SAVED": {
+    "title": "Preferências atualizadas",
+    "message": "As preferências selecionadas foram salvas.",
+    "action_label": ""
+  },
+  "MCP_PREFERENCES_ERROR": {
+    "title": "Preferências não salvas",
+    "message": "Não foi possível salvar as preferências. Revise as configurações antes de tentar novamente.",
+    "action_label": "Revise as configurações"
+  },
+  "MCP_DEMO_MODE": {
+    "title": "Modo demonstração",
+    "message": "As ferramentas e os resultados exibidos são demonstrativos. Nenhuma execução real é representada neste modo.",
+    "action_label": ""
+  }
+}
