@@ -1,0 +1,22 @@
+{
+  "PLATFORM_NAME": "Portfolio Platform",
+  "PLATFORM_DESCRIPTION": "Plataforma que reúne três módulos independentes: um assistente de carreira, um console de ferramentas MCP e um ambiente de gestão da base de conhecimento.",
+  "PLATFORM_MODULES_TITLE": "Módulos da plataforma",
+  "PLATFORM_NAVIGATION_LABEL": "Navegação principal",
+  "PLATFORM_SIDEBAR_LABEL": "Navegação dos módulos",
+  "PLATFORM_HOME_LINK": "Página inicial",
+  "PLATFORM_SKIP_TO_CONTENT": "Ir para o conteúdo principal",
+  "PLATFORM_BACK_TO_HOME": "Volte ao início",
+  "AI_NAME": "Portfolio AI",
+  "AI_SUBTITLE": "Intelligent Career Assistant",
+  "AI_DESCRIPTION": "Assistente de carreira destinado a apresentar a trajetória profissional, acadêmica e técnica de Pedro Santos a recrutadores e gestores de tecnologia, com base em informações documentadas.",
+  "AI_ACCESS_LINK": "Acesse o Portfolio AI",
+  "MCP_NAME": "MCP Portfolio Server",
+  "MCP_SUBTITLE": "Developer Console",
+  "MCP_DESCRIPTION": "Console técnico destinado à exploração, inspeção e execução controlada das ferramentas do MCP Portfolio Server por desenvolvedores, engenheiros de IA e administradores técnicos.",
+  "MCP_ACCESS_LINK": "Acesse o MCP Portfolio Server",
+  "KS_NAME": "Portfolio Knowledge Service",
+  "KS_SUBTITLE": "Knowledge Studio",
+  "KS_DESCRIPTION": "Ambiente administrativo destinado à consulta e gestão do catálogo de conhecimento profissional, acadêmico e técnico consumido pelo MCP Portfolio Server e pelo Portfolio AI, com foco em integridade e rastreabilidade.",
+  "KS_ACCESS_LINK": "Acesse o Portfolio Knowledge Service"
+}

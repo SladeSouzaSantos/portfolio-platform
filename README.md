@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Platform
 
-## Getting Started
+Base modular em português do Brasil que reúne três projetos independentes. A Fase 01 implementa somente a estrutura semântica, a componentização e o roteamento, sem funcionalidades de negócio ou integração com backends.
 
-First, run the development server:
+| Rota | Módulo | Subtítulo |
+| --- | --- | --- |
+| `/` | Portfolio Platform | Página inicial |
+| `/portfolio-ai` | Portfolio AI | Intelligent Career Assistant |
+| `/mcp-portfolio-server` | MCP Portfolio Server | Developer Console |
+| `/portfolio-knowledge-service` | Portfolio Knowledge Service | Knowledge Studio |
 
-```bash
-npm run dev
-# or
+## Desenvolvimento
+
+Use as versões de Node.js compatíveis com as dependências instaladas e o Yarn 4.19.0 definido em `package.json`.
+
+```sh
+yarn install
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A aplicação fica disponível em `http://localhost:3000` por padrão.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+src/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── portfolio-ai/page.tsx
+│   ├── mcp-portfolio-server/page.tsx
+│   └── portfolio-knowledge-service/page.tsx
+├── components/
+│   ├── Header.tsx
+│   ├── Navigation.tsx
+│   ├── Sidebar.tsx
+│   ├── Footer.tsx
+│   ├── ModuleCard.tsx
+│   └── ModulePage.tsx
+├── data/
+│   └── modules.ts
+└── utils/
+    └── pt-BR.json
+```
 
-## Learn More
+O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação das três páginas. Os componentes da aplicação são Server Components, sem diretiva `use client`.
 
-To learn more about Next.js, take a look at the following resources:
+Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs em [docs/ui-ux](docs/ui-ux/), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Aparência nativa
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`globals.css` fica reservado, sem regras ou importação pelo layout. O Tailwind permanece instalado e configurado em `next.config.ts`, mas não é utilizado e seu reset não é carregado. Não há fontes personalizadas, imagens demonstrativas ou estilos personalizados na interface. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
 
-## Deploy on Vercel
+## Validação
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+yarn tsc --noEmit
+yarn eslint .
+yarn build
+git diff --check
+git status --short
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Valide também as quatro rotas, os links dos cards, a navegação compartilhada, o retorno ao início e o acesso por teclado. Consulte os erros de runtime no Next.js DevTools com o servidor de desenvolvimento ativo.
