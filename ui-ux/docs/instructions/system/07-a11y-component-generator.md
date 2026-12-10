@@ -21,7 +21,7 @@ Antes de gerar ou modificar componentes, consulte:
 - `package.json`;
 - `src/styles/design-tokens.css`;
 - `src/app/globals.css`;
-- `docs/ui-ux/design-system/design-briefing-global.md`;
+- `ui-ux/docs/design-system/design-briefing-global.md`;
 - O briefing de design correspondente ao módulo;
 - Os requisitos refinados e Edge Cases aplicáveis;
 - Os catálogos de internacionalização existentes;
@@ -205,7 +205,7 @@ Garanta que mensagens de erro sejam associadas aos respectivos campos, quando ap
 
 Utilize regiões de anúncio acessíveis para mudanças relevantes de estado, sem provocar anúncios excessivos ou repetitivos.
 
-Não modifique os catálogos originais de UX Writing armazenados em `docs/ui-ux/` sem solicitação explícita.
+Não modifique os catálogos originais de UX Writing armazenados em `ui-ux/docs/` sem solicitação explícita.
 
 ## 7. Responsividade e movimento
 

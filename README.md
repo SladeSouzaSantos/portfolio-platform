@@ -22,6 +22,8 @@ A aplicação fica disponível em `http://localhost:3000` por padrão.
 
 ## Estrutura
 
+O [índice geral de UI/UX](ui-ux/README.md) separa a documentação em `ui-ux/docs/` das exportações de protótipos em `ui-ux/prototypes/`. React, Next.js e Tailwind CSS compõem a implementação definitiva em `src/`; `public/` é reservado aos recursos estáticos efetivamente utilizados. Google Stitch e Figma são alternativas de exploração visual em avaliação, sem escolha definitiva e sem integração automática das exportações à aplicação.
+
 ```text
 src/
 ├── app/
@@ -36,6 +38,7 @@ src/
 │   ├── Navigation.tsx
 │   ├── Sidebar.tsx
 │   ├── Footer.tsx
+│   ├── ErrorModal.tsx
 │   ├── ModuleCard.tsx
 │   ├── ModulePage.tsx
 │   ├── ModuleNavigation.tsx
@@ -49,11 +52,19 @@ src/
     └── pt-BR.json
 ```
 
-O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação das três páginas. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. Somente `NavigationLink` é Client Component: usa `usePathname` para identificar a rota ativa com `aria-current="page"`. Os demais componentes continuam Server Components.
+O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação das três páginas. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. `NavigationLink` é Client Component e usa `usePathname` para identificar a rota ativa com `aria-current="page"`. O `ErrorModal` compartilhado também é Client Component: utiliza `dialog` nativo, visibilidade controlada, fechamento por botão/ESC e gerenciamento de foco. Sua existência não significa integração nas páginas dos módulos. Os demais componentes continuam Server Components.
 
-Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](docs/ui-ux/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
+Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](ui-ux/docs/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
 
-A documentação está organizada por produto em `docs/ui-ux/portfolio-ai/`, `docs/ui-ux/mcp-portfolio-server/` e `docs/ui-ux/portfolio-knowledge-service/`. Os prompts comuns ficam em `docs/ui-ux/instructions/`; a [base global do Design System](docs/ui-ux/design-system/design-briefing-global.md) centraliza as decisões compartilhadas e o [briefing da Home](docs/ui-ux/portfolio-platform/docs/design-briefing-home.md) documenta o Product Hub. Esses briefings orientam os tokens e sua aplicação inicial na Home e nas regiões compartilhadas; as interfaces internas dos produtos permanecem para as próximas etapas.
+A documentação está organizada por produto em `ui-ux/docs/portfolio-ai/`, `ui-ux/docs/mcp-portfolio-server/` e `ui-ux/docs/portfolio-knowledge-service/`. Os prompts comuns ficam em `ui-ux/docs/instructions/`; a [base global do Design System](ui-ux/docs/design-system/design-briefing-global.md) centraliza as decisões compartilhadas e o [briefing da Home](ui-ux/docs/portfolio-platform/docs/design-briefing-home.md) documenta o Product Hub. Esses briefings orientam os tokens e sua aplicação inicial na Home e nas regiões compartilhadas; as interfaces internas dos produtos permanecem para as próximas etapas.
+
+O fluxo documental cobre discovery e refinamento, engenharia de prompts, UX Writing, Design System, Design Tokens, acessibilidade, prototipação, implementação e validação. Consulte as [responsabilidades e fontes de cada etapa](ui-ux/README.md#etapas-e-fontes-de-verdade) e o [processo de revisão dos protótipos](ui-ux/prototypes/README.md). Requisitos, diagramas e catálogos preservam seu conteúdo; os status históricos das aulas não substituem o estado atual do código.
+
+## Isolamento dos protótipos
+
+O [protótipo original de Portfolio AI](ui-ux/prototypes/portfolio-ai/stitch/career_assistant.html) é mantido no repositório como referência. Ele não é importado pela aplicação nem servido por uma rota ou por `public/`. A configuração do TypeScript exclui `ui-ux/prototypes/` da descoberta automática; o ESLint ignora esse diretório e o Tailwind CSS v4 usa `@source not` em `globals.css` para impedir a geração de utilitários a partir das exportações. Importações explícitas poderiam reintroduzir arquivos excluídos no TypeScript; mantenha a separação ao evoluir a aplicação.
+
+Não há configuração dedicada de testes automatizados nem pipeline de CI/CD versionado no projeto. Futuras configurações devem preservar a análise de `src/`, excluir exportações da descoberta de código executável e publicar somente os artefatos da aplicação. Não adicionar os protótipos ao `.gitignore` nem copiar seu código ou dependências para produção automaticamente.
 
 ## Design Tokens e aparência
 

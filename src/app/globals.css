@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "../styles/design-tokens.css";
 
+/* Exportações de protótipos não participam da descoberta de classes da aplicação. */
+@source not "../../ui-ux/prototypes";
+
 @layer base {
   /* Base compartilhada também preserva a legibilidade das páginas iniciais dos módulos. */
   :where(h1) {
