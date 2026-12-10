@@ -1,6 +1,6 @@
 # Portfolio Platform
 
-Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada agora consomem os Design Tokens; as páginas dos módulos continuam apresentações iniciais, sem funcionalidades de negócio ou integração com backends.
+Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta uma conversa ilustrativa com cópia local; MCP Portfolio Server e Portfolio Knowledge Service mantêm suas apresentações iniciais. Não há integração com backends.
 
 | Rota | Módulo | Subtítulo |
 | --- | --- | --- |
@@ -43,22 +43,41 @@ src/
 │   ├── ModulePage.tsx
 │   ├── ModuleNavigation.tsx
 │   ├── NavigationLink.tsx
-│   └── PlatformIntro.tsx
+│   ├── PlatformIntro.tsx
+│   └── portfolio-ai/
+│       ├── CareerAssistant.tsx
+│       ├── Conversation.tsx
+│       ├── UserMessage.tsx
+│       ├── AssistantMessage.tsx
+│       ├── CopyResponseButton.tsx
+│       ├── MessageComposer.tsx
+│       └── AssistantIcon.tsx
 ├── data/
-│   └── modules.ts
+│   ├── modules.ts
+│   └── portfolio-ai-demo.ts
 ├── styles/
 │   └── design-tokens.css
 └── utils/
     └── pt-BR.json
 ```
 
-O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação das três páginas. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. `NavigationLink` é Client Component e usa `usePathname` para identificar a rota ativa com `aria-current="page"`. O `ErrorModal` compartilhado também é Client Component: utiliza `dialog` nativo, visibilidade controlada, fechamento por botão/ESC e gerenciamento de foco. Sua existência não significa integração nas páginas dos módulos. Os demais componentes continuam Server Components.
+O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação de MCP Portfolio Server e Portfolio Knowledge Service. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. `NavigationLink` é Client Component e usa `usePathname` para identificar a rota ativa com `aria-current="page"`. O `ErrorModal` compartilhado também é Client Component: utiliza `dialog` nativo, visibilidade controlada, fechamento por botão/ESC e gerenciamento de foco. Sua existência não significa integração nas páginas dos módulos. No Portfolio AI, somente as entradas de cópia e composer são declaradas como Client Components; a composição editorial permanece no servidor.
 
-Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](ui-ux/docs/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
+Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](ui-ux/docs/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI. As mensagens aplicáveis de demonstração, composer e cópia também foram reutilizadas no catálogo da aplicação, sem alterar o catálogo documental original.
 
-A documentação está organizada por produto em `ui-ux/docs/portfolio-ai/`, `ui-ux/docs/mcp-portfolio-server/` e `ui-ux/docs/portfolio-knowledge-service/`. Os prompts comuns ficam em `ui-ux/docs/instructions/`; a [base global do Design System](ui-ux/docs/design-system/design-briefing-global.md) centraliza as decisões compartilhadas e o [briefing da Home](ui-ux/docs/portfolio-platform/docs/design-briefing-home.md) documenta o Product Hub. Esses briefings orientam os tokens e sua aplicação inicial na Home e nas regiões compartilhadas; as interfaces internas dos produtos permanecem para as próximas etapas.
+A documentação está organizada por produto em `ui-ux/docs/portfolio-ai/`, `ui-ux/docs/mcp-portfolio-server/` e `ui-ux/docs/portfolio-knowledge-service/`. Os prompts comuns ficam em `ui-ux/docs/instructions/`; a [base global do Design System](ui-ux/docs/design-system/design-briefing-global.md) centraliza as decisões compartilhadas e o [briefing da Home](ui-ux/docs/portfolio-platform/docs/design-briefing-home.md) documenta o Product Hub. Esses briefings orientam os tokens e sua aplicação; funcionalidades integradas dos produtos permanecem para as próximas etapas.
 
 O fluxo documental cobre discovery e refinamento, engenharia de prompts, UX Writing, Design System, Design Tokens, acessibilidade, prototipação, implementação e validação. Consulte as [responsabilidades e fontes de cada etapa](ui-ux/README.md#etapas-e-fontes-de-verdade) e o [processo de revisão dos protótipos](ui-ux/prototypes/README.md). Requisitos, diagramas e catálogos preservam seu conteúdo; os status históricos das aulas não substituem o estado atual do código.
+
+## Portfolio AI — demonstração conversacional
+
+A rota `/portfolio-ai` mantém os metadados e compõe `CareerAssistant`, com `Conversation`, `UserMessage`, `AssistantMessage` e `MessageComposer`. Os dados tipados ficam em [portfolio-ai-demo.ts](src/data/portfolio-ai-demo.ts), separados da apresentação. O exemplo representa visualmente AI-S11, sem resposta de IA real ou afirmações sobre competências de Pedro Santos. Os textos ficam no catálogo da aplicação; os catálogos originais de UX Writing permanecem preservados.
+
+`CopyResponseButton` copia somente o conteúdo textual da resposta, incluindo os avisos ilustrativos, títulos e listas. Utiliza a Clipboard API, com feedback de sucesso ou falha em região de status; uma falha orienta a seleção manual. A cópia exige suporte e permissão do navegador em contexto seguro (HTTPS ou localhost). Durante a operação, bloqueia solicitações duplicadas sem remover o foco do botão.
+
+O composer recebe `value`, `description`, `disabled`, `onValueChange` e `onSend` por Props. Nesta página, campo e envio permanecem desabilitados, com a limitação explícita. Os callbacks são pontos de composição para um futuro controlador cliente, sem endpoint, persistência, streaming ou simulação de envio nesta etapa.
+
+A interface reaproveita o Root Layout e sua navegação. A região `data-module="portfolio-ai"` consome os tokens existentes; a largura de leitura deriva de `12 × --ds-space-4xl` (48rem, aproximadamente 768px na fonte padrão). Material Symbols foi substituído por SVGs locais com `currentColor`. O composer permanece no fluxo do documento para evitar sobreposição. Não há CDN, fontes novas ou tema paralelo na implementação. O HTML original do Stitch permanece intacto como referência; produtos inexistentes, perfil fictício e ações sem suporte não foram incorporados.
 
 ## Isolamento dos protótipos
 

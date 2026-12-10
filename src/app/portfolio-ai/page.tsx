@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/ModulePage";
+import { CareerAssistant } from "@/components/portfolio-ai/CareerAssistant";
 import { portfolioAi } from "@/data/modules";
+import { demoConversation } from "@/data/portfolio-ai-demo";
 
 export const metadata: Metadata = {
   title: `${portfolioAi.name} — ${portfolioAi.subtitle}`,
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioAiPage() {
-  return <ModulePage module={portfolioAi} />;
+  return <CareerAssistant conversation={demoConversation} />;
 }
