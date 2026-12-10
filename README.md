@@ -46,7 +46,9 @@ src/
 
 O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação das três páginas. Os componentes da aplicação são Server Components, sem diretiva `use client`.
 
-Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs em [docs/ui-ux](docs/ui-ux/), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
+Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](docs/ui-ux/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI; as demais mensagens de estado dos catálogos existentes não se aplicam às páginas estáticas desta fase.
+
+A documentação está organizada por produto em `docs/ui-ux/portfolio-ai/`, `docs/ui-ux/mcp-portfolio-server/` e `docs/ui-ux/portfolio-knowledge-service/`. Os prompts comuns ficam em `docs/ui-ux/instructions/`; a [base global do Design System](docs/ui-ux/design-system/design-briefing-global.md) centraliza as decisões compartilhadas e o [briefing da Home](docs/ui-ux/portfolio-platform/docs/design-briefing-home.md) documenta o Product Hub. Esses briefings são propostas do Módulo 02, sem aplicação visual nesta fase.
 
 ## Aparência nativa
 

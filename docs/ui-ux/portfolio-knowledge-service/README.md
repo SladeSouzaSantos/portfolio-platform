@@ -1,6 +1,6 @@
 # Portfolio Knowledge Studio — Knowledge Management Platform
 
-> **Etapa:** Módulo 01 — Discovery & Refinement | **Disciplina:** Ferramentas de IA para UX e UI | **Status:** especificação inicial de front-end
+> **Etapas:** Módulo 01 — Discovery & Refinement; início do Módulo 02 — Design System e Design Tokens | **Disciplina:** Ferramentas de IA para UX e UI | **Status:** discovery documentado e proposta de design; sem integração de negócio.
 
 ## 1. Visão geral
 
@@ -42,24 +42,22 @@ Este diretório contém documentação de discovery, prompts e recursos de local
 | Git / GitHub | Versionamento, diffs, revisão e rastreabilidade dos artefatos |
 | Data Sanitization / LGPD | Conceito estudado, com aplicação prática futura a dados reais autorizados |
 
-React, Next.js, TypeScript e Tailwind CSS são opções propostas para a futura implementação visual. Não são dependências instaladas ou requisitos de execução desta fase documental.
+React, Next.js, TypeScript e Tailwind CSS estão configurados na aplicação Portfolio Platform, conforme o [package.json](../../../package.json). Este diretório contém artefatos documentais; reproduzir os prompts não exige iniciar a aplicação nem os backends. A implementação visual e a integração de negócio permanecem etapas posteriores.
 
 ## 4. Estrutura do projeto
 
 ```text
-portfolio_knowledge_service-gestão_da_base_de_conhecimento/
+portfolio-knowledge-service/
 ├── README.md
 ├── docs/
 │   ├── briefing.md
-│   └── requirements_portfolio-knowledge-service.md
+│   ├── requirements_portfolio-knowledge-service.md
+│   └── design-briefing-knowledge-studio.md
 ├── instructions/
 │   ├── system/
-│   │   ├── 01-system-instructions-refinement.md
 │   │   └── 03-system-instructions-ux-writing-portfolio-knowledge-service.md
 │   └── user/
-│       ├── 02-mermaid-create.md
-│       ├── 04-ux-writer.md
-│       └── 05-readme-generator.md
+│       └── 04-ux-writer.md
 └── utils/
     └── pt-BR.json
 ```
@@ -67,15 +65,20 @@ portfolio_knowledge_service-gestão_da_base_de_conhecimento/
 | Artefato | Responsabilidade |
 |---|---|
 | [`docs/briefing.md`](docs/briefing.md) | Requisitos de entrada, objetivos, público-alvo e contexto do produto; atua como User Message inicial. |
-| [`01-system-instructions-refinement.md`](instructions/system/01-system-instructions-refinement.md) | Papel de arquiteto de software e especialista em UX; regras para análise de riscos, edge cases, estados e conflitos. |
-| [`02-mermaid-create.md`](instructions/user/02-mermaid-create.md) | Comando de engenharia de fluxo para converter requisitos refinados em diagrama Mermaid. |
+| [`01-system-instructions-refinement.md`](../instructions/system/01-system-instructions-refinement.md) | Papel de arquiteto de software e especialista em UX; regras para análise de riscos, edge cases, estados e conflitos. |
+| [`02-mermaid-create.md`](../instructions/user/02-mermaid-create.md) | Comando de engenharia de fluxo para converter requisitos refinados em diagrama Mermaid. |
 | [`docs/requirements_portfolio-knowledge-service.md`](docs/requirements_portfolio-knowledge-service.md) | Resultado consolidado do refinamento e código Mermaid do fluxo. |
 | [`03-system-instructions-ux-writing-portfolio-knowledge-service.md`](instructions/system/03-system-instructions-ux-writing-portfolio-knowledge-service.md) | Style Guide especializado de UX Writing e contrato de saída JSON. |
 | [`04-ux-writer.md`](instructions/user/04-ux-writer.md) | Tarefa de extração de mensagens a partir dos requisitos e estados de interface. |
-| [`05-readme-generator.md`](instructions/user/05-readme-generator.md) | Prompt reutilizável de geração e atualização do README, com base na árvore e nos artefatos do projeto. |
+| [`05-readme-generator.md`](../instructions/user/05-readme-generator.md) | Prompt reutilizável de geração e atualização do README, com base na árvore e nos artefatos do projeto. |
 | [`utils/pt-BR.json`](utils/pt-BR.json) | Catálogo de microcopy para integração futura ao front-end. |
+| [`docs/design-briefing-knowledge-studio.md`](docs/design-briefing-knowledge-studio.md) | Proposta específica de design do Módulo 02; marca, densidade, estados e rastreabilidade. |
+| [Briefing global](../design-system/design-briefing-global.md) | Fonte única da base visual compartilhada. |
+| [06-design-tokens-generator.md](../instructions/system/06-design-tokens-generator.md) | Geração futura de uma única folha de tokens para a plataforma e os três produtos. |
 
-Os nomes acima seguem a árvore local informada para o projeto. A numeração registra a sequência de elaboração dos prompts, não versões semânticas.
+Os prompts 01, 02, 05 e 06 são compartilhados e residem em `../instructions/`; somente os prompts específicos 03 e 04 permanecem neste produto. A numeração registra a sequência de atividades da disciplina, não versões semânticas. Consulte o [índice central](../README.md), o [Design System global](../design-system/README.md) e o [briefing da Home](../portfolio-platform/docs/design-briefing-home.md).
+
+**Rastreabilidade histórica:** este diretório se chamava `portfolio_knowledge_service-gestão_da_base_de_conhecimento`. Os campos de entrada/instrução e comentários de fonte nos requisitos e diagramas registram caminhos e nomes usados durante a aula, incluindo `requirements/01-requirements.md`, `ui-ux/instructions/01-system-instructions-refinement.md` e `01-refinement-*.md`. São referências históricas, não destinos atuais. Os requisitos, diagramas e catálogos foram movidos sem reescrita.
 
 ## 5. Arquitetura do pipeline de discovery
 
@@ -129,15 +132,15 @@ Se o projeto for publicado em Git, clone a URL real do repositório e entre no d
 git clone <URL_DO_REPOSITORIO_FRONT_END>
 ```
 
-A URL acima é um placeholder; não há URL remota de front-end confirmada neste documento. Para trabalhar localmente, basta abrir a pasta `portfolio_knowledge_service-gestão_da_base_de_conhecimento` existente. Não é necessário iniciar o backend para reproduzir o discovery.
+A URL acima é um placeholder; não há URL remota de front-end confirmada neste documento. Para trabalhar localmente, basta abrir a pasta `portfolio-knowledge-service` existente. Não é necessário iniciar o backend para reproduzir o discovery.
 
 ### Passo 1 — Refinamento
 
-Abra uma conversa específica para o produto. Envie `instructions/system/01-system-instructions-refinement.md` como instrução de trabalho e, em seguida, o conteúdo de `docs/briefing.md` como entrada. Solicite a saída Markdown nas quatro categorias estabelecidas no prompt. Revise o resultado antes de atualizar `docs/requirements_portfolio-knowledge-service.md`.
+Abra uma conversa específica para o produto. Envie `../instructions/system/01-system-instructions-refinement.md` como instrução de trabalho e, em seguida, o conteúdo de `docs/briefing.md` como entrada. Solicite a saída Markdown nas quatro categorias estabelecidas no prompt. Revise o resultado antes de atualizar `docs/requirements_portfolio-knowledge-service.md`.
 
 ### Passo 2 — Engenharia de fluxo
 
-Forneça os requisitos refinados como contexto e execute `instructions/user/02-mermaid-create.md`. Valide o bloco `mermaid` com orientação `graph TD`, decisões, estados de erro e sucesso, loading e empty states. Incorpore o código ao documento de requisitos após conferir os fluxos; não substitua o refinamento anterior pelo diagrama.
+Forneça os requisitos refinados como contexto e execute `../instructions/user/02-mermaid-create.md`. Valide o bloco `mermaid` com orientação `graph TD`, decisões, estados de erro e sucesso, loading e empty states. Incorpore o código ao documento de requisitos após conferir os fluxos; não substitua o refinamento anterior pelo diagrama.
 
 ### Passo 3 — UX Writing
 
@@ -161,7 +164,7 @@ Exemplo do catálogo gerado na atividade:
 }
 ```
 
-Validação sintática local, a partir da raiz do projeto:
+Validação sintática local, a partir deste diretório documental (`docs/ui-ux/portfolio-knowledge-service/` na raiz do repositório):
 
 ```powershell
 python -m json.tool utils/pt-BR.json > $null
@@ -177,9 +180,13 @@ Além da sintaxe, valide chaves únicas, estrutura, prefixos, limites de caracte
 
 ### Passo 5 — Geração e atualização do README
 
-Em uma conversa dedicada, envie `instructions/user/05-readme-generator.md` como User Message, acompanhado da árvore de diretórios atual (`tree /f`), do briefing, dos requisitos refinados, dos prompts e do catálogo `utils/pt-BR.json`. Para atualizar a documentação, inclua também o README existente. O prompt é autocontido: define papel, objetivo, fontes, regras e formato de saída; não exige outro System Message específico.
+Em uma conversa dedicada, envie `../instructions/user/05-readme-generator.md` como User Message, acompanhado da árvore de diretórios atual (`tree /f`), do briefing, dos requisitos refinados, dos prompts e do catálogo `utils/pt-BR.json`. Para atualizar a documentação, inclua também o README existente. O prompt é autocontido: define papel, objetivo, fontes, regras e formato de saída; não exige outro System Message específico.
 
-Revise o Markdown gerado, verificando caminhos relativos, status de implementação e coerência com os artefatos. Salve como `README.md` na raiz deste projeto. Versione o prompt e o README juntos quando a mudança afetar a documentação. Não é necessário regenerar os requisitos ou o catálogo JSON apenas para atualizar o README.
+Revise o Markdown gerado, verificando caminhos relativos, status de implementação e coerência com os artefatos. Salve como `README.md` neste diretório documental (`docs/ui-ux/portfolio-knowledge-service/`), preservando o README da aplicação. Versione o prompt e o README juntos quando a mudança afetar a documentação. Não é necessário regenerar os requisitos ou o catálogo JSON apenas para atualizar o README.
+
+### Passo 6 — Design System e tokens (atividade futura)
+
+O [briefing específico de design](docs/design-briefing-knowledge-studio.md) mantém a marca e as diretrizes deste produto e referencia o [briefing global](../design-system/design-briefing-global.md). Em uma atividade futura, use o [System Message 06 compartilhado](../instructions/system/06-design-tokens-generator.md) com as cinco fontes de design listadas no [Design System global](../design-system/README.md): base global, Home e três produtos. Revise valores, conflitos, escopos e acessibilidade antes de integrar qualquer resultado. A saída prevista é uma única folha CSS; a refatoração documental atual não executa esse prompt nem gera tokens.
 
 ## 7. Prompt as Code e integração
 
@@ -197,7 +204,7 @@ O arquivo `utils/pt-BR.json` será a fonte de mensagens da interface. Um adaptad
 
 O catálogo pode ser importado como recurso estático de i18n. Não é necessário acionar a LLM em tempo de execução para gerar textos de erro já padronizados.
 
-## 8. Status do Módulo 01
+## 8. Status dos módulos da disciplina
 
 | Atividade | Situação |
 |---|---|
@@ -207,6 +214,8 @@ O catálogo pode ser importado como recurso estático de i18n. Não é necessár
 | Preparação e sanitização de datasets | Conceito estudado; prática adiada |
 | Structured Prompts / Insights Distiller | Conceito estudado; backlog de feedbacks adiado |
 | Prompt as Code e integração | Organização documental definida; integração em runtime futura |
+| Módulo 02 — briefing de design | Proposta documentada, com base global compartilhada |
+| Módulo 02 — Design Tokens | Gerador compartilhado preparado; CSS e integração não gerados |
 
 A geração original do catálogo nesta atividade contém **144 mensagens**. Esta contagem foi verificada no arquivo gerado em aula; se `utils/pt-BR.json` tiver sido alterado localmente, a contagem poderá diferir.
 

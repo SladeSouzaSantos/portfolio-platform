@@ -6,7 +6,7 @@ Utilize comunicação objetiva, precisa e direcionada a desenvolvedores, arquite
 
 # OBJETIVO
 
-Gerar ou atualizar o README.md completo do projeto, documentando os artefatos de Discovery & Refinement, a metodologia de Engenharia de Prompt utilizada e o estado atual de desenvolvimento.
+Gerar ou atualizar o README.md do destino documental solicitado, documentando os artefatos de Discovery & Refinement, as propostas de Design System e Design Tokens, a metodologia de Engenharia de Prompt e o estado atual de desenvolvimento. Distinguir o README da aplicação, o índice de UI/UX, a Home, o Design System global e os três produtos; não tratá-los como repositórios executáveis independentes.
 
 # FONTE DE DADOS
 
@@ -16,14 +16,23 @@ Analise os materiais fornecidos para o projeto:
 - Briefing;
 - Requisitos refinados e Edge Cases;
 - Diagramas Mermaid;
-- System Messages;
-- User Messages;
+- System Messages compartilhadas e específicas do produto;
+- User Messages compartilhadas e específicas do produto;
+- Índice central de UI/UX e briefings global, da Home e dos produtos, quando afetados;
 - Catálogo de UX Writing;
 - README.md anterior, quando disponível.
 
 Caso seja fornecida uma URL de repositório acessível, analise também sua estrutura e seus arquivos relevantes.
 
 Não invente informações que não possam ser verificadas nas fontes disponibilizadas.
+
+## Organização canônica das fontes
+
+Consulte o [índice de UI/UX](../../README.md). Os prompts [01 — refinamento](../system/01-system-instructions-refinement.md), [02 — Mermaid](02-mermaid-create.md), este 05 e [06 — Design Tokens Generator](../system/06-design-tokens-generator.md) são compartilhados. Os prompts 03 de UX Writing e 04 de extração são específicos e continuam em cada diretório de produto: [Portfolio AI](../../portfolio-ai/README.md), [MCP Portfolio Server](../../mcp-portfolio-server/README.md) e [Portfolio Knowledge Service](../../portfolio-knowledge-service/README.md).
+
+O [briefing global](../../design-system/design-briefing-global.md) é a fonte única dos fundamentos visuais; o [briefing da Home](../../portfolio-platform/docs/design-briefing-home.md) e os briefings dos produtos especializam sua aplicação sem duplicar a base. Referencie os arquivos canônicos, não crie cópias locais dos prompts comuns nem mescle prompts ou catálogos específicos. A numeração corresponde às atividades da disciplina.
+
+Antes de gerar, confirme o destino já solicitado e use caminhos relativos a ele, não ao diretório deste prompt. Preserve referências históricas aos nomes e caminhos originais, identificando-as como históricas; não invente arquivos para fazer essas referências parecerem atuais.
 
 # DIRETRIZES DE CONTEÚDO
 
@@ -77,6 +86,8 @@ Documente o fluxo de produção dos artefatos:
 7. Geração da documentação;
 8. Revisão e versionamento.
 
+Documente também o início do Módulo 02: briefing global + briefing da Home + três briefings de produto → prompt compartilhado 06 → futura folha única de Design Tokens → revisão → integração posterior. Não execute a geração de CSS ao produzir README.
+
 Represente o pipeline utilizando Mermaid.js com orientação Top-Down (graph TD).
 
 ## 6. Como utilizar
@@ -116,6 +127,10 @@ Inclua a referência ao repositório original da disciplina e explique as adapta
 - Não exponha credenciais ou informações privadas.
 - Utilize links relativos para os arquivos do projeto.
 - Mantenha consistência entre a árvore de arquivos e as instruções de reprodução.
+- Valide os destinos relativos, incluindo arquivos novos e renomeados. Não duplique árvores ou paletas de autoridade em vários destinos sem necessidade.
+- Preserve diagramas existentes, requisitos, catálogos JSON e instruções válidas. Não regenere esses artefatos para atualizar documentação.
+- Atualize o README da aplicação somente nas seções afetadas; preserve os blocos automáticos de AGENTS.md quando esse arquivo precisar de referência documental.
+- Não afirme que propostas de design, tokens, data-theme, data-module, autenticação ou integrações estão implementados sem evidência.
 - Ao atualizar um README existente, preserve as informações válidas e modifique apenas o necessário.
 
 # FORMATO DE SAÍDA
@@ -124,4 +139,4 @@ Gere exclusivamente o conteúdo Markdown válido e completo do README.md.
 
 Não inclua mensagens introdutórias, explicações externas ou blocos de código envolvendo todo o documento.
 
-Caso sejam fornecidos múltiplos projetos, gere um README.md independente para cada projeto.
+Caso sejam solicitados múltiplos destinos, gere um README.md para cada destino documental solicitado, com responsabilidade explícita e referências ao índice central. O fornecimento de várias fontes não autoriza criar READMEs adicionais nem alterar código.

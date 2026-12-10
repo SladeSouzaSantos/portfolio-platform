@@ -1,0 +1,33 @@
+# Briefing de design — Portfolio Knowledge Studio — Knowledge Management Platform
+
+**Módulo 02 — Design System e Design Tokens**  
+**Status:** proposta visual para aprovação; não é implementação.
+
+## Direção de marca
+
+Organização, confiabilidade, governança e rastreabilidade. A interface é administrativa e protegida, voltada ao catálogo estruturado e suas evidências. O tema inicial sugerido é light, com dark disponível e preferência do usuário respeitada.
+
+| Token semântico de marca | Light | Dark |
+|---|---|---|
+| Primary / ação principal | #047857 | #6EE7B7 |
+| Primary hover | #065F46 | #A7F3D0 |
+| Primary foreground | #FFFFFF | #0F172A |
+| Focus ring / links de marca | #047857 | #6EE7B7 |
+
+Escopo de marca: `[data-module="knowledge-studio"]`. Aplicar o destaque a ações principais, seleção, links e foco, com contraste adequado; não preencher toda a interface com a cor da marca.
+
+## Base visual compartilhada — Portfolio Platform
+
+Consulte o [briefing global do Design System](../../design-system/design-briefing-global.md), fonte única da base visual compartilhada, incluindo paleta neutra, feedback semântico, temas, tipografia, espaçamento e acessibilidade. As definições específicas deste produto permanecem abaixo e na direção de marca.
+
+## Aplicação ao produto
+
+Use layout administrativo com sidebar recolhível, indicadores objetivos, filtros, tabelas legíveis, detalhes por abas e formulários condicionais. Títulos 20–32px, corpo 14–16px, linhas de tabela confortáveis e números tabulares; IDs, hashes e versões em Geist Mono. Não use gráficos ou cards decorativos que inventem métricas. Tabelas devem ter cabeçalhos semânticos, alternativa responsiva e foco acessível. Ações destrutivas usam a cor de erro, confirmação contextual e consequência explícita; nunca verde apenas por ser a cor do módulo.
+
+Estados: skeleton por painel; falha parcial preserva dados válidos; zero, ausente, desconhecido e não aplicável são distintos. Evidência declarada não equivale a verificação independente; diferenciar categoria, status acadêmico, visibilidade e nível de evidência por rótulo e ícone, não só cor. Conflito de edição e regra de integridade exigem feedback localizado. Diferenciar salvamento confirmado, geração de snapshot e ingestão confirmada. Propagação pendente e resultado de mutação desconhecido são alertas; falha confirmada é erro. Operação CRUD ou sincronização sem suporte não recebe ação enganosa. Confirmação de acesso não pode ser inferida de um badge.
+
+Rastreabilidade: KS-R02–KS-R05, KS-R08, KS-R13, KS-R16–KS-R17; KS-S04–KS-S36. Exemplos: KS_DASHBOARD_PARTIAL_ERROR, KS_VALUE_UNKNOWN, KS_EVIDENCE_DECLARED, KS_SAVE_VERSION_CONFLICT, KS_SAVE_UNKNOWN, KS_SAVE_SUCCESS, KS_GENERATION_SUCCESS, KS_PROPAGATION_SUCCESS. Fonte: requirements_portfolio-knowledge-service.md e catálogo KS_ (144 entradas).
+
+## Entregável desta aula
+
+Briefing textual de branding para o Design Tokens Generator. Wireframes, componentes, código de aplicação e integração com os backends são etapas posteriores. As decisões de cor e tipografia são propostas novas, não especificações extraídas literalmente dos requisitos.
