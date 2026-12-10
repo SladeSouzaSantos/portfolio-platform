@@ -1,4 +1,21 @@
 @import "tailwindcss";
 @import "../styles/design-tokens.css";
 
-/* A importação deste entrypoint no layout permanece para a etapa de integração. */
+@layer base {
+  /* Base compartilhada também preserva a legibilidade das páginas iniciais dos módulos. */
+  :where(h1) {
+    font-size: var(--ds-text-heading-xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-leading-heading);
+  }
+
+  :where(a) {
+    color: var(--ds-link);
+    text-decoration-line: underline;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-offset);
+  }
+}

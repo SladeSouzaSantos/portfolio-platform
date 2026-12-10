@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import messages from "@/utils/pt-BR.json";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
@@ -17,10 +18,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR">
-      <body>
+      <body className="flex min-h-screen flex-col bg-background font-sans text-body text-foreground selection:bg-selection selection:text-selection-foreground">
         <Header />
         <Sidebar />
-        <main id="main-content" aria-labelledby="page-title" tabIndex={-1}>
+        <main
+          id="main-content"
+          aria-labelledby="page-title"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-7xl flex-1 space-y-ds-lg px-ds-lg py-ds-3xl sm:px-ds-2xl lg:px-ds-3xl lg:py-ds-4xl"
+        >
           {children}
         </main>
         <Footer />
