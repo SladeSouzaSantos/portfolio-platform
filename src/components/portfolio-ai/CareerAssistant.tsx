@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { careerMono, careerSans } from "@/app/portfolio-ai/fonts";
 import type { CareerConversation } from "@/data/portfolio-ai-demo";
-import messages from "@/utils/pt-BR.json";
+import { CareerContext } from "./CareerContext";
 import { Conversation } from "./Conversation";
 import { DemoConversationFlow } from "./DemoConversationFlow";
 
@@ -9,40 +9,17 @@ interface CareerAssistantProps {
 }
 
 export function CareerAssistant({ conversation }: CareerAssistantProps) {
+  // Centraliza a composição desktop no viewport sem alterar o main compartilhado.
   return (
     <div
       data-module="portfolio-ai"
-      className="mx-auto w-full max-w-[calc(var(--ds-space-4xl)*12)] space-y-ds-2xl [overflow-wrap:anywhere]"
+      className={`${careerSans.variable} ${careerMono.variable} mx-auto grid w-full max-w-[calc(var(--ds-space-4xl)*12)] gap-ds-2xl font-sans [overflow-wrap:anywhere] lg:-mt-ds-lg xl:relative xl:left-1/2 xl:mx-0 xl:w-[calc(100vw-var(--ds-space-4xl)*2)] xl:max-w-[calc(var(--ds-space-4xl)*20+var(--ds-space-2xl))] xl:-translate-x-1/2 xl:grid-cols-[minmax(0,1fr)_minmax(0,min(70%,calc(var(--ds-space-4xl)*12)))] xl:items-start xl:gap-ds-4xl`}
     >
-      <header className="border-border pb-ds-xl [border-block-end-width:var(--ds-border-width)]">
-        <h1 id="page-title" className="text-heading-lg font-semibold text-foreground sm:text-heading-xl">
-          {messages.AI_NAME}
-        </h1>
-        <p lang="en" className="mt-ds-sm text-body text-muted-foreground">
-          {messages.AI_SUBTITLE}
-        </p>
-      </header>
-
-      <aside
-        aria-labelledby="career-demo-title"
-        className="space-y-ds-sm rounded-panel border-border bg-surface p-ds-lg [border-width:var(--ds-border-width)]"
-      >
-        <h2 id="career-demo-title" className="text-body font-semibold text-primary">
-          {messages.AI_DEMO_TITLE}
-        </h2>
-        <p className="text-caption text-muted-foreground">{messages.AI_DEMO_MESSAGE}</p>
-      </aside>
-
+      <CareerContext />
       <DemoConversationFlow question={conversation.question.text}>
         <Conversation conversation={conversation} />
       </DemoConversationFlow>
 
-      <Link
-        href="/"
-        className="inline-flex min-h-(--ds-target-min) items-center rounded-control text-caption font-medium text-link underline underline-offset-(--ds-focus-offset) hover:text-link-hover"
-      >
-        {messages.PLATFORM_BACK_TO_HOME}
-      </Link>
     </div>
   );
 }

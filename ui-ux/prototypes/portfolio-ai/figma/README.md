@@ -74,3 +74,9 @@ Não há redesign React, integração, persistência, autenticação ou streamin
 As verificações de fluxo se referem à aplicação React existente. As verificações de 390 px se referem ao comparador de imagens; **não** comprovam um frame móvel ou o redesign responsivo. Não foram executados comandos de implementação da atividade 09. Context7 não estava exposto após a atualização das ferramentas; as operações Figma foram orientadas pelas Skills e referências oficiais locais, sem uso de APIs novas de React/Next.js.
 
 Sugestão de commit: `docs(ui-ux): registra proposta editorial do Portfolio AI no Figma`.
+
+## Registro posterior — implementação autorizada
+
+Em 10/12/2026, o pedido da atividade 09 autorizou expressamente a implementação dos frames Premium Concept `8:32` e `8:83` na rota `/portfolio-ai`. A implementação e suas validações estão no [relatório desta etapa](implementation/README.md). A homologação visual final pelo usuário continua pendente.
+
+Os status, resultados e limitações das seções anteriores descrevem a atividade histórica de prototipação e foram preservados. Baseline, screenshots premium, manifesto, especificações e frames Figma não foram sobrescritos. Light/Dark, responsividade e comportamento React passam a ter evidências próprias em `implementation/`.

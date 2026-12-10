@@ -49,22 +49,28 @@ export function DemoConversationFlow({ question, children }: DemoConversationFlo
   }
 
   return (
-    <div className="space-y-ds-2xl">
-      <button
-        type="button"
-        onClick={resetConversation}
-        className="inline-flex min-h-(--ds-target-min) items-center justify-center rounded-control border-control-border bg-surface px-ds-lg py-ds-md text-body font-medium text-primary transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] hover:bg-muted active:bg-muted"
-      >
-        {messages.AI_NEW_CONVERSATION}
-      </button>
+    <div className="flex min-w-0 flex-col gap-ds-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-ds-lg">
+        <p className="font-mono text-metadata text-muted-foreground">
+          {hasConversation ? messages.AI_CONVERSATION_TITLE : messages.AI_START_CONVERSATION_LABEL}
+        </p>
+        <button
+          type="button"
+          onClick={resetConversation}
+          className="inline-flex min-h-(--ds-target-min) w-full items-center justify-center rounded-control border-control-border bg-surface px-ds-lg py-ds-sm text-caption text-primary transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] pointer-fine:hover:bg-muted pointer-fine:hover:text-primary-hover active:text-primary-active sm:w-auto sm:min-w-[calc(var(--ds-space-4xl)*2+var(--ds-space-2xl))]"
+        >
+          {messages.AI_NEW_CONVERSATION}
+        </button>
+      </div>
 
       {hasConversation ? children : (
-        <section aria-labelledby={titleId} className="space-y-ds-lg">
-          <h2 id={titleId} className="text-heading-md font-semibold text-foreground">
-            {messages.AI_EMPTY_CONVERSATION_TITLE}
-          </h2>
-          <p className="text-body text-muted-foreground">{messages.AI_DESCRIPTION}</p>
-          <p className="text-body text-muted-foreground">{messages.AI_EMPTY_CONVERSATION_MESSAGE}</p>
+        <>
+          <section aria-labelledby={titleId} className="space-y-ds-xl">
+            <h2 id={titleId} className="text-heading-lg font-semibold text-foreground sm:text-heading-xl">
+              {messages.AI_EMPTY_CONVERSATION_TITLE}
+            </h2>
+            <p className="text-body-lg text-muted-foreground">{messages.AI_EMPTY_CONVERSATION_MESSAGE}</p>
+          </section>
           <button
             type="button"
             onClick={() => {
@@ -72,11 +78,12 @@ export function DemoConversationFlow({ question, children }: DemoConversationFlo
               setFeedback(null);
               inputRef.current?.focus();
             }}
-            className="inline-flex min-h-(--ds-target-min) w-full items-center rounded-panel border-control-border bg-surface p-ds-lg text-start text-body font-medium text-primary transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] hover:bg-muted active:bg-muted"
+            className="flex min-h-(--ds-target-min) w-full flex-col gap-ds-sm rounded-card border-control-border bg-surface p-ds-lg text-start transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] pointer-fine:hover:border-primary pointer-fine:hover:text-primary-hover active:text-primary-active sm:p-ds-xl"
           >
-            {question}
+            <span className="font-mono text-metadata text-muted-foreground">{messages.AI_DEMO_QUESTION_LABEL}</span>
+            <span className="text-body-lg text-primary">{question}</span>
           </button>
-        </section>
+        </>
       )}
 
       <MessageComposer
@@ -85,6 +92,7 @@ export function DemoConversationFlow({ question, children }: DemoConversationFlo
         inputRef={inputRef}
         invalid={feedback === "empty"}
         feedback={feedback ? feedbackMessages[feedback] : undefined}
+        announceOnly={feedback === "shown" || feedback === "reset"}
         onValueChange={(value) => {
           setDraft(value);
           setFeedback(null);

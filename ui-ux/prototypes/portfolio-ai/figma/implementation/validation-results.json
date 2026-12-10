@@ -1,0 +1,1467 @@
+{
+  "date": "2026-12-10",
+  "referenceViewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "functional": {
+    "checks": [
+      {
+        "name": "Estado inicial e envio vazio acionável",
+        "passed": true
+      },
+      {
+        "name": "Validação de espaços com aria-invalid, descrição e foco",
+        "passed": true
+      },
+      {
+        "name": "Pergunta sem exemplo preserva rascunho e não cria resposta",
+        "passed": true
+      },
+      {
+        "name": "Reinício limpa rascunho e restaura foco",
+        "passed": true
+      },
+      {
+        "name": "Seleção por teclado preenche e focaliza sem enviar",
+        "passed": true
+      },
+      {
+        "name": "Enter mantém quebra de linha nativa",
+        "passed": true
+      },
+      {
+        "name": "Envio suportado exibe resposta integral e limpa entrada",
+        "passed": true
+      },
+      {
+        "name": "Pergunta sem exemplo preserva conversa anterior",
+        "passed": true
+      },
+      {
+        "name": "Redimensionamento e tema preservam rascunho",
+        "passed": true
+      },
+      {
+        "name": "Clipboard real copia só resposta com títulos, listas e ressalvas",
+        "passed": true,
+        "details": {
+          "characters": 1237
+        }
+      },
+      {
+        "name": "Falha de Clipboard mostra recuperação sem sucesso falso",
+        "passed": true
+      },
+      {
+        "name": "Cópias concorrentes bloqueadas com busy e foco preservado",
+        "passed": true
+      },
+      {
+        "name": "Nova conversa remove resposta, cópia e rascunho",
+        "passed": true
+      },
+      {
+        "name": "Tab alcança envio com foco visível",
+        "passed": true
+      },
+      {
+        "name": "Shift+Tab retorna ao campo",
+        "passed": true
+      },
+      {
+        "name": "Movimento reduzido zera transições",
+        "passed": true
+      },
+      {
+        "name": "Duração do Design System preservada",
+        "passed": true
+      },
+      {
+        "name": "Recarga retorna ao início sem persistência",
+        "passed": true
+      },
+      {
+        "name": "Sem erros de execução",
+        "passed": true,
+        "details": []
+      }
+    ],
+    "errors": []
+  },
+  "responsive": {
+    "total": 48,
+    "passed": 48,
+    "failures": [],
+    "matrix": [
+      {
+        "width": 1440,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 56.5,
+          "width": 1312
+        },
+        "columns": "480px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 56.5,
+          "width": 1312
+        },
+        "columns": "480px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 56.5,
+          "width": 1152
+        },
+        "columns": "320px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 56.5,
+          "width": 1152
+        },
+        "columns": "320px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 120.5,
+          "width": 768
+        },
+        "columns": "768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 120.5,
+          "width": 768
+        },
+        "columns": "768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 32,
+          "width": 689
+        },
+        "columns": "689px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 32,
+          "width": 689
+        },
+        "columns": "689px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 16,
+          "width": 343
+        },
+        "columns": "343px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 16,
+          "width": 343
+        },
+        "columns": "343px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 16,
+          "width": 273
+        },
+        "columns": "273px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 16,
+          "width": 273
+        },
+        "columns": "273px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 56.5,
+          "width": 1312
+        },
+        "columns": "480px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 56.5,
+          "width": 1312
+        },
+        "columns": "480px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 56.5,
+          "width": 1152
+        },
+        "columns": "320px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 56.5,
+          "width": 1152
+        },
+        "columns": "320px 768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 120.5,
+          "width": 768
+        },
+        "columns": "768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 120.5,
+          "width": 768
+        },
+        "columns": "768px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 32,
+          "width": 689
+        },
+        "columns": "689px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 32,
+          "width": 689
+        },
+        "columns": "689px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 16,
+          "width": 343
+        },
+        "columns": "343px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 16,
+          "width": 343
+        },
+        "columns": "343px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 16,
+          "width": 273
+        },
+        "columns": "273px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "textScale": 100,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 16,
+          "width": 273
+        },
+        "columns": "273px",
+        "formPosition": "static",
+        "minControlHeight": 44,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 120.5,
+          "width": 1184
+        },
+        "columns": "227.203px 828.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 120.5,
+          "width": 1184
+        },
+        "columns": "227.203px 828.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 120.5,
+          "width": 1024
+        },
+        "columns": "179.203px 716.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 120.5,
+          "width": 1024
+        },
+        "columns": "179.203px 716.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 96,
+          "width": 817
+        },
+        "columns": "817px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 96,
+          "width": 817
+        },
+        "columns": "817px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 64,
+          "width": 625
+        },
+        "columns": "625px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 64,
+          "width": 625
+        },
+        "columns": "625px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 32,
+          "width": 311
+        },
+        "columns": "311px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 32,
+          "width": 311
+        },
+        "columns": "311px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 32,
+          "width": 241
+        },
+        "columns": "241px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 32,
+          "width": 241
+        },
+        "columns": "241px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 120.5,
+          "width": 1184
+        },
+        "columns": "227.203px 828.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1440,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1425,
+        "scrollWidth": 1425,
+        "workspace": {
+          "x": 120.5,
+          "width": 1184
+        },
+        "columns": "227.203px 828.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 120.5,
+          "width": 1024
+        },
+        "columns": "179.203px 716.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1280,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "workspace": {
+          "x": 120.5,
+          "width": 1024
+        },
+        "columns": "179.203px 716.797px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 96,
+          "width": 817
+        },
+        "columns": "817px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 1024,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "workspace": {
+          "x": 96,
+          "width": 817
+        },
+        "columns": "817px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 64,
+          "width": 625
+        },
+        "columns": "625px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspace": {
+          "x": 64,
+          "width": 625
+        },
+        "columns": "625px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 32,
+          "width": 311
+        },
+        "columns": "311px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "workspace": {
+          "x": 32,
+          "width": 311
+        },
+        "columns": "311px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "empty",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 32,
+          "width": 241
+        },
+        "columns": "241px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "textScale": 200,
+        "state": "success",
+        "passed": true,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "workspace": {
+          "x": 32,
+          "width": 241
+        },
+        "columns": "241px",
+        "formPosition": "static",
+        "minControlHeight": 88,
+        "invalidRelations": 0,
+        "clippedControls": []
+      }
+    ]
+  },
+  "routes": {
+    "checks": [
+      {
+        "name": "/ light",
+        "passed": true
+      },
+      {
+        "name": "/portfolio-ai light",
+        "passed": true
+      },
+      {
+        "name": "/mcp-portfolio-server light",
+        "passed": true
+      },
+      {
+        "name": "/portfolio-knowledge-service light",
+        "passed": true
+      },
+      {
+        "name": "/ dark",
+        "passed": true
+      },
+      {
+        "name": "/portfolio-ai dark",
+        "passed": true
+      },
+      {
+        "name": "/mcp-portfolio-server dark",
+        "passed": true
+      },
+      {
+        "name": "/portfolio-knowledge-service dark",
+        "passed": true
+      },
+      {
+        "name": "Card AI e retorno à Home",
+        "passed": true
+      },
+      {
+        "name": "Navegação MCP Portfolio Server e retorno",
+        "passed": true
+      },
+      {
+        "name": "Navegação Portfolio Knowledge Service e retorno",
+        "passed": true
+      },
+      {
+        "name": "Link de salto ao main por teclado",
+        "passed": true
+      }
+    ],
+    "samples": [
+      {
+        "route": "/",
+        "theme": "light",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 72.5,
+          "y": 153,
+          "width": 1280,
+          "height": 1051.796875,
+          "top": 153,
+          "right": 1352.5,
+          "bottom": 1204.796875,
+          "left": 72.5
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/portfolio-ai",
+        "theme": "light",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 72.5,
+          "y": 153,
+          "width": 1280,
+          "height": 758,
+          "top": 153,
+          "right": 1352.5,
+          "bottom": 911,
+          "left": 72.5
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "theme": "light",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 80,
+          "y": 153,
+          "width": 1280,
+          "height": 754,
+          "top": 153,
+          "right": 1360,
+          "bottom": 907,
+          "left": 80
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "theme": "light",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 80,
+          "y": 153,
+          "width": 1280,
+          "height": 754,
+          "top": 153,
+          "right": 1360,
+          "bottom": 907,
+          "left": 80
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/",
+        "theme": "dark",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 72.5,
+          "y": 153,
+          "width": 1280,
+          "height": 1051.796875,
+          "top": 153,
+          "right": 1352.5,
+          "bottom": 1204.796875,
+          "left": 72.5
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/portfolio-ai",
+        "theme": "dark",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 72.5,
+          "y": 153,
+          "width": 1280,
+          "height": 758,
+          "top": 153,
+          "right": 1352.5,
+          "bottom": 911,
+          "left": 72.5
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "theme": "dark",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 80,
+          "y": 153,
+          "width": 1280,
+          "height": 754,
+          "top": 153,
+          "right": 1360,
+          "bottom": 907,
+          "left": 80
+        },
+        "headerHeight": 92
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "theme": "dark",
+        "font": "Geist, system-ui, sans-serif",
+        "main": {
+          "x": 80,
+          "y": 153,
+          "width": 1280,
+          "height": 754,
+          "top": 153,
+          "right": 1360,
+          "bottom": 907,
+          "left": 80
+        },
+        "headerHeight": 92
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "theme": "light",
+      "pairs": [
+        {
+          "name": "Texto/fundo",
+          "ratio": 17.06,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Auxiliar/fundo",
+          "ratio": 7.24,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Ação/texto",
+          "ratio": 7.9,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Hover/texto",
+          "ratio": 9.93,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Borda/campo",
+          "ratio": 4.55,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Borda/superfície",
+          "ratio": 4.76,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Foco/fundo",
+          "ratio": 7.55,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Foco/superfície",
+          "ratio": 7.9,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Erro/superfície",
+          "ratio": 6.47,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Sucesso/fundo",
+          "ratio": 6.81,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Informação/superfície",
+          "ratio": 6.7,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "pairs": [
+        {
+          "name": "Texto/fundo",
+          "ratio": 17.06,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Auxiliar/fundo",
+          "ratio": 12.02,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Ação/texto",
+          "ratio": 8.96,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Hover/texto",
+          "ratio": 11.97,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Borda/campo",
+          "ratio": 6.96,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Borda/superfície",
+          "ratio": 5.71,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Foco/fundo",
+          "ratio": 8.96,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Foco/superfície",
+          "ratio": 7.34,
+          "minimum": 3,
+          "passed": true
+        },
+        {
+          "name": "Erro/superfície",
+          "ratio": 7.71,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Sucesso/fundo",
+          "ratio": 12.71,
+          "minimum": 4.5,
+          "passed": true
+        },
+        {
+          "name": "Informação/superfície",
+          "ratio": 8.11,
+          "minimum": 4.5,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "state": "empty",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clientWidth": 1425,
+      "fullHeight": 1004,
+      "workspace": {
+        "x": 56.5,
+        "y": 201,
+        "width": 1312,
+        "height": 646,
+        "top": 201,
+        "right": 1368.5,
+        "bottom": 847,
+        "left": 56.5
+      },
+      "editorial": {
+        "x": 600.5,
+        "y": 201,
+        "width": 768,
+        "height": 646,
+        "top": 201,
+        "right": 1368.5,
+        "bottom": 847,
+        "left": 600.5
+      },
+      "composer": {
+        "x": 600.5,
+        "y": 570,
+        "width": 768,
+        "height": 277,
+        "top": 570,
+        "right": 1368.5,
+        "bottom": 847,
+        "left": 600.5
+      },
+      "font": "careerSans, \"careerSans Fallback\", system-ui, sans-serif",
+      "mono": "careerMono, \"careerMono Fallback\", ui-monospace, monospace"
+    },
+    {
+      "state": "success",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "clientWidth": 1425,
+      "fullHeight": 1725,
+      "workspace": {
+        "x": 56.5,
+        "y": 201,
+        "width": 1312,
+        "height": 1366.796875,
+        "top": 201,
+        "right": 1368.5,
+        "bottom": 1567.796875,
+        "left": 56.5
+      },
+      "editorial": {
+        "x": 600.5,
+        "y": 201,
+        "width": 768,
+        "height": 1366.796875,
+        "top": 201,
+        "right": 1368.5,
+        "bottom": 1567.796875,
+        "left": 600.5
+      },
+      "composer": {
+        "x": 600.5,
+        "y": 1290.796875,
+        "width": 768,
+        "height": 277,
+        "top": 1290.796875,
+        "right": 1368.5,
+        "bottom": 1567.796875,
+        "left": 600.5
+      },
+      "author": {
+        "x": 600.5,
+        "y": 370.796875,
+        "width": 768,
+        "height": 888,
+        "top": 370.796875,
+        "right": 1368.5,
+        "bottom": 1258.796875,
+        "left": 600.5
+      },
+      "font": "careerSans, \"careerSans Fallback\", system-ui, sans-serif",
+      "mono": "careerMono, \"careerMono Fallback\", ui-monospace, monospace"
+    }
+  ],
+  "technical": {
+    "typescript": "passed",
+    "eslint": {
+      "errors": 0,
+      "preexistingWarnings": 4,
+      "file": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs"
+    },
+    "build": "passed; four application routes prerendered",
+    "nextDevtools": {
+      "configErrors": [],
+      "sessionErrors": []
+    },
+    "gitDiffCheck": "passed",
+    "tokenAudit": "no missing variables, absolute colors or inline styles in Portfolio AI components",
+    "documentationLinks": "all local links resolve",
+    "preservation": {
+      "originalFiles": 51,
+      "changed": [
+        "src/components/portfolio-ai/AssistantMessage.tsx",
+        "src/components/portfolio-ai/CareerAssistant.tsx",
+        "src/components/portfolio-ai/Conversation.tsx",
+        "src/components/portfolio-ai/CopyResponseButton.tsx",
+        "src/components/portfolio-ai/DemoConversationFlow.tsx",
+        "src/components/portfolio-ai/MessageComposer.tsx",
+        "src/components/portfolio-ai/UserMessage.tsx",
+        "src/utils/pt-BR.json",
+        "ui-ux/prototypes/portfolio-ai/figma/README.md"
+      ],
+      "designTokensAndDemoData": "unchanged",
+      "originalStitchAndFigmaArtifacts": "unchanged except appended implementation record in figma/README.md"
+    },
+    "git": {
+      "branch": "dev",
+      "modified": 10,
+      "new": 18,
+      "removed": 0,
+      "diffCheck": "passed",
+      "newTextWhitespace": "passed"
+    }
+  },
+  "limits": [
+    "Chromium automatizado; não substitui auditoria completa WCAG 2.2 AA.",
+    "Leitores de tela e teclado virtual em dispositivo físico não foram testados.",
+    "Ampliação de texto por font-size: 200% na raiz; não representa teste manual de zoom do navegador.",
+    "Capturas ocultam somente o indicador de desenvolvimento e removem o foco para comparar o estado Default."
+  ],
+  "hover": {
+    "checks": [
+      {
+        "name": "Hover desktop aplica primary-hover sem deslocar ou redimensionar",
+        "passed": true
+      },
+      {
+        "name": "Adaptação em toque não depende de hover",
+        "passed": true
+      }
+    ],
+    "before": {
+      "box": {
+        "x": 1159.5,
+        "y": 778,
+        "width": 184,
+        "height": 44,
+        "top": 778,
+        "right": 1343.5,
+        "bottom": 822,
+        "left": 1159.5
+      },
+      "background": "rgb(67, 56, 202)"
+    },
+    "hovered": {
+      "box": {
+        "x": 1159.5,
+        "y": 778,
+        "width": 184,
+        "height": 44,
+        "top": 778,
+        "right": 1343.5,
+        "bottom": 822,
+        "left": 1159.5
+      },
+      "background": "rgb(55, 48, 163)"
+    }
+  }
+}

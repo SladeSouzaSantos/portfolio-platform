@@ -1,0 +1,33 @@
+{
+  "origin": "next@16.5.1/dist/next-devtools/server/font",
+  "files": [
+    {
+      "file": "geist-latin.woff2",
+      "bytes": 28356,
+      "sha256": "1b5ebfb3a01a97343ac96873e6d59a8cb285c66012b6a1ac509cb2765e995ba8",
+      "family": "Geist",
+      "version": "Version 1.401",
+      "weight": {
+        "name": "Weight",
+        "min": 100,
+        "default": 400,
+        "max": 900
+      },
+      "missingCharacters": []
+    },
+    {
+      "file": "geist-mono-latin.woff2",
+      "bytes": 31288,
+      "sha256": "b7ac144b394cbd81052d6397ec0c33397977b1d7e9bc095e744e652a378c6fb3",
+      "family": "Geist Mono",
+      "version": "Version 1.401",
+      "weight": {
+        "name": "Weight",
+        "min": 100,
+        "default": 400,
+        "max": 900
+      },
+      "missingCharacters": []
+    }
+  ]
+}

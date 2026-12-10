@@ -1,6 +1,5 @@
 import { responseToPlainText, type CareerResponse } from "@/data/portfolio-ai-demo";
 import messages from "@/utils/pt-BR.json";
-import { AssistantIcon } from "./AssistantIcon";
 import { CopyResponseButton } from "./CopyResponseButton";
 
 interface AssistantMessageProps {
@@ -13,17 +12,12 @@ export function AssistantMessage({ response }: AssistantMessageProps) {
   return (
     <article
       aria-labelledby={authorId}
-      className="rounded-overlay border-border bg-surface p-ds-lg text-surface-foreground shadow-raised [border-width:var(--ds-border-width)] sm:p-ds-2xl"
+      className="space-y-ds-2xl border-border pt-ds-xl text-foreground [border-block-start-width:var(--ds-border-width)]"
     >
-      <header className="mb-ds-xl flex flex-wrap items-center justify-between gap-ds-lg border-border pb-ds-lg [border-block-end-width:var(--ds-border-width)]">
-        <div className="flex items-center gap-ds-md">
-          <span className="inline-flex size-(--ds-target-min) items-center justify-center rounded-card bg-muted text-primary">
-            <AssistantIcon name="assistant" />
-          </span>
-          <div>
-            <h3 id={authorId} className="text-body font-semibold">{response.author}</h3>
-            <p className="text-caption text-muted-foreground">{messages.AI_RESPONSE_SUCCESS_TITLE}</p>
-          </div>
+      <header className="flex flex-wrap items-start justify-between gap-ds-lg">
+        <div className="space-y-ds-xs">
+          <h3 id={authorId} className="text-body font-medium text-primary">{response.author}</h3>
+          <p className="text-caption text-muted-foreground">{messages.AI_RESPONSE_SUCCESS_TITLE}</p>
         </div>
         <CopyResponseButton text={responseToPlainText(response)} />
       </header>
@@ -36,7 +30,7 @@ export function AssistantMessage({ response }: AssistantMessageProps) {
               {section.title}
             </h4>
             <p className="text-muted-foreground">{section.description}</p>
-            <ul className="list-disc space-y-ds-sm ps-ds-xl marker:text-primary">
+            <ul className="list-disc space-y-ds-md ps-ds-xl">
               {section.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
