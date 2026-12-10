@@ -1,1 +1,4 @@
-/* Reservado para fases futuras. Sem importação no layout para preservar os estilos nativos do navegador, sem reset do Tailwind. */
+@import "tailwindcss";
+@import "../styles/design-tokens.css";
+
+/* A importação deste entrypoint no layout permanece para a etapa de integração. */

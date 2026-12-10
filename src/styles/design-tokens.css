@@ -1,0 +1,307 @@
+/*
+ * Design Tokens — Portfolio Platform / Tailwind CSS v4.
+ * Fontes em docs/ui-ux/: design-system/design-briefing-global.md,
+ * portfolio-platform/docs/design-briefing-home.md e os três briefings
+ * específicos de portfolio-ai, mcp-portfolio-server e portfolio-knowledge-service.
+ * Não há divergências de valores entre essas cinco fontes de design.
+ * Complementos não especificados são identificados abaixo como propostas.
+ * Esta folha define tokens; não carrega fontes nem implementa componentes.
+ */
+
+/* Tokens globais — tema claro padrão e identidade neutra da Home. */
+:root {
+  color-scheme: light;
+
+  --ds-background: #F8FAFC;
+  --ds-foreground: #0F172A;
+  --ds-surface: #FFFFFF;
+  --ds-surface-foreground: var(--ds-foreground);
+  --ds-muted: var(--ds-background);
+  --ds-muted-foreground: #475569;
+  --ds-border: #CBD5E1;
+  --ds-control-border: #64748B;
+
+  --ds-primary: #334155;
+  --ds-primary-hover: #1E293B;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #334155;
+
+  /* Feedback: usar preferencialmente texto/ícone sobre superfícies neutras.
+   * O par * / *-foreground também permite preenchimento sólido contrastante;
+   * *-surface / *-surface-foreground explicita o par sobre fundo neutro.
+   */
+  --ds-success: #166534;
+  --ds-success-foreground: var(--ds-surface);
+  --ds-success-surface: var(--ds-surface);
+  --ds-success-surface-foreground: var(--ds-success);
+  --ds-error: #B91C1C;
+  --ds-error-foreground: var(--ds-surface);
+  --ds-error-surface: var(--ds-surface);
+  --ds-error-surface-foreground: var(--ds-error);
+  --ds-warning: #92400E;
+  --ds-warning-foreground: var(--ds-surface);
+  --ds-warning-surface: var(--ds-surface);
+  --ds-warning-surface-foreground: var(--ds-warning);
+  --ds-info: #1D4ED8;
+  --ds-info-foreground: var(--ds-surface);
+  --ds-info-surface: var(--ds-surface);
+  --ds-info-surface-foreground: var(--ds-info);
+
+  /* Proposta complementar: estados passivos reutilizam os neutros existentes.
+   * Resultado desconhecido é alerta; cores não substituem rótulos ou lógica.
+   */
+  --ds-disabled: var(--ds-muted);
+  --ds-disabled-foreground: var(--ds-muted-foreground);
+  --ds-loading: var(--ds-muted-foreground);
+  --ds-loading-background: var(--ds-muted);
+  --ds-empty: var(--ds-muted-foreground);
+  --ds-empty-background: var(--ds-muted);
+  --ds-unknown: var(--ds-warning);
+  --ds-unknown-background: var(--ds-warning-surface);
+
+  --ds-font-sans: "Geist", system-ui, sans-serif;
+  --ds-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ds-text-metadata: 0.75rem;
+  --ds-text-caption: 0.875rem;
+  --ds-text-body: 1rem;
+  --ds-text-body-lg: 1.125rem;
+  --ds-text-heading-sm: 1.25rem;
+  --ds-text-heading-md: 1.5rem;
+  --ds-text-heading-lg: 2rem;
+  --ds-text-heading-xl: 2.5rem;
+  --ds-font-weight-normal: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-leading-body: 1.5;
+  --ds-leading-heading: 1.2;
+  --ds-leading-heading-relaxed: 1.3;
+
+  /* Unidade de 4px na referência de 16px; não altera a fonte do navegador. */
+  --ds-space-unit: 0.25rem;
+  --ds-space-xs: 0.25rem;
+  --ds-space-sm: 0.5rem;
+  --ds-space-md: 0.75rem;
+  --ds-space-lg: 1rem;
+  --ds-space-xl: 1.5rem;
+  --ds-space-2xl: 2rem;
+  --ds-space-3xl: 3rem;
+  --ds-space-4xl: 4rem;
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 0.75rem;
+  --ds-radius-xl: 1rem;
+
+  /* Propostas complementares: pill, espessuras, foco e sombras discretas.
+   * A borda decorativa não substitui a borda necessária a um controle.
+   * Área de toque preferencial: 44px; não é uma altura obrigatória de layout.
+   */
+  --ds-radius-pill: 9999px;
+  --ds-border-width: 0.0625rem;
+  --ds-focus-width: 0.125rem;
+  --ds-focus-offset: 0.125rem;
+  --ds-target-min: 2.75rem;
+  --ds-shadow-raised: 0 1px 2px rgb(15 23 42 / 0.06);
+  --ds-shadow-overlay: 0 8px 24px rgb(15 23 42 / 0.12);
+
+  /* Proposta de distribuição semântica dentro dos 120–200ms do briefing.
+   * Easing complementar; nenhuma animação é aplicada por esta folha.
+   */
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 160ms;
+  --ds-duration-slow: 200ms;
+  --ds-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tema escuro global — não há tema independente por módulo. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-background: #0F172A;
+  --ds-foreground: #F8FAFC;
+  --ds-surface: #1E293B;
+  --ds-muted-foreground: #CBD5E1;
+  --ds-border: #334155;
+  --ds-control-border: #94A3B8;
+  --ds-primary: #CBD5E1;
+  --ds-primary-hover: #E2E8F0;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #CBD5E1;
+  --ds-success: #86EFAC;
+  --ds-error: #FCA5A5;
+  --ds-warning: #FCD34D;
+  --ds-info: #93C5FD;
+
+  /* Propostas complementares de elevação sobre as superfícies escuras. */
+  --ds-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.24);
+  --ds-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.36);
+}
+
+/* Marcas locais — preservar os identificadores previstos nos briefings.
+ * Home e layout compartilhado sem wrapper de módulo mantêm a marca neutra.
+ * Estes overrides não alteram cores de feedback, densidade ou tipografia.
+ */
+[data-module="portfolio-ai"] {
+  --ds-primary: #4338CA;
+  --ds-primary-hover: #3730A3;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #4338CA;
+}
+
+html[data-theme="dark"] [data-module="portfolio-ai"] {
+  --ds-primary: #A5B4FC;
+  --ds-primary-hover: #C7D2FE;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #A5B4FC;
+}
+
+[data-module="mcp-console"] {
+  --ds-primary: #0E7490;
+  --ds-primary-hover: #155E75;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #0E7490;
+}
+
+html[data-theme="dark"] [data-module="mcp-console"] {
+  --ds-primary: #67E8F9;
+  --ds-primary-hover: #A5F3FC;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #67E8F9;
+}
+
+[data-module="knowledge-studio"] {
+  --ds-primary: #047857;
+  --ds-primary-hover: #065F46;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #047857;
+}
+
+html[data-theme="dark"] [data-module="knowledge-studio"] {
+  --ds-primary: #6EE7B7;
+  --ds-primary-hover: #A7F3D0;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #6EE7B7;
+}
+
+/* Proposta complementar: active reutiliza hover; links e seleção usam a marca.
+ * Declarar os aliases em cada escopo evita herdar valores já resolvidos na
+ * raiz neutra quando a marca é sobrescrita no wrapper do produto.
+ */
+:root,
+[data-module="portfolio-ai"],
+[data-module="mcp-console"],
+[data-module="knowledge-studio"] {
+  --ds-primary-active: var(--ds-primary-hover);
+  --ds-link: var(--ds-primary);
+  --ds-link-hover: var(--ds-primary-hover);
+  --ds-selection-background: var(--ds-primary);
+  --ds-selection-foreground: var(--ds-primary-foreground);
+}
+
+/* Ponte Tailwind v4 — aliases inline respeitam variáveis de runtime locais.
+ * Nenhum namespace padrão é apagado; a escala numérica de espaçamento mantém
+ * sua unidade de 0.25rem e as escalas semânticas são disponibilizadas à parte.
+ */
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-foreground: var(--ds-foreground);
+  --color-surface: var(--ds-surface);
+  --color-surface-foreground: var(--ds-surface-foreground);
+  --color-muted: var(--ds-muted);
+  --color-muted-foreground: var(--ds-muted-foreground);
+  --color-border: var(--ds-border);
+  --color-control-border: var(--ds-control-border);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-active: var(--ds-primary-active);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-focus-ring: var(--ds-focus-ring);
+  --color-link: var(--ds-link);
+  --color-link-hover: var(--ds-link-hover);
+  --color-selection: var(--ds-selection-background);
+  --color-selection-foreground: var(--ds-selection-foreground);
+  --color-disabled: var(--ds-disabled);
+  --color-disabled-foreground: var(--ds-disabled-foreground);
+  --color-loading: var(--ds-loading);
+  --color-loading-background: var(--ds-loading-background);
+  --color-empty: var(--ds-empty);
+  --color-empty-background: var(--ds-empty-background);
+  --color-unknown: var(--ds-unknown);
+  --color-unknown-background: var(--ds-unknown-background);
+  --color-success: var(--ds-success);
+  --color-success-foreground: var(--ds-success-foreground);
+  --color-success-surface: var(--ds-success-surface);
+  --color-success-surface-foreground: var(--ds-success-surface-foreground);
+  --color-error: var(--ds-error);
+  --color-error-foreground: var(--ds-error-foreground);
+  --color-error-surface: var(--ds-error-surface);
+  --color-error-surface-foreground: var(--ds-error-surface-foreground);
+  --color-warning: var(--ds-warning);
+  --color-warning-foreground: var(--ds-warning-foreground);
+  --color-warning-surface: var(--ds-warning-surface);
+  --color-warning-surface-foreground: var(--ds-warning-surface-foreground);
+  --color-info: var(--ds-info);
+  --color-info-foreground: var(--ds-info-foreground);
+  --color-info-surface: var(--ds-info-surface);
+  --color-info-surface-foreground: var(--ds-info-surface-foreground);
+
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --font-weight-normal: var(--ds-font-weight-normal);
+  --font-weight-medium: var(--ds-font-weight-medium);
+  --font-weight-semibold: var(--ds-font-weight-semibold);
+  --font-weight-bold: var(--ds-font-weight-bold);
+  --text-metadata: var(--ds-text-metadata);
+  --text-metadata--line-height: var(--ds-leading-body);
+  --text-caption: var(--ds-text-caption);
+  --text-caption--line-height: var(--ds-leading-body);
+  --text-body: var(--ds-text-body);
+  --text-body--line-height: var(--ds-leading-body);
+  --text-body-lg: var(--ds-text-body-lg);
+  --text-body-lg--line-height: var(--ds-leading-body);
+  --text-heading-sm: var(--ds-text-heading-sm);
+  --text-heading-sm--line-height: var(--ds-leading-heading-relaxed);
+  --text-heading-md: var(--ds-text-heading-md);
+  --text-heading-md--line-height: var(--ds-leading-heading);
+  --text-heading-lg: var(--ds-text-heading-lg);
+  --text-heading-lg--line-height: var(--ds-leading-heading);
+  --text-heading-xl: var(--ds-text-heading-xl);
+  --text-heading-xl--line-height: var(--ds-leading-heading);
+  --leading-body: var(--ds-leading-body);
+  --leading-heading: var(--ds-leading-heading);
+  --leading-heading-relaxed: var(--ds-leading-heading-relaxed);
+
+  --spacing: var(--ds-space-unit);
+  /* O segmento ds evita colisões com tamanhos de container, como w-xs. */
+  --spacing-ds-xs: var(--ds-space-xs);
+  --spacing-ds-sm: var(--ds-space-sm);
+  --spacing-ds-md: var(--ds-space-md);
+  --spacing-ds-lg: var(--ds-space-lg);
+  --spacing-ds-xl: var(--ds-space-xl);
+  --spacing-ds-2xl: var(--ds-space-2xl);
+  --spacing-ds-3xl: var(--ds-space-3xl);
+  --spacing-ds-4xl: var(--ds-space-4xl);
+  --radius-control: var(--ds-radius-sm);
+  --radius-card: var(--ds-radius-md);
+  --radius-panel: var(--ds-radius-lg);
+  --radius-overlay: var(--ds-radius-xl);
+  --radius-pill: var(--ds-radius-pill);
+  --shadow-raised: var(--ds-shadow-raised);
+  --shadow-overlay: var(--ds-shadow-overlay);
+  --ease-standard: var(--ds-ease-standard);
+  --default-transition-duration: var(--ds-duration-normal);
+  --default-transition-timing-function: var(--ds-ease-standard);
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Movimento reduzido — somente durações de movimento não essencial.
+ * As cores, foco, rótulos e feedback continuam disponíveis.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+    --ds-duration-slow: 0ms;
+  }
+}
