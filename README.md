@@ -1,6 +1,6 @@
 # Portfolio Platform
 
-Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta uma conversa ilustrativa com cópia local; MCP Portfolio Server e Portfolio Knowledge Service mantêm suas apresentações iniciais. Não há integração com backends.
+Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta uma demonstração conversacional interativa local; MCP Portfolio Server e Portfolio Knowledge Service mantêm suas apresentações iniciais. Não há integração com backends.
 
 | Rota | Módulo | Subtítulo |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ src/
 │   ├── PlatformIntro.tsx
 │   └── portfolio-ai/
 │       ├── CareerAssistant.tsx
+│       ├── DemoConversationFlow.tsx
 │       ├── Conversation.tsx
 │       ├── UserMessage.tsx
 │       ├── AssistantMessage.tsx
@@ -61,7 +62,7 @@ src/
     └── pt-BR.json
 ```
 
-O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação de MCP Portfolio Server e Portfolio Knowledge Service. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. `NavigationLink` é Client Component e usa `usePathname` para identificar a rota ativa com `aria-current="page"`. O `ErrorModal` compartilhado também é Client Component: utiliza `dialog` nativo, visibilidade controlada, fechamento por botão/ESC e gerenciamento de foco. Sua existência não significa integração nas páginas dos módulos. No Portfolio AI, somente as entradas de cópia e composer são declaradas como Client Components; a composição editorial permanece no servidor.
+O Root Layout compartilha cabeçalho, navegação, região principal e rodapé. Há um único `main` identificado pelo título de cada página e um link para saltar diretamente ao conteúdo. `Navigation` é composto por `Sidebar`; `ModuleCard` representa cada módulo na home e `ModulePage` compartilha a apresentação de MCP Portfolio Server e Portfolio Knowledge Service. `PlatformIntro` e `ModuleNavigation` compõem a Home, reutilizando `ModuleCard`. `NavigationLink` é Client Component e usa `usePathname` para identificar a rota ativa com `aria-current="page"`. O `ErrorModal` compartilhado também é Client Component: utiliza `dialog` nativo, visibilidade controlada, fechamento por botão/ESC e gerenciamento de foco. Sua existência não significa integração nas páginas dos módulos. No Portfolio AI, o controlador local, a cópia e o composer são Client Components. `CareerAssistant` e a composição das mensagens permanecem no servidor; a conversa chega ao controlador como `children` tipado com `ReactNode`.
 
 Os contratos e caminhos dos módulos ficam em `src/data/modules.ts`. Os textos ficam em `src/utils/pt-BR.json`. As descrições derivam dos briefings, requisitos e READMEs relacionados no [índice de UI/UX](ui-ux/docs/README.md), considerando os públicos de recrutamento, operação técnica e gestão do catálogo. Os nomes e subtítulos seguem o escopo da Fase 01. O texto “Volte ao início” reutiliza `AI_ACCESS_DENIED.action_label` do catálogo de Portfolio AI. As mensagens aplicáveis de demonstração, composer e cópia também foram reutilizadas no catálogo da aplicação, sem alterar o catálogo documental original.
 
@@ -71,11 +72,13 @@ O fluxo documental cobre discovery e refinamento, engenharia de prompts, UX Writ
 
 ## Portfolio AI — demonstração conversacional
 
-A rota `/portfolio-ai` mantém os metadados e compõe `CareerAssistant`, com `Conversation`, `UserMessage`, `AssistantMessage` e `MessageComposer`. Os dados tipados ficam em [portfolio-ai-demo.ts](src/data/portfolio-ai-demo.ts), separados da apresentação. O exemplo representa visualmente AI-S11, sem resposta de IA real ou afirmações sobre competências de Pedro Santos. Os textos ficam no catálogo da aplicação; os catálogos originais de UX Writing permanecem preservados.
+A rota `/portfolio-ai` mantém os metadados e compõe `CareerAssistant`, com `DemoConversationFlow`, `Conversation`, `UserMessage`, `AssistantMessage` e `MessageComposer`. Os dados tipados ficam em [portfolio-ai-demo.ts](src/data/portfolio-ai-demo.ts), separados da apresentação. A entrada apresenta o estado vazio AI-S01, a descrição e uma pergunta sugerida. A seleção preenche e focaliza o composer; o envio explícito troca a apresentação pela conversa ilustrativa AI-S11. A resposta anterior foi preservada, sem resposta de IA real ou afirmações sobre competências de Pedro Santos. Os textos ficam no catálogo da aplicação; os catálogos originais de UX Writing permanecem preservados.
 
 `CopyResponseButton` copia somente o conteúdo textual da resposta, incluindo os avisos ilustrativos, títulos e listas. Utiliza a Clipboard API, com feedback de sucesso ou falha em região de status; uma falha orienta a seleção manual. A cópia exige suporte e permissão do navegador em contexto seguro (HTTPS ou localhost). Durante a operação, bloqueia solicitações duplicadas sem remover o foco do botão.
 
-O composer recebe `value`, `description`, `disabled`, `onValueChange` e `onSend` por Props. Nesta página, campo e envio permanecem desabilitados, com a limitação explícita. Os callbacks são pontos de composição para um futuro controlador cliente, sem endpoint, persistência, streaming ou simulação de envio nesta etapa.
+`DemoConversationFlow` mantém rascunho, visibilidade da conversa e feedback com estado local do React. Somente a pergunta demonstrativa exata, desconsiderando espaços nas extremidades, apresenta a resposta predefinida. Perguntas diferentes recebem uma orientação sobre a ausência de integração, preservando o rascunho e qualquer conversa já exibida. Conteúdo vazio ou apenas espaços é rejeitado com feedback associado ao campo e `aria-invalid`. Não há limite numérico documentado, por isso não foi criado `maxLength`.
+
+O composer recebe valor, descrição, disponibilidade, referência de foco, validação, feedback e callbacks por Props tipadas. O botão de envio permite acionar a validação local; nenhuma pergunta inválida é processada. Enter no campo mantém a quebra de linha nativa, e o envio é feito pelo botão. As mudanças são anunciadas em região de status. “Nova conversa” remove as mensagens e o estado de cópia, limpa o campo e restaura seu foco. Recarregar a página retorna ao início, sem persistência, endpoint, streaming ou espera artificial.
 
 A interface reaproveita o Root Layout e sua navegação. A região `data-module="portfolio-ai"` consome os tokens existentes; a largura de leitura deriva de `12 × --ds-space-4xl` (48rem, aproximadamente 768px na fonte padrão). Material Symbols foi substituído por SVGs locais com `currentColor`. O composer permanece no fluxo do documento para evitar sobreposição. Não há CDN, fontes novas ou tema paralelo na implementação. O HTML original do Stitch permanece intacto como referência; produtos inexistentes, perfil fictício e ações sem suporte não foram incorporados.
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CareerConversation } from "@/data/portfolio-ai-demo";
 import messages from "@/utils/pt-BR.json";
 import { Conversation } from "./Conversation";
-import { MessageComposer } from "./MessageComposer";
+import { DemoConversationFlow } from "./DemoConversationFlow";
 
 interface CareerAssistantProps {
   conversation: CareerConversation;
@@ -33,8 +33,9 @@ export function CareerAssistant({ conversation }: CareerAssistantProps) {
         <p className="text-caption text-muted-foreground">{messages.AI_DEMO_MESSAGE}</p>
       </aside>
 
-      <Conversation conversation={conversation} />
-      <MessageComposer value="" disabled description={messages.AI_COMPOSER_DEMO_DESCRIPTION} />
+      <DemoConversationFlow question={conversation.question.text}>
+        <Conversation conversation={conversation} />
+      </DemoConversationFlow>
 
       <Link
         href="/"
