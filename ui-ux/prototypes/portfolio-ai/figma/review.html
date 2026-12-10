@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio AI — comparação da proposta visual</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ds-background); color: var(--ds-foreground); font: var(--ds-text-body)/var(--ds-leading-body) var(--ds-font-sans); }
+    main { max-width: calc(var(--ds-space-4xl) * 20); margin: auto; padding: var(--ds-space-2xl); }
+    h1 { font-size: var(--ds-text-heading-lg); line-height: var(--ds-leading-heading); }
+    h2 { font-size: var(--ds-text-heading-md); line-height: var(--ds-leading-heading); }
+    p, figcaption { color: var(--ds-muted-foreground); }
+    a { color: var(--ds-link); }
+    a:focus-visible, summary:focus-visible, .viewport:focus-visible { outline: var(--ds-focus-width) solid var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
+    a, summary { display: inline-flex; align-items: center; min-height: var(--ds-target-min); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-xl); }
+    figure { min-width: 0; margin: 0; }
+    figcaption { padding-block: var(--ds-space-sm); font-size: var(--ds-text-caption); }
+    .viewport { aspect-ratio: 1440 / 1000; overflow: auto; background: var(--ds-surface); border: var(--ds-border-width) solid var(--ds-control-border); }
+    .viewport img { display: block; width: 100%; height: auto; }
+    .states { max-width: 100%; height: auto; }
+    section, details { margin-block: var(--ds-space-2xl); }
+    summary { cursor: pointer; font-size: var(--ds-text-heading-sm); font-weight: var(--ds-font-weight-semibold); }
+    .notice { padding: var(--ds-space-lg); border-inline-start: var(--ds-focus-width) solid var(--ds-primary); }
+    @media (max-width: 48rem) { .pair { grid-template-columns: minmax(0, 1fr); } main { padding: var(--ds-space-lg); } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Protótipo de referência · 10/12/2026 · Light</p>
+    <h1>Portfolio AI — comparação visual</h1>
+    <p class="notice">Proposta pendente de aprovação. O código de produção permanece preservado. As janelas comparam a primeira dobra em 1440 × 1000. As capturas integrais estão nos links; a proposta de sucesso também pode ser rolada.</p>
+    <a href="https://www.figma.com/design/kzLln3HAAZIpG8fmjRAQUj">Abrir o arquivo Figma</a>
+  </header>
+  <section aria-labelledby="empty-title">
+    <h2 id="empty-title">Estado inicial</h2>
+    <div class="pair">
+      <figure>
+        <figcaption>Baseline — screenshot original da aplicação</figcaption>
+        <div class="viewport"><img src="baseline/empty-1440x1000.png" width="1440" height="1000" alt="Primeira dobra da interface atual, com identificação, aviso e composer empilhados em uma coluna."></div>
+        <a href="baseline/empty-full.png">Abrir baseline inicial completa</a>
+      </figure>
+      <figure>
+        <figcaption>Proposta — render do frame Figma Empty</figcaption>
+        <div class="viewport"><img src="premium-concept/empty-figma.png" width="1440" height="1000" alt="Proposta com identidade à esquerda e apresentação, pergunta sugerida e composer à direita."></div>
+        <a href="premium-concept/empty-figma.png">Abrir proposta inicial completa</a>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="success-title">
+    <h2 id="success-title">Conversa ilustrativa</h2>
+    <div class="pair">
+      <figure>
+        <figcaption>Baseline — screenshot original da aplicação</figcaption>
+        <div class="viewport"><img src="baseline/success-1440x1000.png" width="1440" height="1000" alt="Primeira dobra da conversa atual, com pergunta em balão e resposta ilustrativa dentro de card."></div>
+        <a href="baseline/success-full.png">Abrir baseline de sucesso completa</a>
+      </figure>
+      <figure>
+        <figcaption>Proposta — render do frame Figma Success</figcaption>
+        <div class="viewport" tabindex="0" role="region" aria-label="Proposta de sucesso completa, com rolagem"><img src="premium-concept/success-figma.png" width="1440" height="1653" alt="Conversa editorial com rótulos de autor, pergunta destacada, quatro seções de resposta e composer no fluxo."></div>
+        <a href="premium-concept/success-figma.png">Abrir proposta de sucesso completa</a>
+      </figure>
+    </div>
+  </section>
+  <details>
+    <summary>Consultar o Stitch original e os estados de envio</summary>
+    <p>O Stitch contém dados e ações que não representam funcionalidades reais. A proposta preserva a resposta ilustrativa atual, não essas alegações profissionais.</p>
+    <div class="pair">
+      <figure><figcaption>Stitch original — referência histórica em 1440 × 1000</figcaption><div class="viewport"><img src="baseline/stitch-reference-1440x1000.png" width="1440" height="1000" alt="Protótipo histórico com navegação de produtos fictícios e composer sobreposto."></div></figure>
+      <figure><figcaption>Figma — Default, Hover, Focus e Disabled</figcaption><img class="states" src="premium-concept/send-states-figma.png" width="864" height="124" alt="Quatro variantes nativas de envio, incluindo anel de foco externo."></figure>
+    </div>
+  </details>
+  <footer><p>A baseline importada no Figma tem substituições tipográficas. Esta comparação usa os PNGs originais do navegador. As especificações completas estão no README e no arquivo figma-specs.md deste diretório.</p></footer>
+</main>
+</body>
+</html>

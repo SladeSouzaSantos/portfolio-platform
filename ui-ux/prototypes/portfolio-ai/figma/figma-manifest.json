@@ -1,0 +1,2026 @@
+{
+  "date": "2026-12-10",
+  "file": {
+    "name": "Portfolio Platform — UI/UX",
+    "key": "kzLln3HAAZIpG8fmjRAQUj",
+    "url": "https://www.figma.com/design/kzLln3HAAZIpG8fmjRAQUj",
+    "team": "Pedro Santos's team",
+    "plan": "Starter"
+  },
+  "approval": "pending",
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "theme": "Light"
+  },
+  "baseline": [
+    {
+      "id": "5:2",
+      "name": "Portfolio AI / Baseline / Empty",
+      "width": 1440,
+      "height": 1349
+    },
+    {
+      "id": "7:2",
+      "name": "Portfolio AI / Baseline / Success",
+      "width": 1440,
+      "height": 2324
+    }
+  ],
+  "premium": [
+    {
+      "state": "Empty",
+      "id": "8:32",
+      "name": "Portfolio AI / Premium Concept / Empty",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "state": "Success",
+      "id": "8:83",
+      "name": "Portfolio AI / Premium Concept / Success",
+      "width": 1440,
+      "height": 1653
+    }
+  ],
+  "foundations": {
+    "collections": {
+      "values": "VariableCollectionId:6:2",
+      "light": "VariableCollectionId:6:3"
+    },
+    "variables": {
+      "--ds-background": "VariableID:6:5",
+      "--ds-surface": "VariableID:6:7",
+      "--ds-foreground": "VariableID:6:9",
+      "--ds-muted-foreground": "VariableID:6:11",
+      "--ds-border": "VariableID:6:13",
+      "--ds-control-border": "VariableID:6:15",
+      "global/--ds-primary": "VariableID:6:17",
+      "global/--ds-primary-hover": "VariableID:6:19",
+      "portfolio-ai/--ds-primary": "VariableID:6:21",
+      "portfolio-ai/--ds-primary-hover": "VariableID:6:23",
+      "--ds-primary-foreground": "VariableID:6:24",
+      "portfolio-ai/--ds-focus-ring": "VariableID:6:25",
+      "--ds-error": "VariableID:6:27",
+      "--ds-info": "VariableID:6:29",
+      "--ds-success": "VariableID:6:31",
+      "--ds-space-xs": "VariableID:6:33",
+      "--ds-space-sm": "VariableID:6:35",
+      "--ds-space-md": "VariableID:6:37",
+      "--ds-space-lg": "VariableID:6:39",
+      "--ds-space-xl": "VariableID:6:41",
+      "--ds-space-2xl": "VariableID:6:43",
+      "--ds-space-3xl": "VariableID:6:45",
+      "--ds-space-4xl": "VariableID:6:47",
+      "--ds-radius-sm": "VariableID:6:48",
+      "--ds-radius-md": "VariableID:6:49",
+      "--ds-radius-lg": "VariableID:6:50",
+      "--ds-radius-xl": "VariableID:6:51",
+      "--ds-border-width": "VariableID:6:53",
+      "--ds-focus-width": "VariableID:6:55",
+      "--ds-focus-offset": "VariableID:6:56",
+      "--ds-target-min": "VariableID:6:58",
+      "--ds-duration-fast": "VariableID:6:60",
+      "--ds-duration-normal": "VariableID:6:62",
+      "--ds-duration-slow": "VariableID:6:64"
+    },
+    "variableIds": [
+      "VariableID:6:4",
+      "VariableID:6:5",
+      "VariableID:6:6",
+      "VariableID:6:7",
+      "VariableID:6:8",
+      "VariableID:6:9",
+      "VariableID:6:10",
+      "VariableID:6:11",
+      "VariableID:6:12",
+      "VariableID:6:13",
+      "VariableID:6:14",
+      "VariableID:6:15",
+      "VariableID:6:16",
+      "VariableID:6:17",
+      "VariableID:6:18",
+      "VariableID:6:19",
+      "VariableID:6:20",
+      "VariableID:6:21",
+      "VariableID:6:22",
+      "VariableID:6:23",
+      "VariableID:6:24",
+      "VariableID:6:25",
+      "VariableID:6:26",
+      "VariableID:6:27",
+      "VariableID:6:28",
+      "VariableID:6:29",
+      "VariableID:6:30",
+      "VariableID:6:31",
+      "VariableID:6:32",
+      "VariableID:6:33",
+      "VariableID:6:34",
+      "VariableID:6:35",
+      "VariableID:6:36",
+      "VariableID:6:37",
+      "VariableID:6:38",
+      "VariableID:6:39",
+      "VariableID:6:40",
+      "VariableID:6:41",
+      "VariableID:6:42",
+      "VariableID:6:43",
+      "VariableID:6:44",
+      "VariableID:6:45",
+      "VariableID:6:46",
+      "VariableID:6:47",
+      "VariableID:6:48",
+      "VariableID:6:49",
+      "VariableID:6:50",
+      "VariableID:6:51",
+      "VariableID:6:52",
+      "VariableID:6:53",
+      "VariableID:6:54",
+      "VariableID:6:55",
+      "VariableID:6:56",
+      "VariableID:6:57",
+      "VariableID:6:58",
+      "VariableID:6:59",
+      "VariableID:6:60",
+      "VariableID:6:61",
+      "VariableID:6:62",
+      "VariableID:6:63",
+      "VariableID:6:64"
+    ],
+    "styles": {
+      "Heading / XL": "S:6ce6c9d212eeaf6ba91eed29e41e1366af7e15ae,",
+      "Heading / LG": "S:146d35dd479eaddef2a581c7ae1d07f3fb0f86b5,",
+      "Heading / MD": "S:4a7c4b3b5be3f7d978dcb6c8329d2b3957268e4a,",
+      "Heading / SM": "S:0dac5534e9cedbbcd90a20bd522985f898590de9,",
+      "Body / Large": "S:159b82bb7af869fd9648fd27abaa538b02d719a7,",
+      "Body / Default": "S:8e248da64e2c5f5b739ca81a0cced0afa40016fc,",
+      "Body / Medium": "S:a3b2eab024a7a7184ff2999b2b1bd53d06de90f6,",
+      "Caption": "S:9df5d50f4d383015350098364c8af5cfca93e864,",
+      "Metadata": "S:e8e6d6733f63fda913cb57b708195541fde88190,"
+    },
+    "semanticCount": 34,
+    "primitiveCount": 27,
+    "modeCount": 1
+  },
+  "structure": [
+    {
+      "rootId": "8:32",
+      "nodes": [
+        {
+          "id": "8:32",
+          "name": "Portfolio AI / Premium Concept / Empty",
+          "type": "FRAME",
+          "x": 0,
+          "y": 2700,
+          "width": 1440,
+          "height": 1000,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:33",
+          "name": "Platform / Header",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 120,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 16,
+          "padding": [
+            16,
+            64,
+            16,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "strokeBottomWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:46",
+          "name": "CareerAssistant / Editorial workspace",
+          "type": "FRAME",
+          "x": 0,
+          "y": 120,
+          "width": 1440,
+          "height": 810,
+          "direction": "HORIZONTAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 64,
+          "padding": [
+            48,
+            64,
+            48,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:45"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:45"
+            }
+          },
+          "minHeight": 810
+        },
+        {
+          "id": "8:80",
+          "name": "Platform / Footer",
+          "type": "FRAME",
+          "x": 0,
+          "y": 930,
+          "width": 1440,
+          "height": 70,
+          "direction": "HORIZONTAL",
+          "justify": "SPACE_BETWEEN",
+          "align": "MIN",
+          "gap": 0,
+          "padding": [
+            24,
+            64,
+            24,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:47",
+          "name": "CareerAssistant / Identity rail",
+          "type": "FRAME",
+          "x": 64,
+          "y": 48,
+          "width": 480,
+          "height": 490,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 32,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:43"
+            }
+          }
+        },
+        {
+          "id": "8:59",
+          "name": "Empty presentation",
+          "type": "FRAME",
+          "x": 608,
+          "y": 48,
+          "width": 768,
+          "height": 646,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 32,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:43"
+            }
+          }
+        },
+        {
+          "id": "8:60",
+          "name": "Conversation controls",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 44,
+          "direction": "HORIZONTAL",
+          "justify": "SPACE_BETWEEN",
+          "align": "CENTER",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {}
+        },
+        {
+          "id": "8:64",
+          "name": "Initial presentation / AI-S01",
+          "type": "FRAME",
+          "x": 0,
+          "y": 76,
+          "width": 768,
+          "height": 126,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 24,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            }
+          }
+        },
+        {
+          "id": "8:67",
+          "name": "Select demonstration question",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 234,
+          "width": 768,
+          "height": 103,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 8,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:35"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "topLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:49"
+            },
+            "topRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:49"
+            },
+            "bottomLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:49"
+            },
+            "bottomRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:49"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeBottomWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeLeftWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeRightWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:70",
+          "name": "MessageComposer / Empty",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 369,
+          "width": 768,
+          "height": 277,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 16,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "topLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "topRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "bottomLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "bottomRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeBottomWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeLeftWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeRightWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:15"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rootId": "8:83",
+      "nodes": [
+        {
+          "id": "8:83",
+          "name": "Portfolio AI / Premium Concept / Success",
+          "type": "FRAME",
+          "x": 1536,
+          "y": 2700,
+          "width": 1440,
+          "height": 1653,
+          "direction": "VERTICAL",
+          "justify": "SPACE_BETWEEN",
+          "align": "MIN",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:84",
+          "name": "Platform / Header",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 120,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 16,
+          "padding": [
+            16,
+            64,
+            16,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "strokeBottomWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:97",
+          "name": "CareerAssistant / Editorial workspace",
+          "type": "FRAME",
+          "x": 0,
+          "y": 120,
+          "width": 1440,
+          "height": 1463,
+          "direction": "HORIZONTAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 64,
+          "padding": [
+            48,
+            64,
+            48,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:45"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:45"
+            }
+          }
+        },
+        {
+          "id": "8:158",
+          "name": "Platform / Footer",
+          "type": "FRAME",
+          "x": 0,
+          "y": 1583,
+          "width": 1440,
+          "height": 70,
+          "direction": "HORIZONTAL",
+          "justify": "SPACE_BETWEEN",
+          "align": "MIN",
+          "gap": 0,
+          "padding": [
+            24,
+            64,
+            24,
+            64
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:47"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:98",
+          "name": "CareerAssistant / Identity rail",
+          "type": "FRAME",
+          "x": 64,
+          "y": 48,
+          "width": 480,
+          "height": 490,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 32,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:43"
+            }
+          }
+        },
+        {
+          "id": "8:110",
+          "name": "Conversation",
+          "type": "FRAME",
+          "x": 608,
+          "y": 48,
+          "width": 768,
+          "height": 1364,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 32,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:43"
+            }
+          }
+        },
+        {
+          "id": "8:111",
+          "name": "Conversation controls",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 44,
+          "direction": "HORIZONTAL",
+          "justify": "SPACE_BETWEEN",
+          "align": "CENTER",
+          "gap": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {}
+        },
+        {
+          "id": "8:115",
+          "name": "UserMessage / Recrutador",
+          "type": "FRAME",
+          "x": 0,
+          "y": 76,
+          "width": 768,
+          "height": 62,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 12,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:37"
+            }
+          }
+        },
+        {
+          "id": "8:118",
+          "name": "AssistantMessage / Editorial response",
+          "type": "FRAME",
+          "x": 0,
+          "y": 170,
+          "width": 768,
+          "height": 888,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 32,
+          "padding": [
+            24,
+            0,
+            0,
+            0
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:43"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:13"
+              }
+            ]
+          }
+        },
+        {
+          "id": "8:148",
+          "name": "MessageComposer / Success",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 1090,
+          "width": 768,
+          "height": 277,
+          "direction": "VERTICAL",
+          "justify": "MIN",
+          "align": "MIN",
+          "gap": 16,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "constraints": {
+            "horizontal": "MIN",
+            "vertical": "MIN"
+          },
+          "boundVariables": {
+            "itemSpacing": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:39"
+            },
+            "paddingLeft": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingTop": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingRight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "paddingBottom": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:41"
+            },
+            "topLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "topRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "bottomLeftRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "bottomRightRadius": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:50"
+            },
+            "strokeTopWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeBottomWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeLeftWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "strokeRightWeight": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:53"
+            },
+            "fills": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:7"
+              }
+            ],
+            "strokes": [
+              {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:15"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "controls": [
+      {
+        "id": "8:2",
+        "name": "State=Default",
+        "type": "COMPONENT",
+        "width": 184,
+        "height": 44,
+        "radius": 4,
+        "strokeWeight": 1,
+        "padding": [
+          8,
+          16,
+          8,
+          16
+        ],
+        "children": [
+          {
+            "id": "8:7",
+            "name": "Label",
+            "type": "TEXT",
+            "width": 150,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "id": "8:3",
+        "name": "State=Hover",
+        "type": "COMPONENT",
+        "width": 184,
+        "height": 44,
+        "radius": 4,
+        "strokeWeight": 1,
+        "padding": [
+          8,
+          16,
+          8,
+          16
+        ],
+        "children": [
+          {
+            "id": "8:8",
+            "name": "Label",
+            "type": "TEXT",
+            "width": 150,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "id": "8:4",
+        "name": "State=Focus",
+        "type": "COMPONENT",
+        "width": 192,
+        "height": 52,
+        "radius": 8,
+        "strokeWeight": 2,
+        "padding": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "children": [
+          {
+            "id": "15:40",
+            "name": "Focus target / Send action",
+            "type": "FRAME",
+            "width": 184,
+            "height": 44
+          }
+        ]
+      },
+      {
+        "id": "8:5",
+        "name": "State=Disabled",
+        "type": "COMPONENT",
+        "width": 184,
+        "height": 44,
+        "radius": 4,
+        "strokeWeight": 1,
+        "padding": [
+          8,
+          16,
+          8,
+          16
+        ],
+        "children": [
+          {
+            "id": "8:10",
+            "name": "Label",
+            "type": "TEXT",
+            "width": 150,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "id": "8:11",
+        "name": "Portfolio AI / Secondary action",
+        "type": "COMPONENT",
+        "width": 160,
+        "height": 44,
+        "radius": 4,
+        "strokeWeight": 1,
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "children": [
+          {
+            "id": "8:12",
+            "name": "Label",
+            "type": "TEXT",
+            "width": 128,
+            "height": 21
+          }
+        ]
+      },
+      {
+        "id": "8:15",
+        "name": "Portfolio AI / Demonstration notice",
+        "type": "COMPONENT",
+        "width": 384,
+        "height": 170,
+        "radius": 0,
+        "padding": [
+          24,
+          0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "id": "8:16",
+            "name": "Title",
+            "type": "TEXT",
+            "width": 384,
+            "height": 24
+          },
+          {
+            "id": "8:17",
+            "name": "Disclosure",
+            "type": "TEXT",
+            "width": 384,
+            "height": 42
+          },
+          {
+            "id": "8:18",
+            "name": "Local limitation",
+            "type": "TEXT",
+            "width": 384,
+            "height": 63
+          }
+        ]
+      },
+      {
+        "id": "8:19",
+        "name": "Portfolio AI / Suggested question",
+        "type": "COMPONENT",
+        "width": 768,
+        "height": 103,
+        "radius": 8,
+        "strokeWeight": 1,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "children": [
+          {
+            "id": "8:20",
+            "name": "Eyebrow",
+            "type": "TEXT",
+            "width": 720,
+            "height": 18
+          },
+          {
+            "id": "8:21",
+            "name": "Question",
+            "type": "TEXT",
+            "width": 720,
+            "height": 27
+          }
+        ]
+      },
+      {
+        "id": "8:22",
+        "name": "Portfolio AI / MessageComposer",
+        "type": "COMPONENT",
+        "width": 768,
+        "height": 277,
+        "radius": 12,
+        "strokeWeight": 1,
+        "padding": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "children": [
+          {
+            "id": "8:23",
+            "name": "Form title",
+            "type": "TEXT",
+            "width": 720,
+            "height": 26
+          },
+          {
+            "id": "8:24",
+            "name": "Question field",
+            "type": "FRAME",
+            "width": 720,
+            "height": 125
+          },
+          {
+            "id": "8:28",
+            "name": "Privacy and submit",
+            "type": "FRAME",
+            "width": 720,
+            "height": 44
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "id": "S:6ce6c9d212eeaf6ba91eed29e41e1366af7e15ae,",
+        "name": "Portfolio AI / Heading / XL",
+        "font": {
+          "family": "Geist",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 40,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 120.00000476837158
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:146d35dd479eaddef2a581c7ae1d07f3fb0f86b5,",
+        "name": "Portfolio AI / Heading / LG",
+        "font": {
+          "family": "Geist",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 32,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 120.00000476837158
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:4a7c4b3b5be3f7d978dcb6c8329d2b3957268e4a,",
+        "name": "Portfolio AI / Heading / MD",
+        "font": {
+          "family": "Geist",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 24,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 120.00000476837158
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:0dac5534e9cedbbcd90a20bd522985f898590de9,",
+        "name": "Portfolio AI / Heading / SM",
+        "font": {
+          "family": "Geist",
+          "style": "SemiBold",
+          "variationSettings": {
+            "wght": 600
+          }
+        },
+        "fontSize": 20,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 129.99999523162842
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:159b82bb7af869fd9648fd27abaa538b02d719a7,",
+        "name": "Portfolio AI / Body / Large",
+        "font": {
+          "family": "Geist",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400
+          }
+        },
+        "fontSize": 18,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:8e248da64e2c5f5b739ca81a0cced0afa40016fc,",
+        "name": "Portfolio AI / Body / Default",
+        "font": {
+          "family": "Geist",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:a3b2eab024a7a7184ff2999b2b1bd53d06de90f6,",
+        "name": "Portfolio AI / Body / Medium",
+        "font": {
+          "family": "Geist",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "fontSize": 16,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:9df5d50f4d383015350098364c8af5cfca93e864,",
+        "name": "Portfolio AI / Caption",
+        "font": {
+          "family": "Geist",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400
+          }
+        },
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      },
+      {
+        "id": "S:e8e6d6733f63fda913cb57b708195541fde88190,",
+        "name": "Portfolio AI / Metadata",
+        "font": {
+          "family": "Geist Mono",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400
+          }
+        },
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        }
+      }
+    ],
+    "collections": [
+      {
+        "id": "VariableCollectionId:6:2",
+        "name": "Portfolio Platform / Values",
+        "variables": 27,
+        "modes": [
+          "Value"
+        ]
+      },
+      {
+        "id": "VariableCollectionId:6:3",
+        "name": "Portfolio Platform / Light",
+        "variables": 34,
+        "modes": [
+          "Light"
+        ]
+      }
+    ]
+  },
+  "editability": {
+    "mutatedNodeIds": [
+      "5:2",
+      "7:2"
+    ],
+    "frames": [
+      {
+        "id": "5:2",
+        "name": "Portfolio AI / Baseline / Empty",
+        "width": 1440,
+        "height": 1349,
+        "descendants": 76,
+        "types": {
+          "FRAME": 51,
+          "TEXT": 24,
+          "VECTOR": 1
+        },
+        "families": [
+          "Inter",
+          "Cousine"
+        ],
+        "images": [],
+        "textStyles": [
+          ""
+        ],
+        "boundNodeCount": 0
+      },
+      {
+        "id": "7:2",
+        "name": "Portfolio AI / Baseline / Success",
+        "width": 1440,
+        "height": 2324,
+        "descendants": 166,
+        "types": {
+          "FRAME": 109,
+          "TEXT": 53,
+          "VECTOR": 4
+        },
+        "families": [
+          "Inter",
+          "Cousine"
+        ],
+        "images": [],
+        "textStyles": [
+          ""
+        ],
+        "boundNodeCount": 166
+      },
+      {
+        "id": "8:32",
+        "name": "Portfolio AI / Premium Concept / Empty",
+        "width": 1440,
+        "height": 1000,
+        "descendants": 50,
+        "types": {
+          "FRAME": 14,
+          "TEXT": 27,
+          "INSTANCE": 9
+        },
+        "families": [
+          "Geist",
+          "Geist Mono"
+        ],
+        "images": [],
+        "textStyles": [
+          "S:0dac5534e9cedbbcd90a20bd522985f898590de9,",
+          "S:e8e6d6733f63fda913cb57b708195541fde88190,",
+          "S:9df5d50f4d383015350098364c8af5cfca93e864,",
+          "S:6ce6c9d212eeaf6ba91eed29e41e1366af7e15ae,",
+          "S:8e248da64e2c5f5b739ca81a0cced0afa40016fc,",
+          "S:a3b2eab024a7a7184ff2999b2b1bd53d06de90f6,",
+          "S:159b82bb7af869fd9648fd27abaa538b02d719a7,"
+        ],
+        "boundNodeCount": 48
+      },
+      {
+        "id": "8:83",
+        "name": "Portfolio AI / Premium Concept / Success",
+        "width": 1440,
+        "height": 1653,
+        "descendants": 77,
+        "types": {
+          "FRAME": 22,
+          "TEXT": 46,
+          "INSTANCE": 9
+        },
+        "families": [
+          "Geist",
+          "Geist Mono"
+        ],
+        "images": [],
+        "textStyles": [
+          "S:0dac5534e9cedbbcd90a20bd522985f898590de9,",
+          "S:e8e6d6733f63fda913cb57b708195541fde88190,",
+          "S:9df5d50f4d383015350098364c8af5cfca93e864,",
+          "S:6ce6c9d212eeaf6ba91eed29e41e1366af7e15ae,",
+          "S:8e248da64e2c5f5b739ca81a0cced0afa40016fc,",
+          "S:a3b2eab024a7a7184ff2999b2b1bd53d06de90f6,",
+          "S:4a7c4b3b5be3f7d978dcb6c8329d2b3957268e4a,"
+        ],
+        "boundNodeCount": 74
+      }
+    ]
+  },
+  "focusCorrection": {
+    "createdNodeIds": [
+      "15:40"
+    ],
+    "mutatedNodeIds": [
+      "8:2",
+      "8:7",
+      "8:3",
+      "8:8",
+      "8:5",
+      "8:10",
+      "8:4",
+      "8:9"
+    ],
+    "defaultWidth": 184,
+    "focus": {
+      "width": 192,
+      "height": 52,
+      "padding": 2,
+      "ring": 2,
+      "innerWidth": 184,
+      "innerHeight": 44
+    }
+  },
+  "prototype": {
+    "mutatedNodeIds": [
+      "8:113"
+    ],
+    "sourceId": "8:113",
+    "destinationId": "8:32",
+    "observed": [
+      {
+        "id": "11:40",
+        "trigger": {
+          "type": "ON_CLICK"
+        },
+        "actions": [
+          {
+            "type": "NAVIGATE_TO",
+            "destinationId": "8:32",
+            "transition": {
+              "type": "INSTANT"
+            },
+            "resetScrollPosition": true
+          }
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "id": "5:2",
+        "name": "Portfolio AI / Baseline / Empty"
+      },
+      {
+        "id": "7:2",
+        "name": "Portfolio AI / Baseline / Success"
+      },
+      {
+        "id": "8:32",
+        "name": "Portfolio AI / Premium Concept / Empty"
+      },
+      {
+        "id": "8:83",
+        "name": "Portfolio AI / Premium Concept / Success"
+      }
+    ]
+  },
+  "contrasts": [
+    {
+      "theme": "light",
+      "pair": "foreground/background",
+      "foreground": "#0F172A",
+      "background": "#F8FAFC",
+      "ratio": 17.06
+    },
+    {
+      "theme": "light",
+      "pair": "muted/background",
+      "foreground": "#475569",
+      "background": "#F8FAFC",
+      "ratio": 7.24
+    },
+    {
+      "theme": "light",
+      "pair": "primary/surface",
+      "foreground": "#4338CA",
+      "background": "#FFFFFF",
+      "ratio": 7.9
+    },
+    {
+      "theme": "light",
+      "pair": "primary foreground/primary",
+      "foreground": "#FFFFFF",
+      "background": "#4338CA",
+      "ratio": 7.9
+    },
+    {
+      "theme": "light",
+      "pair": "primary foreground/hover",
+      "foreground": "#FFFFFF",
+      "background": "#3730A3",
+      "ratio": 9.93
+    },
+    {
+      "theme": "light",
+      "pair": "control/surface",
+      "foreground": "#64748B",
+      "background": "#FFFFFF",
+      "ratio": 4.76
+    },
+    {
+      "theme": "light",
+      "pair": "error/surface",
+      "foreground": "#B91C1C",
+      "background": "#FFFFFF",
+      "ratio": 6.47
+    },
+    {
+      "theme": "dark",
+      "pair": "foreground/background",
+      "foreground": "#F8FAFC",
+      "background": "#0F172A",
+      "ratio": 17.06
+    },
+    {
+      "theme": "dark",
+      "pair": "muted/surface",
+      "foreground": "#CBD5E1",
+      "background": "#1E293B",
+      "ratio": 9.85
+    },
+    {
+      "theme": "dark",
+      "pair": "primary/surface",
+      "foreground": "#A5B4FC",
+      "background": "#1E293B",
+      "ratio": 7.34
+    },
+    {
+      "theme": "dark",
+      "pair": "primary foreground/primary",
+      "foreground": "#0F172A",
+      "background": "#A5B4FC",
+      "ratio": 8.96
+    },
+    {
+      "theme": "dark",
+      "pair": "control/surface",
+      "foreground": "#94A3B8",
+      "background": "#1E293B",
+      "ratio": 5.71
+    }
+  ],
+  "refinements": {
+    "layoutAndFocus": {
+      "mutatedNodeIds": [
+        "8:32",
+        "8:46",
+        "15:40"
+      ],
+      "empty": {
+        "id": "8:32",
+        "width": 1440,
+        "height": 1000,
+        "justify": "MIN"
+      },
+      "workspace": {
+        "id": "8:46",
+        "x": 0,
+        "y": 120,
+        "width": 1440,
+        "height": 810,
+        "minHeight": 810
+      },
+      "controls": [
+        {
+          "id": "8:2",
+          "name": "State=Default",
+          "width": 184,
+          "height": 44,
+          "padding": [
+            8,
+            16,
+            8,
+            16
+          ],
+          "strokeWeight": 1,
+          "radius": 4,
+          "children": [
+            {
+              "id": "8:7",
+              "name": "Label",
+              "type": "TEXT",
+              "width": 150,
+              "height": 24
+            }
+          ]
+        },
+        {
+          "id": "8:3",
+          "name": "State=Hover",
+          "width": 184,
+          "height": 44,
+          "padding": [
+            8,
+            16,
+            8,
+            16
+          ],
+          "strokeWeight": 1,
+          "radius": 4,
+          "children": [
+            {
+              "id": "8:8",
+              "name": "Label",
+              "type": "TEXT",
+              "width": 150,
+              "height": 24
+            }
+          ]
+        },
+        {
+          "id": "8:4",
+          "name": "State=Focus",
+          "width": 192,
+          "height": 52,
+          "padding": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "strokeWeight": 2,
+          "radius": 8,
+          "children": [
+            {
+              "id": "15:40",
+              "name": "Focus target / Send action",
+              "type": "FRAME",
+              "width": 184,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "id": "8:5",
+          "name": "State=Disabled",
+          "width": 184,
+          "height": 44,
+          "padding": [
+            8,
+            16,
+            8,
+            16
+          ],
+          "strokeWeight": 1,
+          "radius": 4,
+          "children": [
+            {
+              "id": "8:10",
+              "name": "Label",
+              "type": "TEXT",
+              "width": 150,
+              "height": 24
+            }
+          ]
+        }
+      ]
+    },
+    "author": {
+      "mutatedNodeIds": [
+        "8:116"
+      ],
+      "author": {
+        "id": "8:116",
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 150
+        },
+        "font": {
+          "family": "Geist",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400
+          }
+        }
+      },
+      "root": {
+        "height": 1653
+      },
+      "layout": [
+        {
+          "id": "8:115",
+          "y": 76,
+          "height": 62
+        },
+        {
+          "id": "8:118",
+          "y": 170,
+          "height": 888
+        },
+        {
+          "id": "8:148",
+          "y": 1090,
+          "height": 277
+        },
+        {
+          "id": "8:97",
+          "y": 120,
+          "height": 1463
+        },
+        {
+          "id": "8:158",
+          "y": 1583,
+          "height": 70
+        }
+      ]
+    }
+  },
+  "componentFamilies": {
+    "send": {
+      "set": "8:6",
+      "variants": {
+        "Default": "8:2",
+        "Hover": "8:3",
+        "Focus": "8:4",
+        "Disabled": "8:5"
+      }
+    },
+    "secondary": {
+      "id": "8:11",
+      "labelProperty": "Label#8:0"
+    },
+    "navigation": {
+      "id": "8:13",
+      "labelProperty": "Label#8:1"
+    },
+    "notice": "8:15",
+    "suggestion": "8:19",
+    "composer": "8:22"
+  },
+  "pngs": [
+    {
+      "path": "baseline/empty-1440x1000.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "baseline/empty-figma.png",
+      "width": 1440,
+      "height": 1349
+    },
+    {
+      "path": "baseline/empty-full.png",
+      "width": 1425,
+      "height": 1349
+    },
+    {
+      "path": "baseline/stitch-reference-1440x1000.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "baseline/success-1440x1000.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "baseline/success-figma.png",
+      "width": 1440,
+      "height": 2324
+    },
+    {
+      "path": "baseline/success-full.png",
+      "width": 1425,
+      "height": 2324
+    },
+    {
+      "path": "premium-concept/empty-figma.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "path": "premium-concept/send-states-figma.png",
+      "width": 864,
+      "height": 124
+    },
+    {
+      "path": "premium-concept/success-figma.png",
+      "width": 1440,
+      "height": 1653
+    }
+  ]
+}

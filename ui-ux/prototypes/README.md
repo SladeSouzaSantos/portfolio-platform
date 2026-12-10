@@ -10,15 +10,27 @@ Google Stitch e Figma são ferramentas de exploração e prototipação em avali
 prototypes/
 ├── README.md
 └── portfolio-ai/
-    └── stitch/
-        └── career_assistant.html
+    ├── stitch/
+    │   └── career_assistant.html
+    └── figma/
+        ├── README.md
+        ├── references.md
+        ├── design-decisions.md
+        ├── motion-specifications.md
+        ├── figma-specs.md
+        ├── figma-manifest.json
+        ├── review.html
+        ├── preview-server.cjs
+        ├── baseline/
+        └── premium-concept/
 ```
 
 | Artefato | Origem e situação |
 |---|---|
 | [career_assistant.html](portfolio-ai/stitch/career_assistant.html) | Primeiro protótipo de Portfolio AI exportado pelo Google Stitch; original preservado como referência, sem implementação ou aprovação registrada nesta manutenção |
+| [Portfolio AI — Figma](portfolio-ai/figma/README.md) | Baseline capturada e proposta editorial nativa em quatro frames; proposta pendente de aprovação, sem redesign em produção. Inclui referências, renders, especificações e limitação tipográfica da importação |
 
-Não existem protótipos dos outros produtos ou exportações do Figma no workspace atual. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`.
+Não existem protótipos dos outros produtos no workspace atual. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`.
 
 ## Adição de propostas
 

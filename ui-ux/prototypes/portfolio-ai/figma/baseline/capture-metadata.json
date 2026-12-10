@@ -1,0 +1,58 @@
+[
+  {
+    "state": "empty",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "pageHeight": 1349,
+    "font": "Geist, system-ui, sans-serif",
+    "loadedFonts": [
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "title": "Portfolio AI — Intelligent Career Assistant | Portfolio Platform"
+  },
+  {
+    "state": "success",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "pageHeight": 2324,
+    "font": "Geist, system-ui, sans-serif",
+    "loadedFonts": [
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "title": "Portfolio AI — Intelligent Career Assistant | Portfolio Platform"
+  }
+]
