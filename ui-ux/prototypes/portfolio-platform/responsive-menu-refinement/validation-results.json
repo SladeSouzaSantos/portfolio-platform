@@ -1,0 +1,1016 @@
+{
+  "checks": [
+    {
+      "name": "Entrada animada e escalonada real",
+      "pass": true
+    },
+    {
+      "name": "Fechamento torna painel invisível e inerte",
+      "pass": true
+    },
+    {
+      "name": "Reversão do fechamento sem reiniciar estado",
+      "pass": true
+    },
+    {
+      "name": "Cliques durante a contração reabrem o mesmo painel",
+      "pass": true
+    },
+    {
+      "name": "Dez cliques rápidos terminam com painel e ícone coerentes",
+      "pass": true
+    },
+    {
+      "name": "Enter abre com aria-expanded e aria-controls válidos",
+      "pass": true
+    },
+    {
+      "name": "Tab alcança o primeiro link visível",
+      "pass": true
+    },
+    {
+      "name": "Escape fecha e restaura foco ao acionador",
+      "pass": true
+    },
+    {
+      "name": "Espaço abre sem atraso de navegação",
+      "pass": true
+    },
+    {
+      "name": "Tab deixa o menu sem armadilha e fecha o painel",
+      "pass": true
+    },
+    {
+      "name": "Indicador de foco visível",
+      "pass": true
+    },
+    {
+      "name": "Clique externo fecha e mantém tema funcional",
+      "pass": true
+    },
+    {
+      "name": "Tema escuro persiste no reload",
+      "pass": true
+    },
+    {
+      "name": "Tema do sistema preservado",
+      "pass": true
+    },
+    {
+      "name": "Movimento reduzido abre sem escala ou deslocamento",
+      "pass": true
+    },
+    {
+      "name": "Movimento reduzido fecha imediatamente",
+      "pass": true
+    },
+    {
+      "name": "Sem papel ARIA menu aplicado à navegação",
+      "pass": true
+    },
+    {
+      "name": "Quatro destinos nativos e rota ativa",
+      "pass": true
+    },
+    {
+      "name": "Navegação entre os quatro destinos fecha e atualiza aria-current",
+      "pass": true
+    },
+    {
+      "name": "Menu e tema preservam conversa e rascunho",
+      "pass": true
+    },
+    {
+      "name": "Cópia integral da conversa preservada",
+      "pass": true,
+      "detail": {
+        "characters": 1237
+      }
+    },
+    {
+      "name": "Seleção da resposta preservada",
+      "pass": true
+    },
+    {
+      "name": "Transição ao desktop fecha e restaura foco para link ativo",
+      "pass": true
+    },
+    {
+      "name": "Volta ao mobile sem reabrir o menu",
+      "pass": true
+    },
+    {
+      "name": "Cliques reais repetidos mantêm o estado e a geometria do acionador",
+      "pass": true,
+      "detail": {
+        "geometry": {
+          "offsetParent": true,
+          "top": 78
+        },
+        "before": "matrix(0.9847, 0, 0, 0.9854, 0, -1.4315)",
+        "after": "matrix(0.956, 0, 0, 0.9579, 0, -4.1264)"
+      }
+    },
+    {
+      "name": "Desktop preserva links e não solicita implementação de motion na entrada",
+      "pass": true,
+      "detail": {
+        "motion": null,
+        "actualChunk": "src_components_ResponsiveNavigationMotion_tsx_1yffzqz-5ckld._.js",
+        "actualRequested": false,
+        "links": 4,
+        "buttonVisible": false
+      }
+    },
+    {
+      "name": "Falha do chunk GSAP preserva a navegação e o ícone",
+      "pass": true
+    },
+    {
+      "name": "Links funcionam quando o chunk de motion falha",
+      "pass": true
+    },
+    {
+      "name": "Listeners de clique externo e Escape não acumulam em quatro ciclos",
+      "pass": true,
+      "detail": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "ResizeObserver não duplica em Strict Mode",
+      "pass": true,
+      "detail": {
+        "activeObservers": 1
+      }
+    },
+    {
+      "name": "Último destino acessível por foco com texto 200%",
+      "pass": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 304,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 304,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 288,
+        "top": 528,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 288,
+        "top": 528,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 304,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 304,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 288,
+        "top": 528,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 288,
+        "top": 528,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 336,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 336,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 358,
+        "top": 432,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 358,
+        "top": 432,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 336,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 16,
+        "right": 336,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 358,
+        "top": 432,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 358,
+        "top": 432,
+        "bottom": 812
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 352,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 352,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 64,
+        "right": 704,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 64,
+        "right": 704,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 352,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 32,
+        "right": 352,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 64,
+        "right": 704,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 64,
+        "right": 704,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 48,
+        "right": 368,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 48,
+        "right": 368,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 96,
+        "right": 736,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 96,
+        "right": 736,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 48,
+        "right": 368,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 48,
+        "right": 368,
+        "top": 138,
+        "bottom": 403
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "closed",
+      "overflow": false,
+      "panel": {
+        "left": 96,
+        "right": 736,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "open",
+      "overflow": false,
+      "panel": {
+        "left": 96,
+        "right": 736,
+        "top": 276,
+        "bottom": 806
+      },
+      "themeOverlap": false,
+      "buttonVisible": true,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "textPercent": 100,
+      "state": "desktop",
+      "overflow": false,
+      "panel": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "themeOverlap": false,
+      "buttonVisible": false,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "textPercent": 200,
+      "state": "desktop",
+      "overflow": false,
+      "panel": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "themeOverlap": false,
+      "buttonVisible": false,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "textPercent": 100,
+      "state": "desktop",
+      "overflow": false,
+      "panel": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "themeOverlap": false,
+      "buttonVisible": false,
+      "targets": true,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "textPercent": 200,
+      "state": "desktop",
+      "overflow": false,
+      "panel": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "themeOverlap": false,
+      "buttonVisible": false,
+      "targets": true,
+      "pass": true
+    }
+  ],
+  "routes": [
+    {
+      "href": "/",
+      "closed": true,
+      "main": 1,
+      "title": "Portfolio Platform",
+      "current": "/",
+      "pass": true
+    },
+    {
+      "href": "/portfolio-ai",
+      "closed": true,
+      "main": 1,
+      "title": "Portfolio AI",
+      "current": "/portfolio-ai",
+      "pass": true
+    },
+    {
+      "href": "/mcp-portfolio-server",
+      "closed": true,
+      "main": 1,
+      "title": "MCP Portfolio Server",
+      "current": "/mcp-portfolio-server",
+      "pass": true
+    },
+    {
+      "href": "/portfolio-knowledge-service",
+      "closed": true,
+      "main": 1,
+      "title": "Portfolio Knowledge Service",
+      "current": "/portfolio-knowledge-service",
+      "pass": true
+    },
+    {
+      "href": "/portfolio-ai",
+      "closed": true,
+      "main": 1,
+      "title": "Portfolio AI",
+      "current": "/portfolio-ai",
+      "pass": true
+    }
+  ],
+  "motionSamples": {
+    "opening": [
+      {
+        "time": 9,
+        "state": "opening",
+        "transform": "matrix(0.1688, 0, 0, 0.2038, 0, -78)",
+        "items": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "time": 22,
+        "state": "opening",
+        "transform": "matrix(0.2427, 0, 0, 0.2746, 0, -71.0611)",
+        "items": [
+          "0.1458",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "time": 38,
+        "state": "opening",
+        "transform": "matrix(0.4432, 0, 0, 0.4667, 0, -52.2457)",
+        "items": [
+          "0.5066",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "time": 54,
+        "state": "opening",
+        "transform": "matrix(0.6511, 0, 0, 0.6658, 0, -32.7364)",
+        "items": [
+          "0.7895",
+          "0.192",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "time": 71,
+        "state": "opening",
+        "transform": "matrix(0.791, 0, 0, 0.7998, 0, -19.6117)",
+        "items": [
+          "0.917",
+          "0.6243",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "time": 88,
+        "state": "opening",
+        "transform": "matrix(0.8825, 0, 0, 0.8874, 0, -11.0297)",
+        "items": [
+          "0.9725",
+          "0.853",
+          "0.3914",
+          "0"
+        ]
+      },
+      {
+        "time": 104,
+        "state": "opening",
+        "transform": "matrix(0.9359, 0, 0, 0.9386, 0, -6.0117)",
+        "items": [
+          "0.9929",
+          "0.9476",
+          "0.7467",
+          "0.0742"
+        ]
+      },
+      {
+        "time": 121,
+        "state": "opening",
+        "transform": "matrix(0.9652, 0, 0, 0.9667, 0, -3.267)",
+        "items": [
+          "0.9986",
+          "0.9828",
+          "0.8987",
+          "0.5538"
+        ]
+      },
+      {
+        "time": 138,
+        "state": "opening",
+        "transform": "matrix(0.9829, 0, 0, 0.9836, 0, -1.6036)",
+        "items": [
+          "0.9999",
+          "0.9963",
+          "0.9654",
+          "0.8222"
+        ]
+      },
+      {
+        "time": 154,
+        "state": "opening",
+        "transform": "matrix(0.992, 0, 0, 0.9923, 0, -0.7514)",
+        "items": [
+          "1",
+          "0.9995",
+          "0.9897",
+          "0.931"
+        ]
+      },
+      {
+        "time": 171,
+        "state": "opening",
+        "transform": "matrix(0.997, 0, 0, 0.9971, 0, -0.2806)",
+        "items": [
+          "1",
+          "1",
+          "0.9982",
+          "0.9779"
+        ]
+      },
+      {
+        "time": 188,
+        "state": "opening",
+        "transform": "matrix(0.999, 0, 0, 0.999, 0, -0.0973)",
+        "items": [
+          "1",
+          "1",
+          "0.9999",
+          "0.9946"
+        ]
+      },
+      {
+        "time": 204,
+        "state": "opening",
+        "transform": "matrix(0.9998, 0, 0, 0.9998, 0, -0.0158)",
+        "items": [
+          "1",
+          "1",
+          "1",
+          "0.999"
+        ]
+      },
+      {
+        "time": 221,
+        "state": "opening",
+        "transform": "matrix(1, 0, 0, 1, 0, -0.0017)",
+        "items": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "time": 238,
+        "state": "open",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "items": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    ],
+    "closing": {
+      "state": "closing",
+      "transform": "matrix(0.9996, 0, 0, 0.9997, 0, -0.0329)",
+      "items": [
+        "1",
+        "1",
+        "1",
+        "0.9982"
+      ]
+    },
+    "reopening": {
+      "state": "opening",
+      "transform": "matrix(0.9999, 0, 0, 0.9999, 0, -0.0058)",
+      "items": [
+        "1",
+        "1",
+        "1",
+        "0.9999"
+      ]
+    },
+    "closed": {
+      "state": "closed",
+      "transform": "matrix(0.1688, 0, 0, 0.2038, 0, -78)",
+      "items": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "errors": []
+}

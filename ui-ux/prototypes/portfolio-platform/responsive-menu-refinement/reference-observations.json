@@ -1,0 +1,150 @@
+{
+  "source": "https://transitions.dev/studio.html?id=c5e2RsHyTnv",
+  "method": "Demonstração original inspecionada e operada com Chrome DevTools. Reprodução isolada em Playwright do HTML público obtido pela própria página; link de fonte externa removido. Playwright não acessou diretamente a URL externa devido a ERR_NETWORK_ACCESS_DENIED.",
+  "sourceTimings": {
+    "openSurfaceMs": 440,
+    "closeSurfaceMs": 300,
+    "triggerFadeOpenMs": 90,
+    "contentDelayMs": 110,
+    "itemDelayMs": 130,
+    "staggerMs": 30,
+    "itemDurationMs": 240
+  },
+  "sourceEasings": {
+    "surface": "cubic-bezier(0.32,0.72,0,1)",
+    "content": "cubic-bezier(0.23,1,0.32,1)"
+  },
+  "notes": [
+    "Superfície cresce do acionador no canto superior direito",
+    "Filter desaparece; fechamento usa ação Show results, Escape ou clique externo, sem morph hamburger",
+    "CSS de dimensões pode reverter a expansão em andamento",
+    "A versão implementada usa origem à esquerda, hamburger reversível, texto sem escala e tokens do projeto"
+  ],
+  "measurements": {
+    "opening": [
+      {
+        "time": 6,
+        "width": 112,
+        "height": 44,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 28,
+        "width": 129.25,
+        "height": 85.234375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 364,
+        "width": 303.0625,
+        "height": 500.765625,
+        "contentOpacity": "1"
+      },
+      {
+        "time": 712,
+        "width": 304,
+        "height": 503,
+        "contentOpacity": "1"
+      }
+    ],
+    "closing": [
+      {
+        "time": 136,
+        "width": 304,
+        "height": 503,
+        "contentOpacity": "1"
+      },
+      {
+        "time": 141,
+        "width": 277.203125,
+        "height": 438.96875,
+        "contentOpacity": "0.46837"
+      },
+      {
+        "time": 157,
+        "width": 245.3125,
+        "height": 362.703125,
+        "contentOpacity": "0.186201"
+      },
+      {
+        "time": 174,
+        "width": 202.84375,
+        "height": 261.171875,
+        "contentOpacity": "0.0660769"
+      },
+      {
+        "time": 236,
+        "width": 135.578125,
+        "height": 100.375,
+        "contentOpacity": "0.000690805"
+      },
+      {
+        "time": 243,
+        "width": 128.796875,
+        "height": 84.171875,
+        "contentOpacity": "3.14419e-06"
+      },
+      {
+        "time": 257,
+        "width": 124.0625,
+        "height": 72.84375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 274,
+        "width": 120.671875,
+        "height": 64.75,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 290,
+        "width": 118.203125,
+        "height": 58.84375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 307,
+        "width": 116.3125,
+        "height": 54.328125,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 324,
+        "width": 114.921875,
+        "height": 50.984375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 340,
+        "width": 113.875,
+        "height": 48.484375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 357,
+        "width": 113.109375,
+        "height": 46.6875,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 374,
+        "width": 112.578125,
+        "height": 45.40625,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 390,
+        "width": 112.234375,
+        "height": 44.59375,
+        "contentOpacity": "0"
+      },
+      {
+        "time": 407,
+        "width": 112.046875,
+        "height": 44.140625,
+        "contentOpacity": "0"
+      }
+    ],
+    "interrupted": "fx"
+  }
+}

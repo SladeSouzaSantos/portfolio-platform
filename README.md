@@ -40,6 +40,8 @@ src/
 │   ├── Header.tsx
 │   ├── Navigation.tsx
 │   ├── ResponsiveNavigation.tsx
+│   ├── ResponsiveNavigationMotion.tsx
+│   ├── MenuIcon.tsx
 │   ├── Sidebar.tsx
 │   ├── Footer.tsx
 │   ├── ErrorModal.tsx
@@ -108,7 +110,7 @@ O Root Layout importa `globals.css`, que reúne o Tailwind CSS v4 e [design-toke
 
 Os estilos consomem cores, tipografia, espaçamentos, raios, bordas, sombras, foco e durações do Design System. Larguras de container e breakpoints utilizam os padrões já disponíveis no Tailwind, sem acrescentar escalas paralelas. Geist e Geist Mono são declaradas nos tokens com fallbacks. O carregamento local é restrito ao Portfolio AI; as demais regiões e rotas mantêm os fallbacks anteriores.
 
-O `ThemeToggle` compartilhado oferece Claro, Escuro e Sistema, persistindo a preferência em `localStorage`. Um script estático no `head` resolve `data-theme` antes da pintura; o controle usa `useSyncExternalStore`, sem Theme Provider. Mudanças do sistema e eventos de armazenamento entre abas são acompanhados. Quando o armazenamento estiver bloqueado, a escolha continua válida no documento atual. Os tokens respeitam `prefers-reduced-motion`. A partir de `xl`, a navegação e os rótulos visíveis do tema permanecem expandidos. Em telas menores, `ResponsiveNavigation` agrupa os links em `details`/`summary` nativos, e o seletor apresenta três ícones com nomes acessíveis e alvos preservados. A descrição contextual do header aparece somente no desktop. O menu abre e seus links funcionam sem JavaScript; com JavaScript, também fecha por Escape, ao sair com o foco e após navegar. Os links preservam foco visível e áreas interativas de pelo menos o tamanho preferencial definido nos tokens. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
+O `ThemeToggle` compartilhado oferece Claro, Escuro e Sistema, persistindo a preferência em `localStorage`. Um script estático no `head` resolve `data-theme` antes da pintura; o controle usa `useSyncExternalStore`, sem Theme Provider. Mudanças do sistema e eventos de armazenamento entre abas são acompanhados. Quando o armazenamento estiver bloqueado, a escolha continua válida no documento atual. Os tokens respeitam `prefers-reduced-motion`. A partir de `xl`, a navegação e os rótulos visíveis do tema permanecem expandidos. Em telas menores, `ResponsiveNavigation` usa um botão com hamburger que se transforma em fechamento, nome acessível, `aria-expanded` e `aria-controls`. O seletor mantém seus três ícones e alvos de interação. O painel flutuante se ancora abaixo da linha de controles, preservando o ThemeToggle quando os elementos quebram de linha, com rolagem limitada ao espaço disponível. Fecha por Escape, clique externo, saída do foco e seleção de rota; fechado, fica invisível e inerte. `ResponsiveNavigationMotion` carrega GSAP sob demanda para expandir a superfície a partir do acionador e revelar os links em sequência; a timeline pode reverter durante a execução. Movimento reduzido e ações por teclado são imediatos. O controle exige hidratação, mas continua funcional se o chunk de animação falhar. A descrição contextual do header aparece somente no desktop. Consulte o [relatório do menu responsivo](ui-ux/prototypes/portfolio-platform/responsive-menu-refinement/README.md) para referências, gravação e validações. Os links preservam foco visível e áreas interativas de pelo menos o tamanho preferencial definido nos tokens. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
 
 ## Validação
 

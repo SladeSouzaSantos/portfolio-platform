@@ -9,6 +9,8 @@ Google Stitch e Figma são ferramentas de exploração e prototipação em avali
 ```text
 prototypes/
 ├── README.md
+├── portfolio-platform/
+│   └── responsive-menu-refinement/
 └── portfolio-ai/
     ├── stitch/
     │   └── career_assistant.html
@@ -27,10 +29,11 @@ prototypes/
 
 | Artefato | Origem e situação |
 |---|---|
+| [Menu responsivo compartilhado](portfolio-platform/responsive-menu-refinement/README.md) | Refinamento implementado com referência Filter do Transitions.dev; capturas, gravação e validações, com homologação visual pendente |
 | [career_assistant.html](portfolio-ai/stitch/career_assistant.html) | Primeiro protótipo de Portfolio AI exportado pelo Google Stitch; original preservado como referência, sem implementação ou aprovação registrada nesta manutenção |
 | [Portfolio AI — Figma](portfolio-ai/figma/README.md) | Baseline capturada e proposta editorial nativa em quatro frames; proposta pendente de aprovação, sem redesign em produção. Inclui referências, renders, especificações e limitação tipográfica da importação |
 
-Não existem protótipos dos outros produtos no workspace atual. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`.
+Não existem protótipos de MCP Portfolio Server ou Portfolio Knowledge Service no workspace atual. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`. Evidências de refinamentos implementados podem usar um diretório descritivo dentro do produto correspondente.
 
 ## Adição de propostas
 

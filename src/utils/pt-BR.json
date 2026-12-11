@@ -4,6 +4,8 @@
   "PLATFORM_MODULES_TITLE": "Módulos da plataforma",
   "PLATFORM_NAVIGATION_LABEL": "Navegação principal",
   "PLATFORM_MENU": "Menu",
+  "PLATFORM_OPEN_NAVIGATION": "Abrir navegação principal",
+  "PLATFORM_CLOSE_NAVIGATION": "Fechar navegação principal",
   "PLATFORM_SIDEBAR_LABEL": "Navegação dos módulos",
   "PLATFORM_HOME_LINK": "Página inicial",
   "PLATFORM_SKIP_TO_CONTENT": "Ir para o conteúdo principal",

@@ -1,0 +1,166 @@
+{
+  "baseline": [
+    {
+      "file": "package.json",
+      "sha256": "7fd8032bb7dc3b487f40fcb6c3d52721bbef5a3f9215c903b667560faa37518b"
+    },
+    {
+      "file": "yarn.lock",
+      "sha256": "a3a1d1a95c63b05ec4490142c74d9d14ff714ac07ee4e927c1db8bbb5a9e0cce"
+    },
+    {
+      "file": "src/styles/design-tokens.css",
+      "sha256": "af5cb7fa588100a46a999463f1f3dd2508f23d524493221ea98f6fe81049013a"
+    },
+    {
+      "file": "src/components/Header.tsx",
+      "sha256": "5f55288e6149ecc7b6097d54d6d13783987985a90dac12e87f4919c775364813"
+    },
+    {
+      "file": "src/components/Sidebar.tsx",
+      "sha256": "1e8f84cc10f6661dc8358e13867d893c265b93622a3a388f643b70fabfa3f599"
+    },
+    {
+      "file": "src/components/Navigation.tsx",
+      "sha256": "c0b47b415d7db8a959fab6401008a0ba51257f7be75d62a16277f15ff738824e"
+    },
+    {
+      "file": "src/components/NavigationLink.tsx",
+      "sha256": "3be8d103a658213efad79e24cb729faaab17b761bd8846ab358f777d2e4638ee"
+    },
+    {
+      "file": "src/components/ThemeToggle.tsx",
+      "sha256": "b059607d852fdeec9656a1b62d90d754d7a6618af132eeabe04d4c3e47b987c5"
+    },
+    {
+      "file": "src/lib/theme.ts",
+      "sha256": "ac393f6a93107f7c98dd96c3d7293ed1eae23ba70d05d34dca96f28aa91bcaeb"
+    },
+    {
+      "file": "src/components/portfolio-ai/AssistantIcon.tsx",
+      "sha256": "841ea3f93f0f23b6a94b6acee21371d1ebbabeb0c0ece6a8a842b3934163747c"
+    },
+    {
+      "file": "src/components/portfolio-ai/AssistantMessage.tsx",
+      "sha256": "b0bd5ed23b6dc529bab2adef61b626ca322d811bafb55d9182bba044e8da7369"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerAssistant.tsx",
+      "sha256": "032e9278a1c08f6f2121ce7f72d5d07d198576cb640e213376b4e569883518ae"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerContext.tsx",
+      "sha256": "0edf4becdb5464ef7ca33e70248926e030d52744d24021ef40d71329f8c0d226"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotion.tsx",
+      "sha256": "57776693ba9e726d6c29a0d2511abd1bb443c379adacebff2217f40f6cda1c25"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "sha256": "7affeab6e8714277e67ea1705e6cde66f9aa4dcdeed3985c9d3ce619c3dc5821"
+    },
+    {
+      "file": "src/components/portfolio-ai/Conversation.tsx",
+      "sha256": "a132c7ca1953a9b342aa0ed4f52594df18cf3fe4bc752b6f8c8a8be73c590db5"
+    },
+    {
+      "file": "src/components/portfolio-ai/CopyResponseButton.tsx",
+      "sha256": "7d2814e268d8ea9b42e77126788a41b98aa9104f451f303bab298a31f2d54a91"
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "sha256": "af8a36db91e5930a7a6d12e4b81e90400c16ac08b177dbe979dbf060fd497c0b"
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "sha256": "eb439c8142c08397377fa3f3e0be910f2dd66346ea5d72ae407e676d7b88ccbd"
+    },
+    {
+      "file": "src/components/portfolio-ai/UserMessage.tsx",
+      "sha256": "2f866985de0b66cd8ec7468ff4f82bf6a9dce21e3716f10edf4a38e9e7005179"
+    }
+  ],
+  "final": [
+    {
+      "file": "package.json",
+      "unchanged": true
+    },
+    {
+      "file": "yarn.lock",
+      "unchanged": true
+    },
+    {
+      "file": "src/styles/design-tokens.css",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/Header.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/Sidebar.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/Navigation.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/NavigationLink.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ThemeToggle.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/theme.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/AssistantIcon.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/AssistantMessage.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerAssistant.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerContext.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotion.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/Conversation.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CopyResponseButton.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/UserMessage.tsx",
+      "unchanged": true
+    }
+  ]
+}
