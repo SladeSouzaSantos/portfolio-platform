@@ -1,0 +1,13 @@
+{
+  "sampleMs": 3008.5,
+  "draws": 91,
+  "longTasks": [],
+  "canvas": {
+    "width": 612,
+    "height": 425
+  },
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "drawsPerSecond": 30.24763171015456,
+  "context": "Produção local, Chrome headless, sem gravação; amostra curta, sem baseline de CPU/GPU.",
+  "errors": []
+}

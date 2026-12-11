@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import messages from "@/utils/pt-BR.json";
 import { themeInitializationScript } from "@/lib/theme";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,7 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script id="portfolio-theme" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-background font-sans text-body text-foreground selection:bg-selection selection:text-selection-foreground">
+      <body className="isolate flex min-h-screen flex-col bg-background font-sans text-body text-foreground selection:bg-selection selection:text-selection-foreground">
+        <AmbientBackground />
         <Header />
         <Sidebar />
         <main

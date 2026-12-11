@@ -1,0 +1,72 @@
+// A apresentação é cancelável; o estado do tema continua pertencendo a theme.ts.
+let revision = 0;
+let dispose: (() => void) | undefined;
+
+export function finishThemeTransition() {
+  dispose?.();
+  dispose = undefined;
+  revision += 1;
+}
+
+export function transitionTheme(update: () => void, origin?: HTMLElement) {
+  finishThemeTransition();
+  const current = revision;
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduced.matches || document.hidden) { update(); return; }
+  const style = getComputedStyle(root);
+  const token = style.getPropertyValue("--ds-theme-duration").trim();
+  const duration = Number.parseFloat(token) * (token.endsWith("ms") ? 1 : 1000);
+  const easing = style.getPropertyValue("--ds-theme-ease").trim();
+  const controller = new AbortController();
+  let transition: ViewTransition | undefined;
+  let animation: Animation | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const cleanup = () => {
+    controller.abort();
+    clearTimeout(timer);
+    animation?.cancel();
+    transition?.skipTransition();
+    if (current === revision) delete root.dataset.themeTransition;
+  };
+  dispose = cleanup;
+  const finish = () => { if (current === revision) { cleanup(); dispose = undefined; } };
+  const interrupt = () => { transition?.skipTransition(); animation?.finish(); finish(); };
+  window.addEventListener("resize", interrupt, { signal: controller.signal });
+  document.addEventListener("visibilitychange", interrupt, { signal: controller.signal });
+  reduced.addEventListener("change", interrupt, { signal: controller.signal });
+  for (const type of ["pointerdown", "keydown"] as const) {
+    document.addEventListener(type, (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest("[data-theme-control]")) interrupt();
+    }, { capture: true, signal: controller.signal });
+  }
+  document.addEventListener("selectionchange", () => {
+    if (!getSelection()?.isCollapsed) interrupt();
+  }, { signal: controller.signal });
+  if (!document.startViewTransition) {
+    root.dataset.themeTransition = "fallback";
+    update();
+    timer = setTimeout(finish, duration);
+    return;
+  }
+  const box = origin?.getBoundingClientRect();
+  const x = box ? box.left + box.width / 2 : innerWidth / 2;
+  const y = box ? box.top + box.height / 2 : 0;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.dataset.themeTransition = "reveal";
+  try {
+    transition = document.startViewTransition(() => {
+      if (current === revision) update();
+    });
+    void transition.ready.then(() => {
+      if (current !== revision) return;
+      animation = root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, {
+        duration, easing, pseudoElement: "::view-transition-new(root)",
+      });
+    }).catch(() => { /* A atualização funcional independe dos snapshots. */ });
+    void transition.finished.then(finish, finish);
+  } catch {
+    update();
+    finish();
+  }
+}

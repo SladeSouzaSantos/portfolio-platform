@@ -1,0 +1,11 @@
+{
+  "rendererChunks": [
+    {
+      "file": "25ovdqjg-j16w.js",
+      "bytes": 6500,
+      "gzipBytes": 2980
+    }
+  ],
+  "baselineAvailable": false,
+  "note": "Tamanho dos chunks que contêm o shader, não diferença total de bundle nem benchmark de produção."
+}

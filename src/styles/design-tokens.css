@@ -125,6 +125,18 @@
   --ds-motion-press-scale: 0.97;
   --ds-motion-icon-rotation: -12deg;
   --ds-motion-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Atmosfera compartilhada autorizada: parâmetros novos, paleta preservada. */
+  --ds-theme-duration: var(--ds-motion-surface-duration);
+  --ds-theme-ease: var(--ds-ease-standard);
+  --ds-ambient-intensity: 0.24;
+  --ds-ambient-scale: 3.4;
+  --ds-ambient-distortion: 2.6;
+  --ds-ambient-speed: 0.28;
+  --ds-ambient-inertia: 650ms;
+  --ds-ambient-fps: 30;
+  --ds-ambient-dpr: 0.75;
+  --ds-ambient-pixels: 260000;
 }
 
 /* Tema escuro global — não há tema independente por módulo. */
@@ -156,6 +168,8 @@ html[data-theme="dark"] {
  * Estes overrides não alteram cores de feedback, densidade ou tipografia.
  */
 [data-module="portfolio-ai"] {
+  --ds-ambient-intensity: 0.13;
+  --ds-ambient-speed: 0.2;
   --ds-primary: #4338CA;
   --ds-primary-hover: #3730A3;
   --ds-primary-foreground: #FFFFFF;
@@ -170,6 +184,8 @@ html[data-theme="dark"] [data-module="portfolio-ai"] {
 }
 
 [data-module="mcp-console"] {
+  --ds-ambient-intensity: 0.07;
+  --ds-ambient-speed: 0.14;
   --ds-primary: #0E7490;
   --ds-primary-hover: #155E75;
   --ds-primary-foreground: #FFFFFF;
@@ -184,6 +200,8 @@ html[data-theme="dark"] [data-module="mcp-console"] {
 }
 
 [data-module="knowledge-studio"] {
+  --ds-ambient-intensity: 0.09;
+  --ds-ambient-speed: 0.16;
   --ds-primary: #047857;
   --ds-primary-hover: #065F46;
   --ds-primary-foreground: #FFFFFF;
@@ -210,6 +228,9 @@ html[data-theme="dark"] [data-module="knowledge-studio"] {
   --ds-link-hover: var(--ds-primary-hover);
   --ds-selection-background: var(--ds-primary);
   --ds-selection-foreground: var(--ds-primary-foreground);
+  --ds-ambient-base: var(--ds-background);
+  --ds-ambient-ink: var(--ds-primary);
+  --ds-ambient-soft: var(--ds-border);
 }
 
 /* Ponte Tailwind v4 — aliases inline respeitam variáveis de runtime locais.

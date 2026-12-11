@@ -14,7 +14,7 @@ export function ThemeToggle() {
   const preference = useSyncExternalStore(subscribeToTheme, getThemePreference, getServerThemePreference);
 
   return (
-    <fieldset className="flex max-w-full flex-wrap gap-ds-xs rounded-panel border-border bg-background p-ds-xs [border-width:var(--ds-border-width)]">
+    <fieldset data-theme-control className="flex max-w-full flex-wrap gap-ds-xs rounded-panel border-border bg-background p-ds-xs [border-width:var(--ds-border-width)]">
       <legend className="sr-only">{messages.PLATFORM_THEME_LABEL}</legend>
       {options.map(({ value, label, path }) => (
         <button
@@ -23,7 +23,7 @@ export function ThemeToggle() {
           aria-pressed={preference === value}
           aria-label={label}
           title={label}
-          onClick={() => setThemePreference(value)}
+          onClick={(event) => setThemePreference(value, event.currentTarget)}
           className={`ds-press inline-flex min-h-(--ds-target-min) min-w-(--ds-target-min) items-center justify-center gap-ds-sm rounded-card px-ds-sm py-ds-sm text-caption xl:px-ds-md ${preference === value ? "bg-primary text-primary-foreground shadow-raised" : "text-muted-foreground pointer-fine:hover:bg-surface pointer-fine:hover:text-foreground"}`}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="var(--ds-focus-width)" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className={`size-ds-lg shrink-0 ${preference === value ? "ds-icon-enter" : ""}`}>

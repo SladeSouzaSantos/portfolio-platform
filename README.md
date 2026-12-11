@@ -11,6 +11,8 @@ Base modular em português do Brasil que reúne três projetos independentes. A 
 
 ## Desenvolvimento
 
+A atmosfera compartilhada utiliza WebGL nativo com shader local, fallback CSS e pausa persistida no rodapé. A troca intencional de tema usa revelação circular com View Transition API e fallback cromático. A inicialização anterior à pintura e os estados funcionais permanecem preservados. Consulte a [arquitetura, validações e evidências do refinamento ambiental](ui-ux/prototypes/portfolio-platform/ambient-theme-refinement/README.md).
+
 Use as versões de Node.js compatíveis com as dependências instaladas e o Yarn 4.19.0 definido em `package.json`.
 
 ```sh
@@ -50,6 +52,8 @@ src/
 │   ├── ModuleNavigation.tsx
 │   ├── NavigationLink.tsx
 │   ├── ThemeToggle.tsx
+│   ├── AmbientBackground.tsx
+│   ├── AmbientMotionToggle.tsx
 │   ├── Tooltip.tsx
 │   ├── PlatformIntro.tsx
 │   └── portfolio-ai/
@@ -71,7 +75,11 @@ src/
 │   ├── modules.ts
 │   └── portfolio-ai-demo.ts
 ├── lib/
-│   └── theme.ts
+│   ├── theme.ts
+│   ├── theme-transition.ts
+│   ├── ambient-preference.ts
+│   ├── ambient-renderer.ts
+│   └── ambient-shaders.ts
 ├── styles/
 │   └── design-tokens.css
 └── utils/

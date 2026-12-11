@@ -1,0 +1,62 @@
+{
+  "baseline": [
+    {
+      "file": "package.json",
+      "sha256": "7fd8032bb7dc3b487f40fcb6c3d52721bbef5a3f9215c903b667560faa37518b"
+    },
+    {
+      "file": "yarn.lock",
+      "sha256": "a3a1d1a95c63b05ec4490142c74d9d14ff714ac07ee4e927c1db8bbb5a9e0cce"
+    },
+    {
+      "file": "src/components/portfolio-ai/Conversation.tsx",
+      "sha256": "a25189073205f721b3354481c00ff1568d4f93af32ecf3cbddd4035ebc9151af"
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "sha256": "eb439c8142c08397377fa3f3e0be910f2dd66346ea5d72ae407e676d7b88ccbd"
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "sha256": "af8a36db91e5930a7a6d12e4b81e90400c16ac08b177dbe979dbf060fd497c0b"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "sha256": "a4dc9e83c2a3d43cefc7da0a3077b3e6086548dc21772f2fbb1cdf1915ece805"
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "sha256": "a3f0d866bf9dc5bcc534d5fe35b1b1246ae664c069031cba0ee2cb964a2f2e78"
+    }
+  ],
+  "final": [
+    {
+      "file": "package.json",
+      "unchanged": true
+    },
+    {
+      "file": "yarn.lock",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/Conversation.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "unchanged": true
+    }
+  ]
+}

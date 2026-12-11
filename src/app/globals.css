@@ -4,6 +4,41 @@
 /* Exportações de protótipos não participam da descoberta de classes da aplicação. */
 @source not "../../ui-ux/prototypes";
 
+/* Um contexto isolado no body mantém a decoração acima do fundo e atrás do conteúdo. */
+.ds-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--ds-ambient-base);
+  background-image:
+    radial-gradient(ellipse at 12% 65%, color-mix(in srgb, var(--ds-ambient-ink) calc(var(--ds-ambient-intensity) * 100%), transparent), transparent 65%),
+    radial-gradient(ellipse at 85% 25%, color-mix(in srgb, var(--ds-ambient-soft) calc(var(--ds-ambient-intensity) * 100%), transparent), transparent 70%);
+}
+.ds-ambient canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+html[data-theme-transition="reveal"]::view-transition-group(root),
+html[data-theme-transition="reveal"]::view-transition-old(root),
+html[data-theme-transition="reveal"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-transition="reveal"]::view-transition-old(root) { z-index: 0; }
+html[data-theme-transition="reveal"]::view-transition-new(root) { z-index: 1; }
+html[data-theme-transition="reveal"]::view-transition { pointer-events: none; }
+
+/* Fallback restrito a cores/superfícies, somente durante uma escolha intencional. */
+html[data-theme-transition="fallback"] :where(body, header, aside, footer, main, section, article, details, summary, fieldset, button, input, textarea, a, p, span, h1, h2, h3, h4, li, svg) {
+  transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+  transition-duration: var(--ds-theme-duration);
+  transition-timing-function: var(--ds-theme-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  html::view-transition-group(root), html::view-transition-old(root), html::view-transition-new(root) { animation: none; }
+  html[data-theme-transition="fallback"] :where(*) { transition: none; }
+}
+
 @layer base {
   /* Base compartilhada também preserva a legibilidade das páginas iniciais dos módulos. */
   :where(h1) {
