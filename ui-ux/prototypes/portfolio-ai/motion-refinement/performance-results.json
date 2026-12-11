@@ -1,0 +1,129 @@
+{
+  "beforeIsolation": {
+    "perf": {
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "longTasks": [
+        163,
+        109,
+        53
+      ],
+      "layoutShiftTotal": 0,
+      "frameSamples": 20,
+      "frameP95": 33.39999999999998,
+      "frameMax": 33.39999999999998,
+      "resourceScripts": [
+        {
+          "file": "3x-_0g4zqnc97.js",
+          "bytes": 7769
+        },
+        {
+          "file": "29im9a_q_u_l3.js",
+          "bytes": 47707
+        },
+        {
+          "file": "2780rbq3xw2gf.js",
+          "bytes": 72284
+        },
+        {
+          "file": "turbopack-2lihmh2pdnr2x.js",
+          "bytes": 4165
+        },
+        {
+          "file": "3cgob5rooguxn.js",
+          "bytes": 10113
+        },
+        {
+          "file": "3z79opzxd8u5f.js",
+          "bytes": 37277
+        }
+      ],
+      "motionState": "complete"
+    },
+    "animationChunks": [
+      {
+        "file": ".next/static/chunks/3z79opzxd8u5f.js",
+        "bytes": 95563,
+        "gzipBytes": 37277,
+        "containsSplitText": false,
+        "containsCustomEase": true
+      }
+    ],
+    "otherRouteScripts": [
+      {
+        "route": "/",
+        "scripts": [
+          "3x-_0g4zqnc97.js",
+          "29im9a_q_u_l3.js",
+          "2780rbq3xw2gf.js",
+          "turbopack-2lihmh2pdnr2x.js",
+          "3cgob5rooguxn.js",
+          "3z79opzxd8u5f.js"
+        ]
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "scripts": [
+          "3x-_0g4zqnc97.js",
+          "29im9a_q_u_l3.js",
+          "2780rbq3xw2gf.js",
+          "3cgob5rooguxn.js",
+          "turbopack-2lihmh2pdnr2x.js",
+          "3z79opzxd8u5f.js"
+        ]
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "scripts": [
+          "3x-_0g4zqnc97.js",
+          "29im9a_q_u_l3.js",
+          "2780rbq3xw2gf.js",
+          "turbopack-2lihmh2pdnr2x.js",
+          "3cgob5rooguxn.js",
+          "3z79opzxd8u5f.js"
+        ]
+      }
+    ],
+    "animationChunkAbsentOtherRoutes": false
+  },
+  "final": {
+    "longTasks": [
+      195,
+      94
+    ],
+    "layoutShiftTotal": 0,
+    "frameSamples": 24,
+    "frameP95": 16.800000000000182,
+    "frameMax": 33.399999999999864,
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "finalBundleIsolation": {
+    "animationChunks": [
+      {
+        "file": "1w62z_n9u50cd.js",
+        "bytes": 87440,
+        "gzipBytes": 34582
+      }
+    ],
+    "routes": [
+      {
+        "route": "/",
+        "animationRequested": []
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "animationRequested": []
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "animationRequested": []
+      },
+      {
+        "route": "/portfolio-ai",
+        "animationRequested": [
+          "1w62z_n9u50cd.js"
+        ]
+      }
+    ]
+  },
+  "limitations": "Uma execução local em Chrome headless desktop; não mede FPS em dispositivos físicos nem prova ausência universal de leaks."
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-11",
+  "branch": "dev",
+  "commands": {
+    "typescript": {
+      "command": "yarn tsc --noEmit",
+      "exitCode": 0
+    },
+    "eslint": {
+      "command": "yarn eslint .",
+      "exitCode": 0,
+      "errors": 0,
+      "preexistingWarnings": 4,
+      "file": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs"
+    },
+    "build": {
+      "command": "yarn build",
+      "exitCode": 0,
+      "staticApplicationRoutes": 4
+    },
+    "gitDiffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "gitInspection": {
+      "commands": [
+        "git diff --stat",
+        "git status --short"
+      ],
+      "completed": true
+    }
+  },
+  "dependencies": {
+    "versions": {
+      "gsap": "3.15.1",
+      "reactGsap": "2.1.2"
+    },
+    "packageRequirements": {
+      "gsap": "^3.15.1",
+      "reactGsap": "^2.1.2"
+    },
+    "lockConsistent": true,
+    "packageAndLockUnchangedSinceInitialTask": true
+  },
+  "bundle": {
+    "unchangedFromRecordedIsolationTest": true,
+    "chunks": [
+      {
+        "file": "1w62z_n9u50cd.js",
+        "bytes": 87440,
+        "gzipBytes": 34582,
+        "sha256": "ad2387681aa5aa28cf2a6939e0c98bd3bfe28f6f35e4fa191d1c6e41abb2ed8f"
+      }
+    ]
+  },
+  "audit": {
+    "linkErrors": [],
+    "tokenErrors": [],
+    "existingPrototypeEvidencePreserved": true,
+    "changedExistingPrototypeFiles": [
+      "ui-ux/prototypes/portfolio-ai/figma/motion-specifications.md"
+    ],
+    "newTextWhitespaceErrors": []
+  },
+  "limits": [
+    "Sem testes manuais de leitores de tela ou dispositivos móveis físicos.",
+    "Medições de performance anteriores reutilizadas porque o chunk é idêntico."
+  ],
+  "runtime": {
+    "chromeConsoleErrors": 0,
+    "chromeConsoleWarnings": 0,
+    "nextDevtools": {
+      "configErrors": [],
+      "sessionErrors": []
+    }
+  }
+}

@@ -47,3 +47,21 @@ O Figma não restabelece foco DOM nem executa a Clipboard API da aplicação. A 
 Foram adotados: propósito antes de duração, ausência de atraso no teclado, transições específicas e foco estável. Foram rejeitados: bounce, animação perpétua, skeleton sem espera real, blur no texto, shake de validação e dissolução do rascunho. A escala da Transitions.dev não substitui os 120–200 ms existentes.
 
 A identidade contextual e o início da leitura foram alinhados verticalmente nos dois frames para evitar um salto gratuito. O foco foi refinado para anel externo com afastamento real. Não há animação que bloqueie uma ação frequente. A preferência de movimento reduzido deverá ser verificada no navegador após a implementação, pois os frames estáticos não a comprovam.
+
+## Evolução posterior — atividade 10
+
+Em 10/12/2026, o usuário autorizou novo refinamento visual e interativo. As tabelas anteriores registram a proposta histórica e a implementação da atividade 09; não foram reescritas. A atividade 10 evolui as entradas instantâneas para coreografias curtas com GSAP Timeline, SplitText em um título e CustomEase; mantém o resultado funcional imediato, a cópia pelos dados originais e o fluxo natural do documento.
+
+Novos tokens semânticos de entrada, stagger, deslocamento, escala e curva complementam os tokens existentes. Foram acrescentados cursor compartilhado, feedback de pressão e ícones, além de um seletor global Claro/Escuro/Sistema com persistência local. Movimento reduzido, foco, interação e resize encerram a apresentação sem reocultar mensagens. A biblioteca é carregada exclusivamente no AI, e sua falha não bloqueia ações.
+
+Especificação atual, consumidores, resultados, comparação e evidências: [Motion refinement](../motion-refinement/README.md). Os frames Figma, o Stitch e as capturas das atividades anteriores permanecem preservados. A homologação visual final pelo usuário segue pendente.
+
+## Refinamento de balões e topo — 11/12/2026
+
+O pedido posterior de refinamento pontual autoriza evoluir a apresentação editorial dos frames históricos para uma conversa com balões. As referências originais permanecem preservadas; não há alegação de atualização dos frames no Figma.
+
+- A conversa passa a uma lista ordenada com um balão por mensagem. A pergunta entra à direita; a resposta rica entra como uma única superfície à esquerda.
+- A entrada GSAP da resposta desloca somente o balão. Seus blocos internos usam opacidade e stagger, evitando deslocamentos sobrepostos. SplitText permanece restrito ao primeiro título curto e é revertido ao concluir ou interromper.
+- Durações, easing, distâncias, escala, feedback de cópia e redução de movimento consomem os mesmos tokens. Nenhum Motion Token novo foi criado nesta etapa.
+- O topo usa navegação expandida em `xl` e disclosure nativo nas telas menores. A abertura do menu é imediata, sem animação adicional. Tema e cópia usam ícones com nomes acessíveis no mobile.
+- Evidências, arquivos e resultados atuais: [refinamento dos balões e topo](../chat-bubbles-refinement/README.md). As medições da etapa anterior de motion são históricas; não representam uma nova medição deste bundle.

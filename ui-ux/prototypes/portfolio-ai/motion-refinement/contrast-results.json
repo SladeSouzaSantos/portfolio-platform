@@ -1,0 +1,102 @@
+[
+  {
+    "theme": "light",
+    "pairs": [
+      {
+        "pair": "foreground/surface",
+        "ratio": 17.85,
+        "passed": true
+      },
+      {
+        "pair": "muted-foreground/surface",
+        "ratio": 7.58,
+        "passed": true
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 7.9,
+        "passed": true
+      },
+      {
+        "pair": "primary-foreground/primary-hover",
+        "ratio": 9.93,
+        "passed": true
+      },
+      {
+        "pair": "control-border/surface",
+        "ratio": 4.76,
+        "passed": true
+      },
+      {
+        "pair": "focus-ring/surface",
+        "ratio": 7.9,
+        "passed": true
+      },
+      {
+        "pair": "success/surface",
+        "ratio": 7.13,
+        "passed": true
+      },
+      {
+        "pair": "error/surface",
+        "ratio": 6.47,
+        "passed": true
+      },
+      {
+        "pair": "info/surface",
+        "ratio": 6.7,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "pairs": [
+      {
+        "pair": "foreground/surface",
+        "ratio": 13.98,
+        "passed": true
+      },
+      {
+        "pair": "muted-foreground/surface",
+        "ratio": 9.85,
+        "passed": true
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.96,
+        "passed": true
+      },
+      {
+        "pair": "primary-foreground/primary-hover",
+        "ratio": 11.97,
+        "passed": true
+      },
+      {
+        "pair": "control-border/surface",
+        "ratio": 5.71,
+        "passed": true
+      },
+      {
+        "pair": "focus-ring/surface",
+        "ratio": 7.34,
+        "passed": true
+      },
+      {
+        "pair": "success/surface",
+        "ratio": 10.42,
+        "passed": true
+      },
+      {
+        "pair": "error/surface",
+        "ratio": 7.71,
+        "passed": true
+      },
+      {
+        "pair": "info/surface",
+        "ratio": 8.11,
+        "passed": true
+      }
+    ]
+  }
+]

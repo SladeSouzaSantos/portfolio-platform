@@ -1,0 +1,29 @@
+{
+  "animationChunks": [
+    {
+      "file": "1w62z_n9u50cd.js",
+      "bytes": 87440,
+      "gzipBytes": 34582
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "animationRequested": []
+    },
+    {
+      "route": "/mcp-portfolio-server",
+      "animationRequested": []
+    },
+    {
+      "route": "/portfolio-knowledge-service",
+      "animationRequested": []
+    },
+    {
+      "route": "/portfolio-ai",
+      "animationRequested": [
+        "1w62z_n9u50cd.js"
+      ]
+    }
+  ]
+}

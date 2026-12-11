@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Entrada após import dinâmico",
+    "passed": true
+  },
+  {
+    "name": "Cópia integral durante movimento",
+    "passed": true
+  },
+  {
+    "name": "Cleanup de texto e transform",
+    "passed": true
+  },
+  {
+    "name": "Reset limpa listeners e mantém foco",
+    "passed": true
+  },
+  {
+    "name": "Reduce interrompe entrada",
+    "passed": true
+  },
+  {
+    "name": "Retomar motion não reanima mensagens",
+    "passed": true
+  },
+  {
+    "name": "Resize finaliza sem fragmentos",
+    "passed": true
+  },
+  {
+    "name": "Ciclos rápidos sem acúmulo",
+    "passed": true
+  },
+  {
+    "name": "Sair da rota remove listeners",
+    "passed": true
+  },
+  {
+    "name": "Chunk GSAP bloqueado: envio e cópia funcionam",
+    "passed": true
+  },
+  {
+    "name": "Chunk bloqueado: reset e foco preservados",
+    "passed": true
+  }
+]

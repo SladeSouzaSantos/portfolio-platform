@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "name": "Estado inicial, conteúdo visível e cursor",
+      "passed": true
+    },
+    {
+      "name": "Entrada vazia: validação, descrição e foco",
+      "passed": true
+    },
+    {
+      "name": "Pergunta não suportada preserva rascunho",
+      "passed": true
+    },
+    {
+      "name": "Sugestão por teclado não envia",
+      "passed": true
+    },
+    {
+      "name": "Enter preserva quebra de linha",
+      "passed": true
+    },
+    {
+      "name": "Envio válido: resposta integral e foco na nova pergunta",
+      "passed": true
+    },
+    {
+      "name": "Cleanup de SplitText e transforms",
+      "passed": true
+    },
+    {
+      "name": "Pergunta não suportada conserva conversa",
+      "passed": true
+    },
+    {
+      "name": "Tema e resize preservam rascunho e mensagens",
+      "passed": true
+    },
+    {
+      "name": "Clipboard real preserva 1237 caracteres",
+      "passed": true,
+      "details": {
+        "characters": 1237
+      }
+    },
+    {
+      "name": "Falha real é exibida sem confirmação falsa",
+      "passed": true
+    },
+    {
+      "name": "Concorrência bloqueada e feedback ocupado",
+      "passed": true
+    },
+    {
+      "name": "Nova conversa limpa estados e restaura foco",
+      "passed": true
+    },
+    {
+      "name": "Tab alcança envio com foco visível",
+      "passed": true
+    },
+    {
+      "name": "Shift+Tab retorna ao campo",
+      "passed": true
+    },
+    {
+      "name": "Sem persistência de conversa e sem erros",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": []
+}

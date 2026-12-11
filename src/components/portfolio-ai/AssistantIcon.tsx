@@ -1,5 +1,5 @@
 interface AssistantIconProps {
-  name: "assistant" | "user" | "copy" | "send";
+  name: "assistant" | "user" | "copy" | "send" | "check" | "reset" | "arrow" | "error";
 }
 
 const paths: Record<AssistantIconProps["name"], string> = {
@@ -7,6 +7,10 @@ const paths: Record<AssistantIconProps["name"], string> = {
   user: "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2",
   copy: "M9 9h12v12H9V9ZM15 5V3H3v12h2",
   send: "M12 20V4m-7 7 7-7 7 7",
+  check: "m5 12 4 4L19 6",
+  reset: "M3 10a9 9 0 1 1 0 6m0-12v6h6",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+  error: "M12 3 2 21h20L12 3Zm0 6v5m0 3v1",
 };
 
 export function AssistantIcon({ name }: AssistantIconProps) {

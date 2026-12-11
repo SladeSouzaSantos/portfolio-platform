@@ -21,4 +21,43 @@
     outline: var(--ds-focus-width) solid var(--ds-focus-ring);
     outline-offset: var(--ds-focus-offset);
   }
+
+  :where(a[href], button:enabled, summary, select:enabled, input[type="checkbox"]:enabled, input[type="radio"]:enabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :where(input, textarea) {
+    cursor: text;
+  }
+
+  :where(button, input, textarea, select):disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .ds-press {
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-ease-standard);
+  }
+
+  .ds-press:active:not(:disabled, [aria-disabled="true"], :focus-visible) {
+    transform: scale(var(--ds-motion-press-scale));
+  }
+
+  .ds-icon-enter {
+    animation: ds-icon-enter var(--ds-duration-normal) var(--ds-motion-enter-ease);
+  }
+}
+
+@keyframes ds-icon-enter {
+  from {
+    opacity: 0;
+    transform: rotate(var(--ds-motion-icon-rotation)) scale(var(--ds-motion-message-scale));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

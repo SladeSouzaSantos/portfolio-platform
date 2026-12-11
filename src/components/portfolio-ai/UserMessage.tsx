@@ -9,13 +9,14 @@ export function UserMessage({ message }: UserMessageProps) {
 
   return (
     <article
+      data-user-message
       aria-labelledby={authorId}
-      className="space-y-ds-md"
+      className="ms-auto w-fit max-w-[calc(100%-var(--ds-space-xl))] space-y-ds-sm sm:max-w-[calc(100%-var(--ds-space-4xl))]"
     >
       <header className="text-muted-foreground">
-        <h3 id={authorId} className="text-caption">{message.author}</h3>
+        <h3 id={authorId} className="text-caption text-end">{message.author}</h3>
       </header>
-      <p className="whitespace-pre-wrap text-heading-md font-medium text-foreground">{message.text}</p>
+      <p data-conversation-focus tabIndex={-1} className="scroll-mt-ds-xl whitespace-pre-wrap rounded-panel rounded-ee-control bg-primary px-ds-lg py-ds-md text-body font-medium text-primary-foreground sm:px-ds-xl sm:py-ds-lg">{message.text}</p>
     </article>
   );
 }

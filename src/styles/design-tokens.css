@@ -111,6 +111,20 @@
   --ds-duration-normal: 160ms;
   --ds-duration-slow: 200ms;
   --ds-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Refinamento autorizado da atividade 10: entradas coordenadas, sem espera de negócio.
+   * Distâncias reutilizam a escala existente; CustomEase lê a mesma curva do CSS.
+   */
+  --ds-motion-surface-duration: 480ms;
+  --ds-motion-message-duration: 360ms;
+  --ds-motion-text-duration: 420ms;
+  --ds-motion-stagger: 55ms;
+  --ds-motion-enter-distance: var(--ds-space-lg);
+  --ds-motion-message-distance: var(--ds-space-md);
+  --ds-motion-message-scale: 0.985;
+  --ds-motion-press-scale: 0.97;
+  --ds-motion-icon-rotation: -12deg;
+  --ds-motion-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Tema escuro global — não há tema independente por módulo. */
@@ -303,5 +317,14 @@ html[data-theme="dark"] [data-module="knowledge-studio"] {
     --ds-duration-fast: 0ms;
     --ds-duration-normal: 0ms;
     --ds-duration-slow: 0ms;
+    --ds-motion-surface-duration: 0ms;
+    --ds-motion-message-duration: 0ms;
+    --ds-motion-text-duration: 0ms;
+    --ds-motion-stagger: 0ms;
+    --ds-motion-enter-distance: 0rem;
+    --ds-motion-message-distance: 0rem;
+    --ds-motion-message-scale: 1;
+    --ds-motion-press-scale: 1;
+    --ds-motion-icon-rotation: 0deg;
   }
 }

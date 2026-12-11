@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import messages from "@/utils/pt-BR.json";
+import { themeInitializationScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script id="portfolio-theme" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+      </head>
       <body className="flex min-h-screen flex-col bg-background font-sans text-body text-foreground selection:bg-selection selection:text-selection-foreground">
         <Header />
         <Sidebar />

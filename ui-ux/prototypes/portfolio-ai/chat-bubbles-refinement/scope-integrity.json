@@ -1,0 +1,65 @@
+{
+  "integrity": [
+    {
+      "file": "src/components/Header.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/Sidebar.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/ThemeToggle.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/Conversation.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/UserMessage.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/AssistantMessage.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CopyResponseButton.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "changed": true
+    },
+    {
+      "file": "src/data/portfolio-ai-demo.ts",
+      "changed": false
+    },
+    {
+      "file": "src/lib/theme.ts",
+      "changed": false
+    },
+    {
+      "file": "src/styles/design-tokens.css",
+      "changed": false
+    },
+    {
+      "file": "package.json",
+      "changed": false
+    },
+    {
+      "file": "yarn.lock",
+      "changed": false
+    }
+  ],
+  "preserved": true
+}

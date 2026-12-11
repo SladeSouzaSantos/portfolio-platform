@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import messages from "@/utils/pt-BR.json";
 import { MessageComposer } from "./MessageComposer";
+import { AssistantIcon } from "./AssistantIcon";
 
 interface DemoConversationFlowProps {
   question: string;
@@ -49,40 +50,46 @@ export function DemoConversationFlow({ question, children }: DemoConversationFlo
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-ds-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-ds-lg">
-        <p className="font-mono text-metadata text-muted-foreground">
+    <div className="flex min-w-0 flex-col gap-ds-xl">
+      <header data-intro-block className="flex flex-wrap items-center justify-between gap-ds-sm border-border pb-ds-lg [border-block-end-width:var(--ds-border-width)]">
+        <p className="rounded-pill bg-background px-ds-md py-ds-sm font-mono text-metadata text-muted-foreground">
           {hasConversation ? messages.AI_CONVERSATION_TITLE : messages.AI_START_CONVERSATION_LABEL}
         </p>
         <button
           type="button"
           onClick={resetConversation}
-          className="inline-flex min-h-(--ds-target-min) w-full items-center justify-center rounded-control border-control-border bg-surface px-ds-lg py-ds-sm text-caption text-primary transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] pointer-fine:hover:bg-muted pointer-fine:hover:text-primary-hover active:text-primary-active sm:w-auto sm:min-w-[calc(var(--ds-space-4xl)*2+var(--ds-space-2xl))]"
+          className="ds-press ms-auto inline-flex min-h-(--ds-target-min) items-center justify-center gap-ds-sm rounded-card px-ds-md py-ds-sm text-caption text-primary pointer-fine:hover:bg-muted pointer-fine:hover:text-primary-hover active:text-primary-active"
         >
+          <AssistantIcon name="reset" />
           {messages.AI_NEW_CONVERSATION}
         </button>
-      </div>
+      </header>
 
       {hasConversation ? children : (
         <>
-          <section aria-labelledby={titleId} className="space-y-ds-xl">
-            <h2 id={titleId} className="text-heading-lg font-semibold text-foreground sm:text-heading-xl">
+          <section data-intro-block aria-labelledby={titleId} className="space-y-ds-lg">
+            <h2 data-motion-title id={titleId} className="text-heading-md font-semibold text-foreground sm:text-heading-lg">
               {messages.AI_EMPTY_CONVERSATION_TITLE}
             </h2>
             <p className="text-body-lg text-muted-foreground">{messages.AI_EMPTY_CONVERSATION_MESSAGE}</p>
           </section>
-          <button
-            type="button"
-            onClick={() => {
-              setDraft(question);
-              setFeedback(null);
-              inputRef.current?.focus();
-            }}
-            className="flex min-h-(--ds-target-min) w-full flex-col gap-ds-sm rounded-card border-control-border bg-surface p-ds-lg text-start transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] pointer-fine:hover:border-primary pointer-fine:hover:text-primary-hover active:text-primary-active sm:p-ds-xl"
-          >
-            <span className="font-mono text-metadata text-muted-foreground">{messages.AI_DEMO_QUESTION_LABEL}</span>
-            <span className="text-body-lg text-primary">{question}</span>
-          </button>
+          <div data-intro-block>
+            <button
+              type="button"
+              onClick={() => {
+                setDraft(question);
+                setFeedback(null);
+                inputRef.current?.focus();
+              }}
+              className="ds-press group flex min-h-(--ds-target-min) w-full items-center justify-between gap-ds-lg rounded-panel border-control-border bg-background p-ds-lg text-start [border-width:var(--ds-border-width)] pointer-fine:hover:border-primary pointer-fine:hover:text-primary-hover active:text-primary-active sm:p-ds-xl"
+            >
+              <span className="flex min-w-0 flex-col gap-ds-sm">
+                <span className="font-mono text-metadata text-muted-foreground">{messages.AI_DEMO_QUESTION_LABEL}</span>
+                <span className="text-body text-primary sm:text-body-lg">{question}</span>
+              </span>
+              <span className="text-primary transition-transform duration-(--ds-duration-fast) ease-standard pointer-fine:group-hover:translate-x-ds-xs motion-reduce:transform-none"><AssistantIcon name="arrow" /></span>
+            </button>
+          </div>
         </>
       )}
 

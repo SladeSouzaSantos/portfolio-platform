@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Entrada perceptível e SplitText ativo",
+    "passed": true,
+    "details": {
+      "phase": "running",
+      "sample": {
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "words": 3
+      }
+    }
+  },
+  {
+    "name": "Cópia completa durante a timeline",
+    "passed": true
+  },
+  {
+    "name": "Seleção integral de texto preservada",
+    "passed": true
+  },
+  {
+    "name": "Cleanup ao remover a conversa",
+    "passed": true,
+    "details": {
+      "listenerBaseline": 5
+    }
+  },
+  {
+    "name": "Nova conversa reproduz nova entrada",
+    "passed": true
+  },
+  {
+    "name": "Resize interrompe e restaura o texto",
+    "passed": true
+  },
+  {
+    "name": "Movimento reduzido interrompe sem ocultar conteúdo",
+    "passed": true
+  },
+  {
+    "name": "Reativar motion não repete mensagens anteriores",
+    "passed": true
+  },
+  {
+    "name": "Nova mensagem em reduce é imediata e sem SplitText",
+    "passed": true
+  },
+  {
+    "name": "Foco interrompe animação sem bloquear controle",
+    "passed": true
+  },
+  {
+    "name": "Ciclos repetidos sem listeners acumulados",
+    "passed": true
+  },
+  {
+    "name": "Sair da rota limpa todos os listeners de motion",
+    "passed": true
+  },
+  {
+    "name": "Retornar à rota mantém apenas uma inscrição por evento",
+    "passed": true
+  }
+]

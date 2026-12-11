@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    {
+      "name": "Estado inicial, SSR e affordance",
+      "passed": true
+    },
+    {
+      "name": "Validação vazia e foco",
+      "passed": true
+    },
+    {
+      "name": "Pergunta não suportada preserva rascunho",
+      "passed": true
+    },
+    {
+      "name": "Sugestão via teclado preenche sem enviar",
+      "passed": true
+    },
+    {
+      "name": "Mensagem entra animada e recebe foco",
+      "passed": true
+    },
+    {
+      "name": "Cópia integral durante animação",
+      "passed": true
+    },
+    {
+      "name": "SplitText e transforms restaurados",
+      "passed": true
+    },
+    {
+      "name": "Seleção mantém introdução, seções e ressalva",
+      "passed": true
+    },
+    {
+      "name": "Tema não limpa conversa ou rascunho",
+      "passed": true
+    },
+    {
+      "name": "Falha na cópia preserva recuperação manual",
+      "passed": true
+    },
+    {
+      "name": "Concorrência da Clipboard API bloqueada",
+      "passed": true
+    },
+    {
+      "name": "Reset limpa estados e restaura foco",
+      "passed": true
+    },
+    {
+      "name": "Tab e foco visível no envio",
+      "passed": true
+    },
+    {
+      "name": "Reduce interrompe sem ocultar conteúdo",
+      "passed": true,
+      "details": {
+        "before": "running",
+        "after": {
+          "state": "complete",
+          "splitChildren": 0,
+          "blocks": [
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            },
+            {
+              "opacity": "1",
+              "transform": "none"
+            }
+          ]
+        },
+        "note": "Asserção sincronizada com a aplicação do evento da media query."
+      }
+    },
+    {
+      "name": "Retomar movimento não reanima mensagens",
+      "passed": true
+    },
+    {
+      "name": "Cleanup após ciclos repetidos",
+      "passed": true,
+      "details": {
+        "listeners": 5
+      }
+    },
+    {
+      "name": "Navegar para fora remove listeners de motion",
+      "passed": true
+    },
+    {
+      "name": "Quatro rotas sem regressão de main, h1 e navegação",
+      "passed": true,
+      "details": [
+        {
+          "route": "/",
+          "main": 1,
+          "h1": 1,
+          "active": "/"
+        },
+        {
+          "route": "/portfolio-ai",
+          "main": 1,
+          "h1": 1,
+          "active": "/portfolio-ai"
+        },
+        {
+          "route": "/mcp-portfolio-server",
+          "main": 1,
+          "h1": 1,
+          "active": "/mcp-portfolio-server"
+        },
+        {
+          "route": "/portfolio-knowledge-service",
+          "main": 1,
+          "h1": 1,
+          "active": "/portfolio-knowledge-service"
+        }
+      ]
+    },
+    {
+      "name": "Sem erros de runtime ou hidratação",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "runtimeErrors": [],
+  "responsiveRecheck": [
+    {
+      "width": 1440,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 1440,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 1440,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 1440,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 1280,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 1280,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 1280,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 1280,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 1024,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 1024,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 1024,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 1024,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 768,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 768,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 768,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 768,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 390,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 390,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 390,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 390,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 320,
+      "state": "empty",
+      "passed": true,
+      "scrollWidth": 320,
+      "targets": true,
+      "relations": true
+    },
+    {
+      "width": 320,
+      "state": "success",
+      "passed": true,
+      "scrollWidth": 320,
+      "targets": true,
+      "relations": true
+    }
+  ],
+  "themeRecheck": [
+    {
+      "name": "Sistema escuro no primeiro acesso",
+      "passed": true
+    },
+    {
+      "name": "Preferência explícita persiste após reload",
+      "passed": true
+    },
+    {
+      "name": "Sistema acompanha mudança de preferência",
+      "passed": true
+    }
+  ]
+}

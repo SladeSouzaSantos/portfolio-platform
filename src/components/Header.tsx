@@ -10,14 +10,14 @@ export function Header() {
       >
         {messages.PLATFORM_SKIP_TO_CONTENT}
       </a>
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-ds-md px-ds-lg py-ds-xl sm:px-ds-2xl lg:px-ds-3xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-ds-md px-ds-lg py-ds-sm sm:px-ds-2xl lg:px-ds-3xl xl:py-ds-xl">
         <Link
           href="/"
           className="inline-flex min-h-(--ds-target-min) items-center rounded-control text-heading-sm font-semibold text-foreground no-underline transition-colors duration-(--ds-duration-fast) ease-standard hover:text-primary active:text-primary-active"
         >
           {messages.PLATFORM_NAME}
         </Link>
-        <p className="font-mono text-caption text-muted-foreground">
+        <p className="hidden font-mono text-caption text-muted-foreground xl:block">
           {messages.PLATFORM_HEADER_DESCRIPTION}
         </p>
       </div>

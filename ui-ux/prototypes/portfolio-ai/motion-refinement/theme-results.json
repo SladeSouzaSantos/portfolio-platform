@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Sistema escuro no primeiro acesso",
+    "passed": true
+  },
+  {
+    "name": "Sistema acompanha SO",
+    "passed": true
+  },
+  {
+    "name": "Escolha explícita gravada",
+    "passed": true
+  },
+  {
+    "name": "Escolha explícita prevalece",
+    "passed": true
+  },
+  {
+    "name": "Reload preserva tema sem mismatch",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "Sincronização entre abas",
+    "passed": true
+  },
+  {
+    "name": "Sistema sincroniza entre abas",
+    "passed": true
+  },
+  {
+    "name": "Quatro rotas, main, h1 e rota ativa",
+    "passed": true,
+    "details": [
+      {
+        "route": "/",
+        "main": 1,
+        "h1": 1,
+        "active": "/",
+        "theme": "system"
+      },
+      {
+        "route": "/portfolio-ai",
+        "main": 1,
+        "h1": 1,
+        "active": "/portfolio-ai",
+        "theme": "system"
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "main": 1,
+        "h1": 1,
+        "active": "/mcp-portfolio-server",
+        "theme": "system"
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "main": 1,
+        "h1": 1,
+        "active": "/portfolio-knowledge-service",
+        "theme": "system"
+      }
+    ]
+  },
+  {
+    "name": "Tema por teclado e foco visível",
+    "passed": true
+  },
+  {
+    "name": "Storage bloqueado permite alternância",
+    "passed": true
+  },
+  {
+    "name": "Tema resolvido sem executar bundles de hidratação",
+    "passed": true
+  }
+]

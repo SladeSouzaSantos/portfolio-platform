@@ -2,6 +2,7 @@
 
 import { useId, type Ref } from "react";
 import messages from "@/utils/pt-BR.json";
+import { AssistantIcon } from "./AssistantIcon";
 
 interface MessageComposerProps {
   value: string;
@@ -23,13 +24,14 @@ export function MessageComposer({
 
   return (
     <form
+      data-intro-block
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
       onSubmit={(event) => {
         event.preventDefault();
         if (!unavailable) onSend?.(value);
       }}
-      className="flex min-w-0 flex-col gap-ds-lg rounded-panel border-control-border bg-surface p-ds-lg [border-width:var(--ds-border-width)] sm:p-ds-xl"
+      className="flex min-w-0 flex-col gap-ds-lg rounded-panel border-control-border bg-surface p-ds-lg shadow-raised transition-[border-color,box-shadow] duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] focus-within:border-primary focus-within:shadow-overlay sm:p-ds-xl"
     >
       <h2 id={`${id}-title`} className="text-heading-sm font-semibold text-foreground">
         {messages.AI_COMPOSER_TITLE}
@@ -67,9 +69,10 @@ export function MessageComposer({
         <button
           type="submit"
           disabled={unavailable}
-          className="inline-flex min-h-(--ds-target-min) w-full items-center justify-center rounded-control border-control-border bg-primary px-ds-lg py-ds-sm text-body font-medium text-primary-foreground transition-colors duration-(--ds-duration-fast) ease-standard [border-width:var(--ds-border-width)] pointer-fine:enabled:hover:bg-primary-hover enabled:active:bg-primary-active disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground sm:w-auto sm:min-w-[calc(var(--ds-space-4xl)*3-var(--ds-space-sm))]"
+          className="ds-press inline-flex min-h-(--ds-target-min) w-full items-center justify-center gap-ds-sm rounded-card bg-primary px-ds-lg py-ds-sm text-body font-medium text-primary-foreground pointer-fine:enabled:hover:bg-primary-hover enabled:active:bg-primary-active disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground sm:w-auto sm:min-w-[calc(var(--ds-space-4xl)*3-var(--ds-space-sm))]"
         >
           {messages.AI_SEND_QUESTION}
+          <AssistantIcon name="send" />
         </button>
       </div>
     </form>

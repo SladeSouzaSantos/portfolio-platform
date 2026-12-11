@@ -39,6 +39,7 @@ src/
 ├── components/
 │   ├── Header.tsx
 │   ├── Navigation.tsx
+│   ├── ResponsiveNavigation.tsx
 │   ├── Sidebar.tsx
 │   ├── Footer.tsx
 │   ├── ErrorModal.tsx
@@ -46,9 +47,12 @@ src/
 │   ├── ModulePage.tsx
 │   ├── ModuleNavigation.tsx
 │   ├── NavigationLink.tsx
+│   ├── ThemeToggle.tsx
 │   ├── PlatformIntro.tsx
 │   └── portfolio-ai/
 │       ├── CareerAssistant.tsx
+│       ├── CareerMotion.tsx
+│       ├── CareerMotionEffects.tsx
 │       ├── CareerContext.tsx
 │       ├── DemoConversationFlow.tsx
 │       ├── Conversation.tsx
@@ -60,6 +64,8 @@ src/
 ├── data/
 │   ├── modules.ts
 │   └── portfolio-ai-demo.ts
+├── lib/
+│   └── theme.ts
 ├── styles/
 │   └── design-tokens.css
 └── utils/
@@ -84,9 +90,11 @@ A rota `/portfolio-ai` mantém os metadados e compõe `CareerAssistant`, com `De
 
 O composer recebe valor, descrição, disponibilidade, referência de foco, validação, feedback e callbacks por Props tipadas. O botão de envio permite acionar a validação local; nenhuma pergunta inválida é processada. Enter no campo mantém a quebra de linha nativa, e o envio é feito pelo botão. As mudanças são anunciadas em região de status. “Nova conversa” remove as mensagens e o estado de cópia, limpa o campo e restaura seu foco. Recarregar a página retorna ao início, sem persistência, endpoint, streaming ou espera artificial.
 
-A interface reaproveita o Root Layout e sua navegação. `CareerContext` organiza a identificação, o público, a finalidade, o aviso demonstrativo e o retorno à Home no servidor. A região `data-module="portfolio-ai"` usa Grid em duas colunas a partir de `xl` e empilha as regiões em telas menores. A leitura deriva de `12 × --ds-space-4xl` (48rem, aproximadamente 768px na fonte padrão), com contexto flexível e intervalo de 64px. Pergunta e resposta usam tipografia e separadores, sem balão ou card envolvente. O composer permanece no fluxo natural. Os estados positivos de envio/reinício são anunciados sem acrescentar um bloco visual; validação e orientação de pergunta não suportada permanecem visíveis.
+A interface reaproveita o Root Layout e sua navegação. `CareerContext` organiza a identificação, o público, a finalidade, o aviso demonstrativo e o retorno à Home no servidor. A região `data-module="portfolio-ai"` usa Grid em duas colunas a partir de `xl` e empilha as regiões em telas menores. A leitura deriva de `12 × --ds-space-4xl` (48rem, aproximadamente 768px na fonte padrão), com contexto flexível e intervalo de 64px. A conversa é uma lista ordenada de mensagens: pergunta em balão de marca à direita e resposta rica em um único balão neutro à esquerda, ambos com raios assimétricos. A cópia integra o cabeçalho da resposta e ocupa apenas um ícone com nome acessível no mobile. Cabeçalho da conversa, mensagens e composer são regiões visualmente separadas, sem card externo envolvendo todo o fluxo. A apresentação inicial, as mensagens e os controles recebem microinterações e entradas coordenadas. O contexto adicional permanece disponível em um `details` nativo. O composer permanece no fluxo natural. Os estados positivos de envio/reinício são anunciados sem acrescentar um bloco visual; validação e orientação de pergunta não suportada permanecem visíveis. Consulte o [refinamento dos balões e do topo responsivo](ui-ux/prototypes/portfolio-ai/chat-bubbles-refinement/README.md) para as adaptações e evidências atuais.
 
-Geist e Geist Mono são carregadas por `next/font/local` exclusivamente no wrapper do Portfolio AI. Os arquivos locais, as licenças e a procedência ficam em [fonts/](src/app/portfolio-ai/fonts/README.md). Não há download de fontes durante o build nem requisições a CDNs. Header, navegação, Footer e os demais produtos conservam a tipografia e a composição anteriores. Os tokens não foram modificados. O Stitch, a baseline e os frames premium foram preservados. Consulte o [relatório de implementação e comparação visual](ui-ux/prototypes/portfolio-ai/figma/implementation/README.md), com capturas, adaptações, testes e pendências de homologação.
+Geist e Geist Mono são carregadas por `next/font/local` exclusivamente no wrapper do Portfolio AI. Os arquivos locais, as licenças e a procedência ficam em [fonts/](src/app/portfolio-ai/fonts/README.md). Não há download de fontes durante o build nem requisições a CDNs. Header, Footer e os demais produtos conservam sua tipografia; o topo compartilhado recebeu a navegação responsiva e o seletor de tema, mantendo os conteúdos dos outros módulos. Cores, fontes e escalas existentes dos tokens foram preservadas; a atividade 10 acrescenta somente os Motion Tokens autorizados. O Stitch, a baseline e os frames premium foram preservados. Consulte o [relatório da implementação Figma](ui-ux/prototypes/portfolio-ai/figma/implementation/README.md), que registra a etapa histórica anterior ao refinamento de motion.
+
+O [refinamento de motion e experiência](ui-ux/prototypes/portfolio-ai/motion-refinement/README.md) evolui a proposta anterior com autorização da atividade 10. `CareerMotion` preserva o HTML e o foco; `CareerMotionEffects` carrega GSAP, SplitText e CustomEase sob demanda somente no AI, com `useGSAP`, escopo local e cleanup. Se o chunk falhar, os controles e a resposta continuam funcionais. A coreografia termina ao interagir, redimensionar ou solicitar movimento reduzido; mensagens concluídas não são reanimadas por mudanças de tema. O envio válido direciona o foco à pergunta recém-apresentada, sem forçar scroll sobre mensagens antigas. Sugestão e reinício continuam focalizando o campo. A cópia continua baseada nos dados originais, inclusive durante a animação.
 
 ## Isolamento dos protótipos
 
@@ -100,7 +108,7 @@ O Root Layout importa `globals.css`, que reúne o Tailwind CSS v4 e [design-toke
 
 Os estilos consomem cores, tipografia, espaçamentos, raios, bordas, sombras, foco e durações do Design System. Larguras de container e breakpoints utilizam os padrões já disponíveis no Tailwind, sem acrescentar escalas paralelas. Geist e Geist Mono são declaradas nos tokens com fallbacks. O carregamento local é restrito ao Portfolio AI; as demais regiões e rotas mantêm os fallbacks anteriores.
 
-Light é o padrão sem atributo. O tema escuro acompanha `data-theme="dark"` no `html`; esta etapa não adiciona seletor de tema ou Theme Provider. Os tokens respeitam `prefers-reduced-motion`. A navegação permanece visível e se reorganiza em telas pequenas, sem menu que dependa de JavaScript. Os links preservam foco visível e áreas interativas de pelo menos o tamanho preferencial definido nos tokens. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
+O `ThemeToggle` compartilhado oferece Claro, Escuro e Sistema, persistindo a preferência em `localStorage`. Um script estático no `head` resolve `data-theme` antes da pintura; o controle usa `useSyncExternalStore`, sem Theme Provider. Mudanças do sistema e eventos de armazenamento entre abas são acompanhados. Quando o armazenamento estiver bloqueado, a escolha continua válida no documento atual. Os tokens respeitam `prefers-reduced-motion`. A partir de `xl`, a navegação e os rótulos visíveis do tema permanecem expandidos. Em telas menores, `ResponsiveNavigation` agrupa os links em `details`/`summary` nativos, e o seletor apresenta três ícones com nomes acessíveis e alvos preservados. A descrição contextual do header aparece somente no desktop. O menu abre e seus links funcionam sem JavaScript; com JavaScript, também fecha por Escape, ao sair com o foco e após navegar. Os links preservam foco visível e áreas interativas de pelo menos o tamanho preferencial definido nos tokens. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
 
 ## Validação
 
