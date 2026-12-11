@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/Sidebar";
 import messages from "@/utils/pt-BR.json";
 import { themeInitializationScript } from "@/lib/theme";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { RouteTransition } from "@/components/RouteTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   },
   description: messages.PLATFORM_DESCRIPTION,
   // Evita a busca automática pelo favicon demonstrativo removido.
-  icons: { icon: "data:," },
+  icons: { icon: "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201%201%22/%3E" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           tabIndex={-1}
           className="mx-auto w-full max-w-7xl flex-1 space-y-ds-lg px-ds-lg py-ds-3xl sm:px-ds-2xl lg:px-ds-3xl lg:py-ds-4xl"
         >
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
         <Footer />
       </body>

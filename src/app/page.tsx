@@ -1,11 +1,12 @@
 import { ModuleNavigation } from "@/components/ModuleNavigation";
 import { PlatformIntro } from "@/components/PlatformIntro";
+import { HomeEntrance } from "@/components/HomeEntrance";
 
 export default function Home() {
   return (
-    <div className="space-y-ds-4xl">
+    <HomeEntrance>
       <PlatformIntro />
       <ModuleNavigation />
-    </div>
+    </HomeEntrance>
   );
 }

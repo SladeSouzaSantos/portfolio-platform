@@ -1,19 +1,25 @@
 // A apresentação é cancelável; o estado do tema continua pertencendo a theme.ts.
 let revision = 0;
 let dispose: (() => void) | undefined;
+let completePending: (() => void) | undefined;
 
-export function finishThemeTransition() {
+export function finishThemeTransition(commitPending = true) {
+  if (commitPending) completePending?.();
   dispose?.();
   dispose = undefined;
+  completePending = undefined;
   revision += 1;
 }
 
 export function transitionTheme(update: () => void, origin?: HTMLElement) {
   finishThemeTransition();
   const current = revision;
+  let committed = false;
+  const commit = () => { if (!committed) { committed = true; update(); } };
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduced.matches || document.hidden) { update(); return; }
+  if (reduced.matches || document.hidden) { commit(); return; }
+  completePending = commit;
   const style = getComputedStyle(root);
   const token = style.getPropertyValue("--ds-theme-duration").trim();
   const duration = Number.parseFloat(token) * (token.endsWith("ms") ? 1 : 1000);
@@ -30,8 +36,8 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
     if (current === revision) delete root.dataset.themeTransition;
   };
   dispose = cleanup;
-  const finish = () => { if (current === revision) { cleanup(); dispose = undefined; } };
-  const interrupt = () => { transition?.skipTransition(); animation?.finish(); finish(); };
+  const finish = () => { if (current === revision) { cleanup(); dispose = undefined; completePending = undefined; } };
+  const interrupt = () => { transition?.skipTransition(); commit(); animation?.finish(); finish(); };
   window.addEventListener("resize", interrupt, { signal: controller.signal });
   document.addEventListener("visibilitychange", interrupt, { signal: controller.signal });
   reduced.addEventListener("change", interrupt, { signal: controller.signal });
@@ -45,7 +51,7 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
   }, { signal: controller.signal });
   if (!document.startViewTransition) {
     root.dataset.themeTransition = "fallback";
-    update();
+    commit();
     timer = setTimeout(finish, duration);
     return;
   }
@@ -56,7 +62,7 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
   root.dataset.themeTransition = "reveal";
   try {
     transition = document.startViewTransition(() => {
-      if (current === revision) update();
+      if (current === revision) commit();
     });
     void transition.ready.then(() => {
       if (current !== revision) return;
@@ -66,7 +72,7 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
     }).catch(() => { /* A atualização funcional independe dos snapshots. */ });
     void transition.finished.then(finish, finish);
   } catch {
-    update();
+    commit();
     finish();
   }
 }

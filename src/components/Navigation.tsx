@@ -1,20 +1,20 @@
 import { NavigationLink } from "@/components/NavigationLink";
 import { modules } from "@/data/modules";
 import messages from "@/utils/pt-BR.json";
+import { DesktopNavigation } from "./DesktopNavigation";
 
-export function Navigation() {
-  return (
-    <nav aria-label={messages.PLATFORM_NAVIGATION_LABEL}>
+export function Navigation({ enhanced = false }: { enhanced?: boolean }) {
+  const content = (
       <ul className="flex flex-wrap gap-ds-xs">
         <li>
-          <NavigationLink href="/">{messages.PLATFORM_HOME_LINK}</NavigationLink>
+          <NavigationLink enhanced={enhanced} href="/">{messages.PLATFORM_HOME_LINK}</NavigationLink>
         </li>
         {modules.map((module) => (
           <li key={module.href}>
-            <NavigationLink href={module.href}>{module.name}</NavigationLink>
+            <NavigationLink enhanced={enhanced} href={module.href}>{module.name}</NavigationLink>
           </li>
         ))}
       </ul>
-    </nav>
   );
+  return enhanced ? <DesktopNavigation label={messages.PLATFORM_NAVIGATION_LABEL}>{content}</DesktopNavigation> : <nav aria-label={messages.PLATFORM_NAVIGATION_LABEL}>{content}</nav>;
 }

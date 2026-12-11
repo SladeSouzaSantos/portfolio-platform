@@ -18,9 +18,9 @@ function storedPreference(): ThemePreference {
 }
 
 function applyTheme(preference: ThemePreference) {
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.themePreference = preference;
-  document.documentElement.dataset.theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+  // O sistema resolve somente a primeira visita; "system" continua aceito como legado.
+  document.documentElement.dataset.theme = preference === "system" ? (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) : preference;
 }
 
 export function getThemePreference(): ThemePreference {
@@ -32,8 +32,13 @@ export function getServerThemePreference(): ThemePreference {
   return "system";
 }
 
+export function getResolvedTheme(): "light" | "dark" {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+export function getServerResolvedTheme(): "light" | "dark" { return "light"; }
+
 export function setThemePreference(preference: ThemePreference, origin?: HTMLElement) {
-  const resolved = preference === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : preference;
+  const resolved = preference === "system" ? getResolvedTheme() : preference;
   const update = () => {
     try { localStorage.setItem(THEME_STORAGE_KEY, preference); } catch {
       // A preferência continua funcionando nesta página quando o armazenamento é bloqueado.
@@ -48,20 +53,14 @@ export function setThemePreference(preference: ThemePreference, origin?: HTMLEle
 }
 
 export function subscribeToTheme(onChange: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const synchronizeSystem = () => {
-    finishThemeTransition();
-    applyTheme(getThemePreference());
-    onChange();
-  };
   const synchronizeStorage = (event: StorageEvent) => {
     if (event.key === THEME_STORAGE_KEY || event.key === null) {
-      finishThemeTransition();
-      applyTheme(storedPreference());
+      const preference = storedPreference();
+      finishThemeTransition(false);
+      applyTheme(preference);
       onChange();
     }
   };
-  media.addEventListener("change", synchronizeSystem);
   window.addEventListener("storage", synchronizeStorage);
   window.addEventListener(THEME_EVENT, onChange);
   // Reconcilia eventos ocorridos entre o head e a hidratação antes de assumir a assinatura.
@@ -69,11 +68,10 @@ export function subscribeToTheme(onChange: () => void) {
   if (persisted !== getThemePreference()) applyTheme(persisted);
   window.dispatchEvent(new Event("portfolio-platform-theme-ready"));
   return () => {
-    media.removeEventListener("change", synchronizeSystem);
     window.removeEventListener("storage", synchronizeStorage);
     window.removeEventListener(THEME_EVENT, onChange);
   };
 }
 
 // Script estático, executado no head antes da pintura; nenhum texto armazenado é avaliado como código.
-export const themeInitializationScript = `(()=>{const root=document.documentElement,media=matchMedia("(prefers-color-scheme: dark)");const synchronize=()=>{let preference="system";try{const value=localStorage.getItem("${THEME_STORAGE_KEY}");if(value==="light"||value==="dark")preference=value;}catch{}root.dataset.themePreference=preference;root.dataset.theme=preference==="system"?(media.matches?"dark":"light"):preference;};const storage=event=>{if(event.key==="${THEME_STORAGE_KEY}"||event.key===null)synchronize();};synchronize();window.addEventListener("storage",storage);media.addEventListener("change",synchronize);window.addEventListener("portfolio-platform-theme-ready",()=>{window.removeEventListener("storage",storage);media.removeEventListener("change",synchronize);},{once:true});})();`;
+export const themeInitializationScript = `(()=>{const root=document.documentElement,initial=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";const synchronize=()=>{let preference="system";try{const value=localStorage.getItem("${THEME_STORAGE_KEY}");if(value==="light"||value==="dark")preference=value;}catch{}root.dataset.themePreference=preference;root.dataset.theme=preference==="system"?(root.dataset.theme||initial):preference;};const storage=event=>{if(event.key==="${THEME_STORAGE_KEY}"||event.key===null)synchronize();};synchronize();window.addEventListener("storage",storage);window.addEventListener("portfolio-platform-theme-ready",()=>{window.removeEventListener("storage",storage);},{once:true});})();`;

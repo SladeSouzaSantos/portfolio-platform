@@ -4,6 +4,64 @@
 /* Exportações de protótipos não participam da descoberta de classes da aplicação. */
 @source not "../../ui-ux/prototypes";
 
+.ds-theme-switch {
+  width: var(--ds-switch-width);
+  min-height: var(--ds-target-min);
+  flex-shrink: 0;
+  overflow: hidden;
+  border: var(--ds-border-width) solid var(--ds-control-border);
+  background: var(--ds-switch-track);
+  transition: background-color var(--ds-switch-duration) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-theme-switch svg { display: block; width: 100%; height: auto; }
+.ds-theme-switch :where(circle, path) { transition: fill var(--ds-switch-duration) var(--ds-ease-standard), stroke var(--ds-switch-duration) var(--ds-ease-standard); }
+.ds-theme-switch:hover { box-shadow: var(--ds-shadow-raised); }
+[data-switch-stars] { opacity: 0; }
+html[data-theme="dark"] [data-switch-thumb] { transform: translateX(44px); }
+html[data-theme="dark"] [data-switch-cutout] { transform: translate(-10px, 8px); }
+html[data-theme="dark"] [data-switch-rays], html[data-theme="dark"] [data-switch-clouds] { opacity: 0; }
+html[data-theme="dark"] [data-switch-stars] { opacity: 1; }
+
+.ds-desktop-nav { position: relative; isolation: isolate; border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-pill); padding: var(--ds-space-xs); background: var(--ds-background); }
+[data-navigation-indicator] { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; border-radius: var(--ds-radius-pill); border: var(--ds-border-width) solid var(--ds-primary); background: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-surface)); box-shadow: var(--ds-shadow-raised); visibility: hidden; }
+.ds-desktop-nav[data-nav-ready="true"] [data-navigation-indicator] { visibility: visible; }
+.ds-desktop-nav[data-nav-ready="true"] a[aria-current="page"] { background: transparent; color: var(--ds-foreground); }
+.ds-desktop-nav a { border-radius: var(--ds-radius-pill); font-weight: var(--ds-font-weight-semibold); }
+
+::view-transition { pointer-events: none; }
+html:not([data-theme-transition])::view-transition-group(root),
+html:not([data-theme-transition])::view-transition-new(root) { animation: none; }
+html:not([data-theme-transition])::view-transition-old(root) { display: none; }
+::view-transition-group(platform-page) { animation: none; }
+::view-transition-old(platform-page), ::view-transition-new(platform-page) { mix-blend-mode: normal; }
+::view-transition-old(platform-page) { display: none; }
+::view-transition-new(.ds-page-fade), ::view-transition-new(.ds-page-forward), ::view-transition-new(.ds-page-back) {
+  animation: ds-page-in var(--ds-route-duration) var(--ds-motion-enter-ease) both;
+}
+::view-transition-new(.ds-page-forward) { --ds-page-offset: var(--ds-space-sm); }
+::view-transition-new(.ds-page-back) { --ds-page-offset: calc(var(--ds-space-sm) * -1); }
+@keyframes ds-page-in { from { opacity: .85; translate: var(--ds-page-offset, 0) 0; } to { opacity: 1; translate: 0 0; } }
+
+.ds-product-card { background: var(--ds-surface); }
+.ds-chat-shell { background: var(--ds-background); }
+.ds-product-card { transition: transform var(--ds-duration-slow) var(--ds-motion-enter-ease), box-shadow var(--ds-duration-slow) var(--ds-ease-standard), border-color var(--ds-duration-slow) var(--ds-ease-standard); }
+.ds-product-card:focus-within { border-color: var(--ds-primary); box-shadow: var(--ds-shadow-overlay); }
+.ds-product-link > span { transition: transform var(--ds-duration-fast) var(--ds-motion-enter-ease); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-product-card { background: color-mix(in srgb, var(--ds-surface) var(--ds-glass-opacity), transparent); }
+  .ds-chat-shell { background: color-mix(in srgb, var(--ds-background) var(--ds-chat-opacity), transparent); }
+  .ds-product-card, .ds-chat-shell { backdrop-filter: blur(var(--ds-glass-blur)); -webkit-backdrop-filter: blur(var(--ds-glass-blur)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ds-product-card:hover { transform: translateY(calc(var(--ds-space-xs) * -1)); box-shadow: var(--ds-shadow-overlay); border-color: color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border)); }
+  .ds-product-link:hover > span { transform: translateX(var(--ds-space-xs)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-theme-switch, .ds-theme-switch :where(circle, path), .ds-product-card, .ds-product-link > span { transition: none; }
+  .ds-product-card:hover, .ds-product-link:hover > span { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
 /* Um contexto isolado no body mantém a decoração acima do fundo e atrás do conteúdo. */
 .ds-ambient {
   position: fixed;

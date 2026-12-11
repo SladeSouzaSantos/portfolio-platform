@@ -137,11 +137,25 @@
   --ds-ambient-fps: 30;
   --ds-ambient-dpr: 0.75;
   --ds-ambient-pixels: 260000;
+  /* Consolidação visual: aliases sem nova paleta. Geometria dos ícones fica no SVG. */
+  --ds-switch-width: calc(var(--ds-target-min) * 2);
+  --ds-switch-duration: var(--ds-motion-message-duration);
+  --ds-switch-track: color-mix(in srgb, var(--ds-info) 14%, var(--ds-surface));
+  --ds-switch-thumb: var(--ds-surface);
+  --ds-switch-glyph: var(--ds-warning);
+  --ds-switch-cloud: var(--ds-surface);
+  --ds-nav-duration: var(--ds-motion-message-duration);
+  --ds-route-duration: var(--ds-motion-message-duration);
+  --ds-glass-opacity: 88%;
+  --ds-chat-opacity: 94%;
+  --ds-glass-blur: var(--ds-space-sm);
 }
 
 /* Tema escuro global — não há tema independente por módulo. */
 html[data-theme="dark"] {
   color-scheme: dark;
+  --ds-switch-track: var(--ds-background);
+  --ds-switch-glyph: var(--ds-foreground);
 
   --ds-background: #0F172A;
   --ds-foreground: #F8FAFC;

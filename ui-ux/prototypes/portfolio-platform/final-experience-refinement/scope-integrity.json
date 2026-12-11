@@ -1,0 +1,102 @@
+{
+  "baseline": [
+    {
+      "file": "package.json",
+      "sha256": "7fd8032bb7dc3b487f40fcb6c3d52721bbef5a3f9215c903b667560faa37518b"
+    },
+    {
+      "file": "yarn.lock",
+      "sha256": "a3a1d1a95c63b05ec4490142c74d9d14ff714ac07ee4e927c1db8bbb5a9e0cce"
+    },
+    {
+      "file": "src/lib/ambient-renderer.ts",
+      "sha256": "9b8479918a07c4ac0b5366b3e833fab1ea75c27bca00921065bfae1d88c1c059"
+    },
+    {
+      "file": "src/lib/ambient-shaders.ts",
+      "sha256": "d39dcfb7c23702633e13693e80e4b133bee4516d0433e1ff6e74b9c3fa4621dd"
+    },
+    {
+      "file": "src/lib/ambient-preference.ts",
+      "sha256": "62fa9cd4221086c34099a855fbd357ed190910027c17a796bcee04193c461669"
+    },
+    {
+      "file": "src/components/AmbientBackground.tsx",
+      "sha256": "0835b52e9fb3e28ff70d66ee18def1483545e91d1b1a5b4db849d59d24ea1710"
+    },
+    {
+      "file": "src/components/AmbientMotionToggle.tsx",
+      "sha256": "91bff361230a1750cfc80e50fddae9098ba5bc104732d450b0065ef86607b073"
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "sha256": "a3f0d866bf9dc5bcc534d5fe35b1b1246ae664c069031cba0ee2cb964a2f2e78"
+    },
+    {
+      "file": "src/components/ResponsiveNavigationMotion.tsx",
+      "sha256": "d2f699425d1f13b14ce05211e3f41925964756909122be2eae1399aaad975265"
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "sha256": "a4dc9e83c2a3d43cefc7da0a3077b3e6086548dc21772f2fbb1cdf1915ece805"
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "sha256": "eb439c8142c08397377fa3f3e0be910f2dd66346ea5d72ae407e676d7b88ccbd"
+    },
+    {
+      "file": "src/data/portfolio-ai-demo.ts",
+      "sha256": "846928cba3396475f3dec899faca862afd8e61d3e57395e7d99b435f54173685"
+    }
+  ],
+  "final": [
+    {
+      "file": "package.json",
+      "unchanged": true
+    },
+    {
+      "file": "yarn.lock",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/ambient-renderer.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/ambient-shaders.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/ambient-preference.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/AmbientBackground.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/AmbientMotionToggle.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ResponsiveNavigationMotion.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/CareerMotionEffects.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/data/portfolio-ai-demo.ts",
+      "unchanged": true
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export function Sidebar() {
       className="border-border bg-surface [border-block-end-width:var(--ds-border-width)]"
     >
       <div className="relative mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-ds-lg px-ds-lg pb-ds-lg sm:px-ds-2xl lg:px-ds-3xl">
-        <div className="hidden xl:block"><Navigation /></div>
+        <div className="hidden xl:block"><Navigation enhanced /></div>
         <ResponsiveNavigation><Navigation /></ResponsiveNavigation>
         <ThemeToggle />
       </div>

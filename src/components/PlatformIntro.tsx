@@ -2,7 +2,7 @@ import messages from "@/utils/pt-BR.json";
 
 export function PlatformIntro() {
   return (
-    <section aria-labelledby="page-title" className="max-w-3xl space-y-ds-xl">
+    <section data-home-intro aria-labelledby="page-title" className="max-w-3xl space-y-ds-xl">
       <p className="font-mono text-caption font-medium text-muted-foreground" lang="en">
         {messages.PLATFORM_HUB_LABEL}
       </p>

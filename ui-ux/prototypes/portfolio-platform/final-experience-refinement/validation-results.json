@@ -1,0 +1,623 @@
+{
+  "checks": [
+    {
+      "name": "Home apresenta três cards sem conteúdo oculto",
+      "pass": true
+    },
+    {
+      "name": "Switch único com nome estável, alvo e sem opção Sistema",
+      "pass": true
+    },
+    {
+      "name": "Switch por Espaço preserva foco e aria-checked",
+      "pass": true
+    },
+    {
+      "name": "Switch por Enter retorna ao claro",
+      "pass": true
+    },
+    {
+      "name": "Cliques rápidos no switch preservam paridade",
+      "pass": true
+    },
+    {
+      "name": "Escolha manual persiste na recarga",
+      "pass": true
+    },
+    {
+      "name": "Tema sincroniza entre abas",
+      "pass": true
+    },
+    {
+      "name": "Sistema determina somente o tema inicial",
+      "pass": true
+    },
+    {
+      "name": "Mudança posterior do sistema não altera tema",
+      "pass": true
+    },
+    {
+      "name": "Preferência antiga system é compatível",
+      "pass": true
+    },
+    {
+      "name": "Primeira escolha migra legado para preferência manual",
+      "pass": true
+    },
+    {
+      "name": "Navegação real cria transição nomeada da página",
+      "pass": true,
+      "detail": [
+        {
+          "start": 14269.699999999255,
+          "animations": [
+            {
+              "pseudo": "::view-transition-new(platform-page)",
+              "duration": 360,
+              "frames": [
+                {
+                  "offset": 0,
+                  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                  "composite": "auto",
+                  "translate": "8px",
+                  "opacity": "0.85",
+                  "computedOffset": 0
+                },
+                {
+                  "offset": 1,
+                  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                  "composite": "auto",
+                  "translate": "0px",
+                  "opacity": "1",
+                  "computedOffset": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Indicador coincide com rota ativa",
+      "pass": true,
+      "detail": {
+        "delta": 0.000030517578125,
+        "widthDelta": 0.09375,
+        "active": "/portfolio-ai"
+      }
+    },
+    {
+      "name": "Ambient preserva canvas na navegação",
+      "pass": true
+    },
+    {
+      "name": "Tema preserva rascunho",
+      "pass": true
+    },
+    {
+      "name": "Container do chat inclui cabeçalho, balões e composer",
+      "pass": true
+    },
+    {
+      "name": "Resposta integral continua copiável",
+      "pass": true,
+      "detail": {
+        "length": 1259
+      }
+    },
+    {
+      "name": "Seleção de texto preservada",
+      "pass": true
+    },
+    {
+      "name": "Tema preserva estado da conversa",
+      "pass": true
+    },
+    {
+      "name": "Nova conversa preservada",
+      "pass": true
+    },
+    {
+      "name": "Histórico Voltar mantém URLs reais",
+      "pass": true
+    },
+    {
+      "name": "Histórico Avançar preservado",
+      "pass": true
+    },
+    {
+      "name": "Ctrl+clique abre outra aba sem trocar rota atual",
+      "pass": true
+    },
+    {
+      "name": "Navegação rápida termina na última rota",
+      "pass": true
+    },
+    {
+      "name": "Resposta mobile em light preserva largura e superfícies",
+      "pass": true
+    },
+    {
+      "name": "Resposta mobile em dark preserva largura e superfícies",
+      "pass": true
+    },
+    {
+      "name": "Hamburger preserva animação e estado",
+      "pass": true
+    },
+    {
+      "name": "Escape restaura foco do menu",
+      "pass": true
+    },
+    {
+      "name": "Indicador se recompõe ao mudar de mobile para desktop",
+      "pass": true
+    },
+    {
+      "name": "Mobile com texto ampliado não transborda",
+      "pass": true
+    },
+    {
+      "name": "Movimento reduzido mantém switch e estática ambiental",
+      "pass": true
+    },
+    {
+      "name": "Switch reduzido representa visualmente os dois extremos",
+      "pass": true,
+      "detail": {
+        "darkThumb": 43,
+        "lightThumb": 0
+      }
+    },
+    {
+      "name": "Home reduzida mantém conteúdo imediato",
+      "pass": true
+    },
+    {
+      "name": "Tema não reinicia coreografia da Home",
+      "pass": true
+    },
+    {
+      "name": "Fundo mantém cobertura fixa sem recortes ao rolar",
+      "pass": true
+    },
+    {
+      "name": "Pausa ambiental continua interrompendo desenhos",
+      "pass": true
+    },
+    {
+      "name": "Contraste dos cards translúcidos e botões",
+      "pass": true,
+      "detail": {
+        "pairs": 18,
+        "minimum": 5.3577549124490425
+      }
+    },
+    {
+      "name": "Fallback de vidro preserva superfície opaca",
+      "pass": true
+    },
+    {
+      "name": "Sem View Transitions navegação continua funcional",
+      "pass": true
+    },
+    {
+      "name": "Fallback de tema mantém alternância",
+      "pass": true
+    },
+    {
+      "name": "Favicon válido elimina 404 nas quatro rotas e Ctrl+clique",
+      "pass": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 390,
+      "route": "/",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/portfolio-ai",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/portfolio-ai",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/mcp-portfolio-server",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/mcp-portfolio-server",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/portfolio-knowledge-service",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "route": "/portfolio-knowledge-service",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/portfolio-ai",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/portfolio-ai",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/mcp-portfolio-server",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/mcp-portfolio-server",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/portfolio-knowledge-service",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "route": "/portfolio-knowledge-service",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio-ai",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio-ai",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/mcp-portfolio-server",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/mcp-portfolio-server",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio-knowledge-service",
+      "mode": "light",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio-knowledge-service",
+      "mode": "dark",
+      "overflow": false,
+      "canvas": 1,
+      "switches": 1,
+      "pass": true
+    }
+  ],
+  "contrast": [
+    {
+      "mode": "light",
+      "module": "portfolio-ai",
+      "selector": "h3",
+      "minimum": 16.945474590161428,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "portfolio-ai",
+      "selector": "p.text-muted-foreground",
+      "minimum": 7.192654278148194,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "portfolio-ai",
+      "selector": "a",
+      "minimum": 7.9031114800249425,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "mcp-console",
+      "selector": "h3",
+      "minimum": 16.945474590161428,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "mcp-console",
+      "selector": "p.text-muted-foreground",
+      "minimum": 7.192654278148194,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "mcp-console",
+      "selector": "a",
+      "minimum": 5.3577549124490425,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "knowledge-studio",
+      "selector": "h3",
+      "minimum": 16.945474590161428,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "knowledge-studio",
+      "selector": "p.text-muted-foreground",
+      "minimum": 7.192654278148194,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "module": "knowledge-studio",
+      "selector": "a",
+      "minimum": 5.483924052498799,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "portfolio-ai",
+      "selector": "h3",
+      "minimum": 13.35744376870293,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "portfolio-ai",
+      "selector": "p.text-muted-foreground",
+      "minimum": 9.413045990825612,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "portfolio-ai",
+      "selector": "a",
+      "minimum": 8.955192687305324,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "mcp-console",
+      "selector": "h3",
+      "minimum": 13.35744376870293,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "mcp-console",
+      "selector": "p.text-muted-foreground",
+      "minimum": 9.413045990825612,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "mcp-console",
+      "selector": "a",
+      "minimum": 12.315927147630912,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "knowledge-studio",
+      "selector": "h3",
+      "minimum": 13.35744376870293,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "knowledge-studio",
+      "selector": "p.text-muted-foreground",
+      "minimum": 9.413045990825612,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "module": "knowledge-studio",
+      "selector": "a",
+      "minimum": 11.712235787244076,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "transitions": [
+    {
+      "start": 14269.699999999255,
+      "animations": [
+        {
+          "pseudo": "::view-transition-new(platform-page)",
+          "duration": 360,
+          "frames": [
+            {
+              "offset": 0,
+              "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+              "composite": "auto",
+              "translate": "8px",
+              "opacity": "0.85",
+              "computedOffset": 0
+            },
+            {
+              "offset": 1,
+              "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+              "composite": "auto",
+              "translate": "0px",
+              "opacity": "1",
+              "computedOffset": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "developmentDiagnostics": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://localhost:3000/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "metadataCorrection": {
+    "routes": [
+      {
+        "route": "/",
+        "valid": true
+      },
+      {
+        "route": "/portfolio-ai",
+        "valid": true
+      },
+      {
+        "route": "/mcp-portfolio-server",
+        "valid": true
+      },
+      {
+        "route": "/portfolio-knowledge-service",
+        "valid": true
+      }
+    ],
+    "opened": "http://localhost:3000/portfolio-ai",
+    "errors": []
+  }
+}

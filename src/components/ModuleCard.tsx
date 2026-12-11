@@ -9,9 +9,10 @@ interface ModuleCardProps {
 export function ModuleCard({ module }: ModuleCardProps) {
   return (
     <article
+      data-module-card
       data-module={module.dataModule}
       aria-labelledby={`${module.href.slice(1)}-title`}
-      className="flex h-full min-w-0 flex-col rounded-panel border-border bg-surface p-ds-xl shadow-raised [border-width:var(--ds-border-width)] transition-shadow duration-(--ds-duration-normal) ease-standard hover:shadow-overlay"
+      className="ds-product-card flex h-full min-w-0 flex-col rounded-panel border-border bg-surface p-ds-xl shadow-raised [border-width:var(--ds-border-width)]"
     >
       <div className="mb-ds-xl border-primary pb-ds-lg [border-block-end-width:var(--ds-border-width)]">
         <p className="inline-flex rounded-pill bg-background px-ds-md py-ds-xs text-caption font-medium text-primary">
@@ -34,7 +35,7 @@ export function ModuleCard({ module }: ModuleCardProps) {
       </dl>
       <Link
         href={module.href}
-        className="mt-auto inline-flex min-h-(--ds-target-min) items-center justify-between gap-ds-md rounded-control bg-primary px-ds-lg py-ds-md text-caption font-semibold text-primary-foreground no-underline transition-colors duration-(--ds-duration-fast) ease-standard hover:bg-primary-hover active:bg-primary-active"
+        className="ds-press ds-product-link mt-auto inline-flex min-h-(--ds-target-min) items-center justify-between gap-ds-md rounded-control bg-primary px-ds-lg py-ds-md text-caption font-semibold text-primary-foreground no-underline hover:bg-primary-hover active:bg-primary-active"
       >
         {module.accessLabel}
         <span aria-hidden="true">→</span>

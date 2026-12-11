@@ -13,6 +13,8 @@ Base modular em português do Brasil que reúne três projetos independentes. A 
 
 A atmosfera compartilhada utiliza WebGL nativo com shader local, fallback CSS e pausa persistida no rodapé. A troca intencional de tema usa revelação circular com View Transition API e fallback cromático. A inicialização anterior à pintura e os estados funcionais permanecem preservados. Consulte a [arquitetura, validações e evidências do refinamento ambiental](ui-ux/prototypes/portfolio-platform/ambient-theme-refinement/README.md).
 
+A consolidação visual adiciona switch sol/lua, indicador desktop contínuo, transições reais do App Router, entrada escalonada da Home e superfícies translúcidas nos cards e no contorno externo do chat. Referências, comportamento atual do tema, acessibilidade e evidências: [refinamento final da experiência](ui-ux/prototypes/portfolio-platform/final-experience-refinement/README.md).
+
 Use as versões de Node.js compatíveis com as dependências instaladas e o Yarn 4.19.0 definido em `package.json`.
 
 ```sh
@@ -41,6 +43,9 @@ src/
 ├── components/
 │   ├── Header.tsx
 │   ├── Navigation.tsx
+│   ├── DesktopNavigation.tsx
+│   ├── RouteTransition.tsx
+│   ├── HomeEntrance.tsx
 │   ├── ResponsiveNavigation.tsx
 │   ├── ResponsiveNavigationMotion.tsx
 │   ├── MenuIcon.tsx
@@ -124,7 +129,9 @@ O Root Layout importa `globals.css`, que reúne o Tailwind CSS v4 e [design-toke
 
 Os estilos consomem cores, tipografia, espaçamentos, raios, bordas, sombras, foco e durações do Design System. Larguras de container e breakpoints utilizam os padrões já disponíveis no Tailwind, sem acrescentar escalas paralelas. Geist e Geist Mono são declaradas nos tokens com fallbacks. O carregamento local é restrito ao Portfolio AI; as demais regiões e rotas mantêm os fallbacks anteriores.
 
-O `ThemeToggle` compartilhado oferece Claro, Escuro e Sistema, persistindo a preferência em `localStorage`. Um script estático no `head` resolve `data-theme` antes da pintura; o controle usa `useSyncExternalStore`, sem Theme Provider. Mudanças do sistema e eventos de armazenamento entre abas são acompanhados. Quando o armazenamento estiver bloqueado, a escolha continua válida no documento atual. Os tokens respeitam `prefers-reduced-motion`. A partir de `xl`, a navegação e os rótulos visíveis do tema permanecem expandidos. Em telas menores, `ResponsiveNavigation` usa um botão com hamburger que se transforma em fechamento, nome acessível, `aria-expanded` e `aria-controls`. O seletor mantém seus três ícones e alvos de interação. O painel flutuante se ancora abaixo da linha de controles, preservando o ThemeToggle quando os elementos quebram de linha, com rolagem limitada ao espaço disponível. Fecha por Escape, clique externo, saída do foco e seleção de rota; fechado, fica invisível e inerte. `ResponsiveNavigationMotion` carrega GSAP sob demanda para expandir a superfície a partir do acionador e revelar os links em sequência; a timeline pode reverter durante a execução. Movimento reduzido e ações por teclado são imediatos. O controle exige hidratação, mas continua funcional se o chunk de animação falhar. A descrição contextual do header aparece somente no desktop. Consulte o [relatório do menu responsivo](ui-ux/prototypes/portfolio-platform/responsive-menu-refinement/README.md) para referências, gravação e validações. Os links preservam foco visível e áreas interativas de pelo menos o tamanho preferencial definido nos tokens. O favicon vazio nos metadados evita a requisição automática ao recurso demonstrativo removido.
+O `ThemeToggle` compartilhado usa um único switch Claro/Escuro, com nome acessível estável, `aria-checked`, SVG e timeline GSAP reversível. O sistema operacional determina somente o tema inicial sem escolha manual; o valor antigo `system` continua compatível, sem opção correspondente na interface. Preferências manuais persistem em `localStorage` e sincronizam entre abas. Um script estático no `head` resolve `data-theme` antes da pintura; o controle usa `useSyncExternalStore`, sem Theme Provider. Armazenamento bloqueado mantém a escolha no documento atual. Os tokens respeitam `prefers-reduced-motion`. O núcleo GSAP é agora compartilhado pelo switch, pelo indicador e pela Home; os efeitos específicos da conversa e SplitText continuam isolados no AI.
+
+A partir de `xl`, `DesktopNavigation` desloca um indicador entre links reais, sincronizado com a navegação. `RouteTransition` usa a integração nativa React/Next.js para apresentar o destino, sem atrasar ou substituir o App Router. Em telas menores, `ResponsiveNavigation` preserva o hamburger, a expansão reversível, nomes acessíveis, `aria-expanded`, `aria-controls`, foco e links inertes quando fechado. O painel continua ancorado abaixo dos controles, com rolagem limitada; fecha por Escape, clique externo, saída do foco e seleção de rota. Seu chunk de efeitos permanece sob demanda. A descrição contextual do header aparece somente no desktop. Consulte o [relatório histórico do menu responsivo](ui-ux/prototypes/portfolio-platform/responsive-menu-refinement/README.md) e a [consolidação visual atual](ui-ux/prototypes/portfolio-platform/final-experience-refinement/README.md). Links e switch preservam foco visível e alvos dos tokens. O favicon vazio nos metadados evita a busca pelo recurso demonstrativo removido.
 
 ## Validação
 

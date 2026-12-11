@@ -1,0 +1,47 @@
+[
+  {
+    "name": "theme-interactive",
+    "url": "https://www.rive.app/marketplace/24681-46129-interactive-light-and-dark-mode-toggle/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/24681-46129-interactive-light-and-dark-mode-toggle/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/24681-46129-interactive-light-and-dark-mode-toggle/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "theme-mode",
+    "url": "https://www.rive.app/marketplace/10912-20877-mode-switch/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/10912-20877-mode-switch/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/10912-20877-mode-switch/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "nav-bar",
+    "url": "https://www.rive.app/marketplace/5907-11482-nav-bar/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/5907-11482-nav-bar/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/5907-11482-nav-bar/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "menu-animation",
+    "url": "https://www.rive.app/marketplace/5224-10453-menu-animation/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/5224-10453-menu-animation/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/5224-10453-menu-animation/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "home-menu",
+    "url": "https://www.rive.app/marketplace/19898-37951-home-menu-ui/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/19898-37951-home-menu-ui/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/19898-37951-home-menu-ui/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "remix",
+    "url": "https://www.rive.app/marketplace/24214-45240-remix/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.rive.app/marketplace/24214-45240-remix/\nCall log:\n\u001b[2m  - navigating to \"https://www.rive.app/marketplace/24214-45240-remix/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "cards-awwwards",
+    "url": "https://www.awwwards.com/inspiration/design-with-swagger-cards-black-design",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.awwwards.com/inspiration/design-with-swagger-cards-black-design\nCall log:\n\u001b[2m  - navigating to \"https://www.awwwards.com/inspiration/design-with-swagger-cards-black-design\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "black-design",
+    "url": "https://designwithblack.com/",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://designwithblack.com/\nCall log:\n\u001b[2m  - navigating to \"https://designwithblack.com/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+    "name": "pricing",
+    "url": "https://www.awwwards.com/inspiration/pricing-animation-neutomni",
+    "error": "Error: page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://www.awwwards.com/inspiration/pricing-animation-neutomni\nCall log:\n\u001b[2m  - navigating to \"https://www.awwwards.com/inspiration/pricing-animation-neutomni\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  }
+]

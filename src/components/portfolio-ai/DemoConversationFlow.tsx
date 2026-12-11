@@ -50,7 +50,7 @@ export function DemoConversationFlow({ question, children }: DemoConversationFlo
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-ds-xl">
+    <div data-chat-shell className="ds-chat-shell flex min-w-0 flex-col gap-ds-xl rounded-overlay border-border p-ds-lg shadow-raised [border-width:var(--ds-border-width)] sm:p-ds-xl">
       <header data-intro-block className="flex flex-wrap items-center justify-between gap-ds-sm border-border pb-ds-lg [border-block-end-width:var(--ds-border-width)]">
         <p className="rounded-pill bg-background px-ds-md py-ds-sm font-mono text-metadata text-muted-foreground">
           {hasConversation ? messages.AI_CONVERSATION_TITLE : messages.AI_START_CONVERSATION_LABEL}

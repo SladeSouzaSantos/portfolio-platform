@@ -1,0 +1,22 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "valid": true
+    },
+    {
+      "route": "/portfolio-ai",
+      "valid": true
+    },
+    {
+      "route": "/mcp-portfolio-server",
+      "valid": true
+    },
+    {
+      "route": "/portfolio-knowledge-service",
+      "valid": true
+    }
+  ],
+  "opened": "http://localhost:3000/portfolio-ai",
+  "errors": []
+}
