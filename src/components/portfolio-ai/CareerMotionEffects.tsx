@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
+import { getReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
 
 gsap.registerPlugin(useGSAP, CustomEase, SplitText);
 
@@ -25,6 +26,7 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
     let played = false;
     let finish = () => {};
     const finishOnInteraction = () => finish();
+    const unsubscribe = subscribeReducedMotion(() => { if (getReducedMotion()) finish(); });
     root.addEventListener("pointerdown", finishOnInteraction, { signal: controller.signal });
     root.addEventListener("keydown", finishOnInteraction, { signal: controller.signal });
     root.addEventListener("focusin", finishOnInteraction, { signal: controller.signal });
@@ -37,7 +39,7 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
         const value = style.getPropertyValue(token).trim();
         return Number.parseFloat(value) / (value.endsWith("ms") ? 1000 : 1);
       };
-      if (played || completed.current || interacted.current || context.conditions?.reduced || (kind === "workspace" && performance.now() - startedAt.current > seconds("--ds-motion-surface-duration") * 1000)) {
+      if (played || completed.current || interacted.current || getReducedMotion() || context.conditions?.reduced || (kind === "workspace" && performance.now() - startedAt.current > seconds("--ds-motion-surface-duration") * 1000)) {
         played = true;
         completed.current = true;
         root.dataset.motionState = "complete";
@@ -98,6 +100,7 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
 
     return () => {
       controller.abort();
+      unsubscribe();
       media.revert();
     };
   }, { scope: container, dependencies: [kind, container], revertOnUpdate: true });

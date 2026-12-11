@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "name": "Máscara acompanha a superfície nos dois sentidos",
+      "pass": true,
+      "detail": {
+        "samples": 9,
+        "maxLeft": 0.019216308593740905,
+        "maxBottom": 0.015094824218749636
+      }
+    },
+    {
+      "name": "light: contraste de texto e controles",
+      "pass": true,
+      "detail": {
+        "text": [
+          17.85253496299567,
+          7.577663953533317,
+          7.577663953533317,
+          7.577663953533317
+        ],
+        "control": 10.35474573184942,
+        "border": 4.548363604249587
+      }
+    },
+    {
+      "name": "dark: contraste de texto e controles",
+      "pass": true,
+      "detail": {
+        "text": [
+          13.981703505432392,
+          9.852964414874924,
+          9.852964414874924,
+          9.852964414874924
+        ],
+        "control": 9.852964414874924,
+        "border": 6.9626547485416275
+      }
+    },
+    {
+      "name": "A máscara não esconde controles quando movimento é reduzido",
+      "pass": true
+    },
+    {
+      "name": "Armazenamento bloqueado mantém preferência na sessão",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "frames": [
+    {
+      "clip": "inset(0px 0px 138.639px 144.15px)",
+      "state": "opening",
+      "leftError": 0.0035644531249090505,
+      "bottomError": 0.0019835815429587456
+    },
+    {
+      "clip": "inset(0px 0px 116.535px 121.168px)",
+      "state": "opening",
+      "leftError": 0.016022460937620053,
+      "bottomError": 0.006588134765593168
+    },
+    {
+      "clip": "inset(0px 0px 87.5068px 90.9857px)",
+      "state": "opening",
+      "leftError": 0.016095507812451615,
+      "bottomError": 0.001989062500001637
+    },
+    {
+      "clip": "inset(0px 0px 0.6622px 0.6885px)",
+      "state": "closing",
+      "leftError": 0.002662109375023647,
+      "bottomError": 0.014601733398421857
+    },
+    {
+      "clip": "inset(0px 0px 0.8904px 0.9258px)",
+      "state": "closing",
+      "leftError": 0.0041691406249810825,
+      "bottomError": 0.015094824218749636
+    },
+    {
+      "clip": "inset(0px 0px 2.2053px 2.293px)",
+      "state": "closing",
+      "leftError": 0.010955078124993634,
+      "bottomError": 0.0043875244140849645
+    },
+    {
+      "clip": "inset(0px 0px 6.0014px 6.24px)",
+      "state": "closing",
+      "leftError": 0.019216308593740905,
+      "bottomError": 0.006801611328114632
+    },
+    {
+      "clip": "inset(0px 0px 195.962px 203.753px)",
+      "state": "closing",
+      "leftError": 0.0026337890624290594,
+      "bottomError": 0.004388916015614086
+    },
+    {
+      "clip": "inset(0px 0px 248.642px 258.527px)",
+      "state": "closing",
+      "leftError": 0.018210937500043656,
+      "bottomError": 0.0018903808593790927
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Base modular em português do Brasil que reúne três projetos independentes. A 
 
 ## Desenvolvimento
 
-A atmosfera compartilhada utiliza WebGL nativo com shader local, fallback CSS e pausa persistida. O controle de pausa fica recolhido em “Preferências de movimento”, ao lado do seletor de tema; o rodapé não contém esse botão. O disclosure nativo é acessível por teclado e preserva o suporte a `prefers-reduced-motion`. A troca intencional de tema usa revelação circular com View Transition API e fallback cromático. A inicialização anterior à pintura e os estados funcionais permanecem preservados. Consulte a [arquitetura, validações e evidências do refinamento ambiental](ui-ux/prototypes/portfolio-platform/ambient-theme-refinement/README.md) e o [refinamento atual de navegação e preferências](ui-ux/prototypes/portfolio-platform/directional-page-transitions/README.md).
+A atmosfera compartilhada utiliza WebGL nativo com shader local, fallback CSS e pausa persistida. “Preferências de aparência e acessibilidade” fica após o ThemeToggle e abre um painel com os switches “Fundo animado” e “Reduzir movimento”. A redução efetiva combina a escolha manual com `prefers-reduced-motion`, pausa o fundo sem apagar sua preferência individual e desativa animações decorativas. As escolhas persistem localmente e sincronizam entre abas; um script resolve o movimento antes da pintura. O rodapé permanece sem controles de movimento. O painel e o menu responsivo compartilham a expansão reversível GSAP, com texto sem deformação. A troca intencional de tema mantém sua revelação circular quando o movimento está habilitado. Consulte a [arquitetura ambiental](ui-ux/prototypes/portfolio-platform/ambient-theme-refinement/README.md), as [transições direcionais](ui-ux/prototypes/portfolio-platform/directional-page-transitions/README.md) e o [refinamento atual das preferências](ui-ux/prototypes/portfolio-platform/appearance-preferences/README.md).
 
 A consolidação visual adiciona switch sol/lua, indicador desktop contínuo, transições reais do App Router, entrada escalonada da Home e superfícies translúcidas nos cards e no contorno externo do chat. Referências, comportamento atual do tema, acessibilidade e evidências: [refinamento final da experiência](ui-ux/prototypes/portfolio-platform/final-experience-refinement/README.md).
 
@@ -48,6 +48,7 @@ src/
 │   ├── HomeEntrance.tsx
 │   ├── ResponsiveNavigation.tsx
 │   ├── ResponsiveNavigationMotion.tsx
+│   ├── ExpandingPanelMotion.tsx
 │   ├── MenuIcon.tsx
 │   ├── Sidebar.tsx
 │   ├── Footer.tsx
@@ -58,7 +59,7 @@ src/
 │   ├── NavigationLink.tsx
 │   ├── ThemeToggle.tsx
 │   ├── AmbientBackground.tsx
-│   ├── AmbientMotionToggle.tsx
+│   ├── AppearancePreferences.tsx
 │   ├── Tooltip.tsx
 │   ├── PlatformIntro.tsx
 │   └── portfolio-ai/
@@ -83,6 +84,7 @@ src/
 │   ├── theme.ts
 │   ├── theme-transition.ts
 │   ├── ambient-preference.ts
+│   ├── motion-preference.ts
 │   ├── ambient-renderer.ts
 │   └── ambient-shaders.ts
 ├── styles/

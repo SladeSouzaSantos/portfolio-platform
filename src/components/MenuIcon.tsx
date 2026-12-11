@@ -7,7 +7,7 @@ export const menuIconPaths = {
 export function MenuIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="var(--ds-focus-width)" strokeLinecap="round" aria-hidden="true" focusable="false" className="size-ds-xl shrink-0">
-      {menuIconPaths.closed.map((d, index) => <path key={index} data-menu-line d={d} />)}
+      {menuIconPaths.closed.map((d, index) => <path key={index} data-menu-line data-expanding-icon d={d} />)}
     </svg>
   );
 }

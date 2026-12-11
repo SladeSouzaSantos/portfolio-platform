@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { getReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
 
 export function DesktopNavigation({ children, label }: { children: ReactNode; label: string }) {
   const root = useRef<HTMLElement>(null);
@@ -12,7 +13,6 @@ export function DesktopNavigation({ children, label }: { children: ReactNode; la
     const element = root.current;
     const pill = element?.querySelector<HTMLElement>("[data-navigation-indicator]");
     if (!element || !pill) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let animation: Animation | undefined;
     let positioned = false;
     let geometryKey = "";
@@ -40,7 +40,7 @@ export function DesktopNavigation({ children, label }: { children: ReactNode; la
       const from = { transform: current.transform, width: current.width, height: current.height };
       animation?.cancel();
       animation = undefined;
-      moving = animate && positioned && !reduced.matches;
+      moving = animate && positioned && !getReducedMotion();
       const style = getComputedStyle(element);
       const value = style.getPropertyValue("--ds-nav-duration").trim();
       const duration = Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
@@ -71,8 +71,8 @@ export function DesktopNavigation({ children, label }: { children: ReactNode; la
     const controller = new AbortController();
     document.fonts.addEventListener("loadingdone", () => position(false), { signal: controller.signal });
     document.addEventListener("platform-page-arriving", () => position(true, true), { signal: controller.signal });
-    reduced.addEventListener("change", () => position(false, true), { signal: controller.signal });
-    return () => { controller.abort(); observer.disconnect(); animation?.cancel(); animation = undefined; move.current = null; delete element.dataset.navReady; delete element.dataset.navState; };
+    const unsubscribe = subscribeReducedMotion(() => position(false, true));
+    return () => { controller.abort(); observer.disconnect(); unsubscribe(); animation?.cancel(); animation = undefined; move.current = null; delete element.dataset.navReady; delete element.dataset.navState; };
   }, []);
 
   useLayoutEffect(() => {

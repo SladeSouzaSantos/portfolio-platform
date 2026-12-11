@@ -137,6 +137,7 @@ export function ResponsiveNavigation({ children }: ResponsiveNavigationProps) {
         ref={panelRef}
         id={panelId}
         data-menu-panel
+        data-expanding-panel
         inert={!isOpen}
         aria-hidden={!isOpen}
         className="invisible absolute start-ds-lg top-full isolate mt-ds-sm w-[calc(var(--ds-space-4xl)*5)] max-w-[calc(100vw-var(--ds-space-lg)*2)] rounded-overlay text-foreground sm:start-ds-2xl lg:start-ds-3xl"
@@ -149,7 +150,7 @@ export function ResponsiveNavigation({ children }: ResponsiveNavigationProps) {
           }
         }}
       >
-        <div data-menu-surface aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-overlay border-border bg-surface shadow-overlay [border-width:var(--ds-border-width)]" />
+        <div data-menu-surface data-expanding-surface aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-overlay border-border bg-surface shadow-overlay [border-width:var(--ds-border-width)]" />
         <div data-menu-scroll className="max-h-[max(var(--ds-target-min),calc(100dvh-var(--ds-target-min)*3-var(--ds-space-3xl)))] overflow-y-auto overscroll-contain rounded-overlay p-ds-sm [&_a]:w-full [&_a]:rounded-card [&_a]:py-ds-md [&_a]:text-body [&_ul]:flex-col">
           <p className="px-ds-lg py-ds-md text-caption text-muted-foreground">{messages.PLATFORM_NAVIGATION_LABEL}</p>
           {children}

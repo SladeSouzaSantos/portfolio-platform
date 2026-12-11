@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
+import { getReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
 
 gsap.registerPlugin(useGSAP, CustomEase);
 
@@ -14,14 +15,13 @@ export function HomeEntrance({ children }: { children: ReactNode }) {
     const element = root.current;
     if (!element) return;
     const shell = element.closest<HTMLElement>("[data-route-shell]");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const abort = new AbortController();
     let played = false;
     let timeline: gsap.core.Timeline | undefined;
     const finish = () => { played = true; if (timeline && timeline.progress() < 1) timeline.progress(1); element.dataset.homeMotion = "complete"; };
     const play = contextSafe(() => {
       if (played) return;
-      if (reduced.matches) { finish(); return; }
+      if (getReducedMotion()) { finish(); return; }
       played = true;
       const style = getComputedStyle(element);
       const seconds = (token: string) => { const value = style.getPropertyValue(token).trim(); return Number.parseFloat(value) / (value.endsWith("ms") ? 1000 : 1); };
@@ -51,8 +51,8 @@ export function HomeEntrance({ children }: { children: ReactNode }) {
     shell?.addEventListener("platform-page-presented", finish, { signal: abort.signal });
     for (const type of ["pointerdown", "keydown", "focusin"]) element.addEventListener(type, finish, { signal: abort.signal });
     window.addEventListener("resize", finish, { signal: abort.signal });
-    reduced.addEventListener("change", finish, { signal: abort.signal });
-    return () => { cancelAnimationFrame(frame); abort.abort(); };
+    const unsubscribe = subscribeReducedMotion(() => { if (getReducedMotion()) finish(); });
+    return () => { cancelAnimationFrame(frame); abort.abort(); unsubscribe(); };
   }, { scope: root });
   return <div ref={root} data-home-motion="idle" className="space-y-ds-4xl">{children}</div>;
 }

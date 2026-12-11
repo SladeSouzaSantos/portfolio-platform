@@ -6,11 +6,13 @@ import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { getResolvedTheme, getServerResolvedTheme, setThemePreference, subscribeToTheme } from "@/lib/theme";
 import messages from "@/utils/pt-BR.json";
+import { getReducedMotion, getServerReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
 
 gsap.registerPlugin(useGSAP, CustomEase);
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribeToTheme, getResolvedTheme, getServerResolvedTheme);
+  const reduced = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getServerReducedMotion);
   const root = useRef<HTMLButtonElement>(null);
   const change = useRef<(() => void) | null>(null);
   const requested = useRef<"light" | "dark" | null>(null);
@@ -34,7 +36,7 @@ export function ThemeToggle() {
       timeline.fromTo("[data-switch-stars]", { opacity: 0, y: -4 }, { opacity: 1, y: 0 }, 0);
       const update = () => {
         const dark = getResolvedTheme() === "dark";
-        if (context.conditions?.reduced || duration <= 0) timeline.pause().progress(dark ? 1 : 0);
+        if (reduced || context.conditions?.reduced || duration <= 0) timeline.pause().progress(dark ? 1 : 0);
         else {
           timeline.timeScale(1 / duration);
           if (dark) timeline.play(); else timeline.reverse();
@@ -45,7 +47,7 @@ export function ThemeToggle() {
       return () => { change.current = null; };
     });
     return () => media.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [reduced], revertOnUpdate: true });
 
   useLayoutEffect(() => { requested.current = null; change.current?.(); }, [theme]);
 

@@ -1,3 +1,5 @@
+import { getReducedMotion, subscribeReducedMotion } from "./motion-preference";
+
 // A apresentação é cancelável; o estado do tema continua pertencendo a theme.ts.
 let revision = 0;
 let dispose: (() => void) | undefined;
@@ -17,8 +19,7 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
   let committed = false;
   const commit = () => { if (!committed) { committed = true; update(); } };
   const root = document.documentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduced.matches || document.hidden) { commit(); return; }
+  if (getReducedMotion() || document.hidden) { commit(); return; }
   completePending = commit;
   const style = getComputedStyle(root);
   const token = style.getPropertyValue("--ds-theme-duration").trim();
@@ -28,8 +29,10 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
   let transition: ViewTransition | undefined;
   let animation: Animation | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let unsubscribe = () => {};
   const cleanup = () => {
     controller.abort();
+    unsubscribe();
     clearTimeout(timer);
     animation?.cancel();
     transition?.skipTransition();
@@ -40,7 +43,7 @@ export function transitionTheme(update: () => void, origin?: HTMLElement) {
   const interrupt = () => { transition?.skipTransition(); commit(); animation?.finish(); finish(); };
   window.addEventListener("resize", interrupt, { signal: controller.signal });
   document.addEventListener("visibilitychange", interrupt, { signal: controller.signal });
-  reduced.addEventListener("change", interrupt, { signal: controller.signal });
+  unsubscribe = subscribeReducedMotion(interrupt);
   for (const type of ["pointerdown", "keydown"] as const) {
     document.addEventListener(type, (event) => {
       if (!(event.target instanceof Element) || !event.target.closest("[data-theme-control]")) interrupt();

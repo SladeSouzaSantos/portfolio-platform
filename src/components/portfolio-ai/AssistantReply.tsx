@@ -1,5 +1,7 @@
 "use client";
 
+import { getReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
+
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -53,6 +55,7 @@ export function AssistantReply(props: AssistantReplyProps) {
     let finish = () => {};
     const controller = new AbortController();
     const finishOnInteraction = () => finish();
+    const unsubscribe = subscribeReducedMotion(() => { if (getReducedMotion()) finish(); });
     root.addEventListener("pointerdown", finishOnInteraction, { signal: controller.signal });
     root.addEventListener("keydown", finishOnInteraction, { signal: controller.signal });
     root.addEventListener("focusin", finishOnInteraction, { signal: controller.signal });
@@ -72,7 +75,7 @@ export function AssistantReply(props: AssistantReplyProps) {
         root.dataset.replyMotion = "complete";
         previousHeight.current = bubble.getBoundingClientRect().height;
       };
-      if (played || !changed || context.conditions?.reduced || seconds("--ds-motion-surface-duration") <= 0) { played = true; complete(); return; }
+      if (played || !changed || getReducedMotion() || context.conditions?.reduced || seconds("--ds-motion-surface-duration") <= 0) { played = true; complete(); return; }
       played = true;
       root.dataset.replyMotion = "running";
       const ease = CustomEase.create("assistant-reply", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
@@ -88,7 +91,7 @@ export function AssistantReply(props: AssistantReplyProps) {
       return () => { finish = () => {}; };
     });
 
-    return () => { controller.abort(); media.revert(); };
+    return () => { controller.abort(); unsubscribe(); media.revert(); };
   }, { scope: rootRef, dependencies: [key, status], revertOnUpdate: true });
 
   const processingTitle = processingState === "delayed" ? messages.AI_PROCESSING_DELAYED_TITLE : messages.AI_PROCESSING_TITLE;

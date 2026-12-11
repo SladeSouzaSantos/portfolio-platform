@@ -1,5 +1,6 @@
 import { fragmentShader, vertexShader } from "./ambient-shaders";
 import { getAmbientPaused, subscribeAmbient } from "./ambient-preference";
+import { getReducedMotion, subscribeReducedMotion } from "./motion-preference";
 
 type Palette = { base: number[]; ink: number[]; soft: number[] };
 
@@ -11,7 +12,6 @@ export function createAmbientRenderer(root: HTMLDivElement) {
   if (!gl) { canvas.remove(); root.dataset.ambientState = "fallback"; return () => {}; }
   const abort = new AbortController();
   const options = { signal: abort.signal };
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   if (!probe) { canvas.remove(); root.dataset.ambientState = "fallback"; return () => {}; }
@@ -39,7 +39,7 @@ export function createAmbientRenderer(root: HTMLDivElement) {
     probe.fillRect(0, 0, 1, 1);
     return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3).map((channel) => channel / 255);
   };
-  const canMove = () => !disposed && !lost && !document.hidden && !reduced.matches && fine.matches && !getAmbientPaused();
+  const canMove = () => !disposed && !lost && !document.hidden && !getReducedMotion() && fine.matches && !getAmbientPaused();
   const location = (name: string) => {
     if (!uniforms.has(name)) uniforms.set(name, gl.getUniformLocation(program!, name));
     return uniforms.get(name)!;
@@ -142,8 +142,9 @@ export function createAmbientRenderer(root: HTMLDivElement) {
   window.addEventListener("blur", rest, options);
   window.addEventListener("resize", refresh, options);
   document.addEventListener("visibilitychange", synchronize, options);
-  reduced.addEventListener("change", refresh, options); fine.addEventListener("change", refresh, options);
+  fine.addEventListener("change", refresh, options);
   const unsubscribe = subscribeAmbient(refresh);
+  const unsubscribeMotion = subscribeReducedMotion(refresh);
   const observer = new MutationObserver(refresh);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   observer.observe(root, { attributes: true, attributeFilter: ["data-module"] });
@@ -157,7 +158,7 @@ export function createAmbientRenderer(root: HTMLDivElement) {
   }, options);
   if (initialize()) refresh();
   return () => {
-    disposed = true; abort.abort(); unsubscribe(); observer.disconnect();
+    disposed = true; abort.abort(); unsubscribe(); unsubscribeMotion(); observer.disconnect();
     cancelAnimationFrame(frame); release(); canvas.remove(); delete root.dataset.ambientState;
   };
 }

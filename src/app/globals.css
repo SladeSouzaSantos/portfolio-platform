@@ -6,6 +6,14 @@
 
 html { scrollbar-gutter: stable; }
 
+.ds-preference-track { display: inline-flex; align-items: center; flex-shrink: 0; width: var(--ds-target-min); height: var(--ds-space-xl); padding: var(--ds-space-xs); border: var(--ds-border-width) solid var(--ds-control-border); border-radius: var(--ds-radius-pill); background: var(--ds-muted); transition: background-color var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-preference-thumb { width: var(--ds-space-lg); height: var(--ds-space-lg); border-radius: var(--ds-radius-pill); background: var(--ds-foreground); transition: translate var(--ds-duration-fast) var(--ds-motion-enter-ease); }
+.ds-preference-switch[aria-checked="true"] .ds-preference-track { background: var(--ds-primary); border-color: var(--ds-primary); }
+.ds-preference-switch[aria-checked="true"] .ds-preference-thumb { background: var(--ds-primary-foreground); translate: calc(var(--ds-target-min) - var(--ds-space-lg) - var(--ds-space-xs) * 2 - var(--ds-border-width) * 2) 0; }
+html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, html[data-reduced-motion="true"] *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+html[data-reduced-motion="true"]::view-transition-group(*), html[data-reduced-motion="true"]::view-transition-old(*), html[data-reduced-motion="true"]::view-transition-new(*) { animation: none !important; }
+html[data-reduced-motion="true"] :is(.ds-product-card:hover, .ds-product-link:hover > span, .ds-copy-icon, .ds-tooltip, .ds-status-enter) { transform: none; }
+
 /* Contém a margem negativa do AI e inclui seu recuo na área capturada. */
 [data-route-shell] {
   display: flow-root;

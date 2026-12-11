@@ -1,0 +1,1275 @@
+{
+  "checks": [
+    {
+      "name": "1440px light: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "1440px light: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 920.5,
+        "y": 149,
+        "width": 384,
+        "height": 319
+      }
+    },
+    {
+      "name": "1440px light: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(51, 65, 85)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(248, 250, 252)"
+        }
+      ]
+    },
+    {
+      "name": "1440px light: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "1440px dark: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "1440px dark: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 920.5,
+        "y": 149,
+        "width": 384,
+        "height": 319
+      }
+    },
+    {
+      "name": "1440px dark: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(203, 213, 225)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(15, 23, 42)"
+        }
+      ]
+    },
+    {
+      "name": "1440px dark: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "768px light: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "768px light: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 337,
+        "y": 117,
+        "width": 384,
+        "height": 319
+      }
+    },
+    {
+      "name": "768px light: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(51, 65, 85)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(248, 250, 252)"
+        }
+      ]
+    },
+    {
+      "name": "768px light: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "768px dark: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "768px dark: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 337,
+        "y": 117,
+        "width": 384,
+        "height": 319
+      }
+    },
+    {
+      "name": "768px dark: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(203, 213, 225)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(15, 23, 42)"
+        }
+      ]
+    },
+    {
+      "name": "768px dark: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "390px light: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "390px light: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 117,
+        "width": 343,
+        "height": 303
+      }
+    },
+    {
+      "name": "390px light: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(51, 65, 85)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(248, 250, 252)"
+        }
+      ]
+    },
+    {
+      "name": "390px light: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "390px dark: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "390px dark: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 117,
+        "width": 343,
+        "height": 303
+      }
+    },
+    {
+      "name": "390px dark: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(203, 213, 225)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(15, 23, 42)"
+        }
+      ]
+    },
+    {
+      "name": "390px dark: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "320px light: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "320px light: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 117,
+        "width": 273,
+        "height": 369
+      }
+    },
+    {
+      "name": "320px light: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(51, 65, 85)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(248, 250, 252)"
+        }
+      ]
+    },
+    {
+      "name": "320px light: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "320px dark: ordem, alinhamento e tema estável",
+      "pass": true
+    },
+    {
+      "name": "320px dark: painel ancorado sem recorte ou overflow",
+      "pass": true,
+      "detail": {
+        "x": 16,
+        "y": 117,
+        "width": 273,
+        "height": 369
+      }
+    },
+    {
+      "name": "320px dark: switches visíveis e semânticos",
+      "pass": true,
+      "detail": [
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(203, 213, 225)"
+        },
+        {
+          "width": 44,
+          "height": 24,
+          "background": "rgb(15, 23, 42)"
+        }
+      ]
+    },
+    {
+      "name": "320px dark: Escape restaura o foco",
+      "pass": true
+    },
+    {
+      "name": "Ordem do teclado acompanha ThemeToggle → preferências",
+      "pass": true
+    },
+    {
+      "name": "Abertura por teclado focaliza o primeiro switch",
+      "pass": true
+    },
+    {
+      "name": "Foco visível e cursor pointer",
+      "pass": true,
+      "detail": {
+        "width": "2px",
+        "style": "solid",
+        "cursor": "pointer"
+      }
+    },
+    {
+      "name": "Tab alcança Reduzir movimento",
+      "pass": true
+    },
+    {
+      "name": "Redução manual pausa o fundo sem alterar sua preferência",
+      "pass": true
+    },
+    {
+      "name": "Alterar preferência mantém foco no switch acionado",
+      "pass": true
+    },
+    {
+      "name": "Motion Tokens e CSS decorativo são desativados",
+      "pass": true
+    },
+    {
+      "name": "Redução manual sobrevive ao reload sem hydration mismatch",
+      "pass": true
+    },
+    {
+      "name": "Desativar redução restaura o fundo anteriormente habilitado",
+      "pass": true
+    },
+    {
+      "name": "Preferência sincroniza entre abas",
+      "pass": true
+    },
+    {
+      "name": "Fundo pausado continua pausado após ciclo de redução",
+      "pass": true
+    },
+    {
+      "name": "Pausa individual também persiste",
+      "pass": true
+    },
+    {
+      "name": "Sistema tem prioridade sobre escolha manual desligada",
+      "pass": true
+    },
+    {
+      "name": "Retorno do sistema restaura a preferência individual",
+      "pass": true
+    },
+    {
+      "name": "GSAP expande, contrai e transforma o ícone sem deslocar tema",
+      "pass": true
+    },
+    {
+      "name": "Reversões rápidas terminam abertas e funcionais",
+      "pass": true
+    },
+    {
+      "name": "Viewport baixo mantém controles acessíveis com scroll interno",
+      "pass": true
+    },
+    {
+      "name": "Clique externo fecha sem roubar foco para o painel",
+      "pass": true
+    },
+    {
+      "name": "Menu responsivo continua usando o motor compartilhado",
+      "pass": true
+    },
+    {
+      "name": "Abrir preferências fecha menu responsivo por clique externo",
+      "pass": true
+    },
+    {
+      "name": "Abrir menu fecha preferências",
+      "pass": true
+    },
+    {
+      "name": "Regressão de rota: /portfolio-ai",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Regressão de rota: /mcp-portfolio-server",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Regressão de rota: /portfolio-knowledge-service",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Regressão de rota: /mcp-portfolio-server",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Regressão de rota: /portfolio-ai",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Regressão de rota: /",
+      "pass": true,
+      "detail": {
+        "sameCanvas": true,
+        "overflow": false,
+        "route": "ready"
+      }
+    },
+    {
+      "name": "Navegação com redução continua funcional sem entrada decorativa",
+      "pass": true
+    },
+    {
+      "name": "Tema e preferências preservam a conversa e liberam a transição",
+      "pass": true
+    },
+    {
+      "name": "Sem preferência armazenada, sistema reduzido mantém diálogo focalizável",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "resourceNotes": [],
+  "frames": [
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.2945, 0, 0, 0.3131, 0, -41.4322)",
+      "icon": "M4.4065 6L19.5935 8.4387M8.3903 3.6097L8.3903 8.3903",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.4437, 0, 0, 0.4584, 0, -32.6706)",
+      "icon": "M4.7434 6L19.2566 10.4606M7.8848 4.1152L7.8848 7.8848",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.5775, 0, 0, 0.5886, 0, -24.8161)",
+      "icon": "M5.0455 6L18.9545 12.2732M7.4317 4.5683L7.4317 7.4317",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.6845, 0, 0, 0.6928, 0, -18.5316)",
+      "icon": "M5.2872 6L18.7128 13.7235M7.0691 4.9309L7.0691 7.0691",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.7631, 0, 0, 0.7693, 0, -13.9155)",
+      "icon": "M5.4648 6L18.5352 14.7887M6.8028 5.1972L6.8028 6.8028",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.827, 0, 0, 0.8315, 0, -10.1616)",
+      "icon": "M5.6092 6L18.3908 15.655M6.5862 5.4138L6.5862 6.5862",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.8748, 0, 0, 0.8781, 0, -7.3531)",
+      "icon": "M5.7172 6L18.2828 16.3031M6.4242 5.5758L6.4242 6.4242",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9084, 0, 0, 0.9108, 0, -5.3785)",
+      "icon": "M5.7931 6L18.2069 16.7588M6.3103 5.6897L6.3103 6.3103",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.935, 0, 0, 0.9367, 0, -3.8178)",
+      "icon": "M5.8532 6L18.1468 17.119M6.2203 5.7797L6.2203 6.2203",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9545, 0, 0, 0.9557, 0, -2.6715)",
+      "icon": "M5.8972 6L18.1028 17.3835M6.1541 5.8459L6.1541 6.1541",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.968, 0, 0, 0.9688, 0, -1.8795)",
+      "icon": "M5.9277 6L18.0723 17.5663M6.1084 5.8916L6.1084 6.1084",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9784, 0, 0, 0.979, 0, -1.2678)",
+      "icon": "M5.9512 6L18.0488 17.7074M6.0731 5.9269L6.0731 6.0731",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9859, 0, 0, 0.9862, 0, -0.8308)",
+      "icon": "M5.968 6L18.032 17.8083M6.0479 5.9521L6.0479 6.0479",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9909, 0, 0, 0.9911, 0, -0.5372)",
+      "icon": "M5.9793 6L18.0207 17.876M6.031 5.969L6.031 6.031",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9945, 0, 0, 0.9946, 0, -0.3259)",
+      "icon": "M5.9875 6L18.0125 17.9248M6.0188 5.9812L6.0188 6.0188",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9969, 0, 0, 0.997, 0, -0.1837)",
+      "icon": "M5.9929 6L18.0071 17.9576M6.0106 5.9894L6.0106 6.0106",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9983, 0, 0, 0.9984, 0, -0.0983)",
+      "icon": "M5.9962 6L18.0038 17.9773M6.0057 5.9943L6.0057 6.0057",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.999, 0, 0, 0.999, 0, -0.0577)",
+      "icon": "M5.9978 6L18.0022 17.9867M6.0033 5.9967L6.0033 6.0033",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9997, 0, 0, 0.9997, 0, -0.0171)",
+      "icon": "M5.9993 6L18.0007 17.996M6.001 5.999L6.001 6.001",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9999, 0, 0, 0.9999, 0, -0.0083)",
+      "icon": "M5.9997 6L18.0003 17.9981M6.0005 5.9995L6.0005 6.0005",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "opening",
+      "matrix": "matrix(0.9999, 0, 0, 0.9999, 0, -0.0031)",
+      "icon": "M5.9999 6L18.0001 17.9993M6.0002 5.9998L6.0002 6.0002",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "open",
+      "matrix": "matrix(1, 0, 0, 1, 0, 0)",
+      "icon": "M6 6L18 18M6 6L6 6",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.9997, 0, 0, 0.9997, 0, -0.0165)",
+      "icon": "M5.9994 6L18.0006 17.9962M6.001 5.999L6.001 6.001",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.9984, 0, 0, 0.9985, 0, -0.0917)",
+      "icon": "M5.9965 6L18.0035 17.9788M6.0053 5.9947L6.0053 6.0053",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.994, 0, 0, 0.9942, 0, -0.3507)",
+      "icon": "M5.9865 6L18.0135 17.9191M6.0202 5.9798L6.0202 6.0202",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.9828, 0, 0, 0.9832, 0, -1.011)",
+      "icon": "M5.9611 6L18.0389 17.7667M6.0583 5.9417L6.0583 6.0583",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.9582, 0, 0, 0.9593, 0, -2.453)",
+      "icon": "M5.9057 6L18.0943 17.4339M6.1415 5.8585L6.1415 6.1415",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.912, 0, 0, 0.9143, 0, -5.1677)",
+      "icon": "M5.8012 6L18.1988 16.8075M6.2981 5.7019L6.2981 6.2981",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.8161, 0, 0, 0.821, 0, -10.798)",
+      "icon": "M5.5847 6L18.4153 15.5082M6.623 5.377L6.623 6.623",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.6341, 0, 0, 0.6437, 0, -21.4908)",
+      "icon": "M5.1734 6L18.8266 13.0406M7.2399 4.7601L7.2399 7.2399",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closing",
+      "matrix": "matrix(0.3484, 0, 0, 0.3656, 0, -38.27)",
+      "icon": "M4.5281 6L19.4719 9.1685M8.2079 3.7921L8.2079 8.2079",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    },
+    {
+      "state": "closed",
+      "matrix": "matrix(0.1146, 0, 0, 0.1379, 0, -52)",
+      "icon": "M4 6L20 6M9 3L9 9",
+      "theme": {
+        "x": 1164.5,
+        "y": 96.5,
+        "width": 88,
+        "height": 45,
+        "top": 96.5,
+        "right": 1252.5,
+        "bottom": 141.5,
+        "left": 1164.5
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import messages from "@/utils/pt-BR.json";
 import { themeInitializationScript } from "@/lib/theme";
+import { motionInitializationScript } from "@/lib/motion-preference";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { RouteTransition } from "@/components/RouteTransition";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script id="portfolio-theme" dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        <script id="portfolio-motion" dangerouslySetInnerHTML={{ __html: motionInitializationScript }} />
       </head>
       <body className="isolate flex min-h-screen flex-col bg-background font-sans text-body text-foreground selection:bg-selection selection:text-selection-foreground">
         <AmbientBackground />

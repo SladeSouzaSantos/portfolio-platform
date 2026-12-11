@@ -32,10 +32,4 @@ export function subscribeAmbient(onChange: () => void) {
   };
 }
 
-export function getReducedMotion() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
-export function getServerReducedMotion() { return false; }
-export function subscribeReducedMotion(onChange: () => void) {
-  const media = matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
+export { getReducedMotion, getServerReducedMotion, subscribeReducedMotion } from "./motion-preference";

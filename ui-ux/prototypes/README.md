@@ -29,6 +29,7 @@ prototypes/
 
 | Artefato | Origem e situação |
 |---|---|
+| [Preferências de aparência e acessibilidade](portfolio-platform/appearance-preferences/README.md) | Painel compartilhado após o ThemeToggle, switches de fundo e movimento reduzido, expansão GSAP reutilizada e validações de persistência e acessibilidade |
 | [Transições horizontais direcionais](portfolio-platform/directional-page-transitions/README.md) | Diagnóstico do salto vertical da Home, snapshots adjacentes, indicador sincronizado e evidências de navegação, scroll e acessibilidade |
 | [Consolidação visual e de movimento](portfolio-platform/final-experience-refinement/README.md) | Switch sol/lua, navegação desktop e transições nativas, cards translúcidos, entrada da Home e superfície externa do chat; preservação do menu responsivo e AmbientBackground |
 | [Atmosfera compartilhada e transição de tema](portfolio-platform/ambient-theme-refinement/README.md) | Shader local, intensidades modulares, pausa, fallback e revelação de tema; implementação compartilhada, sem redesign dos módulos |
