@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import messages from "@/utils/pt-BR.json";
 import { AssistantIcon } from "./AssistantIcon";
+import { Tooltip } from "@/components/Tooltip";
 
 interface CopyResponseButtonProps {
   text: string;
@@ -32,26 +33,34 @@ export function CopyResponseButton({ text }: CopyResponseButtonProps) {
     ? `${messages.AI_COPY_SUCCESS_TITLE}. ${messages.AI_COPY_SUCCESS_MESSAGE}`
     : status === "error"
       ? `${messages.AI_COPY_ERROR_TITLE}. ${messages.AI_COPY_ERROR_MESSAGE}`
-      : "";
+      : status === "copying" ? messages.AI_COPY_PENDING : "";
   const label = status === "copying" ? messages.AI_COPY_PENDING : status === "success" ? messages.AI_COPY_SUCCESS_TITLE : messages.AI_COPY_RESPONSE;
 
   return (
     <>
-      <button
+      <Tooltip content={status === "error" ? feedback : label}>
+        <button
         type="button"
         onClick={copyResponse}
         aria-disabled={status === "copying"}
         aria-busy={status === "copying"}
-        title={label}
-        className={`ds-press inline-flex min-h-(--ds-target-min) min-w-(--ds-target-min) items-center justify-center gap-ds-sm rounded-card border-control-border bg-surface px-ds-sm py-ds-sm text-caption [border-width:var(--ds-border-width)] pointer-fine:hover:bg-muted aria-disabled:cursor-wait sm:min-w-[calc(var(--ds-space-4xl)*3)] sm:px-ds-md ${status === "success" ? "text-success" : status === "error" ? "text-error" : "text-primary"}`}
+        aria-label={label}
+        data-copy-state={status}
+        className={`ds-press inline-flex size-(--ds-target-min) shrink-0 items-center justify-center rounded-card border-control-border bg-surface [border-width:var(--ds-border-width)] pointer-fine:hover:bg-muted aria-disabled:cursor-wait ${status === "success" ? "text-success" : status === "error" ? "text-error" : "text-primary"}`}
       >
-        <span key={status} className="ds-icon-enter"><AssistantIcon name={status === "success" ? "check" : status === "error" ? "error" : "copy"} /></span>
-        <span className="sr-only sm:not-sr-only">{label}</span>
-      </button>
+          <span aria-hidden="true" className="relative inline-grid size-ds-xl">
+            {(["idle", "copying", "success", "error"] as const).map((state) => (
+              <span key={state} data-visible={status === state} className={`ds-copy-icon absolute inset-0 ${state === "copying" ? "ds-copy-processing" : ""}`}>
+                <AssistantIcon name={state === "success" ? "check" : state === "error" ? "error" : state === "copying" ? "loading" : "copy"} />
+              </span>
+            ))}
+          </span>
+        </button>
+      </Tooltip>
       <p
         role="status"
         aria-atomic="true"
-        className={feedback ? `basis-full text-caption ${status === "error" ? "text-error" : "text-success"}` : "sr-only"}
+        className="sr-only"
       >
         {feedback}
       </p>

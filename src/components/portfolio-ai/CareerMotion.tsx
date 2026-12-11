@@ -46,6 +46,9 @@ export function CareerMotion({ children, kind, className }: CareerMotionProps) {
       data-motion-state="idle"
       onPointerDownCapture={() => { interacted.current = true; }}
       onKeyDownCapture={() => { interacted.current = true; }}
+      onFocusCapture={(event) => {
+        if (event.target.closest("button, a[href], input, textarea, select, summary")) interacted.current = true;
+      }}
       className={className}
     >
       {children}

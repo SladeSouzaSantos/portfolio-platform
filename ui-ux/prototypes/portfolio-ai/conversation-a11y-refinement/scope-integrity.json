@@ -1,0 +1,87 @@
+{
+  "baseline": [
+    {
+      "file": "package.json",
+      "sha256": "7fd8032bb7dc3b487f40fcb6c3d52721bbef5a3f9215c903b667560faa37518b"
+    },
+    {
+      "file": "yarn.lock",
+      "sha256": "a3a1d1a95c63b05ec4490142c74d9d14ff714ac07ee4e927c1db8bbb5a9e0cce"
+    },
+    {
+      "file": "src/styles/design-tokens.css",
+      "sha256": "af5cb7fa588100a46a999463f1f3dd2508f23d524493221ea98f6fe81049013a"
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "sha256": "a3f0d866bf9dc5bcc534d5fe35b1b1246ae664c069031cba0ee2cb964a2f2e78"
+    },
+    {
+      "file": "src/components/ResponsiveNavigationMotion.tsx",
+      "sha256": "d2f699425d1f13b14ce05211e3f41925964756909122be2eae1399aaad975265"
+    },
+    {
+      "file": "src/components/ThemeToggle.tsx",
+      "sha256": "b059607d852fdeec9656a1b62d90d754d7a6618af132eeabe04d4c3e47b987c5"
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "sha256": "af8a36db91e5930a7a6d12e4b81e90400c16ac08b177dbe979dbf060fd497c0b"
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "sha256": "eb439c8142c08397377fa3f3e0be910f2dd66346ea5d72ae407e676d7b88ccbd"
+    },
+    {
+      "file": "src/data/portfolio-ai-demo.ts",
+      "sha256": "846928cba3396475f3dec899faca862afd8e61d3e57395e7d99b435f54173685"
+    },
+    {
+      "file": "src/lib/theme.ts",
+      "sha256": "ac393f6a93107f7c98dd96c3d7293ed1eae23ba70d05d34dca96f28aa91bcaeb"
+    }
+  ],
+  "final": [
+    {
+      "file": "package.json",
+      "unchanged": true
+    },
+    {
+      "file": "yarn.lock",
+      "unchanged": true
+    },
+    {
+      "file": "src/styles/design-tokens.css",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ResponsiveNavigation.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ResponsiveNavigationMotion.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/ThemeToggle.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/DemoConversationFlow.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/portfolio-ai/MessageComposer.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/data/portfolio-ai-demo.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/theme.ts",
+      "unchanged": true
+    }
+  ],
+  "processingInMainBundles": []
+}

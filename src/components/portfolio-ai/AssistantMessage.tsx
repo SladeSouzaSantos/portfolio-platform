@@ -2,19 +2,21 @@ import { responseToPlainText, type CareerResponse } from "@/data/portfolio-ai-de
 import messages from "@/utils/pt-BR.json";
 import { CopyResponseButton } from "./CopyResponseButton";
 import { AssistantIcon } from "./AssistantIcon";
+import { AssistantBubble } from "./AssistantBubble";
 
 interface AssistantMessageProps {
   response: CareerResponse;
+  embedded?: boolean;
 }
 
-export function AssistantMessage({ response }: AssistantMessageProps) {
+export function AssistantMessage({ response, embedded = false }: AssistantMessageProps) {
   const authorId = `${response.id}-author`;
 
   return (
-    <article
+    <AssistantBubble
+      embedded={embedded}
       data-assistant-message
-      aria-labelledby={authorId}
-      className="me-auto w-full max-w-full space-y-ds-xl rounded-panel rounded-ss-control border-border bg-surface p-ds-lg text-foreground shadow-raised [border-width:var(--ds-border-width)] sm:max-w-[calc(100%-var(--ds-space-xl))] sm:p-ds-xl"
+      aria-labelledby={embedded ? undefined : authorId}
     >
       <header data-response-block className="flex flex-wrap items-center justify-between gap-ds-md">
         <div className="flex min-w-0 items-center gap-ds-sm sm:gap-ds-md">
@@ -29,9 +31,9 @@ export function AssistantMessage({ response }: AssistantMessageProps) {
 
       <div className="space-y-ds-xl text-body">
         <p data-response-block className="whitespace-pre-wrap">{response.introduction}</p>
-        {response.sections.map((section, index) => (
+        {response.sections.map((section) => (
           <section data-response-block key={section.id} aria-labelledby={`${response.id}-${section.id}`} className="space-y-ds-md">
-            <h4 data-motion-title={index === 0 ? "" : undefined} id={`${response.id}-${section.id}`} className="text-heading-sm font-semibold">
+            <h4 data-motion-title id={`${response.id}-${section.id}`} className="text-heading-sm font-semibold">
               {section.title}
             </h4>
             <p className="text-muted-foreground">{section.description}</p>
@@ -44,6 +46,6 @@ export function AssistantMessage({ response }: AssistantMessageProps) {
           {response.closing}
         </p>
       </div>
-    </article>
+    </AssistantBubble>
   );
 }

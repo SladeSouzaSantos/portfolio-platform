@@ -1,0 +1,1728 @@
+{
+  "checks": [
+    {
+      "name": "Ícone exclusivo, alvo estável e nome acessível",
+      "pass": true
+    },
+    {
+      "name": "Tooltip por foco associado ao botão",
+      "pass": true
+    },
+    {
+      "name": "Escape dispensa tooltip e mantém foco",
+      "pass": true
+    },
+    {
+      "name": "Tooltip por hover permanece acessível ao mover o ponteiro",
+      "pass": true
+    },
+    {
+      "name": "Tooltip fecha ao sair sem foco no acionador",
+      "pass": true
+    },
+    {
+      "name": "Processamento indicado sem confirmação prematura",
+      "pass": true
+    },
+    {
+      "name": "Operação duplicada impedida",
+      "pass": true
+    },
+    {
+      "name": "Confirmação somente após resolução efetiva",
+      "pass": true
+    },
+    {
+      "name": "Botão mantém dimensões após sucesso",
+      "pass": true
+    },
+    {
+      "name": "Rejeição da Clipboard API anunciada com recuperação manual",
+      "pass": true
+    },
+    {
+      "name": "Erro mantém foco e alvo estável",
+      "pass": true
+    },
+    {
+      "name": "Clipboard real preserva conteúdo integral",
+      "pass": true,
+      "detail": {
+        "characters": 1237
+      }
+    },
+    {
+      "name": "Resposta continua selecionável após animações",
+      "pass": true
+    },
+    {
+      "name": "Loading identificado e sem etapas fictícias",
+      "pass": true
+    },
+    {
+      "name": "Indicador contínuo somente enquanto processa",
+      "pass": true,
+      "detail": {
+        "activeLoops": 16
+      }
+    },
+    {
+      "name": "Uma região de anúncio fora da área ocupada",
+      "pass": true
+    },
+    {
+      "name": "Espera prolongada depende de estado explícito",
+      "pass": true
+    },
+    {
+      "name": "Loading transforma a mesma superfície sem mudar de posição",
+      "pass": true
+    },
+    {
+      "name": "Altura intermediária e altura final natural",
+      "pass": true
+    },
+    {
+      "name": "Loop encerra quando a resposta está disponível",
+      "pass": true
+    },
+    {
+      "name": "Foco conclui imediatamente a coreografia",
+      "pass": true
+    },
+    {
+      "name": "Loading respeita movimento reduzido",
+      "pass": true
+    },
+    {
+      "name": "Transição reduzida exibe resposta sem altura residual",
+      "pass": true
+    },
+    {
+      "name": "Quatro títulos curtos revelados com texto acessível integral",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Desenvolvimento de aplicações",
+          "words": 3
+        },
+        {
+          "label": "Inteligência artificial",
+          "words": 2
+        },
+        {
+          "label": "Interfaces e acessibilidade",
+          "words": 3
+        },
+        {
+          "label": "Dados e evidências",
+          "words": 3
+        }
+      ]
+    },
+    {
+      "name": "Cópia integral durante revelação textual",
+      "pass": true,
+      "detail": {
+        "state": "running",
+        "characters": 1237
+      }
+    },
+    {
+      "name": "Seleção integral durante revelação",
+      "pass": true
+    },
+    {
+      "name": "Revert restaura títulos e preserva oito itens semânticos",
+      "pass": true
+    },
+    {
+      "name": "Foco nos controles da mensagem conclui revelação e SplitText",
+      "pass": true
+    },
+    {
+      "name": "Movimento reduzido mantém texto e ícones sem animação",
+      "pass": true
+    },
+    {
+      "name": "Menu: controles associados e quatro destinos nativos",
+      "pass": true
+    },
+    {
+      "name": "Menu: Tab chega aos links visíveis e rota ativa",
+      "pass": true
+    },
+    {
+      "name": "Menu: Escape restaura foco e links ficam inertes",
+      "pass": true
+    },
+    {
+      "name": "Menu: links ocultos não recebem foco",
+      "pass": true
+    },
+    {
+      "name": "Menu: seleção fecha e atualiza navegação",
+      "pass": true
+    },
+    {
+      "name": "ThemeToggle: estado único e rascunho preservado",
+      "pass": true
+    },
+    {
+      "name": "Nova conversa: reset com foco no composer",
+      "pass": true
+    },
+    {
+      "name": "Pergunta sugerida: teclado preenche sem enviar",
+      "pass": true
+    },
+    {
+      "name": "Composer: erro associado e foco preservado",
+      "pass": true
+    },
+    {
+      "name": "Sobre o assistente: disclosure nativo por teclado",
+      "pass": true
+    },
+    {
+      "name": "Sobre o assistente: fechamento mantém foco",
+      "pass": true
+    },
+    {
+      "name": "Tooltip permanece no viewport com texto 200%",
+      "pass": true,
+      "detail": {
+        "left": 16,
+        "right": 272
+      }
+    },
+    {
+      "name": "Demonstração mantém reflow com texto ampliado",
+      "pass": true
+    },
+    {
+      "name": "Contraste dos controles e textos nos dois temas",
+      "pass": true,
+      "detail": {
+        "pairs": 62,
+        "min": 4.548363604249587
+      }
+    },
+    {
+      "name": "Tipagem explícita inclui a demonstração excluída da descoberta padrão",
+      "pass": true,
+      "detail": {
+        "errors": []
+      }
+    },
+    {
+      "name": "Desmontagem limpa listeners e ResizeObserver durante a transição",
+      "pass": true,
+      "detail": {
+        "mounted": {
+          "observers": 1,
+          "listeners": 4,
+          "gsap": "undefined"
+        },
+        "unmounted": {
+          "observers": 0,
+          "listeners": 0
+        }
+      }
+    },
+    {
+      "name": "Remontagem em Strict Mode mantém uma instância de observer",
+      "pass": true
+    },
+    {
+      "name": "Nenhuma mutação de animação no balão após desmontagem",
+      "pass": true,
+      "detail": {
+        "runningBeforeUnmount": "running",
+        "detachedMutations": 0
+      }
+    },
+    {
+      "name": "Revelação com texto 200% não cria overflow horizontal",
+      "pass": true,
+      "detail": {
+        "frames": 52
+      }
+    },
+    {
+      "name": "Menu preserva reversão durante animação",
+      "pass": true,
+      "detail": {
+        "state": "closing",
+        "scale": 0.9984,
+        "end": "open"
+      }
+    },
+    {
+      "name": "Preferência de sistema e persistência de tema preservadas",
+      "pass": true
+    },
+    {
+      "name": "Conteúdo embutido mantém nome apenas no article semântico",
+      "pass": true
+    },
+    {
+      "name": "Lista de mensagens preserva semântica explícita sem marcadores",
+      "pass": true
+    },
+    {
+      "name": "Escape dispensa tooltip por hover com foco fora do acionador",
+      "pass": true
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 158.984375,
+        "right": 287
+      },
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 16,
+        "right": 272
+      },
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 158.984375,
+        "right": 287
+      },
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 16,
+        "right": 272
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 228.984375,
+        "right": 357
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 15.984375,
+        "right": 272
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 228.984375,
+        "right": 357
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 15.984375,
+        "right": 272
+      },
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 558.984375,
+        "right": 687
+      },
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 349.984375,
+        "right": 606
+      },
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 558.984375,
+        "right": 687
+      },
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 349.984375,
+        "right": 606
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 1118.984375,
+        "right": 1247
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Claro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 989.984375,
+        "right": 1246
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "state": "empty",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": null,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 100,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 1118.984375,
+        "right": 1247
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "Escuro",
+      "state": "success",
+      "textPercent": 200,
+      "overflow": false,
+      "smallTargets": [],
+      "tooltip": {
+        "left": 989.984375,
+        "right": 1246
+      },
+      "pass": true
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "Claro",
+      "name": "Claro",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Escuro",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sistema",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sobre este assistente",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Nova conversa",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Copiar resposta",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 7.9031114800249425,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "TEXTAREA",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Enviar pergunta",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(67, 56, 202)",
+      "ratio": 7.9031114800249425,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Borda do textarea",
+      "ratio": 4.548363604249587,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Placeholder do textarea",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Claro",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Escuro",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sistema",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sobre este assistente",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Nova conversa",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "PERGUNTA DEMONSTRATIVAQuais são as principais competências técnicas de",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "TEXTAREA",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Enviar pergunta",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(67, 56, 202)",
+      "ratio": 7.9031114800249425,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Borda do textarea",
+      "ratio": 4.548363604249587,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Placeholder do textarea",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Claro",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(51, 65, 85)",
+      "ratio": 10.35474573184942,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Escuro",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sistema",
+      "color": "rgb(71, 85, 105)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Sobre este assistente",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Nova conversa",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 7.553564221055453,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Copiar resposta",
+      "color": "rgb(67, 56, 202)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 7.9031114800249425,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Copiar resposta",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(67, 56, 202)",
+      "ratio": 7.9031114800249425,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "TEXTAREA",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(248, 250, 252)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Enviar pergunta",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(67, 56, 202)",
+      "ratio": 7.9031114800249425,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Borda do textarea",
+      "ratio": 4.548363604249587,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Claro",
+      "name": "Placeholder do textarea",
+      "ratio": 7.242510935504382,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Claro",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Escuro",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(203, 213, 225)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sistema",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sobre este assistente",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Nova conversa",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Copiar resposta",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 7.338060921902091,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "TEXTAREA",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Enviar pergunta",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(165, 180, 252)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Borda do textarea",
+      "ratio": 6.9626547485416275,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Placeholder do textarea",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Claro",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Escuro",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(203, 213, 225)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sistema",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sobre este assistente",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Nova conversa",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "PERGUNTA DEMONSTRATIVAQuais são as principais competências técnicas de",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "TEXTAREA",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Enviar pergunta",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(165, 180, 252)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Borda do textarea",
+      "ratio": 6.9626547485416275,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Placeholder do textarea",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Claro",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Escuro",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(203, 213, 225)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sistema",
+      "color": "rgb(203, 213, 225)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Sobre este assistente",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Nova conversa",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Copiar resposta",
+      "color": "rgb(165, 180, 252)",
+      "background": "rgb(30, 41, 59)",
+      "ratio": 7.338060921902091,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Copiar resposta",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(165, 180, 252)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "TEXTAREA",
+      "color": "rgb(248, 250, 252)",
+      "background": "rgb(15, 23, 42)",
+      "ratio": 17.062933971317335,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Enviar pergunta",
+      "color": "rgb(15, 23, 42)",
+      "background": "rgb(165, 180, 252)",
+      "ratio": 8.955192687305324,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Borda do textarea",
+      "ratio": 6.9626547485416275,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "theme": "Escuro",
+      "name": "Placeholder do textarea",
+      "ratio": 12.024320295980338,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "loadingTransition": {
+    "before": {
+      "height": 171,
+      "top": 275.1875
+    },
+    "frames": [
+      {
+        "time": 47,
+        "height": 485,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 49,
+        "height": 500,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 59,
+        "height": 546,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 75,
+        "height": 613,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 92,
+        "height": 670,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 109,
+        "height": 713,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 126,
+        "height": 751,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 142,
+        "height": 782,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 159,
+        "height": 805,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 175,
+        "height": 824,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 192,
+        "height": 840,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 209,
+        "height": 852,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 225,
+        "height": 862,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 242,
+        "height": 869,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 259,
+        "height": 875,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 275,
+        "height": 880,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 292,
+        "height": 884,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 309,
+        "height": 886,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 325,
+        "height": 888,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 342,
+        "height": 890,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 359,
+        "height": 891,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 375,
+        "height": 892,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 392,
+        "height": 892,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 409,
+        "height": 893,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 425,
+        "height": 893,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 442,
+        "height": 893,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 459,
+        "height": 893,
+        "top": 275.1875,
+        "state": "running"
+      },
+      {
+        "time": 476,
+        "height": 893,
+        "top": 275.1875,
+        "state": "complete"
+      }
+    ],
+    "sameSurface": true
+  },
+  "developmentDiagnostics": [
+    "preview: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "preview: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "preview: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "preview: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "zoomMotion": [
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "running"
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "state": "complete"
+    }
+  ],
+  "previewResponsive": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "state": "waiting",
+      "overflow": false,
+      "statusRegions": 1,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "state": "success",
+      "overflow": false,
+      "statusRegions": 2,
+      "pass": true
+    }
+  ]
+}

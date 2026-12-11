@@ -17,7 +17,7 @@ export function Conversation({ conversation }: ConversationProps) {
         {messages.AI_CONVERSATION_TITLE}
       </h2>
       <CareerMotion kind="conversation" className="min-w-0">
-        <ol className="flex list-none flex-col gap-ds-xl">
+        <ol role="list" className="flex list-none flex-col gap-ds-xl">
           <li className="flex justify-end"><UserMessage message={conversation.question} /></li>
           <li className="flex justify-start"><AssistantMessage response={conversation.response} /></li>
         </ol>

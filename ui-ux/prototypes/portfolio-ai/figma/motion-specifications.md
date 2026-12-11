@@ -65,3 +65,13 @@ O pedido posterior de refinamento pontual autoriza evoluir a apresentação edit
 - Durações, easing, distâncias, escala, feedback de cópia e redução de movimento consomem os mesmos tokens. Nenhum Motion Token novo foi criado nesta etapa.
 - O topo usa navegação expandida em `xl` e disclosure nativo nas telas menores. A abertura do menu é imediata, sem animação adicional. Tema e cópia usam ícones com nomes acessíveis no mobile.
 - Evidências, arquivos e resultados atuais: [refinamento dos balões e topo](../chat-bubbles-refinement/README.md). As medições da etapa anterior de motion são históricas; não representam uma nova medição deste bundle.
+
+## Acessibilidade, cópia e preparação de processamento — 11/12/2026
+
+O refinamento posterior preserva as superfícies aprovadas. A cópia usa um botão de ícone com alvo estável, tooltip por hover/foco e estados derivados da Clipboard API. A confirmação desenha o traço somente após sucesso; a região de status anuncia processamento, sucesso ou erro. Tooltip aceita Escape e respeita os limites do viewport.
+
+A revelação principal passa a usar SplitText nos quatro títulos curtos, com `aria: auto` e revert ao concluir/interromper. Parágrafos e seções entram por blocos com deslocamento de `--ds-space-xs`. Não há fragmentação de listas ou revelação palavra a palavra da resposta extensa. Foco em controles, inclusive antes da montagem do efeito dinâmico, impede animações tardias.
+
+`AssistantProcessing` e `AssistantReply` ficam preparados para estados reais por Props. Sua demonstração é isolada dos entrypoints do Next.js: a superfície persiste, sua altura interpola entre as dimensões medidas e o conteúdo recebido entra suavemente. Espera prolongada é uma decisão explícita do consumidor; streaming permanece omitido. O fluxo principal continua imediato e não utiliza o loading.
+
+Todos os efeitos reutilizam os tokens existentes e respeitam movimento reduzido. Não houve alterações no arquivo Figma. Fontes, auditoria, recomendações futuras e evidências atuais: [relatório de acessibilidade e processamento](../conversation-a11y-refinement/README.md).

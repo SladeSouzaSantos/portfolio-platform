@@ -1,5 +1,5 @@
 interface AssistantIconProps {
-  name: "assistant" | "user" | "copy" | "send" | "check" | "reset" | "arrow" | "error";
+  name: "assistant" | "user" | "copy" | "send" | "check" | "reset" | "arrow" | "error" | "loading";
 }
 
 const paths: Record<AssistantIconProps["name"], string> = {
@@ -11,6 +11,7 @@ const paths: Record<AssistantIconProps["name"], string> = {
   reset: "M3 10a9 9 0 1 1 0 6m0-12v6h6",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   error: "M12 3 2 21h20L12 3Zm0 6v5m0 3v1",
+  loading: "M21 12a9 9 0 1 1-9-9",
 };
 
 export function AssistantIcon({ name }: AssistantIconProps) {
@@ -26,7 +27,7 @@ export function AssistantIcon({ name }: AssistantIconProps) {
       focusable="false"
       className="size-ds-xl shrink-0"
     >
-      <path d={paths[name]} />
+      <path d={paths[name]} pathLength={name === "check" ? 1 : undefined} data-check-path={name === "check" ? "" : undefined} />
     </svg>
   );
 }

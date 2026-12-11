@@ -32,16 +32,19 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
     document.fonts.addEventListener("loadingdone", finishOnInteraction, { signal: controller.signal });
 
     media.add({ reduced: "(prefers-reduced-motion: reduce)", all: "all" }, (context) => {
-      if (played || completed.current || context.conditions?.reduced || (kind === "workspace" && (interacted.current || performance.now() - startedAt.current > Number.parseFloat(getComputedStyle(root).getPropertyValue("--ds-motion-surface-duration"))))) {
+      const style = getComputedStyle(root);
+      const seconds = (token: string) => {
+        const value = style.getPropertyValue(token).trim();
+        return Number.parseFloat(value) / (value.endsWith("ms") ? 1000 : 1);
+      };
+      if (played || completed.current || interacted.current || context.conditions?.reduced || (kind === "workspace" && performance.now() - startedAt.current > seconds("--ds-motion-surface-duration") * 1000)) {
         played = true;
         completed.current = true;
         root.dataset.motionState = "complete";
         return;
       }
       played = true;
-      const style = getComputedStyle(root);
       const number = (token: string) => Number.parseFloat(style.getPropertyValue(token));
-      const seconds = (token: string) => number(token) / 1000;
       const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       const duration = seconds(kind === "workspace" ? "--ds-motion-surface-duration" : "--ds-motion-message-duration");
       const distance = number(kind === "workspace" ? "--ds-motion-enter-distance" : "--ds-motion-message-distance") * rem;
@@ -49,16 +52,18 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
       if (![duration, distance, stagger].every(Number.isFinite) || duration <= 0) return;
 
       const ease = CustomEase.create("portfolio-ai-entry", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
-      let split: SplitText | undefined;
-      const title = root.querySelector<HTMLElement>("[data-motion-title]");
-      // Apenas um título curto e sem links. Conteúdo rico e dados de cópia nunca são fragmentados.
-      if (title && document.fonts.status === "loaded") split = SplitText.create(title, { type: "words", aria: "auto" });
+      const splits: { title: HTMLElement; split: SplitText }[] = [];
+      // Somente títulos curtos explicitamente marcados. Parágrafos e listas permanecem íntegros.
+      if (document.fonts.status === "loaded") root.querySelectorAll<HTMLElement>("[data-motion-title]").forEach((title) => {
+        splits.push({ title, split: SplitText.create(title, { type: "words", aria: "auto" }) });
+      });
+      const restoreText = () => splits.forEach(({ split }) => split.revert());
 
       root.dataset.motionState = "running";
       const timeline = gsap.timeline({
         defaults: { ease, duration },
         onComplete: () => {
-          split?.revert();
+          restoreText();
           completed.current = true;
           root.dataset.motionState = "complete";
         },
@@ -70,9 +75,16 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
           opacity: 0, x: distance, y: distance, scale: number("--ds-motion-message-scale"), transformOrigin: "right top",
         }, 0);
         timeline.from(root.querySelector("[data-assistant-message]"), { opacity: 0, y: distance }, stagger);
-        timeline.from(root.querySelectorAll("[data-response-block]"), { opacity: 0, stagger }, stagger);
+        const blocks = root.querySelectorAll("[data-response-block]");
+        timeline.from(blocks, { opacity: 0, stagger }, stagger);
+        const bodyBlocks = root.querySelectorAll("[data-assistant-message] > div > [data-response-block]");
+        timeline.from(bodyBlocks, { y: number("--ds-space-xs") * rem, stagger }, stagger);
       }
-      if (split) timeline.from(split.words, { opacity: 0, y: distance, duration: seconds("--ds-motion-text-duration"), stagger }, stagger);
+      splits.forEach(({ title, split }) => {
+        const blocks = [...root.querySelectorAll("[data-response-block]")];
+        const blockIndex = Math.max(0, blocks.indexOf(title.closest("[data-response-block]") as HTMLElement));
+        timeline.from(split.words, { opacity: 0, y: number("--ds-space-xs") * rem, duration: seconds("--ds-motion-text-duration"), stagger }, stagger * (blockIndex + 1));
+      });
       timeline.set(root.querySelectorAll(kind === "workspace" ? "[data-intro-block]" : "[data-user-message], [data-assistant-message], [data-response-block]"), {
         clearProps: "opacity,transform,translate,rotate,scale",
       });
@@ -80,7 +92,7 @@ export function CareerMotionEffects({ container, kind, startedAt, interacted, co
       finish = () => { timeline.progress(1); };
       return () => {
         finish = () => {};
-        split?.revert();
+        restoreText();
       };
     }, root);
 

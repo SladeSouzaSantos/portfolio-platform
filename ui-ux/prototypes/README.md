@@ -29,6 +29,7 @@ prototypes/
 
 | Artefato | Origem e situação |
 |---|---|
+| [Portfolio AI — acessibilidade e processamento](portfolio-ai/conversation-a11y-refinement/README.md) | Auditoria dos controles, cópia por ícone, revelação textual e demonstração isolada de loading/resposta; sem nova rota pública ou integração de backend |
 | [Menu responsivo compartilhado](portfolio-platform/responsive-menu-refinement/README.md) | Refinamento implementado com referência Filter do Transitions.dev; capturas, gravação e validações, com homologação visual pendente |
 | [career_assistant.html](portfolio-ai/stitch/career_assistant.html) | Primeiro protótipo de Portfolio AI exportado pelo Google Stitch; original preservado como referência, sem implementação ou aprovação registrada nesta manutenção |
 | [Portfolio AI — Figma](portfolio-ai/figma/README.md) | Baseline capturada e proposta editorial nativa em quatro frames; proposta pendente de aprovação, sem redesign em produção. Inclui referências, renders, especificações e limitação tipográfica da importação |
