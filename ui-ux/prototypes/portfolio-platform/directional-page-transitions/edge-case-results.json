@@ -1,0 +1,35 @@
+{
+  "interruptions": [
+    {
+      "native": true,
+      "url": "/",
+      "route": "ready",
+      "nav": "ready",
+      "active": "/",
+      "vars": "",
+      "overflow": false
+    },
+    {
+      "native": false,
+      "url": "/",
+      "route": "ready",
+      "nav": "ready",
+      "active": "/",
+      "vars": "",
+      "overflow": false
+    }
+  ],
+  "history": {
+    "native": {
+      "before": 963,
+      "after": 963,
+      "conversation": 1
+    },
+    "fallback": {
+      "before": 963,
+      "after": 963,
+      "conversation": 1
+    }
+  },
+  "favicon": []
+}

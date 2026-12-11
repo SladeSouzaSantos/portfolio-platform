@@ -29,6 +29,7 @@ prototypes/
 
 | Artefato | Origem e situação |
 |---|---|
+| [Transições horizontais direcionais](portfolio-platform/directional-page-transitions/README.md) | Diagnóstico do salto vertical da Home, snapshots adjacentes, indicador sincronizado e evidências de navegação, scroll e acessibilidade |
 | [Consolidação visual e de movimento](portfolio-platform/final-experience-refinement/README.md) | Switch sol/lua, navegação desktop e transições nativas, cards translúcidos, entrada da Home e superfície externa do chat; preservação do menu responsivo e AmbientBackground |
 | [Atmosfera compartilhada e transição de tema](portfolio-platform/ambient-theme-refinement/README.md) | Shader local, intensidades modulares, pausa, fallback e revelação de tema; implementação compartilhada, sem redesign dos módulos |
 | [Portfolio AI — acessibilidade e processamento](portfolio-ai/conversation-a11y-refinement/README.md) | Auditoria dos controles, cópia por ícone, revelação textual e demonstração isolada de loading/resposta; sem nova rota pública ou integração de backend |

@@ -4,6 +4,15 @@
 /* Exportações de protótipos não participam da descoberta de classes da aplicação. */
 @source not "../../ui-ux/prototypes";
 
+html { scrollbar-gutter: stable; }
+
+/* Contém a margem negativa do AI e inclui seu recuo na área capturada. */
+[data-route-shell] {
+  display: flow-root;
+  padding-block-start: var(--ds-space-lg);
+  margin-block-start: calc(var(--ds-space-lg) * -1);
+}
+
 .ds-theme-switch {
   width: var(--ds-switch-width);
   min-height: var(--ds-target-min);
@@ -33,14 +42,20 @@ html:not([data-theme-transition])::view-transition-group(root),
 html:not([data-theme-transition])::view-transition-new(root) { animation: none; }
 html:not([data-theme-transition])::view-transition-old(root) { display: none; }
 ::view-transition-group(platform-page) { animation: none; }
-::view-transition-old(platform-page), ::view-transition-new(platform-page) { mix-blend-mode: normal; }
-::view-transition-old(platform-page) { display: none; }
-::view-transition-new(.ds-page-fade), ::view-transition-new(.ds-page-forward), ::view-transition-new(.ds-page-back) {
-  animation: ds-page-in var(--ds-route-duration) var(--ds-motion-enter-ease) both;
+::view-transition-image-pair(platform-page) { overflow: clip; }
+::view-transition-old(platform-page), ::view-transition-new(platform-page) {
+  display: block;
+  mix-blend-mode: normal;
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  opacity: 1;
 }
-::view-transition-new(.ds-page-forward) { --ds-page-offset: var(--ds-space-sm); }
-::view-transition-new(.ds-page-back) { --ds-page-offset: calc(var(--ds-space-sm) * -1); }
-@keyframes ds-page-in { from { opacity: .85; translate: var(--ds-page-offset, 0) 0; } to { opacity: 1; translate: 0 0; } }
+::view-transition-old(.ds-page-slide) { animation: ds-page-out var(--ds-route-duration) var(--ds-route-ease) both; }
+::view-transition-new(.ds-page-slide) { animation: ds-page-in var(--ds-route-duration) var(--ds-route-ease) both; }
+@keyframes ds-page-out { from { translate: 0 0; } to { translate: calc(var(--ds-route-width) * var(--ds-route-direction)) 0; } }
+@keyframes ds-page-in { from { translate: calc(var(--ds-route-width) * var(--ds-route-direction) * -1) 0; } to { translate: 0 0; } }
 
 .ds-product-card { background: var(--ds-surface); }
 .ds-chat-shell { background: var(--ds-background); }

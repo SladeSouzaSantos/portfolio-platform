@@ -144,8 +144,9 @@
   --ds-switch-thumb: var(--ds-surface);
   --ds-switch-glyph: var(--ds-warning);
   --ds-switch-cloud: var(--ds-surface);
-  --ds-nav-duration: var(--ds-motion-message-duration);
-  --ds-route-duration: var(--ds-motion-message-duration);
+  --ds-nav-duration: var(--ds-route-duration);
+  --ds-route-duration: 600ms;
+  --ds-route-ease: var(--ds-ease-standard);
   --ds-glass-opacity: 88%;
   --ds-chat-opacity: 94%;
   --ds-glass-blur: var(--ds-space-sm);
@@ -356,6 +357,7 @@ html[data-theme="dark"] [data-module="knowledge-studio"] {
     --ds-motion-message-duration: 0ms;
     --ds-motion-text-duration: 0ms;
     --ds-motion-stagger: 0ms;
+    --ds-route-duration: 0ms;
     --ds-motion-enter-distance: 0rem;
     --ds-motion-message-distance: 0rem;
     --ds-motion-message-scale: 1;

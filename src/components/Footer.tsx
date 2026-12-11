@@ -1,6 +1,5 @@
 import Link from "next/link";
 import messages from "@/utils/pt-BR.json";
-import { AmbientMotionToggle } from "./AmbientMotionToggle";
 
 export function Footer() {
   return (
@@ -12,7 +11,6 @@ export function Footer() {
         >
           {messages.PLATFORM_NAME}
         </Link>
-        <AmbientMotionToggle />
         <p className="text-caption text-muted-foreground">
           {messages.PLATFORM_FOOTER_DESCRIPTION}
         </p>

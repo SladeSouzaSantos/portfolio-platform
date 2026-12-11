@@ -28,16 +28,27 @@ export function HomeEntrance({ children }: { children: ReactNode }) {
       const distance = Number.parseFloat(style.getPropertyValue("--ds-motion-enter-distance")) * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       const ease = CustomEase.create("platform-home-entry", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
       const targets = element.querySelectorAll("[data-home-intro] > *, [data-module-card]");
-      const arrived = shell?.dataset.routeState === "ready";
-      const opacity = arrived ? 1 : .85;
+      const arrived = Boolean(shell?.dataset.routeState);
       element.dataset.homeMotion = "running";
       timeline = gsap.timeline({ onComplete: finish });
-      timeline.fromTo(element.querySelectorAll("[data-home-intro] > *"), { opacity, y: distance / 2 }, { opacity: 1, y: 0, duration: seconds("--ds-motion-text-duration"), ease, stagger: seconds("--ds-motion-stagger") }, 0);
-      timeline.fromTo(element.querySelectorAll("[data-module-card]"), { opacity, y: arrived ? distance / 2 : distance }, { opacity: 1, y: 0, duration: seconds("--ds-motion-surface-duration"), ease, stagger: seconds("--ds-motion-stagger") }, seconds("--ds-motion-stagger"));
+      const cards = element.querySelectorAll("[data-module-card]");
+      const stagger = seconds("--ds-motion-stagger");
+      if (arrived) {
+        // A navegação já transporta a página inteira: nenhuma segunda entrada vertical.
+        const duration = Math.min(seconds("--ds-motion-surface-duration"), Math.max(0, seconds("--ds-route-duration") - stagger * Math.max(0, cards.length - 1)));
+        timeline.fromTo(cards, { opacity: .85 }, { opacity: 1, duration, ease, stagger }, 0);
+      } else {
+        timeline.fromTo(element.querySelectorAll("[data-home-intro] > *"), { opacity: .85, y: distance / 2 }, { opacity: 1, y: 0, duration: seconds("--ds-motion-text-duration"), ease, stagger }, 0);
+        timeline.fromTo(cards, { opacity: .85, y: distance }, { opacity: 1, y: 0, duration: seconds("--ds-motion-surface-duration"), ease, stagger }, stagger);
+      }
       timeline.set(targets, { clearProps: "opacity,transform" });
     });
-    const frame = requestAnimationFrame(() => { if (shell?.dataset.routeState !== "transitioning") play(); });
-    shell?.addEventListener("platform-page-presented", play, { signal: abort.signal });
+    const frame = requestAnimationFrame(() => {
+      if (!shell?.dataset.routeState) play();
+      else if (shell.dataset.routeState !== "transitioning") finish();
+    });
+    shell?.addEventListener("platform-page-arriving", play, { signal: abort.signal });
+    shell?.addEventListener("platform-page-presented", finish, { signal: abort.signal });
     for (const type of ["pointerdown", "keydown", "focusin"]) element.addEventListener(type, finish, { signal: abort.signal });
     window.addEventListener("resize", finish, { signal: abort.signal });
     reduced.addEventListener("change", finish, { signal: abort.signal });

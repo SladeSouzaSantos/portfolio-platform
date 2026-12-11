@@ -2,33 +2,27 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { CustomEase } from "gsap/CustomEase";
-
-gsap.registerPlugin(useGSAP, CustomEase);
 
 export function DesktopNavigation({ children, label }: { children: ReactNode; label: string }) {
   const root = useRef<HTMLElement>(null);
   const move = useRef<((animate: boolean) => void) | null>(null);
   const pathname = usePathname();
 
-  useGSAP((_, contextSafe) => {
-    if (!contextSafe) return;
+  useLayoutEffect(() => {
     const element = root.current;
     const pill = element?.querySelector<HTMLElement>("[data-navigation-indicator]");
     if (!element || !pill) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const style = getComputedStyle(element);
-    const ease = CustomEase.create("platform-navigation", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
+    let animation: Animation | undefined;
     let positioned = false;
     let geometryKey = "";
     let positionedHref = "";
     let moving = false;
-    const position = contextSafe((animate: boolean, force = false) => {
+    const position = (animate: boolean, force = false) => {
       const active = element.querySelector<HTMLElement>('a[aria-current="page"]');
       if (!active || !element.offsetWidth) {
-        gsap.killTweensOf(pill);
+        animation?.cancel();
+        animation = undefined;
         positioned = false; moving = false; geometryKey = ""; positionedHref = "";
         delete element.dataset.navReady;
         element.dataset.navState = "ready";
@@ -42,29 +36,48 @@ export function DesktopNavigation({ children, label }: { children: ReactNode; la
       if (positioned && geometryKey === nextKey && !force) { element.dataset.navState = moving ? "moving" : "ready"; return; }
       geometryKey = nextKey;
       positionedHref = href;
-      gsap.killTweensOf(pill);
+      const current = getComputedStyle(pill);
+      const from = { transform: current.transform, width: current.width, height: current.height };
+      animation?.cancel();
+      animation = undefined;
       moving = animate && positioned && !reduced.matches;
-      const value = getComputedStyle(element).getPropertyValue("--ds-nav-duration").trim();
-      const duration = Number.parseFloat(value) / (value.endsWith("ms") ? 1000 : 1);
+      const style = getComputedStyle(element);
+      const value = style.getPropertyValue("--ds-nav-duration").trim();
+      const duration = Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+      const to = { transform: `translate3d(${geometry.x}px, ${geometry.y}px, 0)`, width: `${geometry.width}px`, height: `${geometry.height}px` };
+      Object.assign(pill.style, to);
       element.dataset.navState = moving ? "moving" : "ready";
-      if (moving) gsap.to(pill, { ...geometry, duration, ease, onComplete: () => { moving = false; element.dataset.navState = "ready"; } });
-      else gsap.set(pill, geometry);
+      if (moving) {
+        const next = pill.animate([from, to], { duration, easing: style.getPropertyValue("--ds-route-ease").trim() });
+        animation = next;
+        const page = document.getAnimations().find((item) => item.effect instanceof KeyframeEffect && item.effect.pseudoElement === "::view-transition-old(platform-page)");
+        // Mesmo relógio e instante inicial dos snapshots; nenhum tempo é consumido na captura.
+        if (page) void Promise.all([next.ready, page.ready]).then(() => {
+          if (animation === next && page.startTime !== null) next.startTime = page.startTime;
+        }).catch(() => {});
+        void next.finished.then(() => {
+          if (animation !== next) return;
+          moving = false;
+          element.dataset.navState = "ready";
+        }).catch(() => {});
+      }
       positioned = true;
       element.dataset.navReady = "true";
-    });
+    };
     move.current = position;
     position(false);
     const observer = new ResizeObserver(() => position(false));
     observer.observe(element);
     const controller = new AbortController();
     document.fonts.addEventListener("loadingdone", () => position(false), { signal: controller.signal });
+    document.addEventListener("platform-page-arriving", () => position(true, true), { signal: controller.signal });
     reduced.addEventListener("change", () => position(false, true), { signal: controller.signal });
-    return () => { controller.abort(); observer.disconnect(); move.current = null; delete element.dataset.navReady; delete element.dataset.navState; };
-  }, { scope: root });
+    return () => { controller.abort(); observer.disconnect(); animation?.cancel(); animation = undefined; move.current = null; delete element.dataset.navReady; delete element.dataset.navState; };
+  }, []);
 
   useLayoutEffect(() => {
     if (root.current) root.current.dataset.navState = "pending";
-    // O RAF retoma depois da captura nativa; a timeline não consome sua duração no snapshot.
+    // Fallback para histórico e navegadores sem View Transitions.
     const frame = requestAnimationFrame(() => move.current?.(true));
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
