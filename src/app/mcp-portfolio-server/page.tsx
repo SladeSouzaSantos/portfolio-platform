@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/ModulePage";
+import { DeveloperConsole } from "@/components/mcp-console/DeveloperConsole";
 import { mcpPortfolioServer } from "@/data/modules";
+import { consoleMono, consoleSans } from "./fonts";
+import "./console.css";
 
 export const metadata: Metadata = {
   title: `${mcpPortfolioServer.name} — ${mcpPortfolioServer.subtitle}`,
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function McpPortfolioServerPage() {
-  return <ModulePage module={mcpPortfolioServer} />;
+  return <div data-module="mcp-console" className={`${consoleSans.variable} ${consoleMono.variable} font-sans`}><DeveloperConsole /></div>;
 }

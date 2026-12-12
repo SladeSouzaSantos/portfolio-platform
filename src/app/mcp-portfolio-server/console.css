@@ -1,0 +1,27 @@
+[data-module="mcp-console"] dt { flex-shrink: 0; }
+[data-module="mcp-console"] .mcp-control {
+  width: 100%; min-width: 0; min-height: var(--ds-target-min); padding: var(--ds-space-sm) var(--ds-space-md);
+  border: var(--ds-border-width) solid var(--ds-control-border); border-radius: var(--ds-radius-sm);
+  background: var(--ds-background); color: var(--ds-foreground); font-size: var(--ds-text-caption);
+}
+[data-module="mcp-console"] .mcp-control[aria-invalid="true"] { border-color: var(--ds-error); }
+[data-module="mcp-console"] .mcp-control:disabled { cursor: not-allowed; color: var(--ds-muted-foreground); }
+[data-module="mcp-console"] .mcp-button {
+  display: inline-flex; min-height: var(--ds-target-min); align-items: center; justify-content: center; gap: var(--ds-space-sm);
+  padding: var(--ds-space-sm) var(--ds-space-md); border: var(--ds-border-width) solid var(--ds-control-border); border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface); color: var(--ds-foreground); font-size: var(--ds-text-caption); font-weight: var(--ds-font-weight-medium);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+[data-module="mcp-console"] .mcp-button:hover { background: var(--ds-muted); }
+[data-module="mcp-console"] .mcp-button:active { border-color: var(--ds-primary); }
+[data-module="mcp-console"] .mcp-button:disabled { cursor: not-allowed; color: var(--ds-muted-foreground); }
+[data-module="mcp-console"] .mcp-primary { background: var(--ds-primary); color: var(--ds-primary-foreground); border-color: var(--ds-primary); }
+[data-module="mcp-console"] .mcp-primary:hover { background: var(--ds-primary-hover); }
+[data-module="mcp-console"] .mcp-primary:disabled { background: var(--ds-muted); border-color: var(--ds-border); color: var(--ds-muted-foreground); }
+[data-module="mcp-console"] input[type="checkbox"] { accent-color: var(--ds-primary); }
+[data-module="mcp-console"] .mcp-segment {
+  min-height: var(--ds-target-min); border-radius: var(--ds-radius-sm); padding: var(--ds-space-sm) var(--ds-space-md);
+  color: var(--ds-muted-foreground); font-size: var(--ds-text-caption); font-weight: var(--ds-font-weight-medium);
+}
+[data-module="mcp-console"] .mcp-segment:hover { color: var(--ds-foreground); background: var(--ds-muted); }
+[data-module="mcp-console"] .mcp-segment[aria-pressed="true"], [data-module="mcp-console"] .mcp-segment[aria-current="page"] { color: var(--ds-primary); background: var(--ds-muted); }

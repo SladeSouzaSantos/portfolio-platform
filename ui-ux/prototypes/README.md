@@ -29,6 +29,7 @@ prototypes/
 
 | Artefato | Origem e situação |
 |---|---|
+| [MCP Portfolio Server — Developer Console](mcp-portfolio-server/developer-console/README.md) | Interface demonstrativa implementada, catálogo tipado, Playground, estados independentes, histórico em memória, capturas e validações |
 | [Preferências de aparência e acessibilidade](portfolio-platform/appearance-preferences/README.md) | Painel compartilhado após o ThemeToggle, switches de fundo e movimento reduzido, expansão GSAP reutilizada e validações de persistência e acessibilidade |
 | [Transições horizontais direcionais](portfolio-platform/directional-page-transitions/README.md) | Diagnóstico do salto vertical da Home, snapshots adjacentes, indicador sincronizado e evidências de navegação, scroll e acessibilidade |
 | [Consolidação visual e de movimento](portfolio-platform/final-experience-refinement/README.md) | Switch sol/lua, navegação desktop e transições nativas, cards translúcidos, entrada da Home e superfície externa do chat; preservação do menu responsivo e AmbientBackground |
@@ -38,7 +39,7 @@ prototypes/
 | [career_assistant.html](portfolio-ai/stitch/career_assistant.html) | Primeiro protótipo de Portfolio AI exportado pelo Google Stitch; original preservado como referência, sem implementação ou aprovação registrada nesta manutenção |
 | [Portfolio AI — Figma](portfolio-ai/figma/README.md) | Baseline capturada e proposta editorial nativa em quatro frames; proposta pendente de aprovação, sem redesign em produção. Inclui referências, renders, especificações e limitação tipográfica da importação |
 
-Não existem protótipos de MCP Portfolio Server ou Portfolio Knowledge Service no workspace atual. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`. Evidências de refinamentos implementados podem usar um diretório descritivo dentro do produto correspondente.
+MCP Portfolio Server possui evidências da implementação demonstrativa em `mcp-portfolio-server/developer-console/`; Portfolio Knowledge Service ainda não possui protótipos. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`. Evidências de refinamentos implementados podem usar um diretório descritivo dentro do produto correspondente.
 
 ## Adição de propostas
 

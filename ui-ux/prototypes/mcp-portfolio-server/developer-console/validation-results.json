@@ -1,0 +1,1840 @@
+{
+  "checks": [
+    {
+      "name": "Título único, main compartilhado e escopo ciano",
+      "pass": true
+    },
+    {
+      "name": "Administração demonstrativa sem conexão real",
+      "pass": true
+    },
+    {
+      "name": "Histórico começa vazio, sem dados pré-fabricados",
+      "pass": true
+    },
+    {
+      "name": "Pesquisa sem correspondências tem estado próprio",
+      "pass": true
+    },
+    {
+      "name": "Filtro de domínio contém três exemplos",
+      "pass": true
+    },
+    {
+      "name": "Execução local retorna projetos ilustrativos e foca resultado",
+      "pass": true
+    },
+    {
+      "name": "JSON formatado corresponde a dois projetos Java",
+      "pass": true
+    },
+    {
+      "name": "Cópia contém JSON integral do resultado",
+      "pass": true
+    },
+    {
+      "name": "Campo obrigatório inválido preserva resultado e focaliza o erro",
+      "pass": true
+    },
+    {
+      "name": "Alternar modo não descarta JSON malformado",
+      "pass": true
+    },
+    {
+      "name": "JSON inválido tem erro de sintaxe próprio",
+      "pass": true
+    },
+    {
+      "name": "Campos não representáveis permanecem no JSON",
+      "pass": true
+    },
+    {
+      "name": "Validação identifica caminho do campo desconhecido",
+      "pass": true
+    },
+    {
+      "name": "Zero é preservado e validado pelos limites do exemplo",
+      "pass": true
+    },
+    {
+      "name": "Null não sofre coerção para string",
+      "pass": true
+    },
+    {
+      "name": "Opcional omitido continua omitido",
+      "pass": true
+    },
+    {
+      "name": "Formulário e JSON compartilham o mesmo rascunho",
+      "pass": true
+    },
+    {
+      "name": "Seleção preserva rascunhos por ferramenta",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: findProjectsByTechnology",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: listProjects",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: listSkills",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: findExperiencesByTechnology",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: getSkillEvidence",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: getExperienceDetails",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: findEducationsByStatus",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: countCompletedCourses",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: getCompletedCourseStatistics",
+      "pass": true
+    },
+    {
+      "name": "Exemplo executável: calculateExperienceDuration",
+      "pass": true
+    },
+    {
+      "name": "Intervalo de zero dias é sucesso com valor zero",
+      "pass": true
+    },
+    {
+      "name": "Datas inexistentes são rejeitadas sem normalização",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: empty",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: tool-error",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: transport-error",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: protocol-error",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: timeout",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: not-found",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: unknown",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: truncated",
+      "pass": true
+    },
+    {
+      "name": "Cópia limitada é explicitamente identificada",
+      "pass": true
+    },
+    {
+      "name": "Estado demonstrativo distinto: unsupported",
+      "pass": true
+    },
+    {
+      "name": "Histórico contém apenas ações locais e respeita limite 20",
+      "pass": true
+    },
+    {
+      "name": "Limpeza exige confirmação explícita",
+      "pass": true
+    },
+    {
+      "name": "Cancelar mantém o histórico",
+      "pass": true
+    },
+    {
+      "name": "Inspecionar histórico restaura snapshot sem nova execução",
+      "pass": true
+    },
+    {
+      "name": "Limpeza local remove registros",
+      "pass": true
+    },
+    {
+      "name": "Prévia conectada nunca altera transporte real",
+      "pass": true
+    },
+    {
+      "name": "Catálogo empty: execução bloqueada",
+      "pass": true
+    },
+    {
+      "name": "Catálogo loading: execução bloqueada",
+      "pass": true
+    },
+    {
+      "name": "Catálogo error: execução bloqueada",
+      "pass": true
+    },
+    {
+      "name": "Catálogo stale: execução bloqueada",
+      "pass": true
+    },
+    {
+      "name": "Explorer apresenta schema identificado como ilustrativo",
+      "pass": true
+    },
+    {
+      "name": "Overview não inventa capabilities ou versão do servidor",
+      "pass": true
+    },
+    {
+      "name": "1440px light: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "1440px dark: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "1024px light: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "1024px light: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "1024px dark: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "1024px dark: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "768px light: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "768px light: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "768px dark: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "768px dark: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "390px light: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "390px light: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "390px dark: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "390px dark: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "320px light: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "320px light: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "320px dark: sem overflow ou perda de semântica",
+      "pass": true
+    },
+    {
+      "name": "320px dark: seleção mobile continua acessível",
+      "pass": true
+    },
+    {
+      "name": "Movimento reduzido preserva resultado sem transforms ativos",
+      "pass": true
+    },
+    {
+      "name": "Preferência manual compartilhada também reduz o console",
+      "pass": true
+    },
+    {
+      "name": "Rota preservada: /",
+      "pass": true
+    },
+    {
+      "name": "Rota preservada: /portfolio-ai",
+      "pass": true
+    },
+    {
+      "name": "Rota preservada: /portfolio-knowledge-service",
+      "pass": true
+    },
+    {
+      "name": "Rota preservada: /mcp-portfolio-server",
+      "pass": true
+    },
+    {
+      "name": "Nenhuma requisição de negócio ou host externo partiu da aplicação",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "resources": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_0tljttrj5x8n8._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_ExpandingPanelMotion_tsx_0u5xb4ncfwj0_._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_219uq1sj0q91c._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_0aabl6xax_yyr._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_HomeEntrance_tsx_020nz8j3yez36._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/portfolio-ai"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_portfolio-ai_20ym7qz8s4lh9._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1dhix0g1d32vl._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_0gr-1lcuamr_s._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_portfolio-ai_CareerMotionEffects_tsx_1037iqsk6001j._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_components_01n0v8m4hwp7s._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_0jjewp4gvyf84._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/portfolio-knowledge-service"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_0x5nll0g-cl5p._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_0o-ie4csm6s5m._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/mcp-portfolio-server"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_latin-s.p.3rd3ws2mg35i0.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/media/geist_mono_latin-s.p.3f30ggp2vw8zj.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_app_mcp-portfolio-server_072b287j8-7yb._.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0e27i7-3y4qvy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1qbtdezxzgjrw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_0z3830vciduov._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1anvha4rlo79g._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/turbopack-_0s0pk1o31ix7q._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/_1447ov8w7ogcw._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_11htaap5w36uy._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_113y29lzo9jwd._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/node_modules_0o0hdq-1vnvr7._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_1zt8s-72gn8au._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/__nextjs_font/geist-latin.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/_next/static/chunks/src_lib_0m6szifpdzxfc._.js"
+    }
+  ]
+}

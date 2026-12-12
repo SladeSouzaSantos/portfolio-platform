@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "name": "MCP extenso → Home mantém dois snapshots direcionais",
+      "pass": true
+    },
+    {
+      "name": "Home chega sem salto vertical após o console",
+      "pass": true
+    },
+    {
+      "name": "AmbientBackground mantém a instância entre páginas",
+      "pass": true
+    },
+    {
+      "name": "Voltar restaura resultado e scroll sem reaplicar foco",
+      "pass": true,
+      "detail": {
+        "before": 658,
+        "after": 658
+      }
+    }
+  ],
+  "proof": {
+    "pair": [
+      {
+        "pseudo": "::view-transition-new(platform-page)",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 600,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "composite": "auto",
+            "translate": "1184px",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "composite": "auto",
+            "translate": "0px",
+            "computedOffset": 1
+          }
+        ]
+      },
+      {
+        "pseudo": "::view-transition-old(platform-page)",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 600,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "both",
+          "iterationStart": 0,
+          "iterations": 1
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "composite": "auto",
+            "translate": "0px",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "composite": "auto",
+            "translate": "-1184px",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ],
+    "minY": 272,
+    "maxY": 272,
+    "scrollY": 0,
+    "canvasPreserved": true
+  }
+}

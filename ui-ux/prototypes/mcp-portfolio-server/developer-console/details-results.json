@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "Controles usam o raio existente do Design System",
+      "pass": true,
+      "detail": "4px"
+    },
+    {
+      "name": "Cópia integral preserva todos os dados do JSON",
+      "pass": true,
+      "detail": {
+        "visibleLength": 499,
+        "clipboardLength": 520,
+        "equalNormalizingNewlines": true
+      }
+    },
+    {
+      "name": "Falha de cópia é anunciada e permite seleção sem overflow",
+      "pass": true
+    },
+    {
+      "name": "Texto integral permanece selecionável",
+      "pass": true
+    },
+    {
+      "name": "Duplo clique não duplica execução",
+      "pass": true
+    },
+    {
+      "name": "Cancelar limpeza restaura o foco ao acionador",
+      "pass": true
+    },
+    {
+      "name": "Confirmar limpeza focaliza o título preservado",
+      "pass": true
+    },
+    {
+      "name": "light: contraste do texto e da ação principal",
+      "pass": true,
+      "detail": {
+        "text": 7.577663953533317,
+        "primary": 5.3577549124490425
+      }
+    },
+    {
+      "name": "dark: contraste do texto e da ação principal",
+      "pass": true,
+      "detail": {
+        "text": 9.852964414874924,
+        "primary": 12.315927147630912
+      }
+    }
+  ],
+  "errors": []
+}
