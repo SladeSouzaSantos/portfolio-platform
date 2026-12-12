@@ -1,5 +1,7 @@
 # Pixel Grid Transition — dissolução refinada
 
+> Evolução posterior: a [rodada cromática](../pixel-tones/README.md) introduziu três tonalidades, preservando o movimento desta etapa. As evidências abaixo registram a paleta neutra original; o script de validação agora verifica três tons e pode gravar resultados em um diretório separado.
+
 Rodada de 12/12/2026, exclusivamente sobre a transição interna do MCP Developer Console. Complementa e substitui as decisões de geometria da [rodada anterior](../refinement/README.md); suas evidências históricas foram preservadas.
 
 ## Diagnóstico reproduzido

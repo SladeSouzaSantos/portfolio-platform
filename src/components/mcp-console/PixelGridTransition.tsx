@@ -33,6 +33,21 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
     let committed: T | undefined;
     let tiles: HTMLElement[] = [];
     let pixels: { element: HTMLElement; progress: number }[] = [];
+    const toneBags = new Map<number, number[]>();
+    const toneAt = (coordinate: number) => {
+      const bagId = Math.floor(coordinate / 24);
+      let bag = toneBags.get(bagId);
+      if (!bag) {
+        // Oito células de cada tom por bolsa, embaralhadas sem relação com linhas/colunas.
+        bag = Array.from({ length: 24 }, (_, index) => index % 3);
+        for (let index = bag.length - 1; index > 0; index--) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [bag[index], bag[other]] = [bag[other], bag[index]];
+        }
+        toneBags.set(bagId, bag);
+      }
+      return bag[coordinate % 24];
+    };
     const seconds = (name: string) => {
       const raw = getComputedStyle(region).getPropertyValue(name).trim();
       return parseFloat(raw) / (raw.endsWith("ms") ? 1000 : 1);
@@ -76,8 +91,9 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       // Somente esta subárvore decorativa é gerenciada imperativamente. Fora do viewport,
       // duas superfícies completam a cobertura sem milhares de células invisíveis.
       const fragment = document.createDocumentFragment(), scale = number("--ds-pixel-scale-covered");
-      tiles = Array.from({ length: columns * rows }, () => {
+      tiles = Array.from({ length: columns * rows }, (_, index) => {
         const tile = document.createElement("span");
+        tile.dataset.pixelTone = String(toneAt((top / cell) * columns + index));
         if (covered) { tile.style.opacity = "1"; tile.style.transform = "scale(" + scale + ")"; }
         fragment.append(tile); return tile;
       });
@@ -93,6 +109,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       region.style.removeProperty("height"); region.style.removeProperty("overflow");
       overlay.style.visibility = "hidden"; veil.style.visibility = "hidden";
       grid.replaceChildren(); tiles = []; pixels = [];
+      toneBags.clear();
       for (const element of [grid, before, after]) element.removeAttribute("style");
       region.dataset.pixelState = "idle";
     };
@@ -102,7 +119,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       if (next.area !== current) commit(next.area);
     };
     const beginReveal = () => {
-      // A altura já terminou de mudar. Só recalculamos a malha atrás do véu opaco.
+      // A altura já terminou de mudar. As mesmas coordenadas mantêm seus tons na nova malha.
       if (!geometry(region.getBoundingClientRect().height, true)) { snap(); return; }
       body.style.removeProperty("visibility");
       veil.style.visibility = "hidden";
@@ -141,6 +158,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       timeline?.kill();
       const height = region.getBoundingClientRect().height;
       region.style.height = height + "px"; region.style.overflow = "clip";
+      if (!interrupted) toneBags.clear();
       if (!interrupted && !geometry(height, false)) { snap(); return; }
       body.inert = true; overlay.style.visibility = "visible";
       phase = "cover"; region.dataset.pixelState = phase;
@@ -150,7 +168,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
         timeline = gsap.timeline({ onUpdate: paint, onComplete: () => {
           const target = latest.current.request.area;
           if (target === latest.current.value) { settle(); return; }
-          // Sela também as bordas subpixel, sem alterar a cor, antes do commit.
+          // Sela as bordas subpixel atrás dos pixels, sem apagar seus tons antes do commit.
           veil.style.visibility = "visible";
           phase = "commit"; region.dataset.pixelState = phase; committed = target;
           body.style.visibility = "hidden";

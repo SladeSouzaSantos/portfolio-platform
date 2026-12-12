@@ -4,8 +4,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH);
 const result = { checks: [], errors: [], traces: [] };
 const check = (name, pass, detail) => { result.checks.push({ name, pass: !!pass, detail }); console.log(pass ? 'OK:' : 'FALHOU:', name, pass ? '' : JSON.stringify(detail)); };
 (async () => {
+  const outputDir = path.resolve(process.env.MCP_PIXEL_EVIDENCE_DIR || __dirname);
+  await fs.mkdir(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'], recordVideo: { dir: __dirname, size: { width: 1440, height: 1000 } } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'], recordVideo: { dir: outputDir, size: { width: 1440, height: 1000 } } });
   const page = await context.newPage(); page.on('pageerror', error => result.errors.push(error.message));
   const root = page.locator('[data-mcp-console]');
   const idle = () => page.waitForFunction(() => document.querySelector('[data-pixel-state]')?.dataset.pixelState === 'idle');
@@ -40,7 +42,7 @@ const check = (name, pass, detail) => { result.checks.push({ name, pass: !!pass,
     for (const area of ['overview','explorer','playground','history','settings']) {
       const sample = await trace(area); result.traces.push(sample);
       const cover = sample.frames.filter(frame => frame.phase === 'cover'), layout = sample.frames.filter(frame => frame.phase === 'layout'), reveal = sample.frames.filter(frame => frame.phase === 'reveal');
-      check(`${area}: pixels pequenos, homogêneos e dentro do orçamento`, sample.frames.filter(frame => frame.count).every(frame => frame.cell >= 20 && frame.cell <= 40 && frame.count <= 2048 && frame.colors.length === 1));
+      check(`${area}: pixels pequenos, três tonalidades e orçamento preservado`, sample.frames.filter(frame => frame.count).every(frame => frame.cell >= 20 && frame.cell <= 40 && frame.count <= 2048 && frame.colors.length === 3));
       check(`${area}: cobertura completa e opaca antes do commit`, sample.commits.length > 0 && sample.commits.every(commit => commit.veil === 'visible' && commit.inert && commit.minOpacity >= .999 && commit.minScale >= .999));
       check(`${area}: escala e opacidade variam nas duas fases`, cover.some(frame => frame.minScale < .7 && frame.maxScale > .7 && frame.min < frame.max) && reveal.some(frame => frame.minScale < .7 && frame.maxScale > .7 && frame.min < frame.max));
       check(`${area}: layout opaco, malha sem deformação na revelação`, layout.length > 0 && layout.every(frame => frame.veil === 'visible') && new Set(reveal.map(frame => frame.height)).size === 1 && new Set(reveal.map(frame => frame.cell)).size === 1);
@@ -57,9 +59,9 @@ const check = (name, pass, detail) => { result.checks.push({ name, pass: !!pass,
     check('Rascunho e resultado sobrevivem às áreas', await root.locator('input[name="technology"]').inputValue() === 'TypeScript' && (await root.locator('[aria-labelledby="mcp-result-title"]').innerText()).includes('demo-001'));
     // A mesma coreografia, oito vezes mais lenta, exclusivamente no contexto de teste.
     await page.evaluate(() => { const root = document.querySelector('[data-mcp-console]'); root.style.setProperty('--ds-pixel-duration','4800ms'); root.style.setProperty('--ds-pixel-tile-duration','960ms'); root.style.setProperty('--ds-nav-duration','4800ms'); document.querySelector('.mcp-desktop-areas [data-area="overview"]').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1})); });
-    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'cover'); await page.waitForTimeout(350); await page.screenshot({path:path.join(__dirname,'slow-cover.png')});
-    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'layout'); await page.screenshot({path:path.join(__dirname,'slow-covered.png')});
-    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'reveal'); await page.waitForTimeout(300); await page.screenshot({path:path.join(__dirname,'slow-reveal.png')}); await idle();
+    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'cover'); await page.waitForTimeout(350); await page.screenshot({path:path.join(outputDir,'slow-cover.png')});
+    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'layout'); await page.screenshot({path:path.join(outputDir,'slow-covered.png')});
+    await page.waitForFunction(() => document.querySelector('[data-pixel-state]').dataset.pixelState === 'reveal'); await page.waitForTimeout(300); await page.screenshot({path:path.join(outputDir,'slow-reveal.png')}); await idle();
     await page.evaluate(() => { const root = document.querySelector('[data-mcp-console]'); ['--ds-pixel-duration','--ds-pixel-tile-duration','--ds-nav-duration'].forEach(name => root.style.removeProperty(name)); });
     for (const width of [1920,1440,1024,390,320]) for (const theme of ['light','dark']) {
       await page.setViewportSize({width,height:1000});
@@ -78,5 +80,5 @@ const check = (name, pass, detail) => { result.checks.push({ name, pass: !!pass,
     await page.evaluate(() => document.querySelector('.mcp-desktop-areas [data-area="settings"]').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}))); await page.waitForTimeout(80); await page.setViewportSize({width:1024,height:900}); await idle();
     check('Resize resolve a intenção pendente e libera o conteúdo', await root.locator('[data-console-area]').getAttribute('data-console-area') === 'settings' && await root.locator('[data-pixel-content]').evaluate(element=>!element.inert));
   } catch(error) { result.errors.push(error.stack || String(error)); console.error(error); }
-  finally { const video=page.video(); await context.close(); await video.saveAs(path.join(__dirname,'pixel-dissolve.webm')); await video.delete(); await browser.close(); await fs.writeFile(path.join(__dirname,'results.json'),JSON.stringify(result,null,2)+'\n'); console.log(JSON.stringify({checks:result.checks.length,failed:result.checks.filter(item=>!item.pass),errors:result.errors})); if(result.checks.some(item=>!item.pass)||result.errors.length)process.exitCode=1; }
+  finally { const video=page.video(); await context.close(); await video.saveAs(path.join(outputDir,'pixel-dissolve.webm')); await video.delete(); await browser.close(); await fs.writeFile(path.join(outputDir,'results.json'),JSON.stringify(result,null,2)+'\n'); console.log(JSON.stringify({checks:result.checks.length,failed:result.checks.filter(item=>!item.pass),errors:result.errors})); if(result.checks.some(item=>!item.pass)||result.errors.length)process.exitCode=1; }
 })();

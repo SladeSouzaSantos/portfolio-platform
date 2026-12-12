@@ -217,6 +217,11 @@ html[data-theme="dark"] [data-module="portfolio-ai"] {
   --ds-primary-hover: #155E75;
   --ds-primary-foreground: #FFFFFF;
   --ds-focus-ring: #0E7490;
+  /* Três tons de pixel: neutro e misturas discretas da marca local.
+   * Resolvidos neste escopo para acompanhar o ciano e a superfície de cada tema. */
+  --ds-pixel-tone-neutral: var(--ds-pixel-surface);
+  --ds-pixel-tone-soft: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-pixel-surface));
+  --ds-pixel-tone-accent: color-mix(in srgb, var(--ds-primary) 16%, var(--ds-pixel-surface));
 }
 
 html[data-theme="dark"] [data-module="mcp-console"] {
