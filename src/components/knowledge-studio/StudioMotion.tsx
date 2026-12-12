@@ -11,7 +11,7 @@ export function StudioMotion({ identity, children, busy = false }: { identity: s
   const root = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     const element = root.current;
-    if (!element || getReducedMotion() || document.activeElement?.matches(":focus-visible")) return;
+    if (!element || getReducedMotion() || document.activeElement?.matches(":focus-visible") || (element.closest("[data-vortex-state]")?.getAttribute("data-vortex-state") ?? "idle") !== "idle") return;
     const style = getComputedStyle(element), raw = style.getPropertyValue("--ds-duration-normal").trim();
     const ease = CustomEase.create("knowledge-studio-enter", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
     const tween = gsap.fromTo(element, { opacity: 0 }, { opacity: 1, duration: parseFloat(raw) / (raw.endsWith("ms") ? 1000 : 1), ease, clearProps: "opacity" });

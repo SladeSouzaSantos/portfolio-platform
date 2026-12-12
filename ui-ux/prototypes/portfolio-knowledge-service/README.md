@@ -1,5 +1,7 @@
 # Knowledge Studio — demonstração de consulta
 
+Refinamento atual de navegação interna: [Vortex Transition](vortex-transition/README.md), com absorção, commit oculto, revelação, indicador de sidebar e gravações para homologação. As evidências abaixo preservam a primeira versão demonstrativa.
+
 Implementação inicial da rota `/portfolio-knowledge-service`, em 12/12/2026. Os dados são inteiramente fictícios e ficam em memória. A demonstração não confirma contratos, permissões, integridade documental ou atualização dos consumidores. Não houve instalação de dependências nem alterações nas interfaces da Home, Portfolio AI ou MCP Console.
 
 ## Fontes e direção

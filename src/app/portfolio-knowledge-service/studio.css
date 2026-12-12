@@ -1,9 +1,22 @@
 /* Knowledge Studio: superfícies editoriais, densidade administrativa e movimento discreto.
  * Cores, tipografia, medidas visuais e duração vêm do Design System compartilhado. */
 [data-module="knowledge-studio"] {
+  /* Parâmetros das duas fases solicitadas; escopo exclusivo do Studio.
+   * Não alteram a escala temporal das demais animações da plataforma. */
+  --ds-studio-vortex-absorb-duration: 350ms;
+  --ds-studio-vortex-reveal-duration: 550ms;
   font-family: var(--ds-font-sans);
   color: var(--ds-foreground);
   .ks-shell { min-width: 0; }
+  .ks-vortex { position: relative; min-width: 0; overflow-anchor: none; }
+  [data-vortex-content] { display: flow-root; }
+  .ks-vortex-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+  .ks-sidebar nav { position: relative; isolation: isolate; }
+  [data-studio-indicator] { position: absolute; inset: 0 auto auto 0; z-index: -1; visibility: hidden; pointer-events: none; border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-surface); box-shadow: var(--ds-shadow-raised); }
+  [data-indicator-ready="true"] [data-studio-indicator] { visibility: visible; }
+  [data-indicator-ready="true"] .ks-nav-item[aria-current] { background: transparent; border-color: transparent; box-shadow: none; font-weight: var(--ds-font-weight-normal); color: var(--ds-muted-foreground); }
+  [data-indicator-ready="true"] .ks-nav-item[data-selected="true"] { color: var(--ds-primary); font-weight: var(--ds-font-weight-medium); }
+  .ks-workspace:has([data-vortex-state]:not([data-vortex-state="idle"])) .ks-nav-group .ds-tooltip { display: none; }
   .ks-product-header { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-lg); margin-bottom: var(--ds-space-xl); }
   .ks-eyebrow { font: var(--ds-font-weight-medium) var(--ds-text-metadata)/var(--ds-leading-body) var(--ds-font-mono); color: var(--ds-muted-foreground); }
   h1 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-md); margin-top: var(--ds-space-sm); font-size: var(--ds-text-heading-lg); font-weight: var(--ds-font-weight-semibold); line-height: var(--ds-leading-heading); }

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH);
 const root = process.env.STUDIO_URL || "http://localhost:3000";
-const output = path.join(__dirname, "evidence");
+const output = process.env.STUDIO_EVIDENCE || path.join(__dirname, "evidence");
 fs.mkdirSync(output, { recursive: true });
 const results = [], errors = [], businessRequests = [];
 function check(label, condition) { assert.ok(condition, label); results.push(label); }
@@ -14,6 +14,7 @@ async function navigation(page, label) {
   if (await trigger.isVisible() && await trigger.getAttribute("aria-expanded") !== "true") await trigger.click();
   await page.getByRole("navigation", { name: "Navegação do Knowledge Studio", exact: true }).getByRole("button", { name: label, exact: true }).click();
   await page.locator("#ks-area-title").filter({ hasText: label }).waitFor();
+  await page.waitForFunction(() => document.querySelector(".ks-vortex")?.dataset.vortexState === "idle");
 }
 async function state(page, value) {
   const details = page.locator(".ks-preview");
@@ -42,6 +43,7 @@ async function noOverflow(page, label) {
     check("Zero confirmado de anexos", (await page.locator(".ks-governance-grid").innerText()).includes("Zero confirmado"));
     await page.screenshot({ path: path.join(output, "desktop-light-dashboard.png"), fullPage: true });
     await page.getByRole("button", { name: "Cursos concluídos", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector(".ks-vortex")?.dataset.vortexState === "idle");
     check("Indicador abre somente três conclusões, sem contar trilhas", await page.locator(".ks-table tbody tr").count() === 3);
     check("Filtro de situação explícito", await page.getByRole("combobox", { name: "Situação", exact: true }).inputValue() === "completed");
     check("Associações em trilhas não duplicam cursos", (await page.locator(".ks-course-scope").innerText()).startsWith("5 cursos únicos no domínio · 7 associações"));
@@ -123,10 +125,10 @@ async function noOverflow(page, label) {
     await page.getByRole("button", { name: "Inspecionar Documentação de decisões", exact: true }).click();
     check("Não aplicável é distinto de desconhecido", await dialog.locator("[data-value-state='not-applicable']").count() === 1);
     await page.keyboard.press("Escape");
-    await page.evaluate(() => { window.studioOpacitySamples = []; const element = document.querySelector("#ks-area [data-studio-motion]"); const observer = new MutationObserver(() => window.studioOpacitySamples.push(element.style.opacity)); observer.observe(element, { attributes: true, attributeFilter: ["style"] }); window.studioObserver = observer; });
+    await page.evaluate(() => { window.studioOpacitySamples = []; const element = document.querySelector("[data-vortex-content]"); const observer = new MutationObserver(() => window.studioOpacitySamples.push(element.style.transform)); observer.observe(element, { attributes: true, attributeFilter: ["style"] }); window.studioObserver = observer; });
     await navigation(page, "Projetos");
     await page.waitForTimeout(250);
-    check("Entrada GSAP conclui e limpa a opacidade inline", await page.evaluate(() => window.studioOpacitySamples.length > 0 && !document.querySelector("#ks-area [data-studio-motion]").style.opacity));
+    check("Vórtice GSAP conclui e limpa a transformação inline", await page.evaluate(() => window.studioOpacitySamples.length > 0 && !document.querySelector("[data-vortex-content]").style.transform));
     await page.evaluate(() => window.studioObserver.disconnect());
     await page.getByRole("navigation", { name: "Navegação do Knowledge Studio" }).getByRole("button", { name: "Formação acadêmica", exact: true }).focus();
     await page.keyboard.press("Enter");
