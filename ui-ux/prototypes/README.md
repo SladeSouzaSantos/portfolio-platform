@@ -39,7 +39,7 @@ prototypes/
 | [career_assistant.html](portfolio-ai/stitch/career_assistant.html) | Primeiro protótipo de Portfolio AI exportado pelo Google Stitch; original preservado como referência, sem implementação ou aprovação registrada nesta manutenção |
 | [Portfolio AI — Figma](portfolio-ai/figma/README.md) | Baseline capturada e proposta editorial nativa em quatro frames; proposta pendente de aprovação, sem redesign em produção. Inclui referências, renders, especificações e limitação tipográfica da importação |
 
-MCP Portfolio Server possui evidências da implementação demonstrativa em `mcp-portfolio-server/developer-console/`; Portfolio Knowledge Service ainda não possui protótipos. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`. Evidências de refinamentos implementados podem usar um diretório descritivo dentro do produto correspondente.
+MCP Portfolio Server possui evidências da implementação demonstrativa em `mcp-portfolio-server/developer-console/`. O [Knowledge Studio](portfolio-knowledge-service/README.md) reúne decisões, rastreabilidade, roteiro de validação e capturas da primeira demonstração administrativa. Crie `<produto>/<ferramenta>/` somente ao adicionar um artefato real. Use os nomes de produto `portfolio-platform`, `portfolio-ai`, `mcp-portfolio-server` e `portfolio-knowledge-service`; para ferramentas, por exemplo, `stitch` e `figma`. Evidências de refinamentos implementados podem usar um diretório descritivo dentro do produto correspondente.
 
 ## Adição de propostas
 

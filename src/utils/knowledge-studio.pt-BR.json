@@ -1,0 +1,285 @@
+{
+  "name": "Portfolio Knowledge Service",
+  "title": "Knowledge Studio",
+  "subtitle": "Catálogo, contexto e evidências em um só lugar.",
+  "local": "LOCAL / DEMO",
+  "navigation": "Navegação do Knowledge Studio",
+  "groups": {
+    "catalog": "Catálogo",
+    "governance": "Governança"
+  },
+  "areas": {
+    "dashboard": "Dashboard",
+    "projects": "Projetos",
+    "experiences": "Experiências profissionais",
+    "education": "Formação acadêmica",
+    "courses": "Cursos e certificações",
+    "skills": "Competências e tecnologias",
+    "sources": "Fontes e evidências",
+    "snapshots": "Documentos e snapshots"
+  },
+  "collapse": "Recolher navegação",
+  "expand": "Expandir navegação",
+  "mobileNavigation": "Navegação do Studio",
+  "demoScope": "Somente fixtures fictícias. Nenhum dado pessoal, arquivo real ou conexão de backend.",
+  "readOnly": "Consulta demonstrativa",
+  "writeHelp": "Cadastro, edição, exclusão, visibilidade, publicação e sincronização dependem de contratos e permissões do backend.",
+  "newRecord": "Novo registro",
+  "areaDescriptions": {
+    "dashboard": "Uma leitura objetiva do catálogo e dos pontos que precisam de contexto.",
+    "projects": "Natureza, tecnologias e referências de projetos fictícios.",
+    "experiences": "Vínculos e responsabilidades, sem inferir dedicação exclusiva.",
+    "education": "Formação e componentes com suas situações acadêmicas distintas.",
+    "courses": "Cursos únicos e trilhas de aprendizagem, sem duplicar conclusões.",
+    "skills": "Associações declaradas e evidências, sem inferir proficiência.",
+    "sources": "Origem, disponibilidade e nível das evidências ilustrativas.",
+    "snapshots": "Metadados de documentos e versões; geração não confirma ingestão."
+  },
+  "search": "Pesquisar registros",
+  "searchPlaceholder": "Nome, ID ou contexto…",
+  "visibility": "Visibilidade",
+  "allVisibilities": "Todas as visibilidades",
+  "public": "Pública",
+  "private": "Privada",
+  "visibilityHelp": "Classificação ilustrativa; não representa autorização ou proteção real.",
+  "quality": "Completude",
+  "allQuality": "Todos os registros",
+  "incompleteOnly": "Com informações incompletas",
+  "order": "Ordenação",
+  "sorts": {
+    "nameAsc": "Nome · A–Z",
+    "nameDesc": "Nome · Z–A",
+    "idAsc": "ID · crescente"
+  },
+  "pageSize": "Registros por página",
+  "previous": "Página anterior",
+  "next": "Próxima página",
+  "page": "Página",
+  "of": "de",
+  "clearFilters": "Limpar filtros",
+  "results": "registros no filtro",
+  "domainTotal": "registros no domínio",
+  "catalogTotal": "registros nas fixtures",
+  "selection": "Seleção local",
+  "selected": "selecionados neste domínio",
+  "outsideFilter": "fora do filtro",
+  "clearSelection": "Limpar seleção",
+  "selectPage": "Selecionar registros desta página",
+  "selectRecord": "Selecionar",
+  "inspect": "Inspecionar",
+  "inspectSelected": "Inspecionar selecionado",
+  "record": "Registro",
+  "classification": "Classificação",
+  "evidence": "Evidências",
+  "information": "Informações",
+  "complete": "Campos disponíveis",
+  "incomplete": "Contexto incompleto",
+  "noneEvidence": "Sem fonte associada",
+  "sourceCount": "fontes associadas",
+  "partialHelp": "Nesta prévia, a consulta de fontes falhou. Os registros e seus atributos disponíveis foram preservados.",
+  "staleHelp": "Prévia de dados desatualizados. A atualização real do catálogo não foi consultada.",
+  "preview": "Prévia de estados",
+  "previewHelp": "Laboratório local de apresentação. Nenhuma consulta de servidor é realizada.",
+  "states": {
+    "ready": "Dados locais disponíveis",
+    "loading": "Carregamento",
+    "empty": "Consulta vazia",
+    "error": "Falha na consulta",
+    "partial": "Falha parcial",
+    "stale": "Dados desatualizados"
+  },
+  "restore": "Restaurar dados locais",
+  "retrySources": "Restaurar seção de fontes",
+  "metrics": "Dimensões do catálogo",
+  "metricScope": "Contagens de IDs únicos nas fixtures completas. Não são totais de um servidor.",
+  "completedCourses": "Cursos concluídos",
+  "catalogMap": "Mapa do catálogo",
+  "contextQueue": "Pontos para contextualizar",
+  "contextHelp": "Campos não informados ou não confirmados e referências ausentes nas fixtures.",
+  "openDomain": "Consultar domínio",
+  "catalogHealth": "Integridade e disponibilidade",
+  "attachmentCount": "Arquivos anexados nas fixtures",
+  "dangling": "Referências ausentes na fixture",
+  "rag": "Ingestão RAG",
+  "ragHelp": "Nenhum consumidor foi consultado. Snapshot disponível não equivale a ingestão confirmada.",
+  "catalogVersion": "Revisão local ilustrativa",
+  "realUpdate": "Atualidade no servidor",
+  "snapshotStage": "Snapshots ilustrativos",
+  "governanceTitle": "Do catálogo aos consumidores",
+  "snapshotHelp": "Versão, integridade e confirmação de ingestão são informações independentes.",
+  "noAudit": "Auditoria não integrada; nenhum evento, autor ou data de alteração foi inventado.",
+  "close": "Fechar inspeção",
+  "back": "Voltar ao registro anterior",
+  "detailTitle": "Inspeção do registro",
+  "tabs": {
+    "overview": "Visão geral",
+    "relations": "Relações",
+    "governance": "Governança"
+  },
+  "related": "Registros relacionados",
+  "references": "Fontes e evidências associadas",
+  "incoming": "Referenciado por",
+  "unavailableRelation": "Referência indisponível na fixture",
+  "sourceMeta": "Somente metadados fictícios; não há preview ou download de documento real.",
+  "verificationHelp": "A verificação ilustrativa descreve um exemplo da fixture. Nenhuma verificação externa foi executada.",
+  "associationHelp": "Associação, menção ou uso ilustrado não comprova competência, proficiência ou senioridade.",
+  "emptyRelations": "Nenhuma relação registrada nesta fixture.",
+  "emptyComponents": "Nenhum componente informado nesta fixture.",
+  "components": "Componentes curriculares",
+  "previewDetail": "Prévia herdada da área de origem",
+  "snapshotDivergent": "Versões ilustrativas divergentes",
+  "snapshotUnknown": "Comparação não verificável",
+  "snapshotMatches": "Mesma revisão ilustrativa",
+  "snapshotNoClaim": "Comparação de versões locais, sem confirmação de publicação ou sincronização.",
+  "fields": {
+    "id": "ID local",
+    "domain": "Domínio",
+    "category": "Categoria",
+    "architecture": "Arquitetura documentada",
+    "deliverables": "Entregas registradas na fixture",
+    "organization": "Organização fictícia",
+    "role": "Atuação",
+    "start": "Início",
+    "end": "Término",
+    "institution": "Instituição fictícia",
+    "level": "Nível",
+    "status": "Situação",
+    "provider": "Provedor fictício",
+    "tracks": "Trilhas associadas",
+    "certificate": "Referência de certificado",
+    "association": "Natureza da associação",
+    "assessment": "Avaliação de competência",
+    "sourceType": "Tipo de fonte",
+    "origin": "Origem",
+    "verification": "Nível de evidência",
+    "availability": "Disponibilidade",
+    "reference": "Referência",
+    "attachments": "Arquivos anexados",
+    "version": "Versão do snapshot",
+    "catalogVersion": "Revisão local do catálogo",
+    "generation": "Geração",
+    "hash": "Hash de integridade",
+    "ingestion": "Ingestão nos consumidores"
+  },
+  "domainScope": "Escopo: domínio atual · consulta local",
+  "emptyPreview": "Prévia de consulta vazia. As fixtures originais não foram apagadas.",
+  "loadingPreview": "Prévia de loading. Não há requisição em andamento.",
+  "errorPreview": "Prévia de erro de consulta. Nenhum servidor foi acessado.",
+  "detailReadonly": "Somente consulta local. Nenhuma alteração será salva.",
+  "emptyCount": "Nenhum registro corresponde aos filtros.",
+  "knownZero": "Zero confirmado neste recorte local.",
+  "messages": {
+    "KS_DEMO_MODE": {
+      "title": "Modo demonstração",
+      "message": "Os dados e operações desta interface são demonstrativos. Nenhuma alteração é apresentada como persistida no catálogo real.",
+      "action_label": ""
+    },
+    "KS_VALUE_MISSING": {
+      "title": "Não informado",
+      "message": "Não há valor informado para este campo no registro.",
+      "action_label": ""
+    },
+    "KS_VALUE_UNKNOWN": {
+      "title": "Não confirmado",
+      "message": "O valor deste campo não está confirmado pelas informações disponíveis.",
+      "action_label": ""
+    },
+    "KS_VALUE_NOT_APPLICABLE": {
+      "title": "Não aplicável",
+      "message": "Este campo não se aplica ao registro.",
+      "action_label": ""
+    },
+    "KS_DASHBOARD_LOADING": {
+      "title": "Carregando indicadores",
+      "message": "Consultando os indicadores autorizados do catálogo.",
+      "action_label": ""
+    },
+    "KS_DASHBOARD_EMPTY": {
+      "title": "Catálogo sem registros",
+      "message": "Nenhum registro autorizado foi encontrado no catálogo. Consulte as áreas disponíveis.",
+      "action_label": "Explore o catálogo"
+    },
+    "KS_DASHBOARD_ERROR": {
+      "title": "Indicadores indisponíveis",
+      "message": "Não foi possível carregar os indicadores. Atualize a consulta para verificar a disponibilidade.",
+      "action_label": "Atualize a consulta"
+    },
+    "KS_DASHBOARD_PARTIAL_ERROR": {
+      "title": "Indicadores parcialmente disponíveis",
+      "message": "Alguns indicadores não puderam ser consultados. Os demais permanecem disponíveis. Atualize a seção afetada.",
+      "action_label": "Atualize a seção"
+    },
+    "KS_DASHBOARD_STALE": {
+      "title": "Dados desatualizados",
+      "message": "Os dados exibidos são de uma consulta anterior. Confira a última atualização conhecida e atualize a consulta.",
+      "action_label": "Atualize a consulta"
+    },
+    "KS_RECORDS_LOADING": {
+      "title": "Carregando registros",
+      "message": "Consultando os registros autorizados do domínio selecionado.",
+      "action_label": ""
+    },
+    "KS_RECORDS_EMPTY": {
+      "title": "Nenhum registro disponível",
+      "message": "Não há registros disponíveis neste domínio. Explore outra área do catálogo.",
+      "action_label": "Explore o catálogo"
+    },
+    "KS_EMPTY_FILTER_RESULTS": {
+      "title": "Nenhum resultado encontrado",
+      "message": "Nenhum registro corresponde aos filtros atuais. Ajuste ou limpe os filtros.",
+      "action_label": "Limpe os filtros"
+    },
+    "KS_RECORDS_ERROR": {
+      "title": "Falha ao carregar registros",
+      "message": "Não foi possível consultar os registros. Atualize a listagem para tentar novamente.",
+      "action_label": "Atualize a listagem"
+    },
+    "KS_RECORDS_STALE": {
+      "title": "Listagem desatualizada",
+      "message": "Os registros exibidos são de uma consulta anterior. Atualize a listagem antes de tomar uma decisão.",
+      "action_label": "Atualize a listagem"
+    },
+    "KS_RELATIONSHIPS_EMPTY": {
+      "title": "Nenhuma associação registrada",
+      "message": "A consulta foi concluída sem relacionamentos registrados neste escopo.",
+      "action_label": ""
+    },
+    "KS_RELATIONSHIPS_ERROR": {
+      "title": "Relacionamentos indisponíveis",
+      "message": "Não foi possível consultar esta seção. Os detalhes já disponíveis permanecem acessíveis.",
+      "action_label": "Atualize a seção"
+    },
+    "KS_SNAPSHOT_INTEGRITY_UNKNOWN": {
+      "title": "Integridade não verificável",
+      "message": "Os metadados disponíveis não permitem verificar a integridade do snapshot. Consulte as informações disponíveis.",
+      "action_label": ""
+    },
+    "KS_PROPAGATION_UNKNOWN": {
+      "title": "Sincronização não verificável",
+      "message": "Não há confirmação disponível sobre a atualização dos consumidores. Não considere a propagação concluída.",
+      "action_label": ""
+    },
+    "KS_WRITE_UNAVAILABLE": {
+      "title": "Operação indisponível",
+      "message": "Esta operação de escrita não está disponível nesta versão. Consulte os registros existentes.",
+      "action_label": "Volte à listagem"
+    },
+    "KS_AUDIT_UNAVAILABLE": {
+      "title": "Auditoria indisponível",
+      "message": "A consulta de auditoria não está disponível nesta versão. Volte ao catálogo.",
+      "action_label": "Volte ao catálogo"
+    },
+    "KS_INDICATOR_UNAVAILABLE": {
+      "title": "Indicador indisponível",
+      "message": "Não foi possível consultar este indicador. A indisponibilidade não representa valor zero.",
+      "action_label": "Atualize o indicador"
+    }
+  },
+  "allStatuses": "Todas as situações",
+  "completedOnly": "Somente concluídos",
+  "uniqueCourses": "cursos únicos no domínio",
+  "trackAssociations": "associações com trilhas; não representam cursos adicionais.",
+  "selectedOne": "selecionado neste domínio",
+  "sourceOne": "fonte associada",
+  "resultOne": "registro no filtro"
+}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { ModulePage } from "@/components/ModulePage";
+import { KnowledgeStudio } from "@/components/knowledge-studio/KnowledgeStudio";
 import { portfolioKnowledgeService } from "@/data/modules";
+import { studioMono, studioSans } from "./fonts";
+import "./studio.css";
 
 export const metadata: Metadata = {
   title: `${portfolioKnowledgeService.name} — ${portfolioKnowledgeService.subtitle}`,
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioKnowledgeServicePage() {
-  return <ModulePage module={portfolioKnowledgeService} />;
+  return <div data-module="knowledge-studio" className={`${studioSans.variable} ${studioMono.variable}`}><KnowledgeStudio /></div>;
 }

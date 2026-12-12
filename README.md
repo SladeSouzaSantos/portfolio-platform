@@ -1,6 +1,6 @@
 # Portfolio Platform
 
-Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta a demonstração conversacional local baseada no Premium Concept aprovado no Figma. O MCP Portfolio Server oferece um Developer Console demonstrativo com catálogo, parâmetros, resultados e histórico em memória. Portfolio Knowledge Service mantém sua apresentação inicial. Não há integração com backends.
+Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta a demonstração conversacional local baseada no Premium Concept aprovado no Figma. O MCP Portfolio Server oferece um Developer Console demonstrativo com catálogo, parâmetros, resultados e histórico em memória. O Portfolio Knowledge Service apresenta o [Knowledge Studio demonstrativo](ui-ux/prototypes/portfolio-knowledge-service/README.md), com indicadores calculados, consulta de oito áreas, filtros, seleção e inspeção de fixtures fictícias. Não há integração com backends.
 
 | Rota | Módulo | Subtítulo |
 | --- | --- | --- |
