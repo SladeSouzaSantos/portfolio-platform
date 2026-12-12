@@ -8,8 +8,9 @@ import { getReducedMotion, subscribeReducedMotion } from "@/lib/motion-preferenc
 
 gsap.registerPlugin(useGSAP, CustomEase);
 export interface AreaRequest<T extends string> { area: T; immediate: boolean; sequence: number }
+const MAX_CELLS = 2048;
 
-/** Só a apresentação espera pela cobertura; os dados permanecem no controlador React. */
+/** A malha é decorativa; seleção e dados continuam sob controle do React. */
 export function PixelGridTransition<T extends string>({ value, request, onCommit, children }: {
   value: T; request: AreaRequest<T>; onCommit: (value: T) => void; children: ReactNode;
 }) {
@@ -18,31 +19,81 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
   const controller = useRef<{ request: () => void; rendered: () => void } | null>(null);
   useLayoutEffect(() => { latest.current = { value, request, onCommit }; });
   useGSAP((_, contextSafe) => {
-    const region = root.current, body = region?.querySelector<HTMLElement>("[data-pixel-content]"), overlay = region?.querySelector<HTMLElement>("[data-pixel-overlay]");
-    if (!region || !body || !overlay || !contextSafe) return;
+    const region = root.current;
+    const body = region?.querySelector<HTMLElement>("[data-pixel-content]");
+    const overlay = region?.querySelector<HTMLElement>("[data-pixel-overlay]");
+    const grid = region?.querySelector<HTMLElement>("[data-pixel-cells]");
+    const before = region?.querySelector<HTMLElement>("[data-pixel-before]");
+    const after = region?.querySelector<HTMLElement>("[data-pixel-after]");
+    const veil = region?.querySelector<HTMLElement>("[data-pixel-veil]");
+    if (!region || !body || !overlay || !grid || !before || !after || !veil || !contextSafe) return;
     let timeline: gsap.core.Timeline | undefined;
-    let phase: "idle" | "cover" | "commit" | "reveal" = "idle";
+    let cycle: gsap.Context | undefined;
+    let phase: "idle" | "cover" | "commit" | "layout" | "reveal" = "idle";
     let committed: T | undefined;
-    const tiles = [...overlay.children] as HTMLElement[];
-    const seconds = (name: string) => { const raw = getComputedStyle(region).getPropertyValue(name).trim(); return parseFloat(raw) / (raw.endsWith("ms") ? 1000 : 1); };
-    const ease = CustomEase.create("mcp-pixels", getComputedStyle(region).getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
-    function geometry(height: number) {
-      const width = region!.clientWidth;
-      const unit = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      let cell = Math.ceil(Math.max(width / 14, parseFloat(getComputedStyle(region!).getPropertyValue("--ds-space-4xl")) * unit, Math.sqrt(width * height / 180)));
-      while (Math.ceil(width / cell) * Math.ceil(height / cell) > tiles.length) cell++;
-      const columns = Math.max(1, Math.ceil(width / cell)), rows = Math.max(1, Math.ceil(height / cell));
-      overlay!.style.gridTemplateColumns = `repeat(${columns}, ${cell}px)`;
-      overlay!.style.gridAutoRows = `${cell}px`;
-      tiles.forEach((tile, index) => { tile.hidden = index >= columns * rows; });
-      return tiles.filter(tile => !tile.hidden);
+    let tiles: HTMLElement[] = [];
+    let pixels: { element: HTMLElement; progress: number }[] = [];
+    const seconds = (name: string) => {
+      const raw = getComputedStyle(region).getPropertyValue(name).trim();
+      return parseFloat(raw) / (raw.endsWith("ms") ? 1000 : 1);
+    };
+    const number = (name: string) => parseFloat(getComputedStyle(region).getPropertyValue(name));
+    const length = (name: string) => {
+      const raw = getComputedStyle(region).getPropertyValue(name).trim();
+      return parseFloat(raw) * (raw.endsWith("rem") ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1);
+    };
+    const ease = CustomEase.create("mcp-pixels", getComputedStyle(region).getPropertyValue("--ds-pixel-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
+    const hiddenScale = number("--ds-pixel-scale-hidden"), coveredScale = number("--ds-pixel-scale-covered");
+    const paint = () => {
+      // Um escalar dirige opacidade/escala, sem leituras de layout por célula ou camadas 3D.
+      for (const pixel of pixels) {
+        const progress = Math.round(pixel.progress * 10000) / 10000;
+        pixel.element.style.opacity = String(progress);
+        pixel.element.style.transform = "scale(" + (hiddenScale + (coveredScale - hiddenScale) * progress) + ")";
+      }
+    };
+    const timing = () => {
+      const total = seconds("--ds-pixel-duration"), layout = total * number("--ds-pixel-layout-ratio");
+      const half = (total - layout) / 2, tile = Math.min(seconds("--ds-pixel-tile-duration"), half);
+      return { layout, tile, stagger: { amount: Math.max(0, half - tile), from: "random" as const } };
+    };
+
+    function geometry(height: number, covered: boolean) {
+      const box = region!.getBoundingClientRect(), width = region!.clientWidth;
+      const visibleStart = Math.max(0, -box.top), visibleEnd = Math.min(height, innerHeight - box.top);
+      if (visibleEnd <= visibleStart || !width) return false;
+      const min = length("--ds-pixel-cell-min"), max = length("--ds-pixel-cell-max");
+      // Telefone inicia em 24px; desktop em 32px. Sem crescimento proporcional à largura.
+      let cell = Math.ceil(Math.max(min, Math.min(max, width < 640 ? length("--ds-space-xl") : length("--ds-pixel-cell-size"))));
+      const count = () => Math.ceil(width / cell) * Math.ceil((visibleEnd - Math.floor(visibleStart / cell) * cell) / cell);
+      while (count() > MAX_CELLS && cell < max) cell++;
+      if (count() > MAX_CELLS) return false; // Viewport extremo: troca imediata, sem blocos gigantes.
+      const top = Math.floor(visibleStart / cell) * cell;
+      const columns = Math.ceil(width / cell), rows = Math.ceil((visibleEnd - top) / cell), bottom = top + rows * cell;
+      Object.assign(grid!.style, { top: top + "px", gridTemplateColumns: "repeat(" + columns + ", " + cell + "px)", gridAutoRows: cell + "px" });
+      before!.style.height = top + "px";
+      Object.assign(after!.style, { top: bottom + "px", bottom: "0" });
+      // Somente esta subárvore decorativa é gerenciada imperativamente. Fora do viewport,
+      // duas superfícies completam a cobertura sem milhares de células invisíveis.
+      const fragment = document.createDocumentFragment(), scale = number("--ds-pixel-scale-covered");
+      tiles = Array.from({ length: columns * rows }, () => {
+        const tile = document.createElement("span");
+        if (covered) { tile.style.opacity = "1"; tile.style.transform = "scale(" + scale + ")"; }
+        fragment.append(tile); return tile;
+      });
+      grid!.replaceChildren(fragment);
+      pixels = tiles.map(element => ({ element, progress: covered ? 1 : 0 }));
+      return true;
     }
     const settle = () => {
-      timeline?.kill(); timeline = undefined; phase = "idle"; committed = undefined;
+      timeline?.kill(); timeline = undefined;
+      cycle?.revert(); cycle = undefined;
+      phase = "idle"; committed = undefined;
       body.inert = false; body.style.removeProperty("visibility");
       region.style.removeProperty("height"); region.style.removeProperty("overflow");
-      overlay.style.visibility = "hidden";
-      tiles.forEach(tile => { tile.style.removeProperty("opacity"); tile.style.removeProperty("transform"); tile.style.removeProperty("will-change"); });
+      overlay.style.visibility = "hidden"; veil.style.visibility = "hidden";
+      grid.replaceChildren(); tiles = []; pixels = [];
+      for (const element of [grid, before, after]) element.removeAttribute("style");
       region.dataset.pixelState = "idle";
     };
     const snap = () => {
@@ -50,52 +101,70 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       const { request: next, value: current, onCommit: commit } = latest.current;
       if (next.area !== current) commit(next.area);
     };
+    const beginReveal = () => {
+      // A altura já terminou de mudar. Só recalculamos a malha atrás do véu opaco.
+      if (!geometry(region.getBoundingClientRect().height, true)) { snap(); return; }
+      body.style.removeProperty("visibility");
+      veil.style.visibility = "hidden";
+      phase = "reveal"; region.dataset.pixelState = phase;
+      const { tile, stagger } = timing();
+      cycle?.add(() => {
+        timeline = gsap.timeline({ onUpdate: paint, onComplete: settle });
+        timeline.to(pixels, { progress: 0, duration: tile, stagger, ease }, 0);
+      });
+    };
     const reveal = contextSafe(() => {
       if (phase !== "commit" || latest.current.value !== committed) return;
       if (latest.current.request.area !== latest.current.value) {
-        committed = latest.current.request.area;
-        latest.current.onCommit(committed);
-        return;
+        committed = latest.current.request.area; latest.current.onCommit(committed); return;
       }
-      const nextHeight = body.getBoundingClientRect().height;
-      const cells = geometry(Math.max(nextHeight, region.getBoundingClientRect().height));
-      gsap.set(cells, { opacity: 1, scale: 1 });
-      body.style.removeProperty("visibility");
-      phase = "reveal"; region.dataset.pixelState = phase;
-      const half = seconds("--ds-route-duration") / 2, duration = Math.min(seconds("--ds-duration-normal"), half);
-      timeline = gsap.timeline({ onComplete: settle });
-      // Única interpolação de layout: reconcilia alturas sob a malha, sem salto do rodapé.
-      timeline.to(region, { height: nextHeight, duration: half, ease }, 0);
-      timeline.to(cells, { opacity: 0, scale: Number(getComputedStyle(region).getPropertyValue("--ds-motion-message-scale")), duration, stagger: { amount: Math.max(0, half - duration), from: "random" }, ease }, 0);
+      const nextHeight = Math.max(body.getBoundingClientRect().height, parseFloat(getComputedStyle(region).minHeight) || 0);
+      phase = "layout"; region.dataset.pixelState = phase;
+      // Altura conciliada sob cobertura sólida, antes da revelação: 120ms dos 600ms.
+      cycle?.add(() => {
+        timeline = gsap.timeline({ onComplete: beginReveal });
+        timeline.to(region, { height: nextHeight, duration: timing().layout, ease }, 0);
+      });
     });
     const change = contextSafe(() => {
       const { request: next, value: current } = latest.current;
-      if (next.immediate || getReducedMotion() || document.hidden || !region.clientWidth) { snap(); return; }
-      if (phase === "cover" || phase === "commit") return; // A cobertura sempre confirma a última intenção.
-      if (next.area === current) { if (phase !== "idle") settle(); return; }
+      if (next.immediate || getReducedMotion() || document.hidden || !region.clientWidth || seconds("--ds-pixel-duration") <= 0) { snap(); return; }
+      if (phase === "cover" || phase === "commit") return;
+      if (next.area === current && phase !== "layout") { if (phase !== "idle") settle(); return; }
+      if (phase === "layout") {
+        timeline?.kill(); phase = "commit"; region.dataset.pixelState = phase;
+        committed = next.area;
+        if (committed !== current) latest.current.onCommit(committed); else reveal();
+        return;
+      }
+      const interrupted = phase === "reveal";
       timeline?.kill();
       const height = region.getBoundingClientRect().height;
-      region.style.height = `${height}px`; region.style.overflow = "clip";
-      body.inert = true;
-      overlay.style.visibility = "visible";
-      const cells = geometry(height);
+      region.style.height = height + "px"; region.style.overflow = "clip";
+      if (!interrupted && !geometry(height, false)) { snap(); return; }
+      body.inert = true; overlay.style.visibility = "visible";
       phase = "cover"; region.dataset.pixelState = phase;
-      const half = seconds("--ds-route-duration") / 2, duration = Math.min(seconds("--ds-duration-normal"), half);
-      timeline = gsap.timeline({ onComplete: () => {
-        const target = latest.current.request.area;
-        if (target === latest.current.value) { settle(); return; }
-        phase = "commit"; region.dataset.pixelState = phase; committed = target;
-        body.style.visibility = "hidden";
-        latest.current.onCommit(target);
-      } });
-      timeline.to(cells, { opacity: 1, scale: 1, duration, stagger: { amount: Math.max(0, half - duration), from: "random" }, ease }, 0);
+      cycle ??= gsap.context(() => {}, region);
+      const { tile, stagger } = timing();
+      cycle.add(() => {
+        timeline = gsap.timeline({ onUpdate: paint, onComplete: () => {
+          const target = latest.current.request.area;
+          if (target === latest.current.value) { settle(); return; }
+          // Sela também as bordas subpixel, sem alterar a cor, antes do commit.
+          veil.style.visibility = "visible";
+          phase = "commit"; region.dataset.pixelState = phase; committed = target;
+          body.style.visibility = "hidden";
+          latest.current.onCommit(target);
+        } });
+        timeline.to(pixels, { progress: 1, duration: tile, stagger, ease }, 0);
+      });
     });
     controller.current = { request: change, rendered: reveal };
     const abort = new AbortController();
     window.addEventListener("resize", snap, { signal: abort.signal });
+    window.addEventListener("scroll", () => { if (phase !== "idle") snap(); }, { signal: abort.signal, passive: true });
     document.addEventListener("visibilitychange", snap, { signal: abort.signal });
     region.addEventListener("keydown", snap, { signal: abort.signal });
-    // Tab deve alcançar imediatamente controles visíveis, nunca atravessar uma revelação.
     document.addEventListener("keydown", event => { if (event.key === "Tab" && phase !== "idle") snap(); }, { signal: abort.signal });
     const unsubscribe = subscribeReducedMotion(() => { if (getReducedMotion()) snap(); });
     return () => { abort.abort(); unsubscribe(); settle(); controller.current = null; };
@@ -104,6 +173,8 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
   useLayoutEffect(() => { controller.current?.rendered(); }, [value]);
   return <div ref={root} data-pixel-state="idle" className="mcp-area-transition">
     <div data-pixel-content>{children}</div>
-    <div data-pixel-overlay aria-hidden="true" className="mcp-pixel-grid">{Array.from({ length: 240 }, (_, index) => <span key={index} />)}</div>
+    <div data-pixel-overlay aria-hidden="true" className="mcp-pixel-grid">
+      <div data-pixel-before /><div data-pixel-cells /><div data-pixel-after /><div data-pixel-veil />
+    </div>
   </div>;
 }

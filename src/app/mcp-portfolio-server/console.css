@@ -52,10 +52,12 @@
 [data-module="mcp-console"] .mcp-area-option { width: 100%; display: flex; align-items: center; gap: var(--ds-space-sm); min-height: var(--ds-target-min); padding: var(--ds-space-md); border-radius: var(--ds-radius-md); text-align: start; font-size: var(--ds-text-caption); }
 [data-module="mcp-console"] .mcp-area-option:hover, [data-module="mcp-console"] .mcp-area-option[aria-current] { color: var(--ds-primary); background: var(--ds-muted); }
 [data-module="mcp-console"] .mcp-area-transition { position: relative; min-width: 0; min-height: calc(var(--ds-space-4xl) * 9); }
-[data-module="mcp-console"] .mcp-pixel-grid { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; justify-content: start; overflow: clip; pointer-events: none; visibility: hidden; }
-[data-module="mcp-console"] .mcp-pixel-grid > span { opacity: 0; background: var(--ds-surface); }
-[data-module="mcp-console"] .mcp-pixel-grid > span:nth-child(7n + 2) { background: color-mix(in srgb, var(--ds-primary) 8%, var(--ds-surface)); }
-[data-module="mcp-console"] .mcp-pixel-grid > span[hidden] { display: none; }
+[data-module="mcp-console"] .mcp-pixel-grid { position: absolute; inset: 0; z-index: 1; overflow: clip; pointer-events: none; visibility: hidden; }
+[data-module="mcp-console"] [data-pixel-cells] { position: absolute; inset-inline-start: 0; display: grid; gap: 0; align-content: start; justify-content: start; }
+[data-module="mcp-console"] [data-pixel-cells] > span { opacity: 0; transform: scale(var(--ds-pixel-scale-hidden)); transform-origin: center; background: var(--ds-pixel-surface); }
+[data-module="mcp-console"] :is([data-pixel-before], [data-pixel-after], [data-pixel-veil]) { position: absolute; inset-inline: 0; background: var(--ds-pixel-surface); }
+[data-module="mcp-console"] [data-pixel-before] { top: 0; }
+[data-module="mcp-console"] [data-pixel-veil] { inset: 0; visibility: hidden; }
 [data-module="mcp-console"] .mcp-workspace { display: grid; align-items: start; gap: var(--ds-space-md); }
 [data-module="mcp-console"] .mcp-workspace-tabs { display: flex; gap: var(--ds-space-xs); padding: var(--ds-space-xs); border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 [data-module="mcp-console"] .mcp-workspace-tabs > button { flex: 1; padding-inline: var(--ds-space-sm); }

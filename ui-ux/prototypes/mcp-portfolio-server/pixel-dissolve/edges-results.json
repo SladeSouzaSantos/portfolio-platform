@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "name": "Histórico real das ações mantém o limite e tabela",
+      "pass": true
+    },
+    {
+      "name": "Histórico extenso usa células pequenas com orçamento limitado",
+      "pass": true,
+      "detail": {
+        "phases": [
+          {
+            "time": 69.29999999701977,
+            "phase": "cover",
+            "height": 1658.75
+          },
+          {
+            "time": 246.20000000298023,
+            "phase": "commit",
+            "height": 1658.75
+          },
+          {
+            "time": 277.29999999701977,
+            "phase": "layout",
+            "height": 1658.75
+          },
+          {
+            "time": 401.59999999403954,
+            "phase": "reveal",
+            "height": 576
+          },
+          {
+            "time": 635.7999999970198,
+            "phase": "idle",
+            "height": 576
+          }
+        ],
+        "oldHeight": 1658.75,
+        "cell": 32,
+        "count": 592,
+        "coverage": [
+          {
+            "top": 493.390625,
+            "bottom": 493.390625,
+            "left": 120.5,
+            "right": 1304.5
+          },
+          {
+            "top": 493.390625,
+            "bottom": 1005.390625,
+            "left": 120.5,
+            "right": 1304.5
+          },
+          {
+            "top": 1005.390625,
+            "bottom": 2152.140625,
+            "left": 120.5,
+            "right": 1304.5
+          }
+        ],
+        "region": {
+          "top": 493.390625,
+          "bottom": 2152.140625,
+          "left": 120.5,
+          "right": 1304.5
+        }
+      }
+    },
+    {
+      "name": "Superfícies fora do viewport completam a cobertura integral",
+      "pass": true
+    },
+    {
+      "name": "Coreografia termina aproximadamente em 600ms",
+      "pass": true,
+      "detail": {
+        "duration": 635.7999999970198,
+        "phases": [
+          {
+            "time": 69.29999999701977,
+            "phase": "cover",
+            "height": 1658.75
+          },
+          {
+            "time": 246.20000000298023,
+            "phase": "commit",
+            "height": 1658.75
+          },
+          {
+            "time": 277.29999999701977,
+            "phase": "layout",
+            "height": 1658.75
+          },
+          {
+            "time": 401.59999999403954,
+            "phase": "reveal",
+            "height": 576
+          },
+          {
+            "time": 635.7999999970198,
+            "phase": "idle",
+            "height": 576
+          }
+        ]
+      }
+    },
+    {
+      "name": "Scroll durante a cobertura conclui sem deixar controles inertes",
+      "pass": true
+    },
+    {
+      "name": "Tema durante a animação preserva resultado e cleanup",
+      "pass": true
+    },
+    {
+      "name": "Navegação de rota e retorno executam cleanup",
+      "pass": true
+    },
+    {
+      "name": "Mobile usa células de 24px sem aumentar a geometria",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "phases": [
+    {
+      "time": 69.29999999701977,
+      "phase": "cover",
+      "height": 1658.75
+    },
+    {
+      "time": 246.20000000298023,
+      "phase": "commit",
+      "height": 1658.75
+    },
+    {
+      "time": 277.29999999701977,
+      "phase": "layout",
+      "height": 1658.75
+    },
+    {
+      "time": 401.59999999403954,
+      "phase": "reveal",
+      "height": 576
+    },
+    {
+      "time": 635.7999999970198,
+      "phase": "idle",
+      "height": 576
+    }
+  ]
+}

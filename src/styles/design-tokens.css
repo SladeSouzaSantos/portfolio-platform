@@ -147,6 +147,18 @@
   --ds-nav-duration: var(--ds-route-duration);
   --ds-route-duration: 600ms;
   --ds-route-ease: var(--ds-ease-standard);
+  /* Pixel dissolve do console: 240ms cobertura + 120ms layout opaco + 240ms revelação.
+   * Células de 20–40px na referência de 16px, sem reutilizar a escala de mensagens. */
+  --ds-pixel-duration: var(--ds-route-duration);
+  --ds-pixel-tile-duration: var(--ds-duration-fast);
+  --ds-pixel-layout-ratio: 0.2;
+  --ds-pixel-scale-hidden: 0;
+  --ds-pixel-scale-covered: 1;
+  --ds-pixel-ease: var(--ds-motion-enter-ease);
+  --ds-pixel-cell-min: 1.25rem;
+  --ds-pixel-cell-size: var(--ds-space-2xl);
+  --ds-pixel-cell-max: 2.5rem;
+  --ds-pixel-surface: var(--ds-surface);
   --ds-glass-opacity: 88%;
   --ds-chat-opacity: 94%;
   --ds-glass-blur: var(--ds-space-sm);
