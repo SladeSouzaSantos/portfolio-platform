@@ -1,0 +1,1098 @@
+{
+  "checks": [
+    {
+      "name": "Cobertura em stagger e revelação em pixels ocorrem antes/depois do commit",
+      "pass": true
+    },
+    {
+      "name": "Indicador se desloca junto da malha",
+      "pass": true
+    },
+    {
+      "name": "Header, status e scroll permanecem imóveis",
+      "pass": true
+    },
+    {
+      "name": "Transição completa perto de 600ms e malha limitada a 240 células",
+      "pass": true,
+      "detail": {
+        "lastActiveMs": 595.4000000059605,
+        "frames": 29
+      }
+    },
+    {
+      "name": "Após a revelação não há overlay ou controles inertes",
+      "pass": true
+    },
+    {
+      "name": "Cliques consecutivos em 70ms mantêm a última seleção",
+      "pass": true
+    },
+    {
+      "name": "Cliques consecutivos em 330ms mantêm a última seleção",
+      "pass": true
+    },
+    {
+      "name": "Cliques consecutivos em 470ms mantêm a última seleção",
+      "pass": true
+    },
+    {
+      "name": "Rascunho, seleção, resultado e histórico sobrevivem às áreas",
+      "pass": true
+    },
+    {
+      "name": "Linhas numeradas não contaminam a cópia",
+      "pass": true
+    },
+    {
+      "name": "JSON completo continua selecionável",
+      "pass": true
+    },
+    {
+      "name": "Árvore recolhe com cleanup",
+      "pass": true
+    },
+    {
+      "name": "Árvore expande imediatamente por teclado",
+      "pass": true
+    },
+    {
+      "name": "Filtro de histórico tem vazio específico",
+      "pass": true
+    },
+    {
+      "name": "Histórico desktop usa tabela com cabeçalhos",
+      "pass": true
+    },
+    {
+      "name": "Confirmação focaliza cancelamento",
+      "pass": true
+    },
+    {
+      "name": "1440 light overview: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 light explorer: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 light playground: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 light history: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 light settings: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 dark overview: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 dark explorer: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 dark playground: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 dark history: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "1440 dark settings: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 light overview: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 light explorer: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 light playground: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 light history: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 light settings: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 dark overview: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 dark explorer: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 dark playground: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 dark history: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "390 dark settings: sem overflow ou overlay preso",
+      "pass": true
+    },
+    {
+      "name": "Abas mobile têm foco roving e setas",
+      "pass": true
+    },
+    {
+      "name": "Selecionar ferramenta abre parâmetros sem deslocar scroll",
+      "pass": true
+    },
+    {
+      "name": "Execução abre resultado mobile e mantém foco visível",
+      "pass": true,
+      "detail": {
+        "beforeY": 483,
+        "afterY": 483
+      }
+    },
+    {
+      "name": "Menu mobile revela superfície com controle de foco",
+      "pass": true
+    },
+    {
+      "name": "Escape fecha e devolve foco",
+      "pass": true
+    },
+    {
+      "name": "Tab para fora fecha sem armadilha",
+      "pass": true
+    },
+    {
+      "name": "Ativar redução no meio da cobertura conclui sem overlay",
+      "pass": true
+    },
+    {
+      "name": "Preferência do sistema troca áreas sem pixelização",
+      "pass": true
+    },
+    {
+      "name": "Preferência manual elimina malha e movimento",
+      "pass": true
+    },
+    {
+      "name": "Resize conclui com segurança a seleção pendente",
+      "pass": true
+    },
+    {
+      "name": "Navegação por teclado troca a área imediatamente",
+      "pass": true
+    },
+    {
+      "name": "Menu em paisagem cabe no viewport e mantém rolagem interna",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "samples": {
+    "frames": [
+      {
+        "time": 112.90000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0,
+        "max": 0.9905,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 314.013, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 126.80000001192093,
+        "state": "cover",
+        "area": "playground",
+        "min": 0,
+        "max": 0.9978,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 297.009, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 139.90000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0,
+        "max": 0.9993,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 282.557, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 153.1000000089407,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.2879,
+        "max": 0.9999,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 264.378, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 166.90000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.5706,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 244.09, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 182.40000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.7743,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 219.421, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 200,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.8913,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 193.498, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 215.1000000089407,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.9505,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 168.597, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 230.90000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.9783,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 147.518, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 246.40000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.9922,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 127.577, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 262.90000000596046,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.9978,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 111.142, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 278.6000000089407,
+        "state": "cover",
+        "area": "playground",
+        "min": 0.9997,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 95.8485, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 294.80000001192093,
+        "state": "cover",
+        "area": "playground",
+        "min": 1,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 82.471, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 318.5,
+        "state": "commit",
+        "area": "playground",
+        "min": 1,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 71.4947, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 383.70000000298023,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.069,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 37.5455, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 392.6000000089407,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.0407,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 33.5842, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 400.90000000596046,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.0255,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 30.5676, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 416.30000001192093,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.0123,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 26.5948, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 431.5,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.004,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 22.3069, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 449.1000000089407,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.001,
+        "max": 1,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 18.3881, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 466.1000000089407,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0.0001,
+        "max": 0.7121,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 15.0468, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 481.70000000298023,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.3975,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 12.3614, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 498.20000000298023,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.199,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 9.9716, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 514.2000000029802,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0994,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 8.1724, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 530.8000000119209,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0449,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 6.6454, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 547.3000000119209,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0184,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 5.5008, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 563.3000000119209,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0063,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4.6971, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 579.9000000059605,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0017,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4.2028, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 595.4000000059605,
+        "state": "reveal",
+        "area": "overview",
+        "min": 0,
+        "max": 0.0002,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4.0225, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 622.7000000029802,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 627.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 643.9000000059605,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 660.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 677.3000000119209,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 693.7000000029802,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 710.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 727.1000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 744,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 760.4000000059605,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 777.1000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 793.7000000029802,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 810.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 827,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 844,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 860.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 877.3000000119209,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 893.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 910.6000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 927.1000000089407,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 944,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      },
+      {
+        "time": 960.4000000059605,
+        "state": "idle",
+        "area": "overview",
+        "min": 0,
+        "max": 0,
+        "cells": 154,
+        "indicator": "matrix(1, 0, 0, 1, 4, 4)",
+        "headerY": 0,
+        "statusY": 438.390625,
+        "scrollY": 0
+      }
+    ],
+    "commits": [
+      {
+        "area": "overview",
+        "opacity": 1,
+        "inert": true
+      }
+    ]
+  },
+  "performance": {
+    "longTasks": [
+      {
+        "start": 5735.79999999702,
+        "duration": 98
+      },
+      {
+        "start": 6058.5,
+        "duration": 55
+      },
+      {
+        "start": 7050.29999999702,
+        "duration": 128
+      },
+      {
+        "start": 7522.70000000298,
+        "duration": 103
+      },
+      {
+        "start": 8128.4000000059605,
+        "duration": 60
+      },
+      {
+        "start": 8417.29999999702,
+        "duration": 78
+      },
+      {
+        "start": 8510,
+        "duration": 67
+      },
+      {
+        "start": 8821.70000000298,
+        "duration": 84
+      },
+      {
+        "start": 9186,
+        "duration": 82
+      },
+      {
+        "start": 9795.40000000596,
+        "duration": 62
+      },
+      {
+        "start": 10082.79999999702,
+        "duration": 75
+      },
+      {
+        "start": 10273.40000000596,
+        "duration": 61
+      },
+      {
+        "start": 10573.90000000596,
+        "duration": 66
+      },
+      {
+        "start": 10920.5,
+        "duration": 77
+      },
+      {
+        "start": 11222.20000000298,
+        "duration": 51
+      },
+      {
+        "start": 11570.59999999404,
+        "duration": 54
+      },
+      {
+        "start": 11867.70000000298,
+        "duration": 102
+      },
+      {
+        "start": 12211.70000000298,
+        "duration": 76
+      },
+      {
+        "start": 12338.20000000298,
+        "duration": 97
+      },
+      {
+        "start": 12505.40000000596,
+        "duration": 81
+      },
+      {
+        "start": 13173.70000000298,
+        "duration": 58
+      },
+      {
+        "start": 13469.90000000596,
+        "duration": 87
+      },
+      {
+        "start": 13821.90000000596,
+        "duration": 68
+      },
+      {
+        "start": 14121.29999999702,
+        "duration": 65
+      },
+      {
+        "start": 15219.29999999702,
+        "duration": 70
+      },
+      {
+        "start": 15528,
+        "duration": 87
+      },
+      {
+        "start": 16052.09999999404,
+        "duration": 53
+      },
+      {
+        "start": 16352.70000000298,
+        "duration": 51
+      },
+      {
+        "start": 17053.5,
+        "duration": 62
+      },
+      {
+        "start": 17350.5,
+        "duration": 74
+      },
+      {
+        "start": 18089.40000000596,
+        "duration": 65
+      },
+      {
+        "start": 18388.29999999702,
+        "duration": 62
+      },
+      {
+        "start": 19071.09999999404,
+        "duration": 120
+      },
+      {
+        "start": 19970,
+        "duration": 51
+      },
+      {
+        "start": 21619.79999999702,
+        "duration": 61
+      },
+      {
+        "start": 22519.70000000298,
+        "duration": 56
+      },
+      {
+        "start": 22816,
+        "duration": 73
+      },
+      {
+        "start": 23486.79999999702,
+        "duration": 69
+      },
+      {
+        "start": 23791.90000000596,
+        "duration": 70
+      },
+      {
+        "start": 24469.79999999702,
+        "duration": 78
+      },
+      {
+        "start": 24780.29999999702,
+        "duration": 52
+      },
+      {
+        "start": 25337.09999999404,
+        "duration": 54
+      },
+      {
+        "start": 28256.09999999404,
+        "duration": 60
+      },
+      {
+        "start": 28566.20000000298,
+        "duration": 77
+      },
+      {
+        "start": 29437.40000000596,
+        "duration": 77
+      },
+      {
+        "start": 29750.79999999702,
+        "duration": 71
+      },
+      {
+        "start": 30569.70000000298,
+        "duration": 91
+      },
+      {
+        "start": 30866.29999999702,
+        "duration": 50
+      },
+      {
+        "start": 31621.20000000298,
+        "duration": 69
+      },
+      {
+        "start": 33288.90000000596,
+        "duration": 57
+      },
+      {
+        "start": 34698.79999999702,
+        "duration": 70
+      },
+      {
+        "start": 35503.29999999702,
+        "duration": 68
+      },
+      {
+        "start": 35800.90000000596,
+        "duration": 64
+      },
+      {
+        "start": 36569,
+        "duration": 68
+      },
+      {
+        "start": 36868,
+        "duration": 61
+      },
+      {
+        "start": 37636,
+        "duration": 52
+      },
+      {
+        "start": 39066.20000000298,
+        "duration": 64
+      },
+      {
+        "start": 39568.20000000298,
+        "duration": 54
+      },
+      {
+        "start": 39686.20000000298,
+        "duration": 69
+      },
+      {
+        "start": 40178.40000000596,
+        "duration": 88
+      },
+      {
+        "start": 40362.90000000596,
+        "duration": 158
+      },
+      {
+        "start": 40643.5,
+        "duration": 66
+      },
+      {
+        "start": 40967.90000000596,
+        "duration": 55
+      },
+      {
+        "start": 41448.59999999404,
+        "duration": 59
+      },
+      {
+        "start": 41620.59999999404,
+        "duration": 63
+      },
+      {
+        "start": 42244.09999999404,
+        "duration": 89
+      }
+    ],
+    "domNodes": 552,
+    "pixels": 240
+  }
+}

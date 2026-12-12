@@ -13,7 +13,13 @@
   "catalog": "Catálogo",
   "execution": "Execução",
   "waiting": "Aguardando demonstração",
-  "nav": { "overview": "Visão geral", "explorer": "Explorador de ferramentas", "playground": "Playground", "history": "Histórico de execuções", "settings": "Configurações" },
+  "nav": {
+    "overview": "Visão geral",
+    "explorer": "Explorador de ferramentas",
+    "playground": "Playground",
+    "history": "Histórico de execuções",
+    "settings": "Configurações"
+  },
   "area": "Área do console",
   "tools": "Ferramentas",
   "examples": "exemplos locais",
@@ -98,15 +104,56 @@
     "stale": "Catálogo de exemplo marcado como desatualizado. Restaure os exemplos antes de executar."
   },
   "outcomes": {
-    "success": { "title": "Execução concluída", "message": "O cálculo local retornou um resultado ilustrativo válido." },
-    "empty": { "title": "Execução sem registros", "message": "Consulta local válida sem registros. Resultado vazio é um sucesso, não uma falha." },
-    "tool-error": { "title": "Falha na ferramenta", "message": "Prévia de erro de domínio da ferramenta, independente do sucesso do transporte. Nenhuma ferramenta remota foi chamada." },
-    "transport-error": { "title": "Falha de transporte", "message": "Prévia de falha de comunicação. Nenhuma conexão foi iniciada ou interrompida nesta demonstração." },
-    "protocol-error": { "title": "Erro de protocolo JSON-RPC", "message": "Prévia de resposta incompatível com o protocolo. Não representa uma resposta real." },
-    "timeout": { "title": "Tempo de execução excedido", "message": "Prévia de timeout. Em uma integração real, o resultado remoto precisaria ser verificado; aqui nada foi enviado." },
-    "not-found": { "title": "Ferramenta não encontrada", "message": "Prévia de ferramenta removida ou indisponível. O rascunho é preservado e nenhuma outra ferramenta é executada automaticamente." },
-    "unknown": { "title": "Execução não confirmada", "message": "Prévia de resultado remoto desconhecido. Nenhum resultado é inventado nem há repetição automática." },
-    "truncated": { "title": "Resultado truncado", "message": "Trecho demonstrativo: 2 de 3 itens ilustrativos. A visualização e a cópia não representam o conjunto completo." },
-    "unsupported": { "title": "Formato não suportado", "message": "Prévia de formato não suportado. Somente a representação textual segura do exemplo é apresentada." }
-  }
+    "success": {
+      "title": "Execução concluída",
+      "message": "O cálculo local retornou um resultado ilustrativo válido."
+    },
+    "empty": {
+      "title": "Execução sem registros",
+      "message": "Consulta local válida sem registros. Resultado vazio é um sucesso, não uma falha."
+    },
+    "tool-error": {
+      "title": "Falha na ferramenta",
+      "message": "Prévia de erro de domínio da ferramenta, independente do sucesso do transporte. Nenhuma ferramenta remota foi chamada."
+    },
+    "transport-error": {
+      "title": "Falha de transporte",
+      "message": "Prévia de falha de comunicação. Nenhuma conexão foi iniciada ou interrompida nesta demonstração."
+    },
+    "protocol-error": {
+      "title": "Erro de protocolo JSON-RPC",
+      "message": "Prévia de resposta incompatível com o protocolo. Não representa uma resposta real."
+    },
+    "timeout": {
+      "title": "Tempo de execução excedido",
+      "message": "Prévia de timeout. Em uma integração real, o resultado remoto precisaria ser verificado; aqui nada foi enviado."
+    },
+    "not-found": {
+      "title": "Ferramenta não encontrada",
+      "message": "Prévia de ferramenta removida ou indisponível. O rascunho é preservado e nenhuma outra ferramenta é executada automaticamente."
+    },
+    "unknown": {
+      "title": "Execução não confirmada",
+      "message": "Prévia de resultado remoto desconhecido. Nenhum resultado é inventado nem há repetição automática."
+    },
+    "truncated": {
+      "title": "Resultado truncado",
+      "message": "Trecho demonstrativo: 2 de 3 itens ilustrativos. A visualização e a cópia não representam o conjunto completo."
+    },
+    "unsupported": {
+      "title": "Formato não suportado",
+      "message": "Prévia de formato não suportado. Somente a representação textual segura do exemplo é apresentada."
+    }
+  },
+  "navigation": "Navegação do Developer Console",
+  "workspace": "Painéis do Playground",
+  "jsonReadonly": "Visualização JSON somente leitura",
+  "historyToolFilter": "Filtrar histórico por ferramenta",
+  "historyStatusFilter": "Filtrar histórico por estado",
+  "allTools": "Todas as ferramentas",
+  "allStatuses": "Todos os estados",
+  "historyNoMatch": "Nenhuma execução corresponde aos filtros.",
+  "historyWhen": "Data e registro",
+  "historyStatus": "Estado",
+  "historyAction": "Ação"
 }

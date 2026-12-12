@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "name": "Indicador também posiciona imediatamente na seleção por teclado",
+      "pass": true
+    },
+    {
+      "name": "Fundo mantém cobertura do viewport durante scroll real",
+      "pass": true
+    },
+    {
+      "name": "Sair durante cobertura e voltar não deixa overlay ou inert",
+      "pass": true
+    }
+  ],
+  "ambient": [
+    {
+      "theme": "light",
+      "position": "middle",
+      "top": 0,
+      "bottom": 1000,
+      "width": 1425,
+      "height": 1000,
+      "viewport": 1000,
+      "canvas": true
+    },
+    {
+      "theme": "light",
+      "position": "bottom",
+      "top": 0,
+      "bottom": 1000,
+      "width": 1425,
+      "height": 1000,
+      "viewport": 1000,
+      "canvas": true
+    },
+    {
+      "theme": "dark",
+      "position": "middle",
+      "top": 0,
+      "bottom": 1000,
+      "width": 1425,
+      "height": 1000,
+      "viewport": 1000,
+      "canvas": true
+    },
+    {
+      "theme": "dark",
+      "position": "bottom",
+      "top": 0,
+      "bottom": 1000,
+      "width": 1425,
+      "height": 1000,
+      "viewport": 1000,
+      "canvas": true
+    }
+  ]
+}

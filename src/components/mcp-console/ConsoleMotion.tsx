@@ -12,7 +12,8 @@ export function ConsoleMotion({ children, identity, move = false }: { children: 
   useGSAP(() => {
     const element = root.current;
     if (!element || getReducedMotion()) return;
-    const style = getComputedStyle(element), duration = Number.parseFloat(style.getPropertyValue("--ds-duration-slow")) / 1000;
+    const style = getComputedStyle(element), rawDuration = style.getPropertyValue("--ds-duration-slow").trim();
+    const duration = Number.parseFloat(rawDuration) / (rawDuration.endsWith("ms") ? 1000 : 1);
     if (!duration) return;
     const ease = CustomEase.create("mcp-console-reveal", style.getPropertyValue("--ds-motion-enter-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
     const distance = move ? Number.parseFloat(style.getPropertyValue("--ds-space-xs")) * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) : 0;
