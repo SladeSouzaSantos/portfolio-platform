@@ -58,6 +58,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       return parseFloat(raw) * (raw.endsWith("rem") ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1);
     };
     const ease = CustomEase.create("mcp-pixels", getComputedStyle(region).getPropertyValue("--ds-pixel-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
+    const revealEase = CustomEase.create("mcp-pixels-reveal", getComputedStyle(region).getPropertyValue("--ds-pixel-reveal-ease").trim().replace(/^cubic-bezier\(|\)$/g, ""));
     const hiddenScale = number("--ds-pixel-scale-hidden"), coveredScale = number("--ds-pixel-scale-covered");
     const paint = () => {
       // Um escalar dirige opacidade/escala, sem leituras de layout por célula ou camadas 3D.
@@ -67,11 +68,16 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
         pixel.element.style.transform = "scale(" + (hiddenScale + (coveredScale - hiddenScale) * progress) + ")";
       }
     };
-    const timing = () => {
-      const total = seconds("--ds-pixel-duration"), layout = total * number("--ds-pixel-layout-ratio");
-      const half = (total - layout) / 2, tile = Math.min(seconds("--ds-pixel-tile-duration"), half);
+    const coverTiming = () => {
+      // A base legada de 600ms mantém cobertura em 240ms e layout em 120ms.
+      const base = seconds("--ds-pixel-duration"), layout = base * number("--ds-pixel-layout-ratio");
+      const half = (base - layout) / 2, tile = Math.min(seconds("--ds-pixel-tile-duration"), half);
       return { layout, tile, stagger: { amount: Math.max(0, half - tile), from: "random" as const } };
     };
+    const revealTiming = () => ({
+      tile: seconds("--ds-pixel-reveal-tile-duration"),
+      stagger: { amount: seconds("--ds-pixel-reveal-stagger-duration"), from: "random" as const },
+    });
 
     function geometry(height: number, covered: boolean) {
       const box = region!.getBoundingClientRect(), width = region!.clientWidth;
@@ -124,10 +130,10 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       body.style.removeProperty("visibility");
       veil.style.visibility = "hidden";
       phase = "reveal"; region.dataset.pixelState = phase;
-      const { tile, stagger } = timing();
+      const { tile, stagger } = revealTiming();
       cycle?.add(() => {
         timeline = gsap.timeline({ onUpdate: paint, onComplete: settle });
-        timeline.to(pixels, { progress: 0, duration: tile, stagger, ease }, 0);
+        timeline.to(pixels, { progress: 0, duration: tile, stagger, ease: revealEase }, 0);
       });
     };
     const reveal = contextSafe(() => {
@@ -137,10 +143,10 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       }
       const nextHeight = Math.max(body.getBoundingClientRect().height, parseFloat(getComputedStyle(region).minHeight) || 0);
       phase = "layout"; region.dataset.pixelState = phase;
-      // Altura conciliada sob cobertura sólida, antes da revelação: 120ms dos 600ms.
+      // Conciliação de altura preservada em 120ms, independente da duração de revelação.
       cycle?.add(() => {
         timeline = gsap.timeline({ onComplete: beginReveal });
-        timeline.to(region, { height: nextHeight, duration: timing().layout, ease }, 0);
+        timeline.to(region, { height: nextHeight, duration: coverTiming().layout, ease }, 0);
       });
     });
     const change = contextSafe(() => {
@@ -163,7 +169,7 @@ export function PixelGridTransition<T extends string>({ value, request, onCommit
       body.inert = true; overlay.style.visibility = "visible";
       phase = "cover"; region.dataset.pixelState = phase;
       cycle ??= gsap.context(() => {}, region);
-      const { tile, stagger } = timing();
+      const { tile, stagger } = coverTiming();
       cycle.add(() => {
         timeline = gsap.timeline({ onUpdate: paint, onComplete: () => {
           const target = latest.current.request.area;

@@ -1,0 +1,187 @@
+{
+  "checks": [
+    {
+      "name": "Histórico real das ações mantém o limite e tabela",
+      "pass": true
+    },
+    {
+      "name": "Histórico extenso usa células pequenas com orçamento limitado",
+      "pass": true,
+      "detail": {
+        "phases": [
+          {
+            "time": 96,
+            "phase": "cover",
+            "height": 1658.75
+          },
+          {
+            "time": 231.59999999403954,
+            "phase": "commit",
+            "height": 1658.75
+          },
+          {
+            "time": 292.70000000298023,
+            "phase": "layout",
+            "height": 1658.75
+          },
+          {
+            "time": 408.70000000298023,
+            "phase": "reveal",
+            "height": 576
+          },
+          {
+            "time": 910.8999999910593,
+            "phase": "idle",
+            "height": 576
+          }
+        ],
+        "revealSample": {
+          "hidden": 208,
+          "visible": 107,
+          "partial": 277
+        },
+        "oldHeight": 1658.75,
+        "cell": 32,
+        "count": 592,
+        "coverage": [
+          {
+            "top": 493.390625,
+            "bottom": 493.390625,
+            "left": 120.5,
+            "right": 1304.5
+          },
+          {
+            "top": 493.390625,
+            "bottom": 1005.390625,
+            "left": 120.5,
+            "right": 1304.5
+          },
+          {
+            "top": 1005.390625,
+            "bottom": 2152.140625,
+            "left": 120.5,
+            "right": 1304.5
+          }
+        ],
+        "region": {
+          "top": 493.390625,
+          "bottom": 2152.140625,
+          "left": 120.5,
+          "right": 1304.5
+        }
+      }
+    },
+    {
+      "name": "Superfícies fora do viewport completam a cobertura integral",
+      "pass": true
+    },
+    {
+      "name": "Coreografia termina aproximadamente em 900ms",
+      "pass": true,
+      "detail": {
+        "duration": 910.8999999910593,
+        "phases": [
+          {
+            "time": 96,
+            "phase": "cover",
+            "height": 1658.75
+          },
+          {
+            "time": 231.59999999403954,
+            "phase": "commit",
+            "height": 1658.75
+          },
+          {
+            "time": 292.70000000298023,
+            "phase": "layout",
+            "height": 1658.75
+          },
+          {
+            "time": 408.70000000298023,
+            "phase": "reveal",
+            "height": 576
+          },
+          {
+            "time": 910.8999999910593,
+            "phase": "idle",
+            "height": 576
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cobertura mantém aproximadamente 240ms",
+      "pass": true,
+      "detail": {
+        "duration": 231.59999999403954
+      }
+    },
+    {
+      "name": "Conciliação de altura mantém aproximadamente 120ms",
+      "pass": true,
+      "detail": {
+        "duration": 116
+      }
+    },
+    {
+      "name": "Revelação independente dura aproximadamente 540ms",
+      "pass": true,
+      "detail": {
+        "duration": 502.19999998807907
+      }
+    },
+    {
+      "name": "Saída alterna pixels ocultos, parciais e ainda visíveis",
+      "pass": true,
+      "detail": {
+        "hidden": 208,
+        "visible": 107,
+        "partial": 277
+      }
+    },
+    {
+      "name": "Scroll durante a cobertura conclui sem deixar controles inertes",
+      "pass": true
+    },
+    {
+      "name": "Tema durante a animação preserva resultado e cleanup",
+      "pass": true
+    },
+    {
+      "name": "Navegação de rota e retorno executam cleanup",
+      "pass": true
+    },
+    {
+      "name": "Mobile usa células de 24px sem aumentar a geometria",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "phases": [
+    {
+      "time": 96,
+      "phase": "cover",
+      "height": 1658.75
+    },
+    {
+      "time": 231.59999999403954,
+      "phase": "commit",
+      "height": 1658.75
+    },
+    {
+      "time": 292.70000000298023,
+      "phase": "layout",
+      "height": 1658.75
+    },
+    {
+      "time": 408.70000000298023,
+      "phase": "reveal",
+      "height": 576
+    },
+    {
+      "time": 910.8999999910593,
+      "phase": "idle",
+      "height": 576
+    }
+  ]
+}
