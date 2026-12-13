@@ -21,6 +21,24 @@
 .ds-access-button:active { border-color: var(--ds-primary); background: var(--ds-muted); }
 .ds-access-primary { background: var(--ds-primary); border-color: var(--ds-primary); color: var(--ds-primary-foreground); }
 .ds-access-primary:hover, .ds-access-primary:active { background: var(--ds-primary-hover); border-color: var(--ds-primary-hover); }
+/* Acabamento exclusivo do Login; prévias de operações mantêm sua apresentação. */
+.ds-access-dialog[data-appearance="login"] { padding: var(--ds-space-2xl); }
+.ds-access-dialog[data-appearance="login"]::backdrop { transition: opacity var(--ds-duration-slow) var(--ds-motion-enter-ease); }
+.ds-access-dialog[data-appearance="login"][data-dialog-state="closing"]::backdrop { opacity: 0; transition-duration: var(--ds-duration-fast); }
+@starting-style { .ds-access-dialog[data-appearance="login"]::backdrop { opacity: 0; } }
+.ds-access-dialog[data-appearance="login"] .ds-access-intro { margin-block: var(--ds-space-xl) var(--ds-space-lg); }
+.ds-access-dialog[data-appearance="login"] .ds-access-callout { border-radius: 0 var(--ds-radius-md) var(--ds-radius-md) 0; margin-bottom: var(--ds-space-xl); }
+.ds-access-dialog[data-appearance="login"] .ds-access-form { gap: var(--ds-space-xl); }
+.ds-access-dialog[data-appearance="login"] .ds-access-field input { min-height: calc(var(--ds-target-min) + var(--ds-space-sm)); border-radius: var(--ds-radius-lg); }
+.ds-access-dialog[data-appearance="login"] .ds-access-primary { min-height: calc(var(--ds-target-min) + var(--ds-space-sm)); border-radius: var(--ds-radius-pill); padding-inline: var(--ds-space-xl); }
+.ds-access-icon-button { width: var(--ds-target-min); height: var(--ds-target-min); padding: var(--ds-space-sm); border-color: transparent; border-radius: var(--ds-radius-pill); background: transparent; }
+.ds-access-icon-button svg { width: var(--ds-space-xl); height: var(--ds-space-xl); flex-shrink: 0; }
+.ds-access-dialog[data-appearance="login"] .ds-access-button { transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard), transform var(--ds-duration-fast) var(--ds-motion-enter-ease); }
+.ds-access-dialog[data-appearance="login"] .ds-access-button:active { transform: scale(var(--ds-motion-press-scale)); }
+.ds-access-dialog[data-appearance="login"] .ds-access-password { position: relative; display: block; }
+.ds-access-dialog[data-appearance="login"] .ds-access-password input { padding-inline-end: calc(var(--ds-target-min) + var(--ds-space-md)); }
+.ds-access-dialog[data-appearance="login"] .ds-access-password:focus-within input { border-color: var(--ds-focus-ring); }
+.ds-access-dialog[data-appearance="login"] .ds-access-password > button { position: absolute; inset-inline-end: var(--ds-space-xs); top: 50%; translate: 0 -50%; }
 .ds-access-danger { color: var(--ds-error); border-color: var(--ds-error); }
 .ds-access-help { display: block; margin-top: var(--ds-space-xs); color: var(--ds-muted-foreground); font-size: var(--ds-text-metadata); font-weight: var(--ds-font-weight-normal); line-height: var(--ds-leading-body); }
 .ds-access-error { color: var(--ds-error); font-size: var(--ds-text-caption); margin-top: var(--ds-space-xs); }
@@ -42,4 +60,4 @@
 .ds-session-panel { position: absolute; inset: calc(100% + var(--ds-space-sm)) 0 auto auto; z-index: 3; display: flex; flex-direction: column; gap: var(--ds-space-md); width: min(calc(var(--ds-space-4xl) * 5), calc(100vw - var(--ds-space-2xl))); padding: var(--ds-space-lg); border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-overlay); background: var(--ds-surface); font-size: var(--ds-text-caption); }
 .ds-session-panel p { color: var(--ds-muted-foreground); font-size: var(--ds-text-metadata); }
 :is(.ds-access-dialog, .ds-session-controls) :is(input, select, button, summary, [tabindex]):focus-visible { outline: var(--ds-focus-width) solid var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
-@media (max-width: 47.99rem) { .ds-access-dialog { padding: var(--ds-space-lg); width: calc(100% - var(--ds-space-lg)); max-height: calc(100dvh - var(--ds-space-lg)); } .ds-session-scope { display: none; } .ds-session-controls { width: 100%; justify-content: space-between; } .ds-session-details { max-width: calc(100% - var(--ds-space-4xl) - var(--ds-space-lg)); } .ds-session-panel { inset-inline-end: auto; inset-inline-start: 0; } }
+@media (max-width: 47.99rem) { .ds-access-dialog, .ds-access-dialog[data-appearance="login"] { padding: var(--ds-space-lg); width: calc(100% - var(--ds-space-lg)); max-height: calc(100dvh - var(--ds-space-lg)); } .ds-session-scope { display: none; } .ds-session-controls { width: 100%; justify-content: space-between; } .ds-session-details { max-width: calc(100% - var(--ds-space-4xl) - var(--ds-space-lg)); } .ds-session-panel { inset-inline-end: auto; inset-inline-start: 0; } }

@@ -1,0 +1,136 @@
+{
+  "exit": [
+    {
+      "time": 20081.400000000373,
+      "width": 240,
+      "top": 568.390625,
+      "opacity": 1,
+      "overflow": false
+    },
+    {
+      "time": 20093.699999999255,
+      "width": 240,
+      "top": 568.390625,
+      "opacity": 1,
+      "overflow": false
+    },
+    {
+      "time": 20111.099999999627,
+      "width": 240,
+      "top": 568.390625,
+      "opacity": 1,
+      "overflow": false
+    },
+    {
+      "time": 20199.199999999255,
+      "width": 240,
+      "top": 568.390625,
+      "opacity": 1,
+      "overflow": false
+    },
+    {
+      "time": 20203.099999999627,
+      "width": 240,
+      "top": 568.390625,
+      "opacity": 1,
+      "overflow": false
+    },
+    {
+      "time": 20215.199999999255,
+      "width": 180.28125,
+      "top": 568.390625,
+      "opacity": 0.481527,
+      "overflow": false
+    },
+    {
+      "time": 20231,
+      "width": 134.9375,
+      "top": 568.390625,
+      "opacity": 0.195775,
+      "overflow": false
+    },
+    {
+      "time": 20249.699999999255,
+      "width": 105.546875,
+      "top": 568.390625,
+      "opacity": 0.0738488,
+      "overflow": false
+    },
+    {
+      "time": 20263.900000000373,
+      "width": 87.515625,
+      "top": 568.390625,
+      "opacity": 0.0244674,
+      "overflow": false
+    },
+    {
+      "time": 20281.099999999627,
+      "width": 76.921875,
+      "top": 568.390625,
+      "opacity": 0.00622174,
+      "overflow": false
+    },
+    {
+      "time": 20294.599999999627,
+      "width": 70.796875,
+      "top": 568.390625,
+      "opacity": 0.00081665,
+      "overflow": false
+    },
+    {
+      "time": 20317.599999999627,
+      "width": 67.359375,
+      "top": 568.390625,
+      "opacity": 0.00000338781,
+      "overflow": false
+    },
+    {
+      "time": 20332.699999999255,
+      "width": 65.484375,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    },
+    {
+      "time": 20349.400000000373,
+      "width": 64.53125,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    },
+    {
+      "time": 20365,
+      "width": 64.140625,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    },
+    {
+      "time": 20383.299999998882,
+      "width": 64.015625,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    },
+    {
+      "time": 20399.400000000373,
+      "width": 64,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    },
+    {
+      "time": 20418.199999999255,
+      "width": 64,
+      "top": 568.390625,
+      "opacity": 0,
+      "overflow": false
+    }
+  ],
+  "info": {
+    "duration": "0.2s",
+    "reduced": "false",
+    "columns": "64px 1118px",
+    "instant": "false"
+  }
+}

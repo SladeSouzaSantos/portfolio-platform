@@ -14,7 +14,7 @@ async function navigation(page, label) {
   if (await trigger.isVisible() && await trigger.getAttribute("aria-expanded") !== "true") await trigger.click();
   await page.getByRole("navigation", { name: "Navegação do Knowledge Studio", exact: true }).getByRole("button", { name: label, exact: true }).click();
   await page.locator("#ks-area-title").filter({ hasText: label }).waitFor();
-  await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle");
+  await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle" && !document.querySelector(".ds-access-dialog[data-dialog-state='closing']"));
 }
 async function state(page, value) {
   const details = page.locator(".ks-preview");
@@ -39,7 +39,7 @@ async function noOverflow(page, label) {
     await page.getByRole("textbox", { name: "Identificação", exact: true }).fill("Revisor demonstrativo");
     await page.locator("input[type=password]").fill("ficticio-" + Date.now());
     await page.getByRole("button", { name: "Entrar na prévia administrativa", exact: true }).click();
-    await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle");
+    await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle" && !document.querySelector(".ds-access-dialog[data-dialog-state='closing']"));
     await page.waitForTimeout(400);
     check("Região principal nomeada pelo h1", await page.locator("main[aria-labelledby='page-title'] #page-title").count() === 1);
     const expected = { projects: "8", experiences: "3", education: "3", courses: "3", skills: "6", sources: "5" };
@@ -48,7 +48,7 @@ async function noOverflow(page, label) {
     check("Zero confirmado de anexos", (await page.locator(".ks-governance-grid").innerText()).includes("Zero confirmado"));
     await page.screenshot({ path: path.join(output, "desktop-light-dashboard.png"), fullPage: true });
     await page.getByRole("button", { name: "Cursos concluídos", exact: true }).click();
-    await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle");
+    await page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle" && !document.querySelector(".ds-access-dialog[data-dialog-state='closing']"));
     check("Indicador abre somente três conclusões, sem contar trilhas", await page.locator(".ks-table tbody tr").count() === 3);
     check("Filtro de situação explícito", await page.getByRole("combobox", { name: "Situação", exact: true }).inputValue() === "completed");
     check("Associações em trilhas não duplicam cursos", (await page.locator(".ks-course-scope").innerText()).startsWith("5 cursos únicos no domínio · 7 associações"));

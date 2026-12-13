@@ -7,7 +7,7 @@ const checks = [], errors = [], traffic = [];
 const check = (name, value) => { assert.ok(value, name); checks.push(name); };
 const areas = ["dashboard", "projects", "experiences", "education", "courses", "skills", "sources", "snapshots"];
 const privateMarkers = ["PRJ-006", "EXP-002", "FNT-004", "SNP-002", "Arquivo de protótipos", "Pesquisa e prototipação", "Nota de contexto restrita", "Documento sem versão informada"];
-const idle = page => page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle");
+const idle = page => page.waitForFunction(() => document.querySelector(".ks-assembly")?.dataset.assemblyState === "idle" && !document.querySelector(".ds-access-dialog[data-dialog-state='closing']"));
 async function nav(page, area) { const trigger = page.locator(".ks-mobile-nav"); if (await trigger.isVisible() && await trigger.getAttribute("aria-expanded") !== "true") await trigger.click(); await page.locator(`[data-studio-area='${area}']`).click(); await idle(page); }
 async function fields(page, identifier = "Revisor demonstrativo") { await page.getByRole("textbox", { name: "Identificação", exact: true }).fill(identifier); const secret = `valor-ficticio-${Date.now()}`; await page.locator("input[autocomplete='off'][type='password']").fill(secret); return secret; }
 async function scenario(page, value) { const details = page.locator(".ds-access-lab"); if (!(await details.getAttribute("open") !== null)) await details.locator("summary").click(); await details.getByRole("combobox").selectOption(value); }
