@@ -6,6 +6,7 @@ import { getAmbientPaused, getServerAmbientPaused, setAmbientPaused, subscribeAm
 import { getReducedMotion, getServerReducedMotion, getSystemReducedMotion, setReducedMotion, subscribeReducedMotion } from "@/lib/motion-preference";
 import type { ExpandingPanelController } from "./ExpandingPanelMotion";
 import messages from "@/utils/pt-BR.json";
+import { Tooltip } from "./Tooltip";
 
 const PanelMotion = dynamic(() => import("./ExpandingPanelMotion").then((module) => module.ExpandingPanelMotion).catch(() => () => null), { ssr: false });
 const paths = {
@@ -80,7 +81,7 @@ export function AppearancePreferences() {
     <div ref={assignRoot} data-appearance-preferences className="relative z-30 shrink-0" onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) changeOpen(false, true);
     }}>
-      <button ref={trigger} type="button" aria-label={messages.PLATFORM_MOTION_PREFERENCES} title={messages.PLATFORM_MOTION_PREFERENCES}
+      <Tooltip content={messages.PLATFORM_MOTION_PREFERENCES} disabled={open} align="end"><button ref={trigger} type="button" aria-label={messages.PLATFORM_MOTION_PREFERENCES}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={`${id}-panel`}
         onPointerEnter={() => setRequested(true)} onFocus={() => setRequested(true)} onPointerDown={() => setRequested(true)}
         onClick={(event) => { keyboard.current = event.detail === 0; changeOpen(!openRef.current, keyboard.current); }}
@@ -88,7 +89,7 @@ export function AppearancePreferences() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="var(--ds-focus-width)" strokeLinecap="round" aria-hidden="true" focusable="false" className="size-ds-xl">
           {paths.closed.map((d, index) => <path key={index} data-expanding-icon d={d} />)}
         </svg>
-      </button>
+      </button></Tooltip>
       <div ref={panel} id={`${id}-panel`} role="dialog" tabIndex={-1} aria-labelledby={`${id}-title`} aria-describedby={`${id}-subtitle`}
         data-expanding-panel inert={!open} aria-hidden={!open}
         className="invisible absolute end-0 top-full isolate mt-ds-sm w-[calc(var(--ds-space-4xl)*6)] max-w-[calc(100vw-var(--ds-space-lg)*2)] rounded-overlay text-foreground"

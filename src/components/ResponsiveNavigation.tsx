@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MenuIcon, menuIconPaths } from "@/components/MenuIcon";
 import messages from "@/utils/pt-BR.json";
+import { Tooltip } from "./Tooltip";
 
 const NavigationMotion = dynamic(
   () => import("./ResponsiveNavigationMotion").then((module) => module.ResponsiveNavigationMotion).catch(() => () => null),
@@ -118,13 +119,12 @@ export function ResponsiveNavigation({ children }: ResponsiveNavigationProps) {
         if (!event.currentTarget.contains(event.relatedTarget)) changeOpen(false, true);
       }}
     >
-      <button
+      <Tooltip content={isOpen ? messages.PLATFORM_CLOSE_NAVIGATION : messages.PLATFORM_OPEN_NAVIGATION} disabled={isOpen} align="start"><button
         ref={buttonRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls={panelId}
         aria-label={isOpen ? messages.PLATFORM_CLOSE_NAVIGATION : messages.PLATFORM_OPEN_NAVIGATION}
-        title={isOpen ? messages.PLATFORM_CLOSE_NAVIGATION : messages.PLATFORM_OPEN_NAVIGATION}
         onPointerEnter={() => setMotionRequested(true)}
         onFocus={() => setMotionRequested(true)}
         onPointerDown={() => setMotionRequested(true)}
@@ -132,7 +132,7 @@ export function ResponsiveNavigation({ children }: ResponsiveNavigationProps) {
         className={`ds-press relative z-10 inline-flex size-[calc(var(--ds-target-min)+var(--ds-space-sm)+var(--ds-border-width)*2)] items-center justify-center rounded-panel border-control-border [border-width:var(--ds-border-width)] ${isOpen ? "bg-primary text-primary-foreground" : "bg-background text-foreground pointer-fine:hover:bg-muted"}`}
       >
         <MenuIcon />
-      </button>
+      </button></Tooltip>
       <div
         ref={panelRef}
         id={panelId}

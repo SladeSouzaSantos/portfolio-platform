@@ -19,11 +19,14 @@ export function StudioSidebar({ area, target, immediate, collapsed, onCollapse, 
     const workspace = sidebar.current?.closest(".ks-workspace");
     if (!workspace) return;
     const abort = new AbortController();
+    let gridMoving = false;
+    const update = () => setResizing(gridMoving || !!workspace.querySelector('[data-assembly-state]:not([data-assembly-state="idle"])'));
     const track = (event: Event) => {
-      if (event.target === workspace && (event as TransitionEvent).propertyName === "grid-template-columns") setResizing(event.type === "transitionrun");
+      if (event.target === workspace && (event as TransitionEvent).propertyName === "grid-template-columns") { gridMoving = event.type === "transitionrun"; update(); }
     };
     for (const event of ["transitionrun", "transitionend", "transitioncancel"]) workspace.addEventListener(event, track, { signal: abort.signal });
-    return () => abort.abort();
+    const observer = new MutationObserver(update); observer.observe(workspace, { subtree: true, attributes: true, attributeFilter: ["data-assembly-state"] });
+    return () => { abort.abort(); observer.disconnect(); };
   }, []);
   const nav = useRef<HTMLElement>(null), destination = useRef(target), move = useRef<((animate: boolean) => void) | null>(null);
   useLayoutEffect(() => { destination.current = target; });
@@ -57,8 +60,8 @@ export function StudioSidebar({ area, target, immediate, collapsed, onCollapse, 
   return <aside ref={sidebar} className="ks-sidebar" data-collapsed={collapsed} data-open={open} data-sidebar-instant={instant} onKeyDown={event => { if (event.key === "Escape" && open) { event.preventDefault(); setOpen(false); trigger.current?.focus({ preventScroll: true }); } }}>
     <button ref={trigger} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="ks-mobile-nav ks-button"><StudioIcon name={area} /><span>{text.areas[area]}</span><StudioIcon name="chevron" /></button>
     <div className="ks-sidebar-content" id={id}>
-      <div className="ks-sidebar-heading"><span className="ks-sidebar-wordmark">STUDIO<span className="text-primary"> / </span>KS</span><Tooltip content={collapsed ? text.expand : text.collapse} side="top" align="start" variant="informative" dismissOnClick focusOn="focus-visible" disabled={resizing}><button type="button" aria-label={collapsed ? text.expand : text.collapse} aria-expanded={!collapsed} aria-controls={id} onClick={event => { setInstant(event.detail === 0); onCollapse(); }} className="ks-collapse ks-icon-button ds-press"><StudioIcon name="panel" /></button></Tooltip></div>
-      <nav ref={nav} aria-label={text.navigation}><span data-studio-indicator aria-hidden="true" />{groups.map(group => <div key={group.label} className="ks-nav-group"><p className="ks-nav-group-label">{group.label}</p><ul>{group.areas.map(value => <li key={value}><Tooltip content={text.areas[value]}><button type="button" data-studio-area={value} data-selected={target === value} aria-label={text.areas[value]} aria-current={area === value ? "page" : undefined} aria-controls="ks-area" onClick={() => { setOpen(false); onNavigate(value); }} className="ks-nav-item"><StudioIcon name={value} /><span className="ks-nav-label">{text.areas[value]}</span></button></Tooltip></li>)}</ul></div>)}</nav>
+      <div className="ks-sidebar-heading"><span className="ks-sidebar-wordmark">STUDIO<span className="text-primary"> / </span>KS</span><Tooltip content={collapsed ? text.expand : text.collapse} side="top" align="start" disabled={resizing}><button type="button" aria-label={collapsed ? text.expand : text.collapse} aria-expanded={!collapsed} aria-controls={id} onClick={event => { setInstant(event.detail === 0); onCollapse(); }} className="ks-collapse ks-icon-button ds-press"><StudioIcon name="panel" /></button></Tooltip></div>
+      <nav ref={nav} aria-label={text.navigation}><span data-studio-indicator aria-hidden="true" />{groups.map(group => <div key={group.label} className="ks-nav-group"><p className="ks-nav-group-label">{group.label}</p><ul>{group.areas.map(value => <li key={value}><Tooltip content={text.areas[value]} side="right" disabled={!collapsed || resizing} media="(min-width: 64rem)"><button type="button" data-studio-area={value} data-selected={target === value} aria-label={text.areas[value]} aria-current={area === value ? "page" : undefined} aria-controls="ks-area" onClick={() => { setOpen(false); onNavigate(value); }} className="ks-nav-item"><StudioIcon name={value} /><span className="ks-nav-label">{text.areas[value]}</span></button></Tooltip></li>)}</ul></div>)}</nav>
       <p className="ks-sidebar-foot"><span className="ks-status-dot" aria-hidden="true" /><span className="ks-nav-label">{text.readOnly}<span className="block font-mono text-muted-foreground">fixtures / {catalogRevision}</span></span></p>
     </div>
   </aside>;

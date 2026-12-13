@@ -1,5 +1,11 @@
 # Design System global — Portfolio Platform
 
+## Padrões implementados
+
+- [Tooltips compartilhados](tooltips.md): aparência, movimento, acessibilidade, Portal, top layer e aplicação global.
+
+Os registros abaixo preservam o contexto da etapa documental original; o padrão acima documenta a implementação atual.
+
 **Etapa:** Módulo 02 — Design System e Design Tokens. **Status:** proposta documental; tokens e identidade visual ainda não implementados.
 
 O [briefing global](design-briefing-global.md) é a fonte única de identidade compartilhada, paleta neutra, feedback semântico, tipografia, espaçamento, bordas, raios, elevação, iconografia, estados, movimento, responsividade, acessibilidade e convenções de temas/tokens.

@@ -1,5 +1,7 @@
 # Knowledge Studio — tooltip do toggle e botão de Login
 
+> Registro histórico. A API e a apresentação dos tooltips desta etapa foram substituídas pelo [padrão global](../../../docs/design-system/tooltips.md). As capturas e verificações abaixo permanecem como evidência da implementação anterior; o botão de Login continua preservado.
+
 Refinamento exclusivo de dois controles, em 13/12/2026. A animação da sidebar, o modal, o fluxo demonstrativo e a Modular Assembly Transition não foram refatorados.
 
 ## Referências inspecionadas

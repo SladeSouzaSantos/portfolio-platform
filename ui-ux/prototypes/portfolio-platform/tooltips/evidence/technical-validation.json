@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "branch": "dev",
+  "commands": [
+    { "command": "yarn tsc --noEmit", "exitCode": 0 },
+    { "command": "yarn eslint .", "exitCode": 0, "errors": 0, "existingWarnings": 4, "warningSource": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs" },
+    { "command": "yarn build", "exitCode": 0, "routes": ["/", "/mcp-portfolio-server", "/portfolio-ai", "/portfolio-knowledge-service"] },
+    { "command": "git diff --check", "exitCode": 0 }
+  ],
+  "nextDevTools": { "configErrors": [], "sessionErrors": [] },
+  "chromeDevTools": { "consoleWarnings": [], "consoleErrors": [], "checked": ["role", "aria-describedby", "focus-visible", "popover-open", "overlay-host", "module-colors"] },
+  "dependenciesChanged": false,
+  "commitCreated": false,
+  "pushExecuted": false
+}

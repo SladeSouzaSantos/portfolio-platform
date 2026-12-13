@@ -103,6 +103,8 @@
   --ds-target-min: 2.75rem;
   --ds-shadow-raised: 0 1px 2px rgb(15 23 42 / 0.06);
   --ds-shadow-overlay: 0 8px 24px rgb(15 23 42 / 0.12);
+  /* Camada compartilhada de dicas; Popover nativo prevalece na top layer. */
+  --ds-layer-tooltip: 100;
 
   /* Proposta de distribuição semântica dentro dos 120–200ms do briefing.
    * Easing complementar; nenhuma animação é aplicada por esta folha.

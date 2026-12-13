@@ -1,0 +1,67 @@
+{
+  "result": "passed",
+  "checks": [
+    "light/esmeralda: ícone com contraste mínimo 3:1",
+    "light: clique encerra dica sem remover foco",
+    "light: novo hover usa rótulo atualizado",
+    "light: montagem encerra dicas",
+    "light: dois dialogs respeitam o modal superior",
+    "dark/esmeralda: ícone com contraste mínimo 3:1",
+    "dark: clique encerra dica sem remover foco",
+    "dark: novo hover usa rótulo atualizado",
+    "dark: montagem encerra dicas",
+    "dark: dois dialogs respeitam o modal superior",
+    "light/ciano: ícone com contraste mínimo 3:1",
+    "light: dica compacta cabe no viewport",
+    "light: catálogo abre e dispensa dica",
+    "light: rótulo textual no tablet dispensa dica redundante",
+    "light/neutro: ícone com contraste mínimo 3:1",
+    "light: zoom visual 200% usa limites reais",
+    "dark/ciano: ícone com contraste mínimo 3:1",
+    "dark: dica compacta cabe no viewport",
+    "dark: catálogo abre e dispensa dica",
+    "dark: rótulo textual no tablet dispensa dica redundante",
+    "dark/neutro: ícone com contraste mínimo 3:1",
+    "dark: zoom visual 200% usa limites reais",
+    "Sem erros JavaScript nas verificações complementares"
+  ],
+  "contrastResults": [
+    {
+      "label": "light/esmeralda",
+      "ratio": 5.483924052498799,
+      "icon": "rgb(4, 120, 87)",
+      "surface": "rgb(255, 255, 255)"
+    },
+    {
+      "label": "dark/esmeralda",
+      "ratio": 9.597236233711946,
+      "icon": "rgb(110, 231, 183)",
+      "surface": "rgb(30, 41, 59)"
+    },
+    {
+      "label": "light/ciano",
+      "ratio": 5.3577549124490425,
+      "icon": "rgb(14, 116, 144)",
+      "surface": "rgb(255, 255, 255)"
+    },
+    {
+      "label": "light/neutro",
+      "ratio": 10.35474573184942,
+      "icon": "rgb(51, 65, 85)",
+      "surface": "rgb(255, 255, 255)"
+    },
+    {
+      "label": "dark/ciano",
+      "ratio": 10.091912801288691,
+      "icon": "rgb(103, 232, 249)",
+      "surface": "rgb(30, 41, 59)"
+    },
+    {
+      "label": "dark/neutro",
+      "ratio": 9.852964414874924,
+      "icon": "rgb(203, 213, 225)",
+      "surface": "rgb(30, 41, 59)"
+    }
+  ],
+  "errors": []
+}
