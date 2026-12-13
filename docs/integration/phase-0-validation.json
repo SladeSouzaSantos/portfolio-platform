@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "date": "2026-12-13",
+  "markdownFilesChecked": 15,
+  "sourceLinksChecked": 79,
+  "backendFilesReferenced": 185,
+  "referenceBranchesVerified": 4,
+  "brokenLinksOrOtherIssues": [],
+  "applicationCodeChanged": false,
+  "backendBusinessCallsExecuted": 0,
+  "backendTestsExecuted": false,
+  "jsonDocumentsValidated": 2,
+  "newDocumentationFiles": 15,
+  "trailingWhitespaceIssues": [],
+  "credentialAssignmentCandidates": 0,
+  "context7Available": false,
+  "documentationFallback": "Next.js instalado + especificação oficial MCP + OWASP",
+  "buildExecutedThisPhase": false,
+  "applicationBrowserTestsExecutedThisPhase": false
+}

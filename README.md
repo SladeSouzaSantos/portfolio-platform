@@ -145,6 +145,10 @@ A partir de `xl`, `DesktopNavigation` desloca um indicador entre links reais, si
 
 Em telas menores, `ResponsiveNavigation` preserva o hamburger, a expansão reversível, nomes acessíveis, `aria-expanded`, `aria-controls`, foco e links inertes quando fechado. O painel continua ancorado abaixo dos controles, com rolagem limitada; fecha por Escape, clique externo, saída do foco e seleção de rota. Seu chunk de efeitos permanece sob demanda. A descrição contextual do header aparece somente no desktop. Consulte o [relatório histórico do menu responsivo](ui-ux/prototypes/portfolio-platform/responsive-menu-refinement/README.md) e a [consolidação visual anterior](ui-ux/prototypes/portfolio-platform/final-experience-refinement/README.md). Links e switch preservam foco visível e alvos dos tokens. Os metadados declaram um favicon SVG vazio; a automação das transições ainda registrou uma busca incidental por `favicon.ico`, documentada no relatório.
 
+## Engenharia de integração — Fase 0
+
+A [arquitetura BFF e o inventário dos contratos Java/Quarkus](docs/integration/README.md) registram a análise das referências `dev`/`pos-ia`, a política pública/administrativa proposta, bloqueadores e roadmap com critérios de aceite. As [instruções permanentes de engenharia](docs/instructions/README.md) são referenciadas pelo `AGENTS.md`. Esta fase é documental: as interfaces e demonstrações permanecem sem integração de negócio.
+
 ## Validação
 
 ```sh

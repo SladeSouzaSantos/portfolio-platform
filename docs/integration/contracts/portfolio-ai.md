@@ -1,0 +1,67 @@
+# Contratos observados — Portfolio AI
+
+Referência: `pos-ia`, commit `b2bb933eb5faaeabddd8d605744aed8a58c30a64`. Java 25, Quarkus 3.40.1.1, LangChain4j, PGVector, embeddings e ferramentas MCP. [Baseline e divergência RAGAS](../README.md).
+
+## HTTP conversacional
+
+Fonte: [PortfolioAgentResource](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/src/main/java/dev/ia/resource/PortfolioAgentResource.java).
+
+| Item | Contrato observado |
+|---|---|
+| Operação | `POST /portfolio` |
+| Request | `Content-Type: text/plain`; corpo é a pergunta, não JSON |
+| Response | `text/plain`, resposta completa; não há streaming/DTO de referências |
+| Continuidade | Header `Session-Id`, usado como chave da memória |
+| Sem identificador | Gera UUID no serviço; o ID gerado **não é devolvido** na resposta |
+| Validação | Não nulo/em branco; máximo 4000 unidades UTF-16, não tokens/bytes/caracteres Unicode percebidos |
+| Autenticação | Não há autenticação/ownership no Resource observado |
+
+| HTTP | Interpretação suportada |
+|---|---|
+| 200 | Texto entregue; não certifica factualidade ou groundedness |
+| 400 | Pergunta vazia ou bloqueada pela política; o status sozinho não diferencia ambos |
+| 413 | Limite da pergunta excedido |
+| 502 | Saída não aprovada ou orçamento sequencial de Tools esgotado |
+| 503 | Validação de segurança/saída indisponível |
+| 500 | Falha inesperada, com referência de incidente segura |
+
+Não há Problem Details ou código estruturado estável por razão nesse endpoint. Não inferir códigos pelo parsing frágil de mensagens localizadas. O BFF poderá validar branco/limite antes da chamada, preservar status e apresentar uma mensagem segura mais geral quando a causa exata não estiver estruturada. 429 e 504 podem ser políticas futuras da fronteira, mas não são contratos atuais do Resource.
+
+## Sessão e memória
+
+[ChatMemoryConfig](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/src/main/java/dev/ia/config/ChatMemoryConfig.java) usa InMemoryChatMemoryStore e janela configurada de 20 **mensagens**, não turnos. Mesma chave continua o contexto; nova chave começa outro. Não há TTL explícito, persistência de histórico, API de listar/recuperar/apagar conversas, vínculo com usuário, endpoint de cancelamento ou prova de exclusão.
+
+O BFF deve gerar a chave upstream e vinculá-la a uma conversa permitida de uma sessão anônima/administrativa, com store/TTL decididos. Não aceitar Session-Id arbitrário do navegador, reutilizar chave entre usuários ou derivá-la de nome/e-mail. Cookie administrativo e chave de memória são conceitos separados. O modo anônimo precisa de vínculo próprio, limites de quantidade e isolamento por conversa/aba conforme a política aprovada.
+
+Uma geração em andamento por conversa deverá ser imposta no servidor e refletida na UI; o botão desabilitado sozinho não evita duas abas/replays. Em desconexão ou deadline, a execução Java pode continuar e alterar memória. Não repetir automaticamente a pergunta; uma resposta atrasada não pode aparecer em outra conversa. “Nova conversa” não é exclusão da memória remota anterior.
+
+Sem store compartilhado e política de afinidade, múltiplas instâncias do agente/BFF não preservam necessariamente contexto. A documentação do agente considera uma única instância ativa; isso é limite de deploy, não autorização para confiar em memória global de um processo Next.js em produção.
+
+## RAG, ferramentas e dependências
+
+O AI Service integra prompt, guardrails, recuperação vetorial e `@McpToolBox("portfolio-server")`. Dados e ferramentas são externos ao navegador. A política local barata valida antes do AI Service; a recuperação pode acontecer antes da classificação semântica de entrada. Guardrails não substituem autorização nem garantem que todo custo seja evitado.
+
+O snapshot do Knowledge é validado por identidade, esquema e hashes. SyncPlan/RemoteIngestion/PgVectorIndex aplicam diferença de documentos/pipeline, preservam embeddings inalterados, usam lock/transação e publicam geração após commit. Falha de escrita mantém a geração anterior; falha de origem no startup impede inicialização operacional. Fonte: [RemoteIngestion](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/src/main/java/dev/ia/rag/remote/RemoteIngestion.java), [PgVectorIndex](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/src/main/java/dev/ia/rag/sync/PgVectorIndex.java) e [homologação](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/docs/HOMOLOGACAO-END-TO-END.md).
+
+Sincronização ocorre somente no startup, sem refresh, status de ingestão ou notificação de catálogo expostos. Defaults observados: dimensão 1024, recuperação até 20 segmentos, splitter 1000 caracteres/150 de overlap e revisão de pipeline explícita. O BFF não modifica esses parâmetros, não recalcula hashes como prova de autorização e não acessa tabelas vetoriais. O corpus e as memórias precisam de política pública consistente antes da disponibilização.
+
+Timeouts de inferência/embedding são 360s por chamada; Tool execution no cliente MCP é 30s, REST do snapshot usa connect 1000ms/read 15000ms. Guardrail pode solicitar reprompt. Não há um deadline global de chat confirmado por esses números: hosting, proxy, concorrência e budgets precisam de homologação conjunta.
+
+## Mapeamento para a conversa existente
+
+| Demonstração | Integração futura |
+|---|---|
+| Apenas pergunta ilustrativa exata tem resposta | Pergunta validada de até 4000 unidades; adapter para texto, sem reutilizar regra mock de igualdade |
+| CareerResponse com títulos/listas/itens tipados | Resource devolve texto. Usar inicialmente texto seguro; conteúdo rico depende de parser/sanitização aprovado, sem fabricar seções/citações |
+| Mensagens e Nova conversa em memória React | Estado visual local continua separado da memória Java; propriedade de conversa definida no BFF |
+| Cópia do objeto demonstrativo completo | Cópia do texto integral recebido/autorizado, inclusive durante animações |
+| AssistantProcessing/espera prolongada preparados | Ativar somente a partir de estado assíncrono real; não atribuir etapas RAG/Tools ou porcentagem fictícia |
+| Ausência de histórico e streaming reais | Continuam fora do contrato; não inventar endpoints para satisfazer a apresentação |
+
+Respostas/links do modelo são dados não confiáveis. Não executar HTML/código nem carregar imagens externas automaticamente. A interface aprovada não será redesenhada para acomodar um formato fictício nesta fase.
+
+## Testes e qualidade
+
+Foram lidos testes de QuestionPolicy/guardrails, reprompt, falhas de execução, snapshot, plano incremental e banco vetorial. A suíte Python valida 400/413 sem chamar LLM por padrão; opções de smoke/inferência exigem escopo e custo próprios. O README relata 46 testes Java e resultados distribuídos históricos; não são execuções desta tarefa.
+
+A homologação registra erros semânticos em respostas apesar dos checks técnicos aprovados. Juiz PASS, 200 HTTP ou hashes corretos não certificam factualidade. RAG está presente; RAGAS não foi localizado nas referências inspecionadas. Preservar dados/avaliações existentes e confirmar proveniência antes de estabelecer a baseline semântica ou adotar métricas novas.

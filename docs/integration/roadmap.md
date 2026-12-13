@@ -1,0 +1,93 @@
+# Mapeamento das demonstrações e roadmap incremental
+
+[Baseline](README.md), [arquitetura](architecture.md), [acesso](security-and-access.md) e [plano de testes](environments-and-testing.md). Itens futuros são backlog, não autorização para implementá-los nesta Fase 0. Mudanças necessárias nos serviços Java exigem tarefas próprias nos respectivos repositórios.
+
+## Demonstração → contrato suportado
+
+| Área atual / origem | Contrato real identificado | Compatibilidade, limitação e ação futura |
+|---|---|---|
+| Home e navegação compartilhada | Não dependem de backend | Preservar interfaces, motion, temas, tooltips e URLs |
+| Studio visitante: recordsForAudience e relações filtradas em fixtures | Catalog API é inspeção interna; visibilidade de código não restringe registros | Bloqueado por G-02/G-03. Recorte deve existir no domínio para toda a projeção, inclusive contagens |
+| Studio Dashboard: catalogMetrics, IDs únicos, cursos concluídos | GET catalog/summary e courses/statistics | Adaptar unidades e recorte; fontes/snapshots/incompletude não possuem os mesmos indicadores reais. Não preencher ausência com zero |
+| Projetos | Catalog projects/list/detail; Admin projects e vínculos | Resumos de leitura diferentes de View administrativa; nature/visibility/verification separados. DTO de Update por recurso, version e proteção de importados |
+| Experiências | Catalog experiences/list/detail; Admin experiences, areas/notes/evidence/technologies/skills/projects | Leitura usa meses; escrita usa LocalDate com primeiro dia. Relações exigem mesmo domínio/perfil quando aplicável |
+| Formação acadêmica | Catalog educations/list/detail; Admin educations/coursework/limitations/skills | Preservar status/datas/evidências; não reduzir todo não concluído a em andamento |
+| Cursos e certificações | Catalog courses/tracks/statistics; Admin courses/providers/tracks/vínculos | Curso livre não equivale a certificado ou certificação de fabricante. Não há download de certificado no contrato observado |
+| Competências e tecnologias | Catalog skills/technologies/evidence/semantic-relations; Admin vocab e associações | Vocabulário completo, índice curado, claim declarado e evidência são unidades distintas; sem proficiência inferida |
+| Fontes e evidências | Recursos administrativos por projeto/experiência e metadados em DTOs de leitura | Sem lista global de SourceDocument/anexos. Paths, notas e URLs não podem virar preview público automático |
+| Documentos e snapshots | GET knowledge/documents/snapshot atual, interno | Sem histórico, criação/publicação, status de ingestão ou revisão global. Não enviar conteúdo integral como biblioteca pública |
+| Busca/filtros/ordenação/paginação: queryRecords | page/size no REST; ownerId em Admin específico; evidence name e consulta MCP por tecnologia/status | UI usa page 1, Java page 0. Converter somente na fronteira. Busca/filtros globais e ordenação não existem de forma genérica; não filtrar página parcial como total |
+| Seleção e detalhes relacionados | GET por ID e recursos de vínculo | Seleção local pode continuar; permissão por ID e paginação de vínculos precisam ser validadas. Não supor endpoint de detalhe em toda coleção |
+| Prévia de Login/Logout: SessionPresentation | Knowledge Basic local; nenhuma sessão administrativa compartilhada | OIDC/sessão BFF/delegação são futuros. `administrator-preview` não pode ser promovido a permissão real |
+| Prévia de create/update/delete/visibility/publish/synchronize | Parte do CRUD existe; version/conflitos/auditoria reais | Publish/synchronize não existem; visibility só no Update de projeto e com semântica de código, não publicação geral. Não habilitar ações indiscriminadamente |
+| MCP: conexão, descoberta e catálogo ilustrativos | server/discover + tools/list em 2026-07-28 | Separar transporte, versão/schema e execução. Status só após resposta real; nenhuma sessão MCP legada presumida |
+| MCP: 10 Tools com schemas ilustrativos | 17 Tools reais | [Matriz de parâmetros/resultados](contracts/mcp-server.md). Não reaproveitar limits/category/datas/experienceId incompatíveis |
+| MCP: formulário/JSON/JSON Schema | inputSchema descoberto e revisado | O form atual suporta apenas parte dos tipos; JSON continua alternativa. Schema desconhecido não autoriza execução arbitrária |
+| MCP: resultado e cópia | JSON-RPC + content textual JSON/texto, isError, found/data | Preservar original integral e feedback da Clipboard API; não converter ausência em falha de rede ou erro de Tool em empty |
+| MCP: histórico local de até 20 execuções | Sem API de histórico/auditoria MCP | Pode continuar histórico efêmero da UI, claramente local, sem persistir parâmetros privados; não é trilha oficial |
+| MCP: Configurações | Configuração do servidor, sem API administrativa de settings observada | Exibir informação segura/capacidades; não expor endpoints/tokens ou aceitar destino livre do cliente |
+| AI: pergunta exata, resposta CareerResponse e cópia | POST /portfolio, texto simples/Session-Id | Executor mock e rich DTO não são API. Adapter textual, cópia integral, pergunta real limitada e conteúdo inerte |
+| AI: Nova conversa/estado React | Memória em processo por chave, sem histórico remoto/TTL/ownership | Gerar vínculo no BFF, um processamento por conversa; reset não equivale a exclusão remota |
+| Estados loading/empty/error/partial/stale/incomplete | Há erros reais e limites; nem todos possuem metadata de atualidade/parcialidade | Derivar estados de evidência efetiva por painel. Não simular dado atualizado, evento de auditoria ou sincronização |
+
+## Fases e dependências
+
+```mermaid
+flowchart TD
+    F0[Fase 0: inventário e decisões documentadas] --> I01[I-01: proveniência e decisões abertas]
+    I01 --> I02[I-02: fundação server-side BFF]
+    I01 --> I03[I-03: identidade e delegação]
+    I01 --> I04[I-04: recorte público e PROD Java]
+    I02 --> I05[I-05: adapters e resiliência]
+    I03 --> I06[I-06: sessão compartilhada]
+    I04 --> I07[I-07: consulta pública do Studio]
+    I05 --> I07
+    I06 --> I08[I-08: administração de consulta]
+    I05 --> I09[I-09: descoberta e execução MCP]
+    I06 --> I09
+    I04 --> I10[I-10: chat isolado]
+    I05 --> I10
+    I08 --> I11[I-11: CRUD autorizado e auditoria]
+    I11 --> I12[I-12: propagação e revogação]
+    I12 --> I13[I-13: publicação e retirada públicas]
+    I07 --> I14[I-14: homologação integrada]
+    I09 --> I14
+    I10 --> I14
+    I13 --> I14
+```
+
+O grafo expressa precedências, não execução paralela autorizada. I-11 pode ser exercido em TEST isolado sem publicação pública; operações de visibilidade/exclusão expostas publicamente continuam bloqueadas até I-12/I-13.
+
+## Backlog com critérios de aceite
+
+| ID / prioridade | Escopo e responsável principal | Dependências | Critérios de aceite verificáveis |
+|---|---|---|---|
+| I-01 / P0 | Confirmar proveniência RAGAS, política pública e decisões de identidade/hosting — arquitetura, produto e responsáveis Java | G-01/02/09/10 | Artefato/commit RAGAS confirmado sem sair das branches autorizadas ou divergência aceita explicitamente; definição de registro/campo público; IdP/delegação/store, perfil e budgets registrados. Não declarar corpus público com base só em URL mascarada |
+| I-02 / P0 | Fundação BFF server-side — frontend | I-01, instruções 11–13 | Configuração validada por ambiente, módulos exclusivos de servidor, allowlists, nenhuma chamada de negócio em build/cliente; nenhuma credencial/host interno em bundle/HTML/RSC. Sem proxy arbitrário ou acesso a bancos |
+| I-03 / P0 | Contrato real de identidade/delegação — segurança, IdP e Java | I-01 | OIDC/protocolo aprovado, mapeamento de capacidades, audiência e ator auditável; Knowledge/MCP aceitam mecanismo confiável. Basic local não apresentado como SSO; testes de negação e de claims inválidas |
+| I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | GET públicos completos por escopo, relações/totalizadores/evidências sem privados; Record visibility distinta de code visibility; builds por perfil e autorização internos homologados. Fixtures de ataque por IDs/relacionamentos/corpus não vazam dados |
+| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | I-02 e contratos homologados | DTOs validados em runtime; JSON, texto e Problem Details limitados; 400/401/403/404/409/5xx separados; correlações BFF/upstream relacionadas; timeout/abort testados sem replay de resultado incerto |
+| I-06 / P0 | Sessão administrativa compartilhada — frontend/segurança | I-02/I-03 | Studio e MCP reconhecem a mesma sessão real; cookie seguro/store/TTL/rotação/CSRF; Logout/expiração retiram dados em abas/caches e impedem chegada tardia. Preview não consegue chamar handlers protegidos |
+| I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | Dashboard, listas e detalhes reais com mesma política; 1-based↔0-based correto; total/IDs/curso únicos coerentes; filtros/ordenação globais apenas se suportados; foco/temas/Modular Assembly preservados |
+| I-08 / P1 | Studio consulta administrativa, fontes e auditoria — frontend/Knowledge | I-05/I-06 | Views mínimas autorizadas por objeto; auditoria mostra eventos reais e ator; importados/protegidos e relações identificados. Fontes globais/anexos ausentes continuam indisponíveis; nada restrito no payload público |
+| I-09 / P1 | Console discovery e execução de consulta — frontend/MCP | I-05/I-06 e recorte autorizado | server/discover/version/meta/headers corretos; tools/list/schema real e allowlist de 17 Tools revisada; divergências das demos resolvidas; JSON/SSE, isError/found=false/empty e timeout corretos; cópia íntegra, histórico local explicitado, Pixel Grid preservado |
+| I-10 / P0 | Chat público isolado e protegido contra abuso — frontend/AI | I-04/I-05; storage e corpus aprovados | Vínculo anônimo/conversa controlado no servidor, Session-Id não escolhível; duas sessões/abas não se misturam; 4000 UTF-16, uma geração por conversa, rate/concurrency/custo; sem streaming/citações falsos, cópia/seleção/motion íntegros. Hosting sustenta o budget; resposta atrasada/abort não cruza contextos |
+| I-11 / P1 | CRUD por agregado, somente em contexto autorizado — frontend/Knowledge | I-08 e isolamento TEST | Create/Update por DTO exato, version obrigatório, conflitos 409 recuperáveis; importados e dependências preservados; ator e estados auditados após commit real. Sem PATCH/PUT genérico, bulk ou retries cegos. Primeiro em dados sintéticos, sem alterar seed histórico |
+| I-12 / P0 | Propagação/revogação verificável — Knowledge/MCP/AI e operação | I-04/I-11 | Revisão/recorte/generation conhecidos por contrato de status; mudança e exclusão não permanecem em MCP/RAG/memória/cache além da política aprovada; falha bloqueia acesso inseguro, rollback preserva última geração permitida, testes de corpus retirado e conversas antigas |
+| I-13 / P0 | Habilitar publicação/visibilidade/exclusão públicas — frontend e Java | I-12 | Nenhuma ação promete publicação/sincronização sem contrato e confirmação de todos os estágios; política de retirada homologada; atualização somente no startup não aceita como revogação imediata |
+| I-14 / P1 | Homologação fim a fim, UX e avaliação — QA/arquitetura | Incrementos escolhidos concluídos e gates resolvidos | Suítes de contrato/segurança/resiliência em TEST, quatro rotas/temas/viewport/teclado/redução de movimento, sem regressão. Evidências separadas de testes determinísticos e avaliação semântica/RAGAS; skips e limitações explícitos; nenhuma promoção PROD automática |
+
+### Recorte recomendável para os primeiros incrementos
+
+Depois dos gates: fundação BFF e testes offline; depois consulta segura do Studio e descoberta MCP autorizada; chat público isolado conforme corpus/budget; administração de leitura antes de CRUD. Fazer uma entidade/Tool por vez, preservando o modo demonstrativo explicitamente separado. Não ligar uma área inteira com contratos incompletos para obter aparência de integração.
+
+Para CRUD, iniciar com um recurso suportado e bem delimitado em TEST, como vocabulário ou registro manual, antes de operações profissionais com vínculos. Publicação, sincronização, fontes globais, anexos e histórico remoto exigem contratos adicionais; não são obrigatoriamente parte do primeiro release integrado.
+
+## Critérios de encerramento desta Fase 0
+
+- Referências exclusivas fixadas e inventário rastreável; RAG intacto e divergência RAGAS registrada.
+- Separação Next.js BFF/Java e estrutura futura documentadas, sem código de integração.
+- Mapeamento de demos, contratos ausentes, política pública/admin, produção, sessão e revogação registrados.
+- Instruções 11/12/13 conectadas ao despacho do AGENTS.md sem replicar suas regras gerais.
+- Backlog com responsáveis, dependências e aceite; testes históricos diferenciados de validação realizada agora.
+- Somente documentação/orientação alteradas; nenhuma chamada de negócio, instalação, commit ou push.

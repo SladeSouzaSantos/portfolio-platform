@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "inspectedAt": "2026-12-13",
+  "method": "Inspeção estática com GitHub GET; nenhum serviço de negócio foi chamado e nenhum teste de backend foi executado.",
+  "repositories": [
+    {
+      "owner": "SladeSouzaSantos",
+      "repository": "portfolio-platform",
+      "referenceBranch": "dev",
+      "commit": "664a69e857e1c4f28d01cb6bd538b7520ea94c70",
+      "tree": "b41343f00d19caee6e23108b76f428d2dc32c483",
+      "workspace": "branch dev local, HEAD igual ao remoto; fontes em src/, configurações e UI/UX consultadas localmente"
+    },
+    {
+      "owner": "SladeSouzaSantos",
+      "repository": "portfolio-knowledge-service",
+      "referenceBranch": "pos-ia",
+      "commit": "27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1",
+      "tree": "240e1a8ade3295049420e70821a51dcef42268ba",
+      "treeTruncated": false,
+      "inspectedFiles": [
+        {
+          "path": "README.md",
+          "blobSha": "f61173457574fb63c2774326a2103f5dc457e2e4"
+        },
+        {
+          "path": "docs/ARQUITETURA-MODULAR.md",
+          "blobSha": "34fb1ca7af7b3e1b94af4bac49c242a1cf0c4ea9"
+        },
+        {
+          "path": "docs/DECISOES-DE-MODELAGEM.md",
+          "blobSha": "10540359e89ebf414c39c314a92d610206ad64e4"
+        },
+        {
+          "path": "docs/DICIONARIO-DE-DADOS.md",
+          "blobSha": "11ed26a47714e1326d90b17a921610c171ae8218"
+        },
+        {
+          "path": "docs/FASE-4A-ADMINISTRACAO.md",
+          "blobSha": "2dccd58a051db26cbd255df48fee1dffb7cbdc4f"
+        },
+        {
+          "path": "docs/FASE-4BC-ADMINISTRACAO.md",
+          "blobSha": "417f640e2bb26d1dc4b705dc7ac0bec4977c48ce"
+        },
+        {
+          "path": "docs/FASE-4D-PERSISTENCIA-LOCAL.md",
+          "blobSha": "cf0c2319911337e7f22e2860076d306ba2c0219c"
+        },
+        {
+          "path": "docs/FASE-4D2-TRATAMENTO-DE-ERROS.md",
+          "blobSha": "1cd434d8ca095b58e61ddf7880fdbd6e45fda16d"
+        },
+        {
+          "path": "docs/FASE-5B1-PROJETOS.md",
+          "blobSha": "dde45e0b03a139c6833fb985f30d0d182b023d5b"
+        },
+        {
+          "path": "docs/FASE-5B3-ACADEMICO.md",
+          "blobSha": "3713ee09e1b1aa12e40f2ba71adbd7592292c7f7"
+        },
+        {
+          "path": "docs/FASE-5C1-KNOWLEDGE-DOCUMENT-API.md",
+          "blobSha": "cfd8d2669e6a56bf8f433a7a5cd7b5230d27fa4d"
+        },
+        {
+          "path": "docs/FASE-5C2A-REDUNDANCIA.md",
+          "blobSha": "162c1ce6b918f9433538307c8406f16266c9688c"
+        },
+        {
+          "path": "docs/RESILIENCIA-E-HEALTH.md",
+          "blobSha": "a021f7be5cc9bc5b5f17e683bca9975bf4a6d2fe"
+        },
+        {
+          "path": "docs/VALIDACAO-FASE-4BC.md",
+          "blobSha": "1d96458026068d4d46da2be83dfa45ccbc6e1d55"
+        },
+        {
+          "path": "docs/uml/visao-dominio.md",
+          "blobSha": "42d8cea8bf1735c0de89ab78a5818bbbedaf8483"
+        },
+        {
+          "path": "pom.xml",
+          "blobSha": "fb8bcc12eaaefb9ff9214a0e6f7ea025e5698124"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/CourseDtos.java",
+          "blobSha": "a9780fb60fe8071e1e80ace697a12c60a0e74003"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/CourseProviderDtos.java",
+          "blobSha": "d2794b3b646d1c29b3a8acc277d58a855ee11ea5"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/CourseSkillDtos.java",
+          "blobSha": "bb14c63f31b1a40757c912693bd872b5a9c111b2"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/CourseTrackDtos.java",
+          "blobSha": "ef2d03fcc9e7b361e5c58996b87a97ba25fa046b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/CourseTrackItemDtos.java",
+          "blobSha": "8248e629a637e6a6b3e1b28065d4756887b0c3b7"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/EducationCourseworkDtos.java",
+          "blobSha": "9eb67452cde6fd6713bbdc55d78582caee5a39fb"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/EducationDtos.java",
+          "blobSha": "0a1456534c3af0f44831fc543f671c0bfa8f3ee8"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/EducationLimitationDtos.java",
+          "blobSha": "85b62b140c45797275b295e354310ea950016aa8"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/EducationSkillDtos.java",
+          "blobSha": "1c77ddf54e33fd688c5c9a008e378972a2338c2e"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/dto/TrackSkillDtos.java",
+          "blobSha": "6ea1ad7110213f220a8f6f09ff5b967ff9513d72"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/CourseProviderResource.java",
+          "blobSha": "821960f9f3354732e4fa905f27cb72d7da3a0ce0"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/CourseResource.java",
+          "blobSha": "c810793e2198f4c7157c9267beb6fe712cbc33b0"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/CourseSkillResource.java",
+          "blobSha": "5b9866dbe6c516db9e2a4e90842538b2b6e1a9fe"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/CourseTrackItemResource.java",
+          "blobSha": "a2416ba092aabf6062aad69176734300658957f4"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/CourseTrackResource.java",
+          "blobSha": "89b427eec284ed1416e133b38fad2389c67a355f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/EducationCourseworkResource.java",
+          "blobSha": "1fdb0d68dc5e5d218c8e028dac499319f1918d1a"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/EducationLimitationResource.java",
+          "blobSha": "4cd86a3423f85f132a5300b87cecc816a87e5f23"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/EducationResource.java",
+          "blobSha": "efd291ec5113c519823c06ed42fc2c4a63966e0b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/EducationSkillResource.java",
+          "blobSha": "b09bdcc28b3c052efe0df1a66a69ce6abe9de432"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/resource/TrackSkillResource.java",
+          "blobSha": "44fe16c25e73f41d12df42ac1bde167381711a55"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/service/CourseService.java",
+          "blobSha": "bf86697ed916a92ed918d349dede0911c7e7116e"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/academic/service/CourseSkillService.java",
+          "blobSha": "1a87ac0f7dcb0923a056d6b3d9e5b54f4887f602"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/dto/AdminProfileDtos.java",
+          "blobSha": "26e49e3b7e29ad98593dd0acfcd32e953dc9665b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/dto/AdminVocabularyDtos.java",
+          "blobSha": "d91f7fbefeb6b8154e3ebb237af294e70d9832cf"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceAreaDtos.java",
+          "blobSha": "d0fb269711818ffa0bb3acb119bfc2795d5f6bf6"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceEvidenceDtos.java",
+          "blobSha": "ac91454cbe50456748c1f66df8147f7478a8360a"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceNoteDtos.java",
+          "blobSha": "f3aa8f1d4329cbfd1bc13ced7b9e047eb4bef8e6"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceNoteEvidenceLinkDtos.java",
+          "blobSha": "ae1d71a3e25b17d5e2b4c28dac13c57a18b3bb8c"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceProjectDtos.java",
+          "blobSha": "9cf26169e34942a24b2f9fdc8cb6858907ccc7af"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceSkillDtos.java",
+          "blobSha": "f9d27695c03687063201e1ec3611cb09f3e27438"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceTechnologyDtos.java",
+          "blobSha": "031fe32668eb3680e329da30759122d5eb2a11c8"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ExperienceTechnologyEvidenceLinkDtos.java",
+          "blobSha": "2296644354f1ecd169470bd788266fa632e3c779"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProfessionalExperienceDtos.java",
+          "blobSha": "f5fcbf982bf40b48ccf4dc739d7d2668612acca2"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectDtos.java",
+          "blobSha": "6e1e5d05db6316847d684b706827fcb425f798b4"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectEvidenceDtos.java",
+          "blobSha": "88b0d5f61026961815d6a6a467aeb4aa2ab2e946"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectNoteDtos.java",
+          "blobSha": "563115243f0f834263fb812168ba1c9ae9df2386"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectNoteEvidenceLinkDtos.java",
+          "blobSha": "c9614f5e59c39b0e6def8175d60f318ca517c4e7"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectSkillDtos.java",
+          "blobSha": "1166797cea97dd228b319451c2c6610ca7db8802"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectTechnologyDtos.java",
+          "blobSha": "f0f017efb02f302b27bf6fe362e1a1a9618969a1"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/dto/ProjectTechnologyEvidenceLinkDtos.java",
+          "blobSha": "b0cd46f1612f4c3c0dde2551ecc5cbace87c390f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceAreaResource.java",
+          "blobSha": "22fba6467cac350ea97d09fe4fd3acfad6017ea6"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceEvidenceResource.java",
+          "blobSha": "12c7e07f8a8c9b0f43c3da8dc5cead26e12de510"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceNoteEvidenceLinkResource.java",
+          "blobSha": "2d56984429aeb86017940ea88653f35223ab5e78"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceNoteResource.java",
+          "blobSha": "ec59d8b5f61830a381853db49afbe983d065af79"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceProjectResource.java",
+          "blobSha": "27a57b8f1765e19fc912e77ddf655688060bfde9"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceSkillResource.java",
+          "blobSha": "2c3d2df6c7b8b122f3ac78ea8902594585a0311d"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceTechnologyEvidenceLinkResource.java",
+          "blobSha": "56dee8d457d0f688011062b644999945fdfaa898"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ExperienceTechnologyResource.java",
+          "blobSha": "413b6a72dc4ebc952017749a9ad73682b65f1e1f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProfessionalExperienceResource.java",
+          "blobSha": "0a9ed2e44c2bad43c1d391853c2d631e66be8f63"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectEvidenceResource.java",
+          "blobSha": "c4b8952bd03de7df749966a87a19d20108a1be59"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectNoteEvidenceLinkResource.java",
+          "blobSha": "d5b62d664b6a6d5ea92855744fa0cbda240c88ae"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectNoteResource.java",
+          "blobSha": "683972b63f1daf1559660ef67a31e52c80760e58"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectResource.java",
+          "blobSha": "ec34500230b2751c2e76dcd35ab16c3adabc2d8c"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectSkillResource.java",
+          "blobSha": "380cdf39c315b7b7d657987637e277f420a7a88f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectTechnologyEvidenceLinkResource.java",
+          "blobSha": "aedde8b699c9c964ba84798b260f94df4f72ade7"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/resource/ProjectTechnologyResource.java",
+          "blobSha": "a8e0a7bc249e02a3e09ea1f8f1de3e1d82d45bfa"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/service/ProfessionalExperienceService.java",
+          "blobSha": "3211d830169edddfcc68feab83416acc11c55bf5"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/service/ProjectEvidenceService.java",
+          "blobSha": "4ae5fe940584e1b5a5e417107364584466711a98"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/service/ProjectService.java",
+          "blobSha": "2eaced2dc55a94055b0c783478db97e714df0d0f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/professional/service/ProjectTechnologyService.java",
+          "blobSha": "468f255c04f3dc8098d7d5f3ea7b12e690ab9583"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/resource/AdminProfileResource.java",
+          "blobSha": "231fbf63ec24e063e37b2e598416b3fe3970d0ad"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/resource/CatalogAuditResource.java",
+          "blobSha": "9356dcf68448fc912f9c0d86b1b8b871c4acc2de"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/resource/SkillResource.java",
+          "blobSha": "4142c4bb6025fc2ff6dca98fd431d07d6270d24a"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/resource/TechnologyResource.java",
+          "blobSha": "552cf92ffb7dc1d9424027f64bfeea29b069ae11"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/resource/TechnologySkillResource.java",
+          "blobSha": "fac65f9b742ecaa3bea0f5404ca63e5a62dd6926"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/service/AdminInput.java",
+          "blobSha": "62a8c8e3fb20a4f3a970dcbfdaabf221a1c4f00f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/service/AdminPolicy.java",
+          "blobSha": "97e5ac3ea4f64fedb94cafb50ef4e86400107fcf"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/service/CatalogAuditService.java",
+          "blobSha": "2715d201c6c043177d375ba90bb8cd61e6ed912b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/service/ManualSourceService.java",
+          "blobSha": "d408cf6b6ba695456db042ff423b03abcdd83448"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/admin/service/TechnologyService.java",
+          "blobSha": "dbdc9f245c1ffc9c95f943477cfd5701434f4cf1"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/catalog/dto/CatalogDtos.java",
+          "blobSha": "213045d91fec528442be0c09f12ce382758fd1bb"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/catalog/repository/project/ProjectRepository.java",
+          "blobSha": "3d6660f82eab87b1ca5655bd01a39173450b90b7"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/catalog/resource/CatalogResource.java",
+          "blobSha": "ab280c7dbcc6d0458ef52f08ee2c1bea1ab109a9"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/catalog/service/CatalogService.java",
+          "blobSha": "33246f37ab22373e43a115a45c50f12266a9671f"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/document/dto/DocumentDtos.java",
+          "blobSha": "c89ae5a671ceb594fa0b010697a840f79407b82b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/document/repository/DocumentProjectionRepository.java",
+          "blobSha": "74d256f2cbe1043feb19cd4c238cefb148d68a77"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/document/resource/KnowledgeDocumentResource.java",
+          "blobSha": "0a61eef5eee75058a2361930b7cb7ba7a85b0e2b"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/document/service/KnowledgeDocumentService.java",
+          "blobSha": "ef9b64237fc4757b24477c380ed15089158a7d76"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/infrastructure/error/ProblemResponses.java",
+          "blobSha": "e7758f2db284d15ff0938ae25fb4f65cb7c6aed6"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/infrastructure/error/dto/ProblemDetails.java",
+          "blobSha": "0be7de9d1ce6fae6b1ff319014822d70ca986c15"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/infrastructure/observability/CorrelationIdFilter.java",
+          "blobSha": "81f4317f70c353632082eee75aa0f72012cbb6de"
+        },
+        {
+          "path": "src/main/java/dev/knowledge/shared/pagination/RepositoryPage.java",
+          "blobSha": "f16fc8e970bab48c0fd1e50dab753ce11720aecb"
+        },
+        {
+          "path": "src/main/resources/application.properties",
+          "blobSha": "8cad8ec00a9b515e476a193be1ec13a2aeb0eab9"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/admin/AdminVocabularyTest.java",
+          "blobSha": "0a70e432968a643b80b68a13696062699a4e1930"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/admin/academic/AdminAcademicTest.java",
+          "blobSha": "52138cf20ad81a114c1380feb7db2206fb17b03f"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/admin/professional/AdminProfessionalTest.java",
+          "blobSha": "76f91f213f4da78731c8f84b3e01b434c7d83127"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/admin/support/AdminHttp.java",
+          "blobSha": "fe3a9c50f1743d86a2b1fe135fd300137e43b975"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/catalog/AcademicCatalogStatisticsTest.java",
+          "blobSha": "722353c4d01773a39b0e15f8399089c8c5d1c46f"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/catalog/CatalogSeedTest.java",
+          "blobSha": "36e1bae03af644279bdf6f9693f7680c036aae8a"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/document/KnowledgeDocumentServiceTest.java",
+          "blobSha": "31d92752eaa92aa5763c11a2325cf0763beaf717"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/document/service/DocumentFingerprintTest.java",
+          "blobSha": "f61033972b385d02a76b78f340433e5bf8d99815"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/infrastructure/error/ApiProblemTest.java",
+          "blobSha": "207ff0686ac0ca0f7e60743dc9b1f01b2de04036"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/infrastructure/error/mapper/ProblemMappingTest.java",
+          "blobSha": "07c6c43be3c8f62b37ce8e3015341ba82a83582d"
+        },
+        {
+          "path": "src/test/java/dev/knowledge/infrastructure/health/HealthEndpointTest.java",
+          "blobSha": "6cdd3d38545d5486930baba1954f27d6f9712660"
+        }
+      ]
+    },
+    {
+      "owner": "SladeSouzaSantos",
+      "repository": "mcp-portfolio-server",
+      "referenceBranch": "pos-ia",
+      "commit": "3ded6b0c47ce73e4b146046f135e1c695b75728d",
+      "tree": "4e1c1fab78dfcfffd39861178588ce4a05fbad58",
+      "treeTruncated": false,
+      "inspectedFiles": [
+        {
+          "path": "README.md",
+          "blobSha": "9fa5df0736181f4818ed682f357df62b0bab722c"
+        },
+        {
+          "path": "pom.xml",
+          "blobSha": "87b03687fe1eb32e64c5ebc63e867ea2281d9197"
+        },
+        {
+          "path": "src/main/java/dev/ia/integration/knowledge/KnowledgeClient.java",
+          "blobSha": "7eb9dc2276fe76a43519696a15f205be21380684"
+        },
+        {
+          "path": "src/main/java/dev/ia/integration/knowledge/KnowledgeDtos.java",
+          "blobSha": "feec3c607b0cc0a4435afde41f72d5f5da9a3cc3"
+        },
+        {
+          "path": "src/main/java/dev/ia/integration/knowledge/KnowledgeGateway.java",
+          "blobSha": "9fa13241887fa6d1cfa9afebf88724b957e7a9ae"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/Course.java",
+          "blobSha": "173b977b18c063114027d9617543d63df5149453"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/Education.java",
+          "blobSha": "a30e91b76c9809bd7b5ec70906528ab8146f5823"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/PortfolioProject.java",
+          "blobSha": "fea28ba0becbc3b44c1d5829964fde34bcd2d169"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/ProfessionalExperience.java",
+          "blobSha": "4d04b955ebc7ef68fafeacde38f6189efb9b6e6b"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/Skill.java",
+          "blobSha": "ef83bbe3a1807f07454ffa2d411fa018be0866f7"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/CompletedCourseStatistics.java",
+          "blobSha": "8a477e51b587b6ceb5681eed200eb46bf7a1d9f0"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/DurationResult.java",
+          "blobSha": "d3fbbd2dc502ea938ddd34a4b111ca1a09a4f5ac"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/EducationSummary.java",
+          "blobSha": "5a0d466b7c2b803e0adfd24c5f9a63c8de7c432d"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/ExperienceSummary.java",
+          "blobSha": "44260dd955ce03d665e3cef35956740c4b84c16d"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/ProjectSummary.java",
+          "blobSha": "80671a919ad72d5ff4c97df83dd2414a48d79cfb"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/dto/TrackSummary.java",
+          "blobSha": "7563ba48a827710826c3a90ada87f70937922b9b"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/CourseStatus.java",
+          "blobSha": "a749c70b94af0127a0a2663627dcb087afa132c8"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/EducationLevel.java",
+          "blobSha": "95872b0901dddd84439f5309f1c742bc0b1af3fb"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/EducationStatus.java",
+          "blobSha": "7162e2b8dc562d534098eb5b9aa1103024c8165f"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/ExperienceStatus.java",
+          "blobSha": "d8df9c780efe9adbb756e1c96668ecafa043dae7"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/ProjectCategory.java",
+          "blobSha": "f307ead914f9461368aaad5181634404146f6733"
+        },
+        {
+          "path": "src/main/java/dev/ia/model/enums/RepositoryVisibility.java",
+          "blobSha": "1589e0fa7a761e960fde49bf82e901578bb78691"
+        },
+        {
+          "path": "src/main/java/dev/ia/service/EducationService.java",
+          "blobSha": "a9f9040a94b1a9021f6515d4b611f18055b61259"
+        },
+        {
+          "path": "src/main/java/dev/ia/service/ExperienceService.java",
+          "blobSha": "7ba9bcfa3662e9f236a6dd2eec4c4658224961fa"
+        },
+        {
+          "path": "src/main/java/dev/ia/service/ProjectService.java",
+          "blobSha": "287eae7e626af6a8fce318041bc96335afd7c761"
+        },
+        {
+          "path": "src/main/java/dev/ia/service/SkillService.java",
+          "blobSha": "8197db2dfcef181fbf7bb6de16376893f8c1fec5"
+        },
+        {
+          "path": "src/main/java/dev/ia/service/policy/RepositoryAccessPolicy.java",
+          "blobSha": "d6834bc96f47141cf7535f361e41d4000ed99ccd"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/EducationTools.java",
+          "blobSha": "bfe2f4551568d5ebfa615e2b1adde21640e4ceee"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/ExperienceTools.java",
+          "blobSha": "9a1bccf7665a279634b2dfda994e41091a2a2bff"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/ProjectTools.java",
+          "blobSha": "a47592611835cedc903b22d774717dabacc0a7d2"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/SkillTools.java",
+          "blobSha": "2c2d57e5add9f7d1c90fccefb09d2be95743f9fd"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/ToolExecution.java",
+          "blobSha": "e73e7edeb3c6124e13bb5f1bfa1276785a067eaf"
+        },
+        {
+          "path": "src/main/java/dev/ia/tools/ToolResult.java",
+          "blobSha": "b1021592fbbe4d2caf441d2e17bc5b350b5b8f8e"
+        },
+        {
+          "path": "src/main/resources/application.properties",
+          "blobSha": "f05509482e63aedf232d723fd2654ca6aae6c87e"
+        },
+        {
+          "path": "src/test/java/dev/ia/architecture/NoLocalKnowledgeTest.java",
+          "blobSha": "3114a590a9679cfced834eb5963ece846bb8ac36"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/EducationServiceRemoteTest.java",
+          "blobSha": "a42f1f3e3058e5c5f11dd4eee7df1cf78215473d"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/EducationServiceStatisticsTest.java",
+          "blobSha": "998df1935151b407f245809ee69381963bb05844"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/ExperienceServiceRemoteTest.java",
+          "blobSha": "62e4a20ccda07d44d3e8f91864ec15f02952b099"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/ProjectServiceAccessTest.java",
+          "blobSha": "0a9f81d7ac3a105340d228993c0b3f8349ad9654"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/SkillServiceRemoteTest.java",
+          "blobSha": "1e2928343977938e88aa5d46df3fe8aac539d61c"
+        },
+        {
+          "path": "src/test/java/dev/ia/service/policy/RepositoryAccessPolicyTest.java",
+          "blobSha": "b54b16c4e36e9b9f5bd805e1e964921bfe6d62de"
+        },
+        {
+          "path": "src/test/java/dev/ia/tools/ToolExecutionTest.java",
+          "blobSha": "85af214fa994e8e0215523287887fe9ca307312d"
+        }
+      ]
+    },
+    {
+      "owner": "SladeSouzaSantos",
+      "repository": "portfolio-ai",
+      "referenceBranch": "pos-ia",
+      "commit": "b2bb933eb5faaeabddd8d605744aed8a58c30a64",
+      "tree": "1bb398eb4f5bafb35f64daf0b9405f540f3244fe",
+      "treeTruncated": false,
+      "inspectedFiles": [
+        {
+          "path": "README.md",
+          "blobSha": "ee1c4c2d3ed875f271c1cb337aad2a2410949898"
+        },
+        {
+          "path": "docs/FASE-5C2-INGESTAO-REMOTA.md",
+          "blobSha": "e27a417fb042bba5b7cefbbe3ef1b86287439420"
+        },
+        {
+          "path": "docs/FASE-5C3-SINCRONIZACAO-INCREMENTAL.md",
+          "blobSha": "d92924d239c7e7df708307a1c72e8a8b09b4537c"
+        },
+        {
+          "path": "docs/FASE-5C4-REMOVER-RAG-LOCAL.md",
+          "blobSha": "8c4b87dc707d2dac9f6d34eb327a33b679982e11"
+        },
+        {
+          "path": "docs/HOMOLOGACAO-END-TO-END.md",
+          "blobSha": "376e9f5a07594ef17112eeaba06138a3029e35a1"
+        },
+        {
+          "path": "pom.xml",
+          "blobSha": "a618fae5ec2eaf7c212405bee84a9251a42bdbfb"
+        },
+        {
+          "path": "scripts/test_backend_e2e.py",
+          "blobSha": "f0786c7b79eb4913efa2017e1f4a2fd52af80559"
+        },
+        {
+          "path": "scripts/test_backend_e2e_unit.py",
+          "blobSha": "c114c55c1d0a01db2c834279c8abbd6cde1f559d"
+        },
+        {
+          "path": "src/main/java/dev/ia/PortfolioAgentAssistant.java",
+          "blobSha": "1cf2ae82412ad17b4cf8b1b29236568a32d76bdc"
+        },
+        {
+          "path": "src/main/java/dev/ia/config/ChatMemoryConfig.java",
+          "blobSha": "018c06dced82d6cdaa5351cfc5f4bfa53c53affd"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/RagConfiguration.java",
+          "blobSha": "3298ff8b023568e117746edb253eaed62fffd767"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/remote/IndexGeneration.java",
+          "blobSha": "92c17db89024dfb75a9a2fb4ee98062439e44a1b"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/remote/KnowledgeDocumentClient.java",
+          "blobSha": "171e4d2724840b6a04bf71471f1f681a13ef5cd8"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/remote/KnowledgeDocumentDtos.java",
+          "blobSha": "37f1700389c9a4cfa090a5d4a89cece65154ffde"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/remote/RemoteIngestion.java",
+          "blobSha": "bcdf143eac9e9447c5b4c752ee5c714febf1777b"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/remote/SnapshotValidator.java",
+          "blobSha": "ed33b0b2173cb89062722fa6d56458c9fdf9c9ef"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/sync/PgVectorIndex.java",
+          "blobSha": "14d6d3a49d65f798635ecb815b7cd17281e9b2d5"
+        },
+        {
+          "path": "src/main/java/dev/ia/rag/sync/SyncPlan.java",
+          "blobSha": "9016817f19711f69c405a0467c601acbae5a28e1"
+        },
+        {
+          "path": "src/main/java/dev/ia/resource/AgentExecutionFailurePolicy.java",
+          "blobSha": "24635d5d75099d4e3c4b5ead2c1f1666cfbc60d3"
+        },
+        {
+          "path": "src/main/java/dev/ia/resource/PortfolioAgentResource.java",
+          "blobSha": "b979b3e3655cafbc37186cf3535d717ec9d2bc70"
+        },
+        {
+          "path": "src/main/java/dev/ia/security/PromptInjectionGuard.java",
+          "blobSha": "10b5742d659a1de54fd309446ff4d5679894f6de"
+        },
+        {
+          "path": "src/main/java/dev/ia/security/QuestionPolicy.java",
+          "blobSha": "fddadef83f90eeb836fae7ac01e34cb17f8dacba"
+        },
+        {
+          "path": "src/main/java/dev/ia/security/RecruiterOutputGuard.java",
+          "blobSha": "7162410e01d90a9cabea7faacf93ec33153c5086"
+        },
+        {
+          "path": "src/main/resources/application.properties",
+          "blobSha": "8d44bb10692900bc6c4c35334153a22f6a89603e"
+        },
+        {
+          "path": "src/test/java/dev/ia/rag/NoLocalKnowledgeTest.java",
+          "blobSha": "68f97aa75d1d1e825823f9b31ccc22a20521763e"
+        },
+        {
+          "path": "src/test/java/dev/ia/rag/remote/PgVectorIndexDatabaseTest.java",
+          "blobSha": "150f740acaac19f8b5d40bf258b09c3a41f83584"
+        },
+        {
+          "path": "src/test/java/dev/ia/rag/remote/RemoteIngestionTest.java",
+          "blobSha": "c8a76222145b085eb88935e9e4fb97bc9ae1a621"
+        },
+        {
+          "path": "src/test/java/dev/ia/rag/remote/SnapshotValidatorTest.java",
+          "blobSha": "3a36938c209fd9d7ed7d1d962497cc6f05e33b9e"
+        },
+        {
+          "path": "src/test/java/dev/ia/rag/sync/SyncPlanTest.java",
+          "blobSha": "05b130c6fab0b890df28664d3dc0b2ad8115c0ae"
+        },
+        {
+          "path": "src/test/java/dev/ia/resource/AgentExecutionFailurePolicyTest.java",
+          "blobSha": "881278ce36ccb9084231d14b0fecc2dcb2f749a2"
+        },
+        {
+          "path": "src/test/java/dev/ia/security/PromptInjectionGuardTest.java",
+          "blobSha": "7776b2c73c7efb7ec9b045eb5c1ee0a652504d64"
+        },
+        {
+          "path": "src/test/java/dev/ia/security/RecruiterOutputGuardTest.java",
+          "blobSha": "3acd55dca4844cb134cd9f08fd9126614a2c1fac"
+        },
+        {
+          "path": "src/test/java/dev/ia/security/RecruiterOutputRepromptTest.java",
+          "blobSha": "7f6aa011a1bc88170eefffd36d00124a3410a129"
+        }
+      ]
+    }
+  ],
+  "ragas": {
+    "status": "Não localizado nos caminhos, dependências e documentos inspecionados das referências autorizadas. Não comprova ausência em artefatos externos ou outras revisões, que não foram consultadas.",
+    "action": "Preservar referências e RAG existentes; confirmar proveniência de RAGAS antes da etapa de avaliação."
+  }
+}

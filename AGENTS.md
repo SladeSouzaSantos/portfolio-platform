@@ -24,3 +24,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Consulte os [briefings de Portfolio AI](ui-ux/docs/portfolio-ai/docs/design-briefing-portfolio-ai.md), [MCP Portfolio Server](ui-ux/docs/mcp-portfolio-server/docs/design-briefing-mcp-console.md) e [Portfolio Knowledge Service](ui-ux/docs/portfolio-knowledge-service/docs/design-briefing-knowledge-studio.md) para marca e contexto específicos. Preserve os prompts 03/04, requisitos, diagramas e catálogos locais de cada produto.
 - Mantenha exportações e recursos originais em [ui-ux/prototypes/](ui-ux/prototypes/README.md), organizados por produto e ferramenta. São referências visuais versionadas, excluídas da descoberta do TypeScript, ESLint e Tailwind; não as importe em `src/` nem as copie para `public/` sem uma tarefa de implementação e revisão explícita.
 - Distinga propostas documentais de recursos implementados. Não gere CSS, catálogos, temas, componentes ou integrações ao executar somente manutenção documental; mantenha intactos os blocos automáticos do Next.js acima.
+
+## Orientação de engenharia e integração
+
+Consulte o [índice de instruções por tarefa](docs/instructions/README.md) para integração BFF, segurança/autenticação e testes. O [inventário e as decisões da integração](docs/integration/README.md) registram referências, contratos e pendências; as instruções canônicas permanecem nos arquivos indicados pelo índice.

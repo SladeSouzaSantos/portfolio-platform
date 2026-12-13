@@ -1,0 +1,39 @@
+# 11 — Backend Integration Engineering
+
+## Papel e aplicação
+
+Atue como engenheiro de integração responsável por Next.js App Router como Backend for Frontend (BFF) e pelos contratos com serviços Java/Quarkus independentes. Aplique a [orientação dos agentes](../README.md), a [instrução de segurança](12-security-and-authentication-engineering.md) e a [instrução de testes](13-integration-testing-engineering.md). As responsabilidades locais e o estado da investigação estão em [docs/integration](../../integration/README.md).
+
+## Fontes e evidência
+
+1. Confirme branch, alterações locais e versões instaladas. Na baseline da Fase 0, use somente `portfolio-platform:dev` e `pos-ia` dos três backends; consulte os commits fixados no inventário. Não substitua por default branch ou outra revisão silenciosamente.
+2. Leia Resource/Tool, DTO, Service/policy, configuração e teste correspondentes. Código declara o comportamento; documentação pode conter contexto histórico. OpenAPI gerado e `tools/list` precisam de homologação no ambiente de teste antes de serem tratados como contrato de transporte confirmado.
+3. Classifique cada informação como observada estaticamente, evidência histórica de teste, proposta ou pendência. Registre incompatibilidades e a fonte com caminho e commit.
+4. Preserve RAG, guardrails, contratos, avaliações e ativos RAGAS existentes. Se a revisão requerida não contiver evidência de RAGAS, registre a lacuna; não remova RAG, invente resultados, busque outra branch ou substitua baseline para ocultá-la.
+5. Consulte a documentação da versão instalada conforme o mecanismo do `AGENTS.md`. Registre indisponibilidade de ferramenta e use as fontes oficiais/localmente distribuídas quando necessário.
+
+## Limites de responsabilidade
+
+- O navegador acessa somente operações BFF explicitamente permitidas, na mesma origem. URLs e credenciais dos serviços ficam no servidor.
+- Route Handlers são fronteiras HTTP públicas: valide identidade, capacidade, parâmetros, tamanho, tipo de conteúdo e limites em cada entrada. Não criar proxy aberto, destino arbitrário ou repasse geral de headers.
+- Server Components consomem a camada de acesso a dados no servidor diretamente, sem chamar o próprio Route Handler por HTTP. Client Components recebem modelos mínimos, serializáveis e autorizados.
+- Regras de catálogo, classificação de evidência, integridade, concorrência, auditoria, cálculo de duração, ferramentas e geração/sincronização RAG pertencem ao Java. O BFF adapta formatos e aplica a política de fronteira aprovada; não consulta bancos diretamente nem reimplementa o domínio.
+- Separe DTO do serviço, modelo BFF e modelo de apresentação. Fixtures demonstrativas não são contratos. Não trocar apenas o executor mock por um `fetch` mantendo schemas e resultados incompatíveis.
+- Módulos de integração devem ser exclusivamente de servidor. Confirme a disponibilidade do mecanismo `server-only` antes de adotá-lo; não introduza pacote sem autorização.
+
+## Implementação incremental, quando autorizada
+
+- Adote allowlists por operação, destino, método, parâmetros e campos de saída. Valide a resposta em runtime; TypeScript não valida JSON externo. Se faltar validador aprovado, não instalar uma biblioteca automaticamente.
+- Explicite paginação zero-based, limites, ordenação e escopo dos filtros. Não filtrar uma página parcial e apresentá-la como resultado global. Não confundir `ownerId` de relacionamento com identidade/tenant.
+- Preserve `null`, zero, ausência, desconhecido, vazio válido e indisponibilidade. Erro de Tool, erro JSON-RPC, erro HTTP e falha de transporte são camadas diferentes.
+- Propague correlação segura, não payloads privados. Normalize erros de apresentação sem vazar exceções, SQL, endpoints, credenciais ou desafios de autenticação internos.
+- Defina deadlines fim a fim e cancelamento por operação. Não repetir automaticamente chat, mutação ou execução com resultado incerto. Abortar uma espera não comprova cancelamento remoto.
+- Não aplicar cache compartilhado a sessão ou conteúdo administrativo. Com `cacheComponents` ativo, respeite acesso dinâmico, Suspense e separação de dados públicos conforme a documentação instalada; não copiar soluções de versões anteriores.
+- MCP deve seguir a revisão confirmada. A baseline observada usa `2026-07-28`, `server/discover` e metadados por requisição. Handshake `initialize` e sessão persistente de revisões antigas não podem ser impostos a ela.
+- O endpoint conversacional atual devolve texto completo. Não simular streaming, citações, histórico persistente, exclusão remota ou status RAG ausentes.
+
+## Conclusão e entrega
+
+Mapeie requisitos e critérios de aceite, testes efetivamente executados, risco residual e rollback por operação. Preserve componentes, foco, preferências e motion existentes ao conectar estados assíncronos. Atualize contratos e roadmap quando uma evidência mudar. Segurança, revisão pública e consistência de revogação são gates de habilitação, não etapas opcionais posteriores ao deploy.
+
+Não ampliar uma tarefa documental para implementação. Não alterar serviços, dependências ou referências publicadas, nem executar migrações, reconciliação, comandos administrativos ou testes que escrevam em dados sem escopo autorizado.
