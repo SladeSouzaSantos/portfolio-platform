@@ -1,0 +1,12 @@
+/* Variante optativa: os tooltips existentes conservam superfície e animação. */
+.ds-tooltip[data-variant="informative"] { animation: none; pointer-events: none; }
+.ds-tooltip[data-variant="informative"] .ds-tooltip-surface { position: relative; display: flex; align-items: center; gap: var(--ds-space-sm); padding: var(--ds-space-sm) var(--ds-space-md); border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-foreground); box-shadow: var(--ds-shadow-raised); font: var(--ds-font-weight-medium) var(--ds-text-caption)/var(--ds-leading-body) var(--ds-font-sans); opacity: 0; visibility: hidden; transform: translateY(var(--ds-space-xs)); transition: opacity var(--ds-duration-fast) var(--ds-motion-enter-ease), transform var(--ds-duration-fast) var(--ds-motion-enter-ease), visibility 0s var(--ds-duration-fast); }
+.ds-tooltip[data-variant="informative"][data-side="bottom"] .ds-tooltip-surface { transform: translateY(calc(var(--ds-space-xs) * -1)); }
+[data-tooltip-open="true"] > .ds-tooltip[data-variant="informative"] { pointer-events: auto; }
+[data-tooltip-open="true"] > .ds-tooltip[data-variant="informative"] .ds-tooltip-surface { opacity: 1; visibility: visible; transform: none; transition-delay: var(--ds-duration-fast), var(--ds-duration-fast), 0s; }
+.ds-tooltip-surface > svg { width: var(--ds-space-lg); height: var(--ds-space-lg); flex-shrink: 0; color: var(--ds-primary); }
+.ds-tooltip-surface::after { content: ""; position: absolute; left: var(--ds-tooltip-arrow-x, var(--ds-space-lg)); bottom: calc(var(--ds-space-xs) * -1); width: var(--ds-space-sm); height: var(--ds-space-sm); background: var(--ds-surface); border-inline-end: var(--ds-border-width) solid var(--ds-border); border-bottom: var(--ds-border-width) solid var(--ds-border); transform: translateX(-50%) rotate(45deg); }
+[data-side="bottom"] > .ds-tooltip-surface::after { bottom: auto; top: calc(var(--ds-space-xs) * -1); transform: translateX(-50%) rotate(225deg); }
+[data-tooltip-dismissed="true"] > .ds-tooltip[data-variant="informative"] .ds-tooltip-surface,
+[data-tooltip-focus="true"] > .ds-tooltip[data-variant="informative"] .ds-tooltip-surface { transition: none; }
+@media (prefers-reduced-motion: reduce) { .ds-tooltip[data-variant="informative"] .ds-tooltip-surface { transition: none; transform: none; } }

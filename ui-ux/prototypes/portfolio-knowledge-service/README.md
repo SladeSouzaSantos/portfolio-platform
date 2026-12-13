@@ -4,6 +4,8 @@ Experiência atual: [consulta pública e administração demonstrativa](public-a
 
 Acabamento atual dos controles: [Login e sidebar](login-sidebar/README.md), com campos integrados, ação pill, dispensa animada e largura/labels coordenados da navegação.
 
+Refinamento complementar: [tooltip do toggle e botão de Login](tooltip-login/README.md), com dica neutra configurável e ícone de entrada coordenado com o modal.
+
 Refinamento atual de navegação interna: [Modular Assembly Transition](modular-assembly/README.md), com desmontagem por blocos, commit oculto e montagem progressiva. A [Vortex Transition](vortex-transition/README.md) e as evidências abaixo são históricas, preservadas para rastreabilidade.
 
 Implementação inicial da rota `/portfolio-knowledge-service`, em 12/12/2026. Os dados são inteiramente fictícios e ficam em memória. A demonstração não confirma contratos, permissões, integridade documental ou atualização dos consumidores. Não houve instalação de dependências nem alterações nas interfaces da Home, Portfolio AI ou MCP Console.
