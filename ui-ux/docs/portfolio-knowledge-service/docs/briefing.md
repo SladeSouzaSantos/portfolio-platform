@@ -2,7 +2,9 @@
 
 Atue como um Senior Product Designer e UX Architect especializado em aplicações administrativas, Content Management Systems (CMS), Knowledge Management, Data Governance e visualização de dados.
 
-Crie uma aplicação web premium chamada **Portfolio Knowledge Studio**, destinada à consulta e gestão de uma base de conhecimento profissional, acadêmica e técnica consumida por agentes de inteligência artificial.
+Crie uma aplicação web premium chamada **Portfolio Knowledge Studio**, com consulta pública e gerenciamento administrativo autenticado de uma base de conhecimento profissional, acadêmica e técnica consumida por agentes de inteligência artificial.
+
+**Política atualizada em 13/12/2026:** visitantes consultam exclusivamente registros, atributos, fontes e relacionamentos públicos, sem Login. Administração, registros privados e mutações exigirão autenticação e autorização efetivas no backend. A implementação atual oferece apenas a apresentação demonstrativa desses estados, sem estabelecer proteção real.
 
 ## 1. Contexto do produto
 
@@ -24,12 +26,13 @@ A plataforma concentra informações que são consumidas pelo MCP Portfolio Serv
 
 ## 2. Objetivo
 
-Permitir que administradores compreendam, organizem, consultem e mantenham o conhecimento disponibilizado aos agentes de IA.
+Permitir que visitantes consultem o conhecimento público e que administradores autorizados compreendam, organizem, consultem e mantenham o catálogo conforme suas permissões.
 
 A aplicação deve transmitir organização, confiabilidade, rastreabilidade e controle sobre os dados.
 
 ## 3. Público-alvo
 
+- Visitantes interessados nas informações públicas do catálogo;
 - Administradores do catálogo;
 - Gestores da base de conhecimento;
 - Engenheiros de IA;
@@ -140,6 +143,12 @@ Não transforme uma associação declarada em uma competência comprovada.
 
 ## 7. Fluxos administrativos
 
+A consulta pública preserva pesquisa, filtros, paginação e inspeção no recorte público. Indicadores e relações inversas usam o mesmo escopo; não revelam existência, IDs, nomes ou contagens de registros privados. O Login é solicitado para entrar na administração, sem bloquear a consulta pública.
+
+O cabeçalho interno apresenta Login ao visitante e identificação da sessão/Logout ao administrador. A interface de autenticação contempla identificação, senha, visualização da senha, validação acessível, carregamento, falha de autenticação, indisponibilidade e acesso não autorizado. Expiração e Logout retiram conteúdo administrativo e retomam a consulta pública. Senhas não são persistidas.
+
+Na demonstração, a senha é apenas um campo de apresentação; nenhum valor é aceito como credencial real. O resultado da prévia é escolhido explicitamente. Cadastro, edição, exclusão e outras operações oferecem prévias identificadas, sem mutar o catálogo ou alegar persistência. A futura experiência compartilhada com o MCP deve receber uma sessão e capacidades confirmadas pelo mecanismo autorizado, sem inventar endpoints ou políticas de autenticação.
+
 Projete experiências para:
 
 - Consultar registros;
@@ -170,7 +179,8 @@ Evite dashboards genéricos compostos exclusivamente por cards e gráficos decor
 
 ## 9. Segurança e governança
 
-- Autenticação e autorização administrativa;
+- Consulta pública sem Login, limitada ao recorte público retornado pelo servidor;
+- Autenticação e autorização administrativa por operação e objeto;
 - Distinção entre informações públicas e privadas;
 - Proteção de documentos sensíveis;
 - Confirmações para operações destrutivas;

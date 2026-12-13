@@ -4,11 +4,11 @@
 
 ## 1. Visão geral
 
-Interface administrativa para consultar e, quando autorizado pelo backend, manter o catálogo estruturado de conhecimento profissional, acadêmico e técnico utilizado por agentes de IA. O trabalho deste módulo especifica a experiência de gestão, governança, evidências e rastreabilidade dos dados.
+Interface de consulta pública e gerenciamento administrativo autenticado do catálogo estruturado de conhecimento profissional, acadêmico e técnico utilizado por agentes de IA. Visitantes consultam somente o recorte público; manutenção e consulta administrativa dependem de autorização efetiva no backend. A [política de acesso e seus fluxos](docs/access-policy.md), atualizada em 13/12/2026, distingue a experiência demonstrativa da futura integração real.
 
 Projeto acadêmico da pós-graduação em Engenharia de IA Aplicada. O processo utiliza o **ChatGPT (plano Plus)** como ferramenta de engenharia de prompts, substituindo o Google AI Studio/Gemini utilizado nas aulas. A geração de artefatos é conduzida de forma interativa, com revisão humana; não existe um pipeline automatizado de chamadas à API de LLM nesta etapa.
 
-**Público-alvo:** Administradores do catálogo, gestores da base de conhecimento, engenheiros de IA e desenvolvedores.
+**Público-alvo:** Visitantes do catálogo público, administradores do catálogo, gestores da base de conhecimento, engenheiros de IA e desenvolvedores.
 
 **Backend de referência:** `portfolio-knowledge-service`, branch `pos-ia`, sem incorporar a camada de avaliação RAGAS. Tecnologias de referência: Java, Quarkus, REST API, PostgreSQL, Hibernate ORM, Flyway, catálogo estruturado e snapshots destinados à sincronização do conhecimento.
 

@@ -15,7 +15,7 @@ O Portfolio Platform é um monólito modular com três produtos independentes. S
 | [portfolio-platform/](portfolio-platform/README.md) | Proposta de design da Home e do Product Hub |
 | [portfolio-ai/](portfolio-ai/README.md) | Produto público para recrutadores e gestores; identidade índigo |
 | [mcp-portfolio-server/](mcp-portfolio-server/README.md) | Console técnico de natureza administrativa; identidade ciano |
-| [portfolio-knowledge-service/](portfolio-knowledge-service/README.md) | Gestão administrativa do catálogo; identidade esmeralda |
+| [portfolio-knowledge-service/](portfolio-knowledge-service/README.md) | Consulta pública e gestão administrativa autenticada do catálogo; identidade esmeralda |
 
 O [briefing global](design-system/design-briefing-global.md) governa as decisões compartilhadas. Os briefings específicos preservam marca, densidade, UX e rastreabilidade; não recebem cópias da base global. Os catálogos e prompts de UX Writing permanecem separados por domínio. A terminologia da aplicação é consultada em [src/utils/pt-BR.json](../../src/utils/pt-BR.json), sem mesclar ou regenerar esse catálogo.
 

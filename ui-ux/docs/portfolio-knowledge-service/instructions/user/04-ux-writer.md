@@ -3,6 +3,7 @@
 Com base nos requisitos refinados, edge cases e diagramas de fluxo do Portfolio Knowledge Studio — Knowledge Management Platform, mapeados anteriormente:
 
 1. Identifique todos os cenários de erro, validação e exceção de sistema, considerando:
+   - Consulta pública sem Login, restrita ao recorte público e sem metadados privados;
    - Autenticação e autorização administrativa;
    - Consulta de registros, indicadores e relacionamentos;
    - Validação de formulários e regras de negócio;
@@ -24,6 +25,8 @@ Com base nos requisitos refinados, edge cases e diagramas de fluxo do Portfolio 
 Utilize o prefixo `KS_` para as chaves semânticas das mensagens.
 
 Diferencie explicitamente o salvamento de um registro, a geração de um snapshot e a confirmação da sincronização com os consumidores.
+
+Considere a política atualizada de consulta pública e administração autenticada: mensagens de Login, Logout, acesso negado e expiração não devem bloquear o catálogo público. Prévia administrativa não comprova autenticação ou autorização, e suas operações não recebem confirmação de persistência real.
 
 Não apresente operações condicionais como funcionalidades já implementadas. Não invente códigos de erro, endpoints ou comportamentos que não estejam previstos nos requisitos refinados.
 

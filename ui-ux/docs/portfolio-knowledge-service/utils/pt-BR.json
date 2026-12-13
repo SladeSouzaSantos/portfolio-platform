@@ -1,12 +1,12 @@
 {
   "KS_APP_LOADING": {
     "title": "Carregando Knowledge Studio",
-    "message": "Preparando a interface administrativa.",
+    "message": "Preparando a consulta do Knowledge Studio.",
     "action_label": ""
   },
   "KS_AUTH_REQUIRED": {
     "title": "Acesso administrativo",
-    "message": "Autentique-se pelo mecanismo autorizado para consultar o catálogo.",
+    "message": "Autentique-se pelo mecanismo autorizado para acessar a administração. A consulta pública continua disponível sem Login.",
     "action_label": "Autentique-se"
   },
   "KS_AUTH_ERROR": {

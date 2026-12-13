@@ -3,20 +3,32 @@
 [data-module="knowledge-studio"] {
   /* Parâmetros das duas fases solicitadas; escopo exclusivo do Studio.
    * Não alteram a escala temporal das demais animações da plataforma. */
-  --ds-studio-vortex-absorb-duration: 350ms;
-  --ds-studio-vortex-reveal-duration: 550ms;
+  --ds-studio-assembly-exit-duration: 280ms;
+  --ds-studio-assembly-enter-duration: 520ms;
+  --ds-studio-assembly-distance: var(--ds-space-sm);
+  --ds-studio-assembly-scale: 0.98;
   font-family: var(--ds-font-sans);
   color: var(--ds-foreground);
   .ks-shell { min-width: 0; }
-  .ks-vortex { position: relative; min-width: 0; overflow-anchor: none; }
-  [data-vortex-content] { display: flow-root; }
-  .ks-vortex-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+  .ks-access-context { display: flex; align-items: start; gap: var(--ds-space-sm); margin-bottom: var(--ds-space-lg); font-size: var(--ds-text-metadata); color: var(--ds-muted-foreground); }
+  .ks-access-context svg { color: var(--ds-primary); margin-top: var(--ds-space-xs); }
+  .ks-record-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-sm); padding: var(--ds-space-md) var(--ds-space-xl); border-top: var(--ds-border-width) solid var(--ds-border); flex-shrink: 0; }
+  .ks-operation-options { width: 100%; font-size: var(--ds-text-caption); }
+  .ks-operation-options summary { min-height: var(--ds-target-min); cursor: pointer; align-content: center; color: var(--ds-muted-foreground); }
+  .ks-operation-options > div { display: flex; flex-wrap: wrap; gap: var(--ds-space-md); }
+  .ks-operation-record { margin-bottom: var(--ds-space-xl); }
+  .ks-operation-record strong { display: block; margin-top: var(--ds-space-xs); }
+  .ks-operation-result { padding: var(--ds-space-md); border-inline-start: var(--ds-focus-width) solid var(--ds-primary); background: var(--ds-muted); }
+  .ks-assembly { position: relative; min-width: 0; overflow-anchor: none; }
+  [data-assembly-content] { display: flow-root; }
   .ks-sidebar nav { position: relative; isolation: isolate; }
   [data-studio-indicator] { position: absolute; inset: 0 auto auto 0; z-index: -1; visibility: hidden; pointer-events: none; border: var(--ds-border-width) solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-surface); box-shadow: var(--ds-shadow-raised); }
   [data-indicator-ready="true"] [data-studio-indicator] { visibility: visible; }
   [data-indicator-ready="true"] .ks-nav-item[aria-current] { background: transparent; border-color: transparent; box-shadow: none; font-weight: var(--ds-font-weight-normal); color: var(--ds-muted-foreground); }
   [data-indicator-ready="true"] .ks-nav-item[data-selected="true"] { color: var(--ds-primary); font-weight: var(--ds-font-weight-medium); }
-  .ks-workspace:has([data-vortex-state]:not([data-vortex-state="idle"])) .ks-nav-group .ds-tooltip { display: none; }
+  .ks-workspace:has([data-assembly-state]:not([data-assembly-state="idle"])) .ks-nav-group .ds-tooltip { display: none; }
+  /* O rótulo já está visível: a dica redundante não deve cobrir o próximo item. */
+  .ks-sidebar[data-collapsed="false"] .ks-nav-group .ds-tooltip { display: none; }
   .ks-product-header { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-lg); margin-bottom: var(--ds-space-xl); }
   .ks-eyebrow { font: var(--ds-font-weight-medium) var(--ds-text-metadata)/var(--ds-leading-body) var(--ds-font-mono); color: var(--ds-muted-foreground); }
   h1 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-md); margin-top: var(--ds-space-sm); font-size: var(--ds-text-heading-lg); font-weight: var(--ds-font-weight-semibold); line-height: var(--ds-leading-heading); }
@@ -180,6 +192,7 @@
 }
 @media (max-width: 47.99rem) {
   [data-module="knowledge-studio"] {
+    .ks-product-header { align-items: start; flex-direction: column; }
     h1 { font-size: var(--ds-text-heading-md); }
     .ks-product-mark { display: none; }
     .ks-workspace-main { padding: var(--ds-space-lg); }

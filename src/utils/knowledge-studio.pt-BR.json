@@ -91,7 +91,7 @@
   "restore": "Restaurar dados locais",
   "retrySources": "Restaurar seção de fontes",
   "metrics": "Dimensões do catálogo",
-  "metricScope": "Contagens de IDs únicos nas fixtures completas. Não são totais de um servidor.",
+  "metricScope": "Contagens de IDs únicos no recorte de acesso atual das fixtures. Não são totais de um servidor.",
   "completedCourses": "Cursos concluídos",
   "catalogMap": "Mapa do catálogo",
   "contextQueue": "Pontos para contextualizar",
@@ -273,6 +273,26 @@
       "title": "Indicador indisponível",
       "message": "Não foi possível consultar este indicador. A indisponibilidade não representa valor zero.",
       "action_label": "Atualize o indicador"
+    },
+    "KS_AUTH_ERROR": {
+      "title": "Falha de autenticação",
+      "message": "Não foi possível autenticar o acesso. Confira os dados solicitados e tente novamente.",
+      "action_label": "Tente novamente"
+    },
+    "KS_AUTH_UNAVAILABLE": {
+      "title": "Autenticação indisponível",
+      "message": "O serviço de autenticação está indisponível. Tente acessar novamente quando o serviço estiver disponível.",
+      "action_label": "Tente novamente"
+    },
+    "KS_ACCESS_DENIED": {
+      "title": "Acesso não autorizado",
+      "message": "Não há autorização para esta consulta ou operação. Volte à área disponível.",
+      "action_label": "Volte"
+    },
+    "KS_SESSION_EXPIRED": {
+      "title": "Sessão expirada",
+      "message": "A sessão não está mais válida. Autentique-se novamente pelo mecanismo autorizado.",
+      "action_label": "Autentique-se"
     }
   },
   "allStatuses": "Todas as situações",
@@ -281,5 +301,32 @@
   "trackAssociations": "associações com trilhas; não representam cursos adicionais.",
   "selectedOne": "selecionado neste domínio",
   "sourceOne": "fonte associada",
-  "resultOne": "registro no filtro"
+  "resultOne": "registro no filtro",
+  "publicScope": "Consulta pública demonstrativa · somente registros públicos.",
+  "administrativeScope": "Prévia administrativa · catálogo fictício completo. Nenhuma autorização real foi estabelecida.",
+  "publicRelations": "Somente relações com registros públicos disponíveis neste recorte.",
+  "publicReadOnly": "Consulta pública; operações administrativas exigirão Login e autorização de servidor.",
+  "administration": {
+    "previewOnly": "Prévia visual, sem gravação",
+    "operations": {
+      "create": "Prévia de cadastro",
+      "update": "Prévia de edição",
+      "delete": "Prévia de exclusão",
+      "visibility": "Prévia de visibilidade",
+      "publish": "Prévia de publicação",
+      "synchronize": "Prévia de sincronização"
+    },
+    "edit": "Editar · prévia",
+    "delete": "Excluir · prévia",
+    "more": "Outras operações · prévia",
+    "recordName": "Nome do registro",
+    "recordDescription": "Descrição",
+    "requiredName": "Informe um nome para validar a prévia.",
+    "validate": "Validar prévia",
+    "confirmDelete": "Confirmar prévia de exclusão",
+    "cancel": "Cancelar e voltar",
+    "validated": "Prévia concluída. Nenhum registro foi criado, alterado, excluído, publicado ou sincronizado.",
+    "deleteHelp": "A exclusão real precisará de autorização e validação de dependências no backend. Esta confirmação não remove o registro.",
+    "integrationHelp": "Disponibilidade, permissões, impacto e confirmação serão definidos pelos contratos reais do backend."
+  }
 }

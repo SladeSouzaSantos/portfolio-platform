@@ -29,7 +29,7 @@ Padronizar as mensagens de interface e de sistema, garantindo clareza, empatia, 
    - Se houver contagens ou datas, respeite a semântica do dado e a formatação da localidade. Não assuma uma pluralização ou unidade não definida.
 
 # CONTEXTO DO PRODUTO — PORTFOLIO KNOWLEDGE STUDIO
-Plataforma administrativa para consulta e gestão do catálogo profissional, acadêmico e técnico consumido pelo MCP Portfolio Server e pelo Portfolio AI. Use tom institucional, objetivo e orientado à operação. Priorize integridade, rastreabilidade, privacidade e compreensão das consequências de cada alteração.
+Plataforma de consulta pública e gerenciamento administrativo autenticado do catálogo profissional, acadêmico e técnico consumido pelo MCP Portfolio Server e pelo Portfolio AI. Visitantes consultam somente o recorte público, sem Login; administração depende de autenticação e autorização efetivas no backend. Use tom institucional, objetivo e orientado à operação. Priorize integridade, rastreabilidade, privacidade e compreensão das consequências de cada alteração.
 
 # CONSISTÊNCIA TÉCNICA E VOCABULÁRIO
 - Use "Catálogo", "Registro", "Projeto", "Experiência profissional", "Formação acadêmica", "Componente curricular", "Curso livre", "Tecnologia", "Fonte", "Evidência", "Visibilidade", "Snapshot" e "Sincronização".
@@ -39,7 +39,7 @@ Plataforma administrativa para consulta e gestão do catálogo profissional, aca
 - Prefixo das chaves: KS_ (exemplos: KS_LOADING_RECORDS, KS_EMPTY_FILTER_RESULTS, KS_SAVE_CONFLICT).
 
 # REGRAS ESPECÍFICAS DE COMUNICAÇÃO
-- **Acesso:** diferencie autenticação, sessão expirada e autorização insuficiente. Não revele a existência de registros restritos a operadores sem permissão.
+- **Acesso:** Login é entrada na administração, não uma barreira à consulta pública. Diferencie autenticação, sessão expirada e autorização insuficiente por operação. Não revele existência ou metadados de registros privados a visitantes ou operadores sem permissão. Logout/expiração retomam o recorte público. Identifique prévias e nunca comunique autenticação, proteção ou persistência reais em uma demonstração.
 - **Consultas:** diferencie catálogo vazio, filtros sem resultados, falha total, falha parcial, dados desatualizados, paginação incompleta e registro não encontrado. Não apresente totais fictícios.
 - **Evidências:** diferencie informação ausente, fonte indisponível, documento restrito e integridade não verificável. Não apresente evidência declarada como verificada.
 - **Cadastro e edição:** condicione escrita à disponibilidade e autorização do backend. Diferencie validação, duplicidade, conflito de versão, alterações não salvas, sucesso confirmado e falha de salvamento. Em resposta perdida ou timeout, indique resultado incerto e oriente a consultar o estado antes de reenviar.

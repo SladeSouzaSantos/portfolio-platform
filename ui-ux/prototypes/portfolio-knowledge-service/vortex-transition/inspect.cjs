@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH);
-const out = path.join(__dirname, "evidence"); fs.mkdirSync(out, { recursive: true });
+const out = process.env.STUDIO_VORTEX_EVIDENCE || path.join(__dirname, "evidence"); fs.mkdirSync(out, { recursive: true });
 const results = [], errors = [], samples = [];
 function check(label, value) { assert.ok(value, label); results.push(label); }
 async function idle(page) { await page.waitForFunction(() => document.querySelector(".ks-vortex")?.dataset.vortexState === "idle"); }
@@ -18,7 +18,13 @@ async function theme(page, value) { await page.evaluate(value => { localStorage.
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
     const page = await context.newPage(); page.on("pageerror", error => { errors.push(error.stack); console.error(error.stack); });
     await page.goto("http://localhost:3000/portfolio-knowledge-service");
-    await page.locator(".ks-shell").waitFor(); await page.waitForTimeout(300);
+    await page.locator(".ks-shell").waitFor();
+    await page.getByRole("button", { name: "Login", exact: true }).click();
+    await page.getByRole("textbox", { name: "Identificação", exact: true }).fill("Revisor demonstrativo");
+    await page.locator("input[type=password]").fill("ficticio-" + Date.now());
+    await page.getByRole("button", { name: "Entrar na prévia administrativa", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector(".ks-vortex")?.dataset.vortexState === "idle");
+    await page.waitForTimeout(300);
     // Câmera lenta de avaliação: somente a sessão isolada recebe tempos 3×.
     const slow = await page.addStyleTag({ content: ".ks-workspace { --ds-studio-vortex-absorb-duration:1050ms; --ds-studio-vortex-reveal-duration:1650ms; }" });
     await page.evaluate(() => {

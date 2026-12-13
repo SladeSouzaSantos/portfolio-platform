@@ -14,8 +14,8 @@ export function PreviewNotice({ state, dashboard = false, onRestore }: { state: 
   if (state === "ready") return null;
   const key = state === "loading" ? dashboard ? "KS_DASHBOARD_LOADING" : "KS_RECORDS_LOADING" : state === "empty" ? dashboard ? "KS_DASHBOARD_EMPTY" : "KS_RECORDS_EMPTY" : state === "error" ? dashboard ? "KS_DASHBOARD_ERROR" : "KS_RECORDS_ERROR" : state === "partial" ? "KS_DASHBOARD_PARTIAL_ERROR" : dashboard ? "KS_DASHBOARD_STALE" : "KS_RECORDS_STALE";
   const help = state === "loading" ? text.loadingPreview : state === "empty" ? text.emptyPreview : state === "error" ? text.errorPreview : state === "partial" ? text.partialHelp : text.staleHelp;
-  return <div role="status" className={`ks-notice ${state === "error" ? "text-error" : state === "partial" || state === "stale" ? "text-warning" : "text-muted-foreground"}`}><StudioIcon name="info" /><div className="min-w-0"><p className="font-semibold">{text.preview}: {text.messages[key].title}</p><p className="mt-ds-xs text-caption leading-relaxed">{help}</p></div><button type="button" className="ks-button" onClick={onRestore}>{text.restore}</button></div>;
+  return <div data-assembly-unit="structure" role="status" className={`ks-notice ${state === "error" ? "text-error" : state === "partial" || state === "stale" ? "text-warning" : "text-muted-foreground"}`}><StudioIcon name="info" /><div className="min-w-0"><p className="font-semibold">{text.preview}: {text.messages[key].title}</p><p className="mt-ds-xs text-caption leading-relaxed">{help}</p></div><button type="button" className="ks-button" onClick={onRestore}>{text.restore}</button></div>;
 }
 export function StudioSkeleton() {
-  return <div aria-hidden="true" className="ks-skeleton">{[0, 1, 2, 3, 4].map(index => <div key={index}><span /><span /><span /></div>)}</div>;
+  return <div aria-hidden="true" className="ks-skeleton" data-assembly-unit="panel">{[0, 1, 2, 3, 4].map(index => <div key={index}><span /><span /><span /></div>)}</div>;
 }

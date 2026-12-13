@@ -12,6 +12,12 @@
 
 ## analise_de_risco
 
+### Política de acesso atualizada — 13/12/2026
+
+A consulta pública é a entrada padrão, sem Login, limitada a registros, atributos, documentos e relacionamentos públicos. Indicadores, busca, listagens, inspeções e relações inversas devem usar o mesmo recorte. Não entregar metadados privados no HTML, payload, cache ou agregações públicas. Login habilita a entrada administrativa, sujeita a autenticação e autorização efetivas por operação/objeto no backend.
+
+O protótipo apresenta dois contextos visuais: visitante e administração demonstrativa. Não há credenciais aceitas como reais, persistência de senha, sessão autenticada ou mutações integradas. Cadastro, edição, exclusão, visibilidade, publicação e sincronização são prévias; só serão habilitados como operações reais após confirmação de contratos e permissões. Logout e expiração retomam o recorte público e limpam estado administrativo. Consulte a [política e os fluxos atualizados](access-policy.md).
+
 ### Pontos cegos do requisito
 
 | ID | Prioridade | Risco / ponto cego | Requisito refinado e ação para desenvolvimento |
@@ -49,13 +55,30 @@
 
 ## mapeamento_de_estados
 
+### Complementos da política pública e administrativa
+
+| ID | Prioridade | Critério observável |
+|---|---|---|
+| KS-R19 | P0 | O recorte público deve ser aplicado no servidor a dados, atributos, referências, relações inversas e agregações; um badge ou filtro no cliente não constitui autorização. |
+| KS-R20 | P1 | Logout, expiração e revogação removem conteúdo administrativo e invalidam estado/caches restritos; requisições antigas não podem reintroduzi-lo. |
+| KS-S37 | P1 | Login apresenta labels, identificação, senha, visualização, validação associada, erro localizado e loading; regras de credenciais dependem do contrato real. |
+| KS-S38 | P1 | A apresentação administrativa identifica usuário, contexto e Logout. Um acesso negado por operação não deve ser confundido com expiração da sessão inteira. |
+| KS-S39 | P1 | A saída administrativa retorna ao recorte público e mantém a consulta pública acessível, sem reutilizar filtros ou detalhes restritos. |
+| KS-S40 | P1 | Prévia administrativa, mensagens e operações demonstrativas são explícitas, sem senha persistida, credencial fixa, autenticação fictícia ou confirmação de mutação real. |
+| KS-S41 | P1 | A futura sessão/capacidades compartilhadas entre Studio e MCP devem vir de mecanismo autorizado; componentes de apresentação não são autoridade de acesso. |
+| KS-C33 | P0 | Buscar IDs/nomes privados ou navegar por relações públicas não revela existência nem metadados desses registros. |
+| KS-C34 | P1 | Indicadores públicos e administrativos podem divergir; cada um declara o recorte usado e conta IDs únicos dentro dele. |
+| KS-C35 | P1 | Expirar durante inspeção ou transição encerra o estado administrativo sem deixar conteúdo privado visível ou foco preso. |
+| KS-C36 | P1 | Reabrir Login não restaura senha; o protótipo não envia os campos nem os grava em URL, storage ou logs. |
+| KS-C37 | P1 | Falha de autenticação ou cancelamento não bloqueia a consulta pública nem habilita mutações. |
+
 ### Estados de UI necessários
 
 | ID | Área / estado | Gatilho | Comportamento visual e ação disponível |
 |---|---|---|---|
-| KS-S01 | Acesso / não autenticado (se aplicável) | Sessão administrativa ausente | Entrada autorizada ou mecanismo equivalente; nenhum dado protegido renderizado. |
-| KS-S02 | Acesso / unauthorized | Permissão insuficiente | Negar consulta/ação com mensagem segura; não revelar existência de registros restritos. |
-| KS-S03 | Acesso / sessão expirada | Sessão inválida durante navegação | Proteger conteúdo, reautenticar conforme contrato e recuperar rascunho somente se permitido. |
+| KS-S01 | Acesso / visitante | Sessão administrativa ausente | Consultar recorte público sem Login; oferecer entrada administrativa sem bloquear a consulta. Nenhum dado protegido renderizado. |
+| KS-S02 | Acesso / unauthorized | Permissão insuficiente para objeto/operação | Negar a operação com mensagem segura; preservar consulta ainda permitida e não revelar existência de registros restritos. |
+| KS-S03 | Acesso / sessão expirada | Sessão administrativa inválida durante navegação | Retirar conteúdo e estado administrativo, voltar ao recorte público e oferecer novo Login. Recuperar rascunho somente se permitido pelo contrato. |
 | KS-S04 | Dashboard / loading | Consulta de indicadores | Skeleton por painel, sem números provisórios. |
 | KS-S05 | Dashboard / success | Agregações válidas | Mostrar total, unidade, escopo e data quando disponíveis; evitar interpretação incorreta de associação. |
 | KS-S06 | Dashboard / empty | Catálogo autorizado sem dados | Estado inicial orientativo; ação de cadastro somente se suportada e autorizada. |
@@ -173,7 +196,7 @@ graph TD
     %% PROJETO 03 - PORTFOLIO KNOWLEDGE SERVICE
     %% Knowledge Management Platform
     %% Fonte: 01-refinement-portfolio-knowledge-service.md
-    %% Cobertura: KS-S01 a KS-S36 e KS-C01 a KS-C32
+    %% Cobertura: KS-S01 a KS-S41 e KS-C01 a KS-C37
     %% Fluxo proposto; CRUD, auditoria e sincronização dependem dos contratos reais da branch pos-ia.
     %% Falta de saldo: não aplicável ao domínio deste projeto.
 
@@ -185,44 +208,41 @@ graph TD
     classDef warning fill:#fff3cd,stroke:#b8860b,stroke-width:2px;
     classDef security fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px;
 
-    %% 01 - AUTENTICACAO E GOVERNANCA
-    subgraph KS_ACCESS["01 - Acesso e segurança"]
+    %% 01 - CONSULTA PUBLICA E ADMINISTRACAO
+    subgraph KS_ACCESS["01 - Consulta pública e acesso administrativo"]
         KS_Start["Acessar Portfolio Knowledge Studio"]
         KS_Start --> KS_LoadPage["UI: Loading da aplicação"]:::uiState
-        KS_LoadPage --> KS_CheckAuth{"Sessão administrativa válida?"}
-
-        KS_CheckAuth -- Não --> KS_Login["UI: Entrada administrativa autorizada"]:::uiState
-        KS_Login --> KS_Authenticate["Validar credenciais pelo mecanismo autorizado"]
+        KS_LoadPage --> KS_Public["Consultar apenas recorte público, incluindo agregações e relações"]:::security
+        KS_Public --> KS_DashboardLoading
+        KS_Public --> KS_RequestAdmin{"Solicitar administração?"}
+        KS_RequestAdmin -- Não --> KS_Menu
+        KS_RequestAdmin -- Sim --> KS_CheckAuth{"Sessão administrativa válida?"}
+        KS_CheckAuth -- Não --> KS_Login["UI: Login administrativo acessível"]:::uiState
+        KS_Login --> KS_Authenticate["Autenticar pelo mecanismo autorizado - integração futura"]
         KS_Authenticate --> KS_AuthResult{"Resultado da autenticação"}
-
         KS_AuthResult -- Credenciais inválidas --> KS_LoginError["UI: Falha de autenticação"]:::error
         KS_LoginError --> KS_Login
-
-        KS_AuthResult -- Serviço indisponível --> KS_AuthUnavailable["UI: Serviço de autenticação indisponível"]:::error
+        KS_AuthResult -- Serviço indisponível --> KS_AuthUnavailable["UI: Serviço indisponível"]:::error
         KS_AuthUnavailable --> KS_Login
-
         KS_AuthResult -- Sucesso --> KS_CheckPermission
-        KS_CheckAuth -- Sim --> KS_CheckPermission{"Permissão administrativa válida?"}
-
+        KS_CheckAuth -- Sim --> KS_CheckPermission{"Operação e objetos autorizados?"}
         KS_CheckPermission -- Não --> KS_Unauthorized["UI: Acesso não autorizado"]:::error
-        KS_Unauthorized --> KS_ClearProtected["Não entregar dados, documentos ou metadados protegidos"]:::security
-        KS_ClearProtected --> KS_Login
-
-        KS_CheckPermission -- Sim --> KS_Responsive["Adaptar navegação, tema, teclado e acessibilidade"]
+        KS_Unauthorized --> KS_ClearProtected["Não entregar metadados ou dados privados; preservar consulta permitida"]:::security
+        KS_ClearProtected --> KS_Public
+        KS_CheckPermission -- Sim --> KS_Responsive["Apresentação administrativa no escopo autorizado"]
         KS_Responsive --> KS_DashboardLoading
-
         KS_Expired["UI: Sessão expirada ou acesso revogado"]:::error
-        KS_Expired --> KS_ProtectCache["Remover conteúdo protegido e preservar apenas rascunhos permitidos"]:::security
-        KS_ProtectCache --> KS_Login
+        KS_Expired --> KS_ProtectCache["Retirar conteúdo administrativo, invalidar caches e limpar estado restrito"]:::security
+        KS_ProtectCache --> KS_Public
+        KS_Responsive --> KS_Logout["Logout pelo mecanismo compartilhado futuro"]
     end
-
-    %% 02 - DASHBOARD ADMINISTRATIVO
+    %% 02 - DASHBOARD POR ESCOPO DE ACESSO
     subgraph KS_DASHBOARD["02 - Dashboard e indicadores"]
         KS_DashboardLoading["UI: Loading Skeleton dos indicadores"]:::uiState
         KS_DashboardLoading --> KS_FetchSummary["Consultar resumo autorizado do catálogo"]
         KS_FetchSummary --> KS_SummaryResult{"Resultado da consulta"}
 
-        KS_SummaryResult -- Sessão inválida --> KS_Expired
+        KS_SummaryResult -- Sessão administrativa inválida --> KS_Expired
 
         KS_SummaryResult -- Falha geral --> KS_DashboardError["UI: Falha ao carregar indicadores"]:::error
         KS_DashboardError --> KS_CheckCached{"Existem dados anteriores autorizados?"}
@@ -767,8 +787,9 @@ graph TD
         KS_PreferencesError --> KS_Menu
         KS_PreferencesSuccess --> KS_Menu
 
-        KS_Menu -- Sair --> KS_Logout["Encerrar sessão administrativa"]
+        KS_Menu -- Logout administrativo --> KS_Logout
         KS_Logout --> KS_ClearSessionData["Remover dados protegidos da sessão conforme política"]:::security
-        KS_ClearSessionData --> KS_End["Sessão encerrada"]:::success
+        KS_ClearSessionData --> KS_End["UI: Consulta pública disponível"]:::uiState
+        KS_End --> KS_Public
     end
 ```

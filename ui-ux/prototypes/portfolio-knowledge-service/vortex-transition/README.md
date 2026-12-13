@@ -1,5 +1,7 @@
 # Vortex Transition — áreas internas do Knowledge Studio
 
+> **Histórico — substituído em 13/12/2026.** A implementação atual utiliza [Modular Assembly Transition](../modular-assembly/README.md). Gravações, resultados e roteiros desta pasta documentam o vórtice anterior; seus seletores e recursos específicos não representam mais o código de produção.
+
 Refinamento exclusivo de motion, 12/12/2026. Não houve redesenho das listagens, alteração de fixtures/contratos, novas dependências ou mudanças nas outras interfaces.
 
 ## Diagnóstico e estratégia

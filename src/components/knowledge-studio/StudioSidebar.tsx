@@ -29,7 +29,7 @@ export function StudioSidebar({ area, target, immediate, collapsed, onCollapse, 
       const to = { x: box.left - bounds.left, y: box.top - bounds.top, width: box.width, height: box.height };
       const style = getComputedStyle(element);
       const ms = (name: string) => { const value = style.getPropertyValue(name).trim(); return parseFloat(value) / (value.endsWith("ms") ? 1000 : 1); };
-      if (animate && positioned && !getReducedMotion()) tween = gsap.to(pill, { ...to, duration: ms("--ds-studio-vortex-absorb-duration"), ease });
+      if (animate && positioned && !getReducedMotion()) tween = gsap.to(pill, { ...to, duration: ms("--ds-studio-assembly-exit-duration"), ease });
       else gsap.set(pill, to);
       positioned = true; element.dataset.indicatorReady = "true";
     });
