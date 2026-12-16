@@ -1,16 +1,19 @@
 # I-01 — decisões arquiteturais e alternativas
 
-**Status:** decisões de escopo consolidadas; escolhas de identidade ainda pendentes. Nenhuma alternativa abaixo foi instalada, configurada ou implementada como autenticação. [Roadmap](../roadmap.md) e [fundação implementada do I-02](../foundation-i02.md).
+**Decisão atual** · A partir de `2ba1aeb`, D-06 consolida as escolhas para avaliação local e orienta [I-03.1](../identity-i03.md). As alternativas anteriores ficam como histórico. Nenhuma tecnologia de identidade foi provisionada ou integrada. [Roadmap](../roadmap.md) e [fundação I-02](../foundation-i02.md).
 
 ## Aprovado pelo escopo atual
 
 | Decisão | Efeito |
 |---|---|
 | D-01 — RAGAS intencionalmente fora do escopo | G-09 encerrado por decisão de produto. Não procurar outra branch, instalar RAGAS ou tratá-lo como condição de integração. Preservar integralmente RAG, PGVector, embeddings, memória, MCP e guardrails. A decisão não certifica qualidade semântica |
-| D-02 — confiança e responsabilidades | Next.js BFF de mesma origem; domínio, persistência, auditoria, memória e RAG nos serviços Java independentes |
+| D-02 — confiança e responsabilidades | Next.js BFF de mesma origem. Domínio, persistência de negócio, auditoria, memória e RAG nos serviços Java independentes. Persistência de sessão do BFF separada conforme D-06 |
 | D-03 — público e administração | Público apenas sobre registros/atributos explicitamente autorizados; administração autenticada e identidade compartilhada entre Studio e Console. A implementação do recorte no domínio e da identidade ainda são gates |
 | D-04 — ambiente inicial | Priorizar DEV e TEST locais, sem ativar PROD, serviços remotos ou integração de negócio |
-| D-05 — fundação independente | Implementar configuração/HTTP/erros/testes offline. Não implementar IdP, cookies, sessão, delegação, rotas ou chamadas de negócio enquanto suas decisões/contratos não estiverem aprovados |
+| D-05 — fundação independente | Preservar configuração, HTTP, erros e testes offline de I-02. Não ativar clientes de negócio ou prévias como autenticação |
+| D-06 — identidade para avaliação local | Keycloak, OIDC Authorization Code com PKCE, Better Auth como candidata no Next, sessões em PostgreSQL independente, Quarkus OIDC nos serviços, RBAC por operação, Docker Compose local e comunicação administrativa exclusivamente pelo servidor |
+
+**Alcance de D-06.** As tecnologias e o fluxo estão aprovados para avaliação. A escolha definitiva da biblioteca, o mecanismo de delegação, os nomes de realm e clientes, as permissões e os prazos propostos em [I-03.1](../identity-i03.md) exigem validação. O [laboratório](../identity-lab-i03.md) detalha versões e configuração propostas. Não há autorização de instalação, alteração Java ou implantação em PROD.
 
 ## P-01 — provedor OIDC
 
@@ -19,7 +22,7 @@
 | Keycloak local, realm de laboratório separado | Candidato preferencial para discutir: domínio de configuração reproduzível em DEV/TEST e integração OIDC documentada; permite evoluir a delegação por audiência | Exige operação, banco/configuração/versionamento e segurança do IdP. Não está instalado. Imports de realm/usuários não devem carregar credenciais reais |
 | Auth0 com tenant de desenvolvimento e tenant de teste separados | Login hospedado reduz responsabilidade de implementação do fluxo no produto | Depende de conta, conectividade, política externa e avaliação de plano/residência de dados. Não é um ambiente totalmente local/offline |
 
-**Recomendação pendente:** começar a avaliação pelo Keycloak, considerando a prioridade local e o ecossistema Java. Antes da aprovação: fixar versão/imagem, realm, clients, audiences, redirect URIs, política de usuários e logout. OIDC Code + PKCE é a direção proposta; não coletar senha real no modal demonstrativo nem usar ROPC/Basic como substituto.
+**Decisão local** · Avaliar Keycloak com OIDC Code + PKCE. Auth0 fica como alternativa histórica. Validar versão, realm, clients, audiências, redirects, provisionamento e Logout. Não coletar senha no modal nem usar ROPC ou Basic como substituto.
 
 Fontes: [Keycloak OIDC](https://www.keycloak.org/securing-apps/oidc-layers), [Auth0 Universal Login](https://auth0.com/docs/authenticate/login/auth0-universal-login). Não foram comparados preços nem provisionados tenants.
 
@@ -30,7 +33,7 @@ Fontes: [Keycloak OIDC](https://www.keycloak.org/securing-apps/oidc-layers), [Au
 | Better Auth com Generic OAuth/OIDC e sessão opaca no servidor | A documentação oferece OIDC genérico, PKCE e gestão de sessão/store. Candidato para projeto sem autenticação legada | Spike com Next 16.5.1, React 19.3.1, Cache Components, IdP escolhido, callbacks, proteção CSRF, logout e refresh. Revisar cookie cache para não manter autorização revogada |
 | Auth.js / NextAuth com provider OIDC e adapter de banco | Providers e integração Next documentados; opção caso haja familiaridade ou requisito específico | A documentação consultada cobre v5 beta e posteriores e oferece migração para Better Auth. Fixar release/status de manutenção e adapter compatível; não inferir versão estável ou compatibilidade só pelo nome |
 
-**Recomendação pendente:** avaliar Better Auth primeiro e manter Auth.js como alternativa comparável. Não instalar ambos para experimentar nesta tarefa. A biblioteca não será a autoridade das regras do catálogo e não resolve sozinha a delegação aos Resources Java.
+**Candidata aprovada para avaliação** · Better Auth. Auth.js fica como alternativa histórica. Exigir verificação OIDC, persistência segura, revogação e compatibilidade comprovadas antes da adoção. A biblioteca não decide regras de catálogo nem resolve sozinha a delegação Java.
 
 Fontes: [Better Auth Generic OAuth](https://better-auth.com/docs/plugins/generic-oauth), [sessões](https://better-auth.com/docs/concepts/session-management), [Auth.js](https://authjs.dev/getting-started). Compatibilidade ponta a ponta ainda não foi executada.
 
@@ -43,7 +46,7 @@ Fontes: [Better Auth Generic OAuth](https://better-auth.com/docs/plugins/generic
 | Cookie assinado/criptografado sem store | Menos infraestrutura | Não atende sozinho à revogação imediata e à retenção exclusiva de tokens no servidor. Não é recomendação para o requisito atual |
 | Memória de processo | Simplicidade em um teste isolado | Perde sessão ao reiniciar, não compartilha instâncias e não serve como fallback silencioso para DEV integrado/PROD. Não implementada |
 
-**Recomendação pendente:** sessão opaca persistida; PostgreSQL separado como primeira alternativa a avaliar com o adapter escolhido, Redis se requisitos de operação/TTL justificarem. Aprovar TTL absoluto/inativo, rotação, limpeza, bloqueio/refresh concorrente, logout entre abas e instâncias, retenção e recuperação. Nenhum prazo de sessão foi inventado na configuração do I-02.
+**Decisão local** · Persistir sessões opacas em PostgreSQL próprio, independente do IdP, catálogo e PGVector. Redis fica fora do laboratório inicial. Os prazos, rotação, limpeza, concorrência, recuperação e Logout entre abas e instâncias continuam em avaliação.
 
 ## P-04 — delegação para Quarkus e auditoria
 
@@ -53,7 +56,7 @@ Fontes: [Better Auth Generic OAuth](https://better-auth.com/docs/plugins/generic
 | Token exchange para credencial de usuário com audiência/escopo reduzidos por serviço | Evita encaminhar token amplo e permite separar Knowledge, MCP e leitura do agente | Depende do IdP e contratos aprovados. Exigir preservação de subject/actor e auditoria; não usar impersonation ou header de ator como atalho |
 | Conta técnica administrativa compartilhada | Pode acessar Basic local | Rejeitada como desenho de administração individual: perde autoria real. Não confundir autenticação do serviço com autorização do usuário |
 
-**Recomendação pendente:** bearer destinado ao serviço como base da avaliação; token exchange se a separação de audiências/escopos exigir. Agente público precisa de identidade/capacidades de leitura distintas das administrativas. Nenhum forwarding de Authorization, Cookie, Session-Id ou X-User foi implementado no transporte I-02.
+**Decisão local** · Avaliar Quarkus OIDC, RBAC e autorização por operação no BFF e no serviço. O [contrato I-03](../identity-i03.md) propõe Token Exchange V2 para emitir bearer por audiência com ator individual. A troca ainda não está aprovada. O agente público mantém identidade e permissões independentes.
 
 Fontes: [Quarkus Bearer OIDC](https://quarkus.io/guides/security-oidc-bearer-token-authentication/), [Keycloak token exchange](https://www.keycloak.org/securing-apps/token-exchange). Confirmar suporte nas versões fixadas 4.0.1 e 3.40.1.1 em tarefa Java própria; não atualizar serviços nesta etapa.
 
@@ -77,7 +80,7 @@ Fontes: [Quarkus Bearer OIDC](https://quarkus.io/guides/security-oidc-bearer-tok
 As portas são definidas pelo servidor em configuração confiável. Portas diferentes sozinhas não comprovam isolamento de dados. Não promover perfis DEV, Basic local ou demos a PROD.
 
 - I-02 suporta somente `BFF_ENV=dev|test`, independente de `NODE_ENV`. PROD e DNS de containers/remotos continuam bloqueados.
-- Loopback literal HTTP(S), porta definida no servidor, sem credenciais/query/fragmentos ou paths arbitrários. Não há opção de desabilitar TLS, proxy ou URL recebida do browser. Container DNS/rede privada exige uma allowlist nova aprovada; não relaxar para host livre.
+- Destinos Java de I-02 usam loopback literal HTTP(S), porta definida no servidor, sem credenciais, query, fragmentos ou paths arbitrários. O desenho TLS e DNS do IdP em I-03 exige validação específica, sem relaxar a allowlist Java nem aceitar URL do navegador.
 - Os padrões de teste são 5 s para catálogo, 10 s para administração e descoberta, 35 s para execução e 120 s para chat. O teto configurável é de 300 s por prazo. Entrada de 16 KiB e resposta de 1 MiB admitem até 64 KiB e 8 MiB respectivamente. Administração e descoberta são reservas de configuração. Nenhum desses valores altera Java ou habilita integração.
 - Para limites de taxa e concorrência, comparar controle no gateway e controle compartilhado por ator, conversa e operação. A decisão precisa cobrir múltiplas instâncias, custo por geração, páginas de Tools e tratamento de excesso. Faltam medições de carga, latência e tamanho por operação. Nenhum limitador distribuído ou SLO foi aprovado.
 - Alternativa A para chat: requisição síncrona com deadline total do Java menor que BFF/edge/browser, medido sob Tools/reprompt e cancelamento. Alternativa B: job assíncrono com consulta de status, que exigiria contrato de backend inexistente. Escolha depende de hosting, capacidade e UX; não implementar polling fictício.
@@ -85,6 +88,6 @@ As portas são definidas pelo servidor em configuração confiável. Portas dife
 
 ## Gates pendentes e decisão necessária
 
-P-01–P-04 precisam de aprovação do provedor, biblioteca, store, protocolo de delegação e política de sessão. P-05 precisa do contrato de domínio e revogação. P-06 precisa de topologia/portas TEST dos serviços, budgets reais e hosting antes de chamadas. G-03/produção continua fora da prioridade deste incremento.
+P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. P-06 adota Compose local para avaliação, com topologia, portas TEST, prazos e hosting ainda sem homologação. G-03 permanece aberto.
 
-I-01 permanece **parcial**. As recomendações P-01 a P-06 não autorizam instalação ou escolha de fornecedor. I-02 tem a fundação offline validada. O aceite integrado depende das aprovações de ambiente e contratos descritas no [roadmap](../roadmap.md).
+I-01 permanece **parcial**. I-02 tem a fundação offline validada. O aceite integrado depende das aprovações de ambiente e contratos descritas no [roadmap](../roadmap.md).

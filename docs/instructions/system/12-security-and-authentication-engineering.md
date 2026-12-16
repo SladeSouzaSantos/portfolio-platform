@@ -6,7 +6,7 @@ Projete e revise a fronteira de confiança entre navegador, Next.js BFF, provedo
 
 ## Identidade e sessão
 
-- O alvo arquitetural é uma identidade administrativa compartilhada entre Studio e MCP, obtida por provedor confiável e validada no servidor. OIDC Authorization Code com PKCE é a proposta; provedor, biblioteca, armazenamento e contratos de delegação ainda exigem decisão registrada.
+- Para Studio e MCP, seguir a [decisão D-06](../../integration/decisions/i01-local-foundation.md) e o [contrato de avaliação I-03](../../integration/identity-i03.md). A direção local aprovada usa Keycloak, OIDC Authorization Code com PKCE, PostgreSQL independente e Quarkus OIDC com RBAC por operação. Better Auth é candidata. Delegação, prazos e proteção do armazenamento exigem homologação antes de habilitar operações.
 - Não criar endpoint fictício de Login, validar senha contra constante, considerar `administrator-preview` uma sessão ou transformar o Basic Auth local do Knowledge em SSO de produção.
 - Preferir cookie de identificador opaco com dados sensíveis mantidos no servidor. Especificar `HttpOnly`, `Secure` em HTTPS, `SameSite`, escopo de host/path, TTL absoluto e de inatividade, rotação, revogação e expiração. Exceção de desenvolvimento HTTP precisa ser explícita e nunca migrar para produção.
 - Tokens de acesso/refresh, Basic Auth, senha e chaves não pertencem a `localStorage`, URL, HTML/RSC, Client Props, bundle, telemetria ou respostas de erro. Nunca usar prefixo `NEXT_PUBLIC_` para segredo ou destino administrativo.

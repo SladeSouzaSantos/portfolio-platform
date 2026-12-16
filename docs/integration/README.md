@@ -1,6 +1,6 @@
 # Integração dos backends
 
-**Atualização de 15/12/2026** — [I-01](decisions/i01-local-foundation.md) registra decisões e alternativas. [I-02](foundation-i02.md) implementa a fundação local com transporte testado offline e integração desabilitada. O [roadmap](roadmap.md) separa o aceite local das homologações pendentes. A Fase 0 foi documentada em `4aa6cf9`. O inventário abaixo mantém as referências originais.
+**Atualização de 15/12/2026** · A partir de `dev@2ba1aeb`, [I-01](decisions/i01-local-foundation.md) registra as escolhas para avaliação local, [I-02](foundation-i02.md) mantém o BFF offline e [I-03.1](identity-i03.md) prepara o contrato de identidade. Consulte o [laboratório proposto](identity-lab-i03.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
 
 ## Fase 0
 
@@ -35,7 +35,7 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 ## Decisões da Fase 0
 
 1. Next.js será BFF de mesma origem; Java continua independente e responsável por regras de negócio, persistência, auditoria, ferramentas, memória e RAG.
-2. A camada de servidor será separada de Client Components e fixtures. Endpoints BFF serão explícitos e autorizados, sem proxy genérico ou acesso direto a bancos.
+2. A camada de servidor será separada de Client Components e fixtures. Endpoints BFF serão explícitos e autorizados, sem proxy genérico ou acesso direto aos bancos dos serviços.
 3. A administração de Studio e Console usará uma identidade compartilhada real. OIDC com sessão no BFF é a direção proposta; não existe provedor/SSO nas revisões atuais.
 4. A consulta pública depende de um contrato de publicação seguro no domínio. O filtro de fixtures do Studio não pode ser aplicado a dados reais como barreira de acesso.
 5. A integração será habilitada por capacidade homologada. As interfaces atuais, incluindo prévias administrativas e motion, permanecem inalteradas nesta etapa.
@@ -44,7 +44,7 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 
 | ID | Evidência e impacto | Resolução / etapa |
 |---|---|---|
-| G-01 | Sem identidade administrativa compartilhada; Knowledge tem apenas Basic/usuários embarcados DEV/TEST; MCP não autentica | Definir IdP, sessão, delegação, capacidades e auditoria por ator antes de administração real |
+| G-01 | Sem identidade administrativa compartilhada nas revisões fixadas. Knowledge usa Basic local e MCP não autentica | D-06 aprova avaliação local. Homologar [sessão, delegação, capacidades e auditoria por ator](identity-i03.md) antes de administração real |
 | G-02 | Visibilidade Java descreve código; Studio restringe registros. Não há filtro público uniforme em agregações/relacionamentos; evidências podem conter `path`/URL privada | Aprovar política de publicação e contrato público no Java, cobrindo REST, MCP e corpus RAG |
 | G-03 | Catalog/Document/Admin Resources dependem de flags de build desligadas no PROD | Contratos e segurança de produção exigem mudança futura do backend e build próprio; mudar variável do BFF não os habilita |
 | G-04 | UI tem busca/ordenação/filtros globais locais; REST possui paginação e filtros de pai específicos | Negociar suporte no serviço ou limitar explicitamente o escopo, sem resultado global fictício |

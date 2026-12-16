@@ -2,7 +2,9 @@
 
 [Baseline fixada](README.md) e [instrução permanente 13](../instructions/system/13-integration-testing-engineering.md). Esta Fase 0 realizou somente inspeção de fontes/configurações/testes; não iniciou Java, containers, inferência, ingestão ou chamadas de negócio.
 
-## Matriz de ambientes observada
+## Matriz de ambientes observada na Fase 0
+
+A [fundação I-02](foundation-i02.md) acrescentou testes offline. A [topologia I-03.1](identity-lab-i03.md) descreve versões instaladas e propostas, redes, portas, bancos e TLS. A [matriz de identidade](identity-i03.md) define os ensaios futuros. Docker Compose foi aprovado para avaliação local. Nenhum ambiente de identidade está homologado.
 
 | Camada | DEV | TEST | PROD / lacuna |
 |---|---|---|---|

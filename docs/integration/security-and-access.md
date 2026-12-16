@@ -24,9 +24,9 @@ Permissões como consultar catálogo, gerir projeto ou executar uma Tool são **
 
 Não aplicar uma regra de descarte client-side nem assumir que `repositoryUrl=null` torna todo DTO público. Totalizadores, buscas e relações inversas também precisam do mesmo recorte. A política pública deve ser implementada pelo domínio e validada por testes negativos; o BFF aplica uma segunda minimização por allowlist. Não publicar snapshots integrais, SQL, acervo Base64 ou registros privados via Server Props/RSC.
 
-## Identidade administrativa compartilhada proposta
+## Identidade administrativa compartilhada em avaliação
 
-Adotar um provedor de identidade confiável com OIDC Authorization Code + PKCE; BFF como cliente confidencial, com validação de issuer, audience, assinatura, state, nonce e redirect URI fixa. Provedor, biblioteca compatível, claims, durações e armazenamento ainda não foram escolhidos. Não instalar nem escrever um protocolo de autenticação artesanal nesta fase.
+A [decisão D-06](decisions/i01-local-foundation.md) aprova a avaliação local com Keycloak, OIDC Authorization Code + PKCE, sessões em PostgreSQL independente, Quarkus OIDC e RBAC por operação. Better Auth é candidata. O [contrato I-03.1](identity-i03.md) especifica verificações, fluxo, matriz de acesso, expiração e revogação propostas. A [análise de compatibilidade](identity-lab-i03.md) registra pendências de segurança. Nenhum controle real foi habilitado.
 
 Login deve conduzir a um fluxo real do provedor, não usar a prévia visual como verificador de senha. Não selecionar fluxo de senha/ROPC ou transmitir o campo do modal ao Basic local silenciosamente. Qualquer adaptação futura da UX aprovada ao provedor será uma tarefa explícita, mantendo acessibilidade e as animações do modal.
 
@@ -38,7 +38,7 @@ O servidor deve resolver capacidades em cada operação. Não confiar em `admini
 
 O Knowledge atual conhece apenas Basic local e SecurityIdentity. Não aceita automaticamente o token de um IdP escolhido pelo frontend. O MCP também precisa de política real de autenticação/autorização interna. O desenho final requer validação de identidade/token no backend ou canal confiável de delegação projetado pelos responsáveis Java.
 
-Usar uma única credencial técnica `admin` no BFF para todas as pessoas registraria o mesmo ator nos eventos. Isso não atende à auditoria individual. Não contornar com `X-User` ou campo actor vindo do navegador. Um eventual bridge Basic exclusivamente DEV precisaria de escopo/isolamento próprio, sem persistência de senha, sem alegação de SSO e sem promoção a PROD; não é o plano de produção nem foi implementado.
+Uma credencial técnica administrativa compartilhada perde a autoria individual. Não aceitar `X-User`, role ou actor do navegador. A avaliação exclui qualquer ponte Basic. Cada Java deve verificar o token para sua audiência e autorizar a operação e o objeto.
 
 ## Proteções de fronteira
 
@@ -64,7 +64,7 @@ Antes de habilitar edição de visibilidade/exclusão em integração pública, 
 
 ## Decisões pendentes para segurança real
 
-- IdP, biblioteca e store; TTL/rotação/refresh/logout e política de múltiplas abas/instâncias.
+- Homologar a candidata, proteção de tokens e sessões no banco, prazos, rotação, revogação e Logout local e remoto entre abas e instâncias.
 - Mapeamento de identidades/claims às capacidades e forma de delegação para Java/MCP, preservando ator individual auditável.
 - Recorte público por registro/atributo/fonte, inclusive agregações e corpus/memórias; política de retenção e exclusão de chat.
 - Limites de uso, budgets e operação segura em infraestrutura concreta; status verificável de revogação.

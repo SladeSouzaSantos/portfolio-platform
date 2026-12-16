@@ -17,7 +17,7 @@ Atue como engenheiro de integração responsável por Next.js App Router como Ba
 - O navegador acessa somente operações BFF explicitamente permitidas, na mesma origem. URLs e credenciais dos serviços ficam no servidor.
 - Route Handlers são fronteiras HTTP públicas: valide identidade, capacidade, parâmetros, tamanho, tipo de conteúdo e limites em cada entrada. Não criar proxy aberto, destino arbitrário ou repasse geral de headers.
 - Server Components consomem a camada de acesso a dados no servidor diretamente, sem chamar o próprio Route Handler por HTTP. Client Components recebem modelos mínimos, serializáveis e autorizados.
-- Regras de catálogo, classificação de evidência, integridade, concorrência, auditoria, cálculo de duração, ferramentas e geração/sincronização RAG pertencem ao Java. O BFF adapta formatos e aplica a política de fronteira aprovada; não consulta bancos diretamente nem reimplementa o domínio.
+- Regras de catálogo, classificação de evidência, integridade, concorrência, auditoria, cálculo de duração, ferramentas e geração/sincronização RAG pertencem ao Java. O BFF adapta formatos e aplica a política de fronteira aprovada. Não consulta bancos dos serviços, PGVector ou tabelas do IdP nem reimplementa o domínio. A [decisão D-06](../../integration/decisions/i01-local-foundation.md) prevê avaliar um PostgreSQL independente para a sessão do BFF.
 - Separe DTO do serviço, modelo BFF e modelo de apresentação. Fixtures demonstrativas não são contratos. Não trocar apenas o executor mock por um `fetch` mantendo schemas e resultados incompatíveis.
 - Módulos de integração devem ser exclusivamente de servidor. Confirme a disponibilidade do mecanismo `server-only` antes de adotá-lo; não introduza pacote sem autorização.
 

@@ -9,7 +9,9 @@ flowchart LR
     Browser[Navegador: UI aprovada] -->|mesma origem| Next[Next.js: BFF e Server Components]
     Next --> Access[Sessão, capacidades e minimização]
     Access --> DAL[Casos de uso de apresentação e adapters]
-    Next -. autenticação administrativa futura .-> IdP[Provedor de identidade]
+    Browser -. navegação OIDC futura .-> IdP[Keycloak em avaliação local]
+    Next -. código e tokens no servidor .-> IdP
+    Access -. sessão opaca futura .-> Sessions[(PostgreSQL exclusivo do BFF)]
     DAL -->|REST autorizado| Knowledge[Knowledge Service: domínio e auditoria]
     DAL -->|MCP autorizado| MCP[MCP Server: Tools de consulta]
     DAL -->|texto e sessão controlada| AI[Portfolio AI: memória e guardrails]
@@ -21,7 +23,7 @@ flowchart LR
     AI --> Models[Modelos: embeddings e inferência]
 ```
 
-Os três serviços Java mantêm build, configuração, ciclo de deploy e dependências próprios. O BFF não substitui seus Services, não acessa PostgreSQL/PGVector, não indexa documentos, não executa ferramentas arbitrárias e não possui uma cópia operacional do catálogo. O navegador não recebe acesso ao MCP interno, ao Document API, a credenciais do LLM ou à Admin API.
+Os três serviços Java mantêm build, configuração, ciclo de deploy e dependências próprios. O BFF não acessa bancos dos serviços, PGVector ou tabelas do IdP. O PostgreSQL previsto em D-06 é exclusivo da autenticação e sessão do BFF. O BFF não substitui os Services Java, não indexa documentos, não executa ferramentas arbitrárias e não possui cópia operacional do catálogo. O navegador não recebe acesso ao MCP interno, à Document API, a credenciais do LLM ou à Admin API.
 
 | Camada | Responsabilidade | Limite |
 |---|---|---|
@@ -40,7 +42,7 @@ Server Components devem chamar a camada de acesso server-side diretamente. Clien
 |---|---|---|
 | ADR-01 — BFF explícito | Route Handlers por caso de uso e adapters por serviço; nenhuma rota catch-all com URL/método arbitrários | Proposta adotada para o planejamento |
 | ADR-02 — domínio no Java | Validação final, vínculos, cálculo de meses, classificação, auditoria e sincronização ficam nos serviços | Obrigatório |
-| ADR-03 — identidade administrativa | Uma sessão BFF para Studio e MCP; OIDC Code + PKCE como alvo, credenciais/tokens somente servidor | Dependente de IdP, biblioteca, delegação e store aprovados |
+| ADR-03 — identidade administrativa | Studio e Console compartilham sessão BFF. Keycloak, OIDC Code + PKCE, PostgreSQL independente, Quarkus OIDC e RBAC por operação | [D-06](decisions/i01-local-foundation.md) aprova avaliação local. Better Auth é candidata. [Delegação](identity-i03.md) pendente |
 | ADR-04 — consulta pública | Contrato público do domínio; excluir campos, relações e totais restritos antes de qualquer renderização | Bloqueado por G-02/G-03 |
 | ADR-05 — MCP por revisão | `2026-07-28` e descoberta por requisição; negociação explicitamente validada, sem fallback silencioso | Observado em fonte/testes históricos; wire precisa de homologação |
 | ADR-06 — chat sem streaming | Adaptar texto completo de `POST /portfolio`, gerar/controlar ID upstream no servidor | Compatível com o Resource; falta store/ownership/TTL |
@@ -61,7 +63,7 @@ Manter três representações: DTO upstream validado em runtime; resultado segur
 | `/api/admin/mcp/discovery` | Sessão e capacidade de descoberta, `server/discover` + `tools/list` | Retornar catálogo/schema seguro, sem endereço ou token interno |
 | `/api/admin/mcp/executions` | Sessão e allowlist de Tool, `tools/call` | JSON-RPC encapsulado; navegador não escolhe método/host/headers upstream |
 | `/api/assistant/messages` | Visitante com vínculo anônimo/conversa controlado pelo BFF | JSON de apresentação convertido para texto upstream; corpo/operação limitados |
-| `/api/auth/...` | Protocolo de identidade a definir | Reserva arquitetural, não contrato de Login existente |
+| `/api/auth/...` | [Contrato de Login e Logout proposto](identity-i03.md) | Somente operações de sessão autorizadas. Nenhuma rota criada |
 
 Os métodos e schemas exatos das entradas BFF serão decididos no incremento correspondente. Não gerar stubs nem tratá-las como APIs já existentes. Um segmento dinâmico de recurso administrativo só será aceitável com allowlist de contrato/método/campos, jamais como proxy irrestrito.
 
