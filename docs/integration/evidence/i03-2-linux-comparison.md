@@ -33,19 +33,23 @@ O resumo público do job contém versões e os resultados por origem, destino e 
 
 ## Disparo após aprovação
 
-O gatilho é `push` apenas para `diagnostics/i03-2-linux`, quando um dos três arquivos de execução muda. A exclusão da branch não executa o job. O `workflow_dispatch` depende de o arquivo existir na branch padrão e por isso não é usado aqui. O primeiro push autorizado com o workflow já presente disparará o diagnóstico. [Eventos e filtros de workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)
+O gatilho exige um `push` para `dev` que altere o YAML do workflow, o orquestrador Bash ou a sonda JavaScript. Um commit limitado à documentação fica fora do filtro. O job também confirma o evento, o repositório de origem e a referência exata `refs/heads/dev`, além de rejeitar exclusões. Os dois scripts verificam o evento e a referência no runner. [Filtros de branch e caminhos do GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
 
-A partir de `dev`, conferir o staging antes de criar a branch temporária. Para o commit público, selecionar apenas estes arquivos.
+Para o commit público em `dev`, selecionar apenas estes arquivos.
 
 - `.github/workflows/i03-2-linux-diagnostic.yml`
 - `infra/identity/github-linux-diagnostic.sh`
 - `infra/identity/routing-probe.mjs`
 - `docs/integration/evidence/i03-2-linux-comparison.md`
 
-Manter os documentos e snapshots locais da janela de manutenção fora desse commit público. Após aprovação explícita, criar a branch, selecionar os arquivos, revisar o diff staged, registrar o commit e enviar somente a branch diagnóstica. Na aba **Actions**, conferir o SHA executado e o resumo do job. Excluir a branch após revisar o resultado e confirmar que não há execução em andamento.
+Manter os documentos e snapshots locais da janela de manutenção fora desse commit público. Após aprovação explícita, selecionar os arquivos em `dev`, revisar o diff staged e registrar o commit. O push autorizado desse commit para `dev` dispara o diagnóstico. Na aba **Actions**, conferir o SHA executado e o resumo do job.
+
+### Desativação após o diagnóstico
+
+Depois de registrar o resultado e confirmar que o job terminou, desativar **I-03.2 Linux network diagnostic** pela aba **Actions → workflow → Disable workflow**. Isso preserva o arquivo e o histórico das execuções para revisão. [Desativação de workflows no GitHub Actions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
 
 ## Validação local
 
 Os 71 testes do BFF e os três testes offline da identidade passaram, sem saltos. Foram conferidos a sintaxe Bash e JavaScript, o lint da sonda, a estrutura do YAML e a recusa de execução fora do runner autorizado. Com Docker e sockets simulados, foram verificadas a matriz fechada, a abertura indevida de oito conexões, a ausência e a presença inesperada de publicação na bridge exclusivamente interna, a recusa de um gateway divergente e a limpeza das sondas. A execução real no runner e a disponibilidade dos pacotes naquele momento continuam pendentes.
 
-Commit sugerido · `test(infra): preparar diagnóstico de isolamento do I-03.2 no Linux`.
+Commit sugerido · `ci(infra): restringir diagnóstico do I-03.2 à branch dev`.

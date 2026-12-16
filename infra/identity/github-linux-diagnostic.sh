@@ -2,11 +2,11 @@
 set -euo pipefail
 
 if [[ ${GITHUB_ACTIONS:-} != true || ${RUNNER_ENVIRONMENT:-} != github-hosted ||
-      ${GITHUB_REF:-} != refs/heads/diagnostics/i03-2-linux ||
+      ${GITHUB_EVENT_NAME:-} != push || ${GITHUB_REF:-} != refs/heads/dev ||
       ${GITHUB_REPOSITORY:-} != SladeSouzaSantos/portfolio-platform ||
       ${RUNNER_OS:-} != Linux || ${RUNNER_ARCH:-} != X64 ||
       ${BFF_INTEGRATION_ENABLED:-} != false ]]; then
-    echo "This diagnostic must run on its dedicated GitHub-hosted branch." >&2
+    echo "This diagnostic requires a push to dev in the project repository on a GitHub-hosted Linux runner." >&2
     exit 1
 fi
 

@@ -3,7 +3,7 @@ name: I-03.2 Linux network diagnostic
 on:
   push:
     branches:
-      - diagnostics/i03-2-linux
+      - dev
     paths:
       - '.github/workflows/i03-2-linux-diagnostic.yml'
       - 'infra/identity/github-linux-diagnostic.sh'
@@ -18,7 +18,11 @@ concurrency:
 
 jobs:
   compare:
-    if: github.repository == 'SladeSouzaSantos/portfolio-platform' && github.ref == 'refs/heads/diagnostics/i03-2-linux' && github.event.deleted == false
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'SladeSouzaSantos/portfolio-platform' &&
+      github.ref == 'refs/heads/dev' &&
+      github.event.deleted == false
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:

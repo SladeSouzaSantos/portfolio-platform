@@ -73,10 +73,12 @@ function validateTarget() {
     throw new Error("Supply the verified IPv4 /27 ranges with BFF disabled");
   }
   if (linuxRunner) {
-    const { DOCKER_HOST, RUNNER_TEMP, RUNNER_ENVIRONMENT, GITHUB_ACTIONS, GITHUB_REF } = process.env;
+    const { DOCKER_HOST, RUNNER_TEMP, RUNNER_ENVIRONMENT, GITHUB_ACTIONS,
+      GITHUB_EVENT_NAME, GITHUB_REPOSITORY, GITHUB_REF, RUNNER_OS, RUNNER_ARCH } = process.env;
     const match = /^unix:\/\/(\/.*\/i03-2-linux\.[a-zA-Z0-9]+)\/engine\.sock$/.exec(DOCKER_HOST ?? "");
     if (process.platform !== "linux" || !RUNNER_TEMP || RUNNER_ENVIRONMENT !== "github-hosted" ||
-        GITHUB_ACTIONS !== "true" || GITHUB_REF !== "refs/heads/diagnostics/i03-2-linux" ||
+        GITHUB_ACTIONS !== "true" || GITHUB_EVENT_NAME !== "push" || GITHUB_REF !== "refs/heads/dev" ||
+        GITHUB_REPOSITORY !== "SladeSouzaSantos/portfolio-platform" || RUNNER_OS !== "Linux" || RUNNER_ARCH !== "X64" ||
         !match || dirname(resolve(match[1])) !== resolve(RUNNER_TEMP)) {
       throw new Error("Dedicated socket on the GitHub-hosted diagnostic runner required");
     }
