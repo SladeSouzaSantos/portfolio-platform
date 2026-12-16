@@ -1,0 +1,33 @@
+name: I-03.2 Linux network diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/i03-2-linux
+    paths:
+      - '.github/workflows/i03-2-linux-diagnostic.yml'
+      - 'infra/identity/github-linux-diagnostic.sh'
+      - 'infra/identity/routing-probe.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i03-2-linux-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.repository == 'SladeSouzaSantos/portfolio-platform' && github.ref == 'refs/heads/diagnostics/i03-2-linux' && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BFF_INTEGRATION_ENABLED: 'false'
+    steps:
+      - name: Check out the diagnostic commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare effective Linux network policies
+        shell: bash
+        run: bash infra/identity/github-linux-diagnostic.sh

@@ -1,0 +1,51 @@
+# I-03.2 · Comparação em Docker Engine Linux
+
+O workflow está preparado para revisão local. A execução no GitHub Actions aguarda aprovação. O laboratório de identidade mantém o bloqueio `ISOLATION_REVIEW_REQUIRED` e `BFF_INTEGRATION_ENABLED=false`. O diagnóstico anterior no Docker Desktop mediu 6 controles positivos e 8 conexões TCP indevidas em 12 verificações negativas. No ensaio de manutenção, o daemon manteve o valor efetivo `true`. A comparação Linux testa os dois valores efetivos e conserva as evidências anteriores no workspace.
+
+## Desenho do ensaio
+
+O [workflow](../../../.github/workflows/i03-2-linux-diagnostic.yml) reserva um único runner padrão `ubuntu-24.04`, x64, hospedado pelo GitHub. O job tem limite de 15 minutos, somente `contents: read`, checkout fixado por SHA e sem persistência da credencial de checkout. Não há segredos fornecidos ao diagnóstico, eventos de pull request, execução agendada, cache ou publicação de artefatos.
+
+O [orquestrador](../../../infra/identity/github-linux-diagnostic.sh) extrai os pacotes exatos `docker-ce` e `docker-ce-cli` 29.10.1 do repositório APT assinado do Docker, sem instalá-los no sistema nem fazer fallback de versão. Ele para o Engine pré-instalado **somente na VM descartável do job** para evitar que dois daemons administrem as mesmas regras. O daemon do ensaio usa socket Unix, diretórios próprios e configuração validada. O job confirma versão, backend iptables e argumento do arquivo lido pelo processo. As duas rodadas usam o mesmo runner, binários, imagem por digest, proxy desativado e CIDRs. Só muda `allow-direct-routing`. A ausência de um pacote fixado ou de um controle positivo deixa o ensaio inconclusivo. [Pacotes oficiais do Docker para Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+
+A [sonda](../../../infra/identity/routing-probe.mjs) usa a mesma imagem PostgreSQL `18.7` com digest `sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328`. Os bancos de teste ficam em tmpfs, rejeitam login pela rede e servem apenas como listeners TCP. O ensaio usa três bridges descartáveis com os CIDRs do ensaio anterior. O job verifica sobreposição com as rotas IPv4 do runner antes de cada rodada. Nenhum container usa privilégios adicionais, Docker Socket, volumes de aplicação ou credenciais. A sonda encerra os containers e remove as redes que ela identificou na própria execução. O job encerra o daemon descartável e remove a chave temporária do APT.
+
+| Medição em cada rodada NAT | Total | Caminho esperado na topologia candidata |
+|---|---:|---|
+| Loopback do runner | 2 | Conecta a `127.0.0.1:18443` e `127.0.0.1:19443` |
+| Controles na bridge de destino | 4 | Conecta a 8443 e 9000 dentro de cada bridge |
+| Bridge oposta e terceira bridge, IP direto à publicada | 4 | Bloqueado |
+| Bridge oposta e terceira bridge, IP do host à publicada | 4 | Bloqueado |
+| Bridge oposta e terceira bridge, IP direto à porta 9000 sem publicação | 4 | Bloqueado |
+
+No Docker Desktop, `host.docker.internal` é fornecido pelo produto e alcança o host pelo seu encaminhamento. No Linux nativo, a sonda injeta explicitamente o nome com `--add-host host.docker.internal:host-gateway` e confere se ele resolve para o gateway IPv4 da bridge padrão do Engine dedicado. Isso compara o caminho via host sob as duas políticas locais e registra a diferença de implementação em relação ao Desktop. As tentativas medem abertura TCP, sem depender de uma resposta de autenticação. [Rede do Docker Desktop](https://docs.docker.com/desktop/features/networking/networking-how-tos/) · [Host gateway no Docker Engine](https://docs.docker.com/reference/cli/dockerd/#configure-host-gateway-ip)
+
+O terceiro ensaio usa um serviço ligado apenas a uma bridge `--internal` com `allow-direct-routing=false`. Dois controles na própria bridge confirmam que os listeners respondem. A sonda confere o bind solicitado, o bind efetivo e a conexão pelo loopback. O resultado esperado é bind solicitado presente, sem publicação efetiva nem conexão pelo loopback. A ausência desses acessos com redes exclusivamente internas é documentada separadamente da prova de isolamento NAT. [Discussão Moby nº 53256](https://github.com/moby/moby/discussions/53256)
+
+## Critérios de aceite e leitura do resultado
+
+1. Confirmar a configuração de cada rodada no daemon que atende o socket dedicado. Qualquer falha de configuração, ferramenta, origem ou limpeza torna a rodada inconclusiva.
+2. Executar os seis positivos e os 12 negativos nos dois valores. Uma conexão indevida na rodada `true` entra no relatório e permite que a rodada `false` prossiga. Se os resultados forem iguais, registrar a igualdade. Um resultado igual não comprova efeito causal da opção.
+3. Para aceitar a topologia NAT candidata nesse host Linux, exigir seis controles positivos com `false`, as 12 conexões negativas bloqueadas e a ausência de publicação da gestão. Registrar o controle de bridge interna em separado.
+4. A evidência do runner cobre o cenário Linux medido. Para liberar o I-03.2 ainda são necessárias uma decisão sobre a topologia de desenvolvimento, publicação e isolamento ponta a ponta, readiness, TLS, OIDC, gestão real e persistência. O I-03.3 permanece fora deste ensaio.
+
+O resumo público do job contém versões e os resultados por origem, destino e caminho. A sonda Linux reduz mensagens de erro do Docker e mantém fora do resumo IPs efetivos do runner, material de identidade, dados locais e logs brutos do daemon.
+
+## Disparo após aprovação
+
+O gatilho é `push` apenas para `diagnostics/i03-2-linux`, quando um dos três arquivos de execução muda. A exclusão da branch não executa o job. O `workflow_dispatch` depende de o arquivo existir na branch padrão e por isso não é usado aqui. O primeiro push autorizado com o workflow já presente disparará o diagnóstico. [Eventos e filtros de workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)
+
+A partir de `dev`, conferir o staging antes de criar a branch temporária. Para o commit público, selecionar apenas estes arquivos.
+
+- `.github/workflows/i03-2-linux-diagnostic.yml`
+- `infra/identity/github-linux-diagnostic.sh`
+- `infra/identity/routing-probe.mjs`
+- `docs/integration/evidence/i03-2-linux-comparison.md`
+
+Manter os documentos e snapshots locais da janela de manutenção fora desse commit público. Após aprovação explícita, criar a branch, selecionar os arquivos, revisar o diff staged, registrar o commit e enviar somente a branch diagnóstica. Na aba **Actions**, conferir o SHA executado e o resumo do job. Excluir a branch após revisar o resultado e confirmar que não há execução em andamento.
+
+## Validação local
+
+Os 71 testes do BFF e os três testes offline da identidade passaram, sem saltos. Foram conferidos a sintaxe Bash e JavaScript, o lint da sonda, a estrutura do YAML e a recusa de execução fora do runner autorizado. Com Docker e sockets simulados, foram verificadas a matriz fechada, a abertura indevida de oito conexões, a ausência e a presença inesperada de publicação na bridge exclusivamente interna, a recusa de um gateway divergente e a limpeza das sondas. A execução real no runner e a disponibilidade dos pacotes naquele momento continuam pendentes.
+
+Commit sugerido · `test(infra): preparar diagnóstico de isolamento do I-03.2 no Linux`.

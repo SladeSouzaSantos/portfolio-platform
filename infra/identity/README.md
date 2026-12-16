@@ -1,6 +1,6 @@
 # Operação local de identidade · I-03.2
 
-**Bloqueado em 16/12/2026.** Manter DEV e TEST parados. O lançador recusa `up` e `verify` com `ISOLATION_REVIEW_REQUIRED` antes de criar arquivos ou processos Docker. Não executar `docker compose up` diretamente. A [reconciliação pós-formatação](../../docs/integration/evidence/i03-2-environment.md) registra as opções efetivas do daemon, a colisão de CIDRs e o ensaio controlado proposto. Os [testes anteriores](../../docs/integration/evidence/i03-2.md) documentam o acesso entre bridges e a rejeição do HAProxy.
+**Bloqueado em 16/12/2026.** Manter DEV e TEST parados. O lançador recusa `up` e `verify` com `ISOLATION_REVIEW_REQUIRED` antes de criar arquivos ou processos Docker. A [janela de manutenção](../../docs/integration/evidence/i03-2-maintenance-result.md) reproduziu o acesso cruzado porque o daemon permaneceu com roteamento direto ativo. A configuração original de usuário foi restaurada. A [linha de base da sonda](../../docs/integration/evidence/i03-2-maintenance.md) registra os comandos e os pré-requisitos. A avaliação em Docker Engine Linux isolado depende de nova aprovação.
 
 ## Pré-requisitos e limites
 
