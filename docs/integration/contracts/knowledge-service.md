@@ -37,6 +37,14 @@ Os totais de Overview são globais do catálogo. `cataloguedSkills` e `skillVoca
 
 **Revisão pública obrigatória:** EvidenceSource contém `sourceKey,type,url,path,note`; claims podem incluir nomes/IDs de registros não públicos. `CatalogService` não aplica um recorte público uniforme a essas projeções ou aos totais. Não encaminhar esses DTOs integralmente ao navegador, ao MCP público ou ao corpus público.
 
+## Adapter I-05.1
+
+O [adapter server-side](../../../src/server/knowledge/projects.ts) implementa apenas a leitura paginada de projetos com o contrato fixado acima. A entrada do BFF é 1-based, com padrões 1/50 e limites de 1 a 10001 para página e 1 a 100 para tamanho. O [registro de operações](../../../src/server/http/upstreams.ts) serializa somente `page` e `size` para o GET fixo. O Java recebe a página zero-based.
+
+O adapter valida em runtime os metadados da página, o total inteiro representável e os campos de `ProjectSummary`, incluindo `verificationStatus` anulável. A projeção interna devolve `page`, `size`, `hasNext` e itens com apenas `id` e `name`. `hasNext` indica uma página adicional permitida pelos limites do contrato. O valor é derivado do total interno e continua sujeito à política de visibilidade antes de qualquer publicação. Campos extras, o total bruto e metadados de origem ficam fora da projeção. `visibility` não é usada como política de acesso ao registro.
+
+As [fixtures e os testes automatizados](../../../tests/bff/knowledge-projects.test.mts) exercitam o transporte já limitado de I-02, correlação, paginação, erros e cancelamento. A chamada padrão usa o cliente BFF que devolve `INTEGRATION_DISABLED`. A implementação não registra rota nem conecta o adapter à interface. Os códigos existentes usam o catálogo `integration.pt-BR.json`.
+
 ## Administração observada
 
 São 31 Resources e 135 declarações de operações HTTP no grupo administrativo. Esta tabela foi extraída das anotações das fontes fixadas; não é OpenAPI gerado nem teste de endpoint em execução.

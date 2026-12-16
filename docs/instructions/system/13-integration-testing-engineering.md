@@ -8,7 +8,7 @@ Defina testes que comprovem contratos, isolamento e comportamento observável, s
 
 1. Registre commits, versões, perfil, dados e dependências de cada execução. Não substituir `pos-ia` por outra branch nem modificar backends para fazer um teste passar.
 2. Classifique a operação como leitura, inferência com custo/memória, escrita administrativa, migração ou alteração de índice. Um POST MCP de consulta não é autorização para executar mutações arbitrárias. Teste chamado de "read-only" pode ainda ter opções de inferência e dependências iniciadas com escrita no índice.
-3. Use TEST isolado, dados sintéticos e recursos descartáveis explicitamente destinados ao teste. Não executar CRUD, reconciliação, Flyway, testes de PGVector ou inicialização com ingestão sobre DEV persistente/PROD por conveniência.
+3. Trate TEST como contexto temporário de testes automatizados. Comece por mocks e fixtures sintéticas. Quando o teste precisar de serviços reais, use recursos isolados e descartáveis destinados à execução e descarte-os ao terminar. Preserve DEV para desenvolvimento e homologação funcional e PROD para produção. Nunca execute testes destrutivos, CRUD, reconciliação, Flyway ou PGVector sobre dados persistentes de DEV ou PROD.
 4. Inspecione scripts antes de executá-los. Flags como `--reconcile`, smoke com LLM, indisponibilidade intencional e testes de banco exigem seu escopo específico; não os executar na Fase 0 documental.
 5. Preserve datasets, métricas e resultados existentes. RAGAS está fora do escopo por decisão de produto. Smoke HTTP e aprovação de juiz não comprovam qualidade semântica.
 

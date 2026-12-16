@@ -9,8 +9,11 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const walk = (directory: string): string[] => readdirSync(directory, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(path.join(directory, item.name)) : [path.join(directory, item.name)]);
 
 test("Marker original incluído no Next rejeita importação fora de react-server", () => {
-  const child = spawnSync(process.execPath, ["--import", new URL("./register-server-only.mjs", import.meta.url).href, "--input-type=module", "-e", `await import(${JSON.stringify(new URL("../../src/server/config/environment.ts", import.meta.url).href)})`], { encoding: "utf8", cwd: root });
-  assert.notEqual(child.status, 0); assert.match(child.stderr, /cannot be imported from a Client Component/);
+  for (const entry of ["../../src/server/config/environment.ts", "../../src/server/knowledge/projects.ts"]) {
+    const child = spawnSync(process.execPath, ["--import", new URL("./register-server-only.mjs", import.meta.url).href, "--input-type=module", "-e", `await import(${JSON.stringify(new URL(entry, import.meta.url).href)})`], { encoding: "utf8", cwd: root });
+    assert.notEqual(child.status, 0);
+    assert.match(child.stderr, /cannot be imported from a Client Component/);
+  }
 });
 
 test("Todos os módulos da fundação marcam fronteira; UI/app não importam a integração", () => {

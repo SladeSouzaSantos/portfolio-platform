@@ -45,22 +45,20 @@ O terceiro ensaio usa um serviço ligado apenas a uma bridge `--internal` com `a
 
 O resumo público do job contém versões e os resultados por origem, destino e caminho. A sonda Linux reduz mensagens de erro do Docker e mantém fora do resumo IPs efetivos do runner, material de identidade, dados locais e logs brutos do daemon.
 
-## Disparo após aprovação
+## Gatilho usado e estado atual
 
-O gatilho exige um `push` para `dev` que altere o YAML do workflow, o orquestrador Bash ou a sonda JavaScript. Um commit limitado à documentação fica fora do filtro. O job também confirma o evento, o repositório de origem e a referência exata `refs/heads/dev`, além de rejeitar exclusões. Os dois scripts verificam o evento e a referência no runner. [Filtros de branch e caminhos do GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
+O workflow temporário foi desativado no GitHub por solicitação do responsável. O estado confirmado é `disabled_manually` e a [execução histórica](https://github.com/SladeSouzaSantos/portfolio-platform/actions/runs/49931348359) permanece disponível. Nenhuma reativação está prevista neste incremento.
 
-Para o commit público em `dev`, selecionar apenas estes arquivos.
+Na execução original, o gatilho exigia um `push` para `dev` que alterasse o YAML do workflow, o orquestrador Bash ou a sonda JavaScript. O job também confirmava o evento, o repositório de origem e a referência exata `refs/heads/dev`. Os dois scripts mantêm essas verificações. [Filtros de branch e caminhos do GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
+
+O diagnóstico foi versionado nestes arquivos.
 
 - `.github/workflows/i03-2-linux-diagnostic.yml`
 - `infra/identity/github-linux-diagnostic.sh`
 - `infra/identity/routing-probe.mjs`
 - `docs/integration/evidence/i03-2-linux-comparison.md`
 
-Manter os documentos e snapshots locais da janela de manutenção fora desse commit público. Após aprovação explícita, selecionar os arquivos em `dev`, revisar o diff staged e registrar o commit. O push autorizado desse commit para `dev` dispara o diagnóstico. Na aba **Actions**, conferir o SHA executado e o resumo do job.
-
-### Desativação após o diagnóstico
-
-Depois de registrar o resultado e confirmar que o job terminou, desativar **I-03.2 Linux network diagnostic** pela aba **Actions → workflow → Disable workflow**. Isso preserva o arquivo e o histórico das execuções para revisão. [Desativação de workflows no GitHub Actions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
+O YAML, os scripts e a documentação permanecem versionados para reprodução futura autorizada. [Desativação de workflows no GitHub Actions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
 
 ## Validação local
 

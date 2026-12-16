@@ -1,0 +1,27 @@
+{
+  "page": 1,
+  "size": 2,
+  "total": 5,
+  "items": [
+    {
+      "id": "synthetic-project-03",
+      "name": "Projeto sintético 03",
+      "nature": "synthetic-nature",
+      "role": "synthetic-internal-role",
+      "visibility": "private",
+      "verificationStatus": null,
+      "technologies": ["Synthetic technology"],
+      "sourcePath": "synthetic/internal/catalog",
+      "repositoryUrl": "https://private.invalid/synthetic"
+    },
+    {
+      "id": "synthetic-project-04",
+      "name": "Projeto sintético 04",
+      "nature": "synthetic-nature",
+      "role": "synthetic-internal-role",
+      "visibility": "public",
+      "verificationStatus": "catalog_only",
+      "technologies": []
+    }
+  ]
+}

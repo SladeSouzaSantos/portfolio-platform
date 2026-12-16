@@ -2,7 +2,7 @@
 
 **Atualização de 16/12/2026** · A retomada de `dev@31c590c` preserva [I-01](decisions/i01-local-foundation.md), a [fundação BFF offline](foundation-i02.md) e o [contrato de I-03.1](identity-i03.md). A [janela de manutenção](evidence/i03-2-maintenance-result.md) confirmou que o daemon permaneceu com roteamento direto ativo e que a falha de isolamento persistiu. Consulte a [linha de base](evidence/i03-2-maintenance.md), a [operação local](../../infra/identity/README.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
 
-**Revisão proposta** · O [plano incremental e de CI/CD](incremental-ci-plan.md) avalia DEV local e TEST descartável e propõe começar pelos adapters offline. A [evidência Linux de I-03.2](evidence/i03-2-linux-comparison.md) separa as duas rodadas NAT concluídas do controle de bridge exclusivamente interna inconclusivo.
+**I-05.1 entregue offline.** O [adapter paginado do Knowledge](contracts/knowledge-service.md#adapter-i-051) usa fixtures e mantém o cliente real bloqueado. [D-04](decisions/i01-local-foundation.md) define DEV e PROD como ambientes de aplicação e TEST como contexto temporário de testes automatizados. O [plano de CI/CD](incremental-ci-plan.md) organiza os próximos passos. A [evidência Linux de I-03.2](evidence/i03-2-linux-comparison.md) separa as rodadas NAT concluídas do controle interno inconclusivo e registra a desativação do diagnóstico.
 
 ## Fase 0
 

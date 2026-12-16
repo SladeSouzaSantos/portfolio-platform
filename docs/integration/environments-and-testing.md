@@ -2,6 +2,10 @@
 
 [Baseline fixada](README.md) e [instrução permanente 13](../instructions/system/13-integration-testing-engineering.md). Esta Fase 0 realizou somente inspeção de fontes/configurações/testes; não iniciou Java, containers, inferência, ingestão ou chamadas de negócio.
 
+## Ambientes definidos em D-04
+
+As únicas branches de aplicação são `dev` e `main`. DEV é desenvolvimento e homologação funcional. PROD é produção e segue bloqueado para a integração. TEST é um contexto temporário de testes automatizados, sem branch ou ambiente permanente de aplicação. Use mocks e fixtures como primeira opção. Quando o cenário exigir infraestrutura, use recursos descartáveis e isolados. [D-04](decisions/i01-local-foundation.md) · [Plano de CI/CD](incremental-ci-plan.md)
+
 ## Matriz de ambientes observada na Fase 0
 
 A [fundação I-02](foundation-i02.md) acrescentou testes offline. A [topologia I-03.1](identity-lab-i03.md) descreve versões instaladas e propostas, redes, portas, bancos e TLS. A [matriz de identidade](identity-i03.md) define os ensaios futuros. Docker Compose foi aprovado para avaliação local. Nenhum ambiente de identidade está homologado.
@@ -21,7 +25,7 @@ O seed é didático e restrito a DEV/TEST. Reconciliações administrativas hist
 
 ## Configuração do BFF
 
-A tabela registra a proposta da Fase 0. Em I-02, [a configuração local](foundation-i02.md) aceita somente DEV/TEST explícitos e mantém a integração desabilitada. O [exemplo](../../.env.example) lista os nomes implementados. As opções de identidade, habilitação por capacidade e PROD permanecem pendentes.
+A tabela registra propostas da Fase 0. A [configuração atual](foundation-i02.md) aceita `BFF_ENV=dev` para DEV e `BFF_ENV=test` no contexto automatizado. `BFF_INTEGRATION_ENABLED=false` permanece obrigatório. O [exemplo](../../.env.example) lista os nomes implementados. A habilitação por capacidade, a identidade e PROD permanecem pendentes.
 
 | Grupo | Configuração a decidir |
 |---|---|
@@ -31,7 +35,14 @@ A tabela registra a proposta da Fase 0. Em I-02, [a configuração local](founda
 | Resiliência | Deadline por operação, limite de bytes, taxa/concorrência e orçamento de geração |
 | Observabilidade | Identificador BFF e associação aos IDs upstream; sem payload/segredo |
 
-Não criar `.env` real nem `NEXT_PUBLIC_*` para essas informações. Os nomes já existentes nos backends incluem `PORTFOLIO_KNOWLEDGE_URL`, `PORTFOLIO_MCP_URL`, configurações de vector DB, modelo e logging; não são automaticamente nomes ou segredos a reutilizar no BFF. Nenhum valor sensível foi transcrito.
+A configuração do BFF usa nomes próprios. Nomes Java como `PORTFOLIO_KNOWLEDGE_URL` e `PORTFOLIO_MCP_URL` e as configurações de vector DB, modelo e logging pertencem aos respectivos serviços. Não copiar arquivos Java, usar `NEXT_PUBLIC_*` para dados da integração ou compartilhar material de ambientes.
+
+### Quando configurar `.env.local` em DEV
+
+1. Aguarde a aprovação da primeira operação real e dos controles de acesso e visibilidade aplicáveis, do transporte e dos destinos DEV. O adapter I-05.1 e suas fixtures funcionam sem criar o arquivo.
+2. Na raiz do Next.js, se `.env.local` ainda não existir, use `.env.example` como referência para criar a cópia local. Se existir, preserve-o e revise apenas os nomes pertinentes. Verifique que o Git ignora o arquivo com `git check-ignore .env.local`.
+3. Use `BFF_ENV=dev` e mantenha `BFF_INTEGRATION_ENABLED=false` até uma mudança de código autorizada. Configure somente valores DEV confirmados para as variáveis existentes. Os endereços de loopback no exemplo registram os defaults existentes. Eles não homologam TLS nem autorizam chamadas. Não inclua tokens, credenciais Basic ou chaves em exemplos, logs ou commits.
+4. Reinicie o processo Next.js de DEV após uma configuração local aprovada. Variáveis fornecidas ao processo têm precedência sobre `.env.local`. Confirme apenas o perfil, os destinos autorizados e o estado do bloqueio, sem imprimir o ambiente. TEST fornece valores por execução em contexto descartável. [Ordem de carga no Next.js](https://nextjs.org/docs/app/guides/environment-variables#environment-variable-load-order)
 
 Em containers/hosts separados, localhost do BFF não é o host dos serviços. Planejar DNS/egress privado/TLS e isolamento por ambiente antes da integração; não abrir bancos ou Admin API ao navegador para solucionar conectividade. Decisão de secret manager ou infraestrutura depende do ambiente escolhido.
 

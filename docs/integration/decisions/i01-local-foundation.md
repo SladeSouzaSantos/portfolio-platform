@@ -9,7 +9,7 @@
 | D-01 — RAGAS intencionalmente fora do escopo | G-09 encerrado por decisão de produto. Não procurar outra branch, instalar RAGAS ou tratá-lo como condição de integração. Preservar integralmente RAG, PGVector, embeddings, memória, MCP e guardrails. A decisão não certifica qualidade semântica |
 | D-02 — confiança e responsabilidades | Next.js BFF de mesma origem. Domínio, persistência de negócio, auditoria, memória e RAG nos serviços Java independentes. Persistência de sessão do BFF separada conforme D-06 |
 | D-03 — público e administração | Público apenas sobre registros/atributos explicitamente autorizados; administração autenticada e identidade compartilhada entre Studio e Console. A implementação do recorte no domínio e da identidade ainda são gates |
-| D-04 — ambiente inicial | Priorizar DEV e TEST locais, sem ativar PROD, serviços remotos ou integração de negócio |
+| D-04 — ambientes e branches | `dev` para DEV, ambiente de desenvolvimento e homologação funcional. `main` para PROD, ambiente de produção. TEST é um contexto temporário de testes automatizados com mocks, fixtures e recursos descartáveis quando necessários. Não manter uma terceira branch ou um terceiro ambiente permanente de aplicação |
 | D-05 — fundação independente | Preservar configuração, HTTP, erros e testes offline de I-02. Não ativar clientes de negócio ou prévias como autenticação |
 | D-06 — identidade para avaliação local | Keycloak, OIDC Authorization Code com PKCE, Better Auth como candidata no Next, sessões em PostgreSQL independente, Quarkus OIDC nos serviços, RBAC por operação, Docker Compose local e comunicação administrativa exclusivamente pelo servidor |
 
@@ -74,7 +74,7 @@ Fontes: [Quarkus Bearer OIDC](https://quarkus.io/guides/security-oidc-bearer-tok
 | Perfil | Decisão local em I-02 | Condição ainda pendente |
 |---|---|---|
 | DEV | Loopback com portas distintas e padrão local de 8084, 8083 e 8081. Integração desabilitada | Confirmar isolamento e perfis de build antes de usar serviços locais |
-| TEST | Destinos explícitos fora dessas três portas. Respostas sintéticas injetadas nos testes | Homologar instâncias, dados descartáveis e portas MCP/AI. A porta 9084 do Knowledge é referência documentada |
+| TEST · contexto automatizado | Mocks e fixtures por padrão. Destinos explícitos e isolados quando necessários, fora das portas DEV. | Infraestrutura criada para o teste e removida ao terminar. A porta 9084 do Knowledge é referência histórica do contexto de teste |
 | PROD | Perfil recusado. Um build otimizado da UI não habilita a integração | Comparar serviço Node em rede privada e hospedagem gerenciada com conectividade privada. Decidir DNS, TLS, restrições de saída, gestão de segredos, store compartilhado, escalabilidade e duração máxima. G-03 exige build e segurança próprios no Java |
 
 As portas são definidas pelo servidor em configuração confiável. Portas diferentes sozinhas não comprovam isolamento de dados. Não promover perfis DEV, Basic local ou demos a PROD.
@@ -88,6 +88,6 @@ As portas são definidas pelo servidor em configuração confiável. Portas dife
 
 ## Gates pendentes e decisão necessária
 
-P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. P-06 adota Compose local para avaliação, com topologia, portas TEST, prazos e hosting ainda sem homologação. G-03 permanece aberto.
+P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. D-04 define DEV, PROD e o contexto TEST. P-06 mantém abertas a topologia aprovada, a hospedagem e a homologação de segurança. G-03 permanece aberto.
 
 I-01 permanece **parcial**. I-02 tem a fundação offline validada. O aceite integrado depende das aprovações de ambiente e contratos descritas no [roadmap](../roadmap.md).

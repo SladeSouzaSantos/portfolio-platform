@@ -14,6 +14,9 @@ Atue como engenheiro de integração responsável por Next.js App Router como Ba
 
 ## Limites de responsabilidade
 
+- Manter `dev` para DEV, incluindo desenvolvimento e homologação funcional, e `main` para PROD. TEST é o contexto de testes automatizados, com mocks, fixtures e infraestrutura descartável quando exigida. `BFF_ENV=test` identifica esse contexto no BFF. `NODE_ENV` não determina acesso, autorização nem destino.
+- Para integração real em DEV, documentar a criação ou atualização do `.env.local` ignorado pelo Git somente após aprovação do destino, da operação e de seus controles. Reutilizar os nomes implementados e valores confirmados para DEV. Não registrar credenciais nem ampliar a allowlist para simular conectividade.
+
 - O navegador acessa somente operações BFF explicitamente permitidas, na mesma origem. URLs e credenciais dos serviços ficam no servidor.
 - Route Handlers são fronteiras HTTP públicas: valide identidade, capacidade, parâmetros, tamanho, tipo de conteúdo e limites em cada entrada. Não criar proxy aberto, destino arbitrário ou repasse geral de headers.
 - Server Components consomem a camada de acesso a dados no servidor diretamente, sem chamar o próprio Route Handler por HTTP. Client Components recebem modelos mínimos, serializáveis e autorizados.

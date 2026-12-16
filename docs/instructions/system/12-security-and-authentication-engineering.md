@@ -15,6 +15,8 @@ Projete e revise a fronteira de confiança entre navegador, Next.js BFF, provedo
 
 ## Acesso e privacidade
 
+- Segregar segredos, usuários, banco e destinos entre DEV e PROD. Em TEST, usar identidades sintéticas e segredos efêmeros quando necessários. Nunca reutilizar material de DEV ou PROD nos testes automatizados. A homologação funcional em DEV respeita os mesmos gates de acesso da operação pretendida.
+
 - Consulta pública inclui somente registros, atributos, relações, fontes e agregações explicitamente autorizados. Isso deve valer em REST, MCP, RAG, caches, HTML, RSC e erros, antes de chegar ao navegador ou modelo público.
 - A visibilidade de código-fonte no contrato Java não equivale à política de visibilidade de registros do Studio. Na ausência de um recorte seguro aprovado, negar a integração pública; não inventar uma regra de domínio no cliente.
 - Revisar DTOs por allowlist. `sourcePath`, acervo bruto, antes/depois de auditoria e URLs de evidência podem ser privados. IDs, contagens e relações também podem revelar existência. Não publicar snapshots integrais como atalho para listagens públicas.

@@ -32,18 +32,18 @@
 
 ## Fases e dependências
 
-### Revisão proposta · DEV local, TEST descartável
+### DEV local, TEST descartável
 
-A [proposta de integração incremental e CI/CD](incremental-ci-plan.md) está em revisão. Ela propõe substituir a dependência de duas pilhas locais simultâneas por DEV local e TEST descartável no CI. As fronteiras aprovadas e os bloqueios de execução real continuam vigentes.
+O [plano de integração incremental e CI/CD](incremental-ci-plan.md) mantém `dev` para DEV e `main` para PROD. TEST é um contexto automatizado temporário. D-04 elimina a dependência de duas pilhas locais simultâneas. As fronteiras aprovadas e os bloqueios de execução real continuam vigentes.
 
-| Ordem | Entrega proposta | Condições para avançar |
+| Ordem | Entrega | Condições para avançar |
 |---|---|---|
-| 1 · I-05.1 | Lista de projetos do Knowledge em adapter server-side, com contrato e paginação validados em fixtures | Depende da fundação I-02 e da aprovação do recorte offline. Sem rota pública, chamada real, credencial ou alteração da UI |
+| 1 · I-05.1 | **Implementado offline.** [Lista paginada de projetos](contracts/knowledge-service.md#adapter-i-051), adapter server-side, contratos validados em runtime e fixtures sintéticas | O cliente real permanece desabilitado. Exigir contrato de visibilidade ou escopo interno autorizado, destinos protegidos e homologação de segurança aplicável antes da primeira chamada real |
 | 2 · I-05.2 | Descoberta e catálogo de schemas do MCP com JSON-RPC e tratamento JSON/SSE em testes offline | Sem execução real de Tools. Descoberta autorizada e primeira Tool de leitura ficam condicionadas a I-03/I-06 e ao escopo aprovado de I-09 |
 | 3 · I-05.3 | Adapter textual do Portfolio AI, limites e testes de conversa em fixtures | Chat real depende de I-04 e I-10, com corpus autorizado, isolamento de sessão/memória e controle de custo |
 | Trilha de homologação | Topologia, identidade, sessão e autorização em TEST descartável. I-03.2 → I-03.3–I-03.5 → I-06 | Nenhuma consulta ou escrita administrativa real antes do aceite ponta a ponta. I-04 permanece condição da consulta pública |
 
-O grafo geral abaixo mantém as dependências de ativação real. A trilha offline proposta de I-05 depende da fundação e dos contratos fixados. A ativação exige contratos homologados e o aceite da superfície correspondente. I-11 a I-13 continuam condicionados à política de autorização, auditoria e revogação.
+O grafo geral abaixo mantém as dependências de ativação real. A trilha offline de I-05 depende da fundação e dos contratos fixados. A ativação exige contratos homologados e o aceite da superfície correspondente. I-11 a I-13 continuam condicionados à política de autorização, auditoria e revogação.
 
 ```mermaid
 flowchart TD
@@ -79,7 +79,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-01 · Escopo e responsabilidades | **Atendido.** [D-01 a D-05](decisions/i01-local-foundation.md) registram BFF, Java independente, acesso e ambiente inicial. G-09 encerrado por decisão explícita de excluir RAGAS |
 | I-01 · Identidade e auditoria | **Direção local aprovada.** [D-06](decisions/i01-local-foundation.md) define Keycloak, Code + PKCE, PostgreSQL independente, Quarkus OIDC e RBAC por operação. Better Auth é candidata. Delegação e política final de sessão pendentes |
 | I-01 · Visibilidade | **Pendente.** P-05 exige contrato público por registro, atributo, fonte, relação e total, com revogação em MCP, RAG, memória e caches |
-| I-01 · Operação | **Parcial.** Docker Compose aprovado para avaliação local. [Topologia](identity-lab-i03.md) proposta. Faltam isolamento efetivo em TEST, hosting, segurança de PROD e limites medidos |
+| I-01 · Operação | **D-04 atualizado.** DEV é desenvolvimento e homologação funcional. PROD é produção. TEST é o contexto automatizado temporário. A topologia de primeira conexão real, a segurança de PROD e os limites medidos seguem pendentes |
 | I-02 · Configuração e transporte | **Atendido offline.** [Fundação](foundation-i02.md) valida perfis locais, destinos, operações, limites, cancelamento, correlação e ausência de replay. Cliente real bloqueado, sem rota, proxy ou banco |
 | I-02 · Erros e i18n | **Atendido offline.** Contrato sem texto, catálogos íntegros, 11 códigos cobertos e mensagem genérica para desconhecidos |
 | I-02 · Isolamento | **Atendido no build local.** [Validação](evidence/i01-i02/validation.json) inclui compilação negativa no cliente e inspeção de JS, HTML e RSC das demos. Sem credenciais reais, sessões ou serviços em execução |
@@ -97,7 +97,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-02 / P0 | Fundação BFF server-side — frontend | I-01, instruções 11–13 | Configuração validada por ambiente, módulos exclusivos de servidor, allowlists, nenhuma chamada de negócio em build/cliente; nenhuma credencial/host interno em bundle/HTML/RSC. Sem proxy arbitrário ou acesso a bancos |
 | I-03 / P0 | [Identidade e delegação](identity-i03.md) — segurança, frontend, IdP e Java | I-01 D-06 e fundação offline de I-02 | Provar PKCE, sessão protegida e revogável, tokens por audiência, autorização por operação e objeto, rejeições e autoria individual em Knowledge e MCP. Aprovar riscos residuais e registrar resultados em TEST |
 | I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | GET públicos completos por escopo, relações/totalizadores/evidências sem privados; Record visibility distinta de code visibility; builds por perfil e autorização internos homologados. Fixtures de ataque por IDs/relacionamentos/corpus não vazam dados |
-| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | Proposta de execução offline com I-02 e contratos fixados. Ativação somente com contrato homologado e gates da superfície | DTOs validados em runtime; JSON, texto e Problem Details limitados; 400/401/403/404/409/5xx separados; correlações BFF/upstream relacionadas; timeout/abort testados sem replay de resultado incerto |
+| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | Execução offline com I-02 e contratos fixados. Ativação somente com contrato homologado e gates da superfície | I-05.1 implementado offline. Adapters MCP e AI pendentes. DTOs validados em runtime, erros seguros, correlação, timeout e abort sem replay de resultado incerto |
 | I-06 / P0 | Sessão administrativa compartilhada — frontend/segurança | I-02/I-03 | Studio e MCP reconhecem a mesma sessão real; cookie seguro/store/TTL/rotação/CSRF; Logout/expiração retiram dados em abas/caches e impedem chegada tardia. Preview não consegue chamar handlers protegidos |
 | I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | Dashboard, listas e detalhes reais com mesma política; 1-based↔0-based correto; total/IDs/curso únicos coerentes; filtros/ordenação globais apenas se suportados; foco/temas/Modular Assembly preservados |
 | I-08 / P1 | Studio consulta administrativa, fontes e auditoria — frontend/Knowledge | I-05/I-06 | Views mínimas autorizadas por objeto; auditoria mostra eventos reais e ator; importados/protegidos e relações identificados. Fontes globais/anexos ausentes continuam indisponíveis; nada restrito no payload público |
@@ -110,7 +110,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 
 ### Recorte recomendável para os primeiros incrementos
 
-Depois dos gates: fundação BFF e testes offline; depois consulta segura do Studio e descoberta MCP autorizada; chat público isolado conforme corpus/budget; administração de leitura antes de CRUD. Fazer uma entidade/Tool por vez, preservando o modo demonstrativo explicitamente separado. Não ligar uma área inteira com contratos incompletos para obter aparência de integração.
+O próximo recorte a aprovar é uma leitura controlada de `GET /api/v1/catalog/projects` em DEV, somente no servidor e com catálogo sintético. Antes dele, aprovar o caráter interno da operação, a origem DEV protegida, a política de autorização e a mudança que liberaria apenas essa chamada. Validar a projeção sob o mesmo contrato observado e registrar o resultado sanitizado. A consulta pública do Studio exige I-04. A descoberta MCP real exige I-03/I-06 e autorização. O chat público isolado depende do corpus e do orçamento aprovados. Dados demonstrativos continuam separados.
 
 Para CRUD, iniciar com um recurso suportado e bem delimitado em TEST, como vocabulário ou registro manual, antes de operações profissionais com vínculos. Publicação, sincronização, fontes globais, anexos e histórico remoto exigem contratos adicionais; não são obrigatoriamente parte do primeiro release integrado.
 
