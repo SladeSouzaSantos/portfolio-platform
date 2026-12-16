@@ -1,0 +1,130 @@
+# Run through lab.mjs. Interpolation is limited to the checked local profile.
+x-labels: &labels
+  io.portfolio.identity: "${LAB_OWNER:?missing lab owner}"
+  io.portfolio.profile: "${LAB_PROFILE:?missing profile}"
+
+x-postgres: &postgres
+  image: docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+  labels: *labels
+  entrypoint: ["/bin/bash", "/lab/start-db.sh"]
+  tmpfs:
+    - /run/lab:mode=0755
+  healthcheck:
+    test: ["CMD", "bash", "/lab/check-db.sh"]
+    interval: 5s
+    timeout: 4s
+    retries: 24
+    start_period: 15s
+  security_opt: [no-new-privileges:true]
+
+services:
+  idp-db:
+    <<: *postgres
+    networks: [idp]
+    environment:
+      POSTGRES_DB: keycloak_${LAB_PROFILE}
+      POSTGRES_PASSWORD_FILE: /run/secrets/idp-root
+      LAB_ROLE: keycloak
+    volumes:
+      - idp-data:/var/lib/postgresql
+      - ./db:/lab:ro
+    secrets:
+      - idp-root
+      - ca
+      - {source: idp-cert, target: server.crt}
+      - {source: idp-key, target: server.key}
+      - {source: idp-password, target: app-password}
+
+  session-db:
+    <<: *postgres
+    networks: [session]
+    ports: ["127.0.0.1:${LAB_PG_PORT:?missing session port}:5432"]
+    environment:
+      POSTGRES_DB: sessions_${LAB_PROFILE}
+      POSTGRES_PASSWORD_FILE: /run/secrets/session-root
+      LAB_ROLE: sessions
+    volumes:
+      - session-data:/var/lib/postgresql
+      - ./db:/lab:ro
+    secrets:
+      - session-root
+      - ca
+      - {source: session-cert, target: server.crt}
+      - {source: session-key, target: server.key}
+      - {source: session-password, target: app-password}
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    labels: *labels
+    depends_on:
+      idp-db:
+        condition: service_healthy
+    networks: [idp, web]
+    ports: ["127.0.0.1:${LAB_HTTPS_PORT:?missing HTTPS port}:8443"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://idp-db:5432/keycloak_${LAB_PROFILE}
+      KC_DB_USERNAME: keycloak
+      KC_DB_TLS_MODE: verify-server
+      KC_DB_TLS_TRUST_STORE_FILE: /run/secrets/ca.pem
+      KC_HOSTNAME: https://id.${LAB_PROFILE}.portfolio.test:${LAB_HTTPS_PORT}
+      KC_HOSTNAME_STRICT: "true"
+      KC_HTTPS_CERTIFICATE_FILE: /run/secrets/https-cert
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /run/secrets/https-key
+      KC_HTTP_ENABLED: "false"
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_HTTP_MANAGEMENT_HOST: 127.0.0.1
+      KC_HTTP_MANAGEMENT_SCHEME: http
+      KC_CACHE: local
+      KC_LOG_LEVEL: info
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        export KC_DB_PASSWORD="$$(< /run/secrets/idp-password)"
+        exec /opt/keycloak/bin/kc.sh start --import-realm
+    healthcheck:
+      test:
+        - CMD
+        - /bin/bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/9000
+          printf 'GET /health/ready HTTP/1.1\r\nHost: 127.0.0.1:9000\r\nConnection: close\r\n\r\n' >&3
+          read -r proto status rest <&3
+          test "$$status" = 200
+      interval: 5s
+      timeout: 4s
+      retries: 36
+      start_period: 40s
+    secrets:
+      - idp-password
+      - {source: ca, target: ca.pem}
+      - https-cert
+      - https-key
+      - source: realm
+        target: /opt/keycloak/data/import/portfolio-${LAB_PROFILE}-realm.json
+
+volumes:
+  idp-data: {labels: *labels}
+  session-data: {labels: *labels}
+networks:
+  idp: {internal: true, labels: *labels}
+  web: {internal: true, labels: *labels}
+  session: {internal: true, labels: *labels}
+
+secrets:
+  ca: {file: "./.local/${LAB_PROFILE}/ca.pem"}
+  https-cert: {file: "./.local/${LAB_PROFILE}/https.crt"}
+  https-key: {file: "./.local/${LAB_PROFILE}/https.key"}
+  idp-cert: {file: "./.local/${LAB_PROFILE}/idp.crt"}
+  idp-key: {file: "./.local/${LAB_PROFILE}/idp.key"}
+  session-cert: {file: "./.local/${LAB_PROFILE}/session.crt"}
+  session-key: {file: "./.local/${LAB_PROFILE}/session.key"}
+  idp-password: {file: "./.local/${LAB_PROFILE}/idp-password"}
+  session-password: {file: "./.local/${LAB_PROFILE}/session-password"}
+  idp-root: {file: "./.local/${LAB_PROFILE}/idp-root"}
+  session-root: {file: "./.local/${LAB_PROFILE}/session-root"}
+  realm: {file: "./.local/${LAB_PROFILE}/realm.json"}

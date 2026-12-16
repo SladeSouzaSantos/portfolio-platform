@@ -59,7 +59,7 @@ flowchart TD
 
 O grafo expressa precedências, não execução paralela autorizada. I-11 pode ser exercido em TEST isolado sem publicação pública; operações de visibilidade/exclusão expostas publicamente continuam bloqueadas até I-12/I-13.
 
-## Aceite de I-01, I-02 e preparação de I-03 em 15/12/2026
+## Aceite de I-01, I-02 e andamento de I-03 em 16/12/2026
 
 | Critério | Evidência e situação |
 |---|---|
@@ -72,7 +72,9 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-02 · Isolamento | **Atendido no build local.** [Validação](evidence/i01-i02/validation.json) inclui compilação negativa no cliente e inspeção de JS, HTML e RSC das demos. Sem credenciais reais, sessões ou serviços em execução |
 | I-02 · Aceite integrado | **Pendente.** Revalidar isolamento, destinos e prazos na topologia aprovada. Não há evidência de operação real ou segurança de PROD |
 | I-03.1 · Preparação | **Documentada.** [Contrato e critérios de aceite](identity-i03.md), [versões e laboratório](identity-lab-i03.md). Sem instalação, provisionamento, Login, mudança Java ou adaptação da UI |
-| I-03.2 a I-03.5 · Homologação | **Pendente.** Laboratório isolado → avaliação da biblioteca → delegação Java → homologação em TEST. G-01 continua aberto. I-06 depende desse aceite e de I-02 |
+| I-03.2 · Preparação local | **Parcial.** [Compose e operação](../../infra/identity/README.md), imagens fixadas, importação e ensaio OIDC anterior em DEV. Faltam validação conjunta nos dois perfis, testes de reinício e persistência |
+| I-03.2 · Segurança de rede | **Bloqueado.** [Reprodução no Docker Desktop](evidence/i03-2.md) confirmou acesso direto entre bridges e origem indistinguível no HAProxy. Com redes internas não há publicação efetiva. Manter ambas as pilhas paradas até revisão e nova prova positiva e negativa |
+| I-03.3 a I-03.5 · Homologação | **Pendentes.** Após aceite de I-03.2 e aprovação explícita, avaliar a biblioteca isoladamente. Delegação Java e homologação em TEST permanecem futuras. G-01 continua aberto. I-06 depende desse aceite e de I-02 |
 
 ## Backlog com critérios de aceite
 

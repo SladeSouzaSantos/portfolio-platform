@@ -101,7 +101,7 @@ No [Studio](../../src/components/knowledge-studio/KnowledgeStudio.tsx), `changeS
 | Etapa | Entrega e responsável | Evidência para avançar |
 |---|---|---|
 | I-03.1 · Esta preparação | Arquitetura e frontend documentam contrato, versões, ameaças, limites e testes | Links, referências, coerência com I-02 e ausência de mudanças executáveis verificados. Avaliação técnica continua aberta |
-| I-03.2 · Laboratório isolado | Infraestrutura e segurança revisam imagens, TLS, segredos, realm, mapeadores e Compose | Após autorização, reproduzir DEV e TEST isolados, validar health, discovery, emissores e callbacks. Nenhuma chamada Java necessária |
+| I-03.2 · Laboratório isolado | [Infraestrutura](../../infra/identity/README.md), imagens, TLS, segredos, realm, mapeadores e Compose | Exigir isolamento efetivo nos dois sentidos, readiness, persistência, discovery, emissores e callbacks. Conferir [evidências e bloqueios](evidence/i03-2.md) antes de autorizar I-03.3 |
 | I-03.3 · Avaliação da candidata | Frontend verifica Better Auth e driver em aplicação de teste separada | Provar fluxo OIDC, sessão PostgreSQL, minimização, rotação e Logout conforme a matriz abaixo. Registrar decisão de adotar ou rejeitar antes de integrar ao produto |
 | I-03.4 · Delegação | IdP, segurança e equipes Java avaliam troca e validação nos dois BOMs | Contratos conferidos com tokens reais de TEST, audiências exclusivas, rejeições e ator individual. Alterações Java dependem de tarefas próprias |
 | I-03.5 · Homologação | Segurança, frontend e Java revisam evidências | Aprovar matriz final, limites de revogação, dependências e riscos residuais. Publicar relatório sem tokens e atualizar G-01. A sessão da UI continua em I-06 |

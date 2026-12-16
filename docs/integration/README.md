@@ -1,6 +1,6 @@
 # Integração dos backends
 
-**Atualização de 15/12/2026** · A partir de `dev@2ba1aeb`, [I-01](decisions/i01-local-foundation.md) registra as escolhas para avaliação local, [I-02](foundation-i02.md) mantém o BFF offline e [I-03.1](identity-i03.md) prepara o contrato de identidade. Consulte o [laboratório proposto](identity-lab-i03.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
+**Atualização de 16/12/2026** · A retomada de `dev@5d73aeb` preserva [I-01](decisions/i01-local-foundation.md), a [fundação BFF offline](foundation-i02.md) e o [contrato de I-03.1](identity-i03.md). Para I-03.2, consulte o [desenho original](identity-lab-i03.md), a [operação local](../../infra/identity/README.md), as [evidências de isolamento](evidence/i03-2.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
 
 ## Fase 0
 

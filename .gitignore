@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# I-03.2 local identity lab (private keys, secrets, generated realm)
+/infra/identity/.local/
+
 # vercel
 .vercel
 

@@ -1,5 +1,7 @@
 # I-03.1 — Compatibilidade e desenho do laboratório
 
+> Histórico do planejamento. Para o estado efetivo de I-03.2 em 16/12/2026, ver [operação do laboratório](../../infra/identity/README.md) e [ensaios e limitações](evidence/i03-2.md). As origens Next e Java abaixo permanecem reservadas. O ensaio do IdP termina antes de acessar o callback.
+
 [Contrato, matriz de autorização e aceite](identity-i03.md) · [Decisões aprovadas](decisions/i01-local-foundation.md) · [Inventário imutável](references.json)
 
 Verificação documental em 15/12/2026, com `dev@2ba1aeb667e45a6f1f381d994e096a57228f97b9`. Nenhuma instalação, migração, criação de realm, execução de containers ou chamada de negócio. As versões propostas identificam candidatos reproduzíveis para avaliação. Confirmar disponibilidade no registro, correções de segurança, licença, integridade, dependências transitivas e digest das imagens antes de aprovar o laboratório. Não usar tags flutuantes.
