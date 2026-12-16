@@ -1,6 +1,20 @@
 # I-03.2 · Comparação em Docker Engine Linux
 
-O workflow está preparado para revisão local. A execução no GitHub Actions aguarda aprovação. O laboratório de identidade mantém o bloqueio `ISOLATION_REVIEW_REQUIRED` e `BFF_INTEGRATION_ENABLED=false`. O diagnóstico anterior no Docker Desktop mediu 6 controles positivos e 8 conexões TCP indevidas em 12 verificações negativas. No ensaio de manutenção, o daemon manteve o valor efetivo `true`. A comparação Linux testa os dois valores efetivos e conserva as evidências anteriores no workspace.
+O [diagnóstico no GitHub Actions](https://github.com/SladeSouzaSantos/portfolio-platform/actions/runs/49931348359/job/153895416149) completou as duas rodadas NAT. O laboratório de identidade mantém `ISOLATION_REVIEW_REQUIRED` e `BFF_INTEGRATION_ENABLED=false`. No Docker Desktop, os ensaios anteriores registraram seis controles positivos e oito conexões TCP indevidas em 12 verificações negativas. Durante a manutenção, o daemon manteve o valor efetivo `true`. A evidência comparativa Linux fica registrada separadamente.
+
+## Resultado registrado em Linux
+
+No push `c61744c` para `dev`, o runner executou Docker Engine 29.10.1 com iptables e confirmou o valor efetivo de cada rodada.
+
+| Medição | NAT com `true` | NAT com `false` |
+|---|---|---|
+| Controles positivos de loopback e da própria bridge | 6/6 | 6/6 |
+| Conexão direta à porta publicada, da bridge oposta ou de uma terceira bridge | 4 abertas indevidamente | 4 bloqueadas |
+| Conexão via gateway do host à porta publicada | 4 bloqueadas | 4 bloqueadas |
+| Conexão direta à porta de gestão simulada sem publicação | 4 bloqueadas | 4 bloqueadas |
+| Total de tentativas negativas bloqueadas | 8/12 | 12/12 |
+
+O valor `false` satisfez a matriz NAT na topologia Linux medida. Na etapa posterior e independente, o Docker retornou código 1 numa operação de rede da bridge exclusivamente interna, antes de a sonda registrar seus controles positivos, o bind efetivo ou o resultado de loopback. O job geral terminou em falha. A causa dessa etapa permanece indeterminada nos logs disponíveis. Classificar o controle de publicação em rede exclusivamente interna em Linux como **inconclusivo**. As duas medições NAT foram concluídas e limpas antes dessa etapa. A evidência não homologa Docker Desktop, TLS, OIDC, gestão do Keycloak ou sessões reais. [Log do job](https://github.com/SladeSouzaSantos/portfolio-platform/actions/runs/49931348359/job/153895416149)
 
 ## Desenho do ensaio
 
@@ -50,6 +64,6 @@ Depois de registrar o resultado e confirmar que o job terminou, desativar **I-03
 
 ## Validação local
 
-Os 71 testes do BFF e os três testes offline da identidade passaram, sem saltos. Foram conferidos a sintaxe Bash e JavaScript, o lint da sonda, a estrutura do YAML e a recusa de execução fora do runner autorizado. Com Docker e sockets simulados, foram verificadas a matriz fechada, a abertura indevida de oito conexões, a ausência e a presença inesperada de publicação na bridge exclusivamente interna, a recusa de um gateway divergente e a limpeza das sondas. A execução real no runner e a disponibilidade dos pacotes naquele momento continuam pendentes.
+Na preparação, os 71 testes do BFF e os três testes offline da identidade passaram, sem saltos. Foram conferidos a sintaxe Bash e JavaScript, o lint da sonda, a estrutura do YAML e a recusa de execução fora do runner autorizado. Os cenários com Docker e sockets simulados validaram o tratamento de resultados e a limpeza. A disponibilidade dos pacotes e as medições reais das bridges NAT constam da execução acima.
 
 Commit sugerido · `ci(infra): restringir diagnóstico do I-03.2 à branch dev`.

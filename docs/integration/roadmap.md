@@ -32,6 +32,19 @@
 
 ## Fases e dependências
 
+### Revisão proposta · DEV local, TEST descartável
+
+A [proposta de integração incremental e CI/CD](incremental-ci-plan.md) está em revisão. Ela propõe substituir a dependência de duas pilhas locais simultâneas por DEV local e TEST descartável no CI. As fronteiras aprovadas e os bloqueios de execução real continuam vigentes.
+
+| Ordem | Entrega proposta | Condições para avançar |
+|---|---|---|
+| 1 · I-05.1 | Lista de projetos do Knowledge em adapter server-side, com contrato e paginação validados em fixtures | Depende da fundação I-02 e da aprovação do recorte offline. Sem rota pública, chamada real, credencial ou alteração da UI |
+| 2 · I-05.2 | Descoberta e catálogo de schemas do MCP com JSON-RPC e tratamento JSON/SSE em testes offline | Sem execução real de Tools. Descoberta autorizada e primeira Tool de leitura ficam condicionadas a I-03/I-06 e ao escopo aprovado de I-09 |
+| 3 · I-05.3 | Adapter textual do Portfolio AI, limites e testes de conversa em fixtures | Chat real depende de I-04 e I-10, com corpus autorizado, isolamento de sessão/memória e controle de custo |
+| Trilha de homologação | Topologia, identidade, sessão e autorização em TEST descartável. I-03.2 → I-03.3–I-03.5 → I-06 | Nenhuma consulta ou escrita administrativa real antes do aceite ponta a ponta. I-04 permanece condição da consulta pública |
+
+O grafo geral abaixo mantém as dependências de ativação real. A trilha offline proposta de I-05 depende da fundação e dos contratos fixados. A ativação exige contratos homologados e o aceite da superfície correspondente. I-11 a I-13 continuam condicionados à política de autorização, auditoria e revogação.
+
 ```mermaid
 flowchart TD
     F0[Fase 0: inventário e decisões documentadas] --> I01[I-01: decisões arquiteturais]
@@ -73,7 +86,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-02 · Aceite integrado | **Pendente.** Revalidar isolamento, destinos e prazos na topologia aprovada. Não há evidência de operação real ou segurança de PROD |
 | I-03.1 · Preparação | **Documentada.** [Contrato e critérios de aceite](identity-i03.md), [versões e laboratório](identity-lab-i03.md). Sem instalação, provisionamento, Login, mudança Java ou adaptação da UI |
 | I-03.2 · Preparação local | **Parcial.** [Compose e operação](../../infra/identity/README.md), imagens fixadas, importação e ensaio OIDC anterior em DEV. Faltam validação conjunta nos dois perfis, testes de reinício e persistência |
-| I-03.2 · Segurança de rede | **Bloqueado.** A [linha de base](evidence/i03-2-maintenance.md) e a [repetição](evidence/i03-2-maintenance-result.md) registraram oito acessos TCP indevidos em 12 tentativas negativas. Após o reinício, o daemon permaneceu com `allow-direct-routing: true` apesar do valor `false` no JSON de usuário. A cópia original foi restaurada. Os volumes foram preservados, a publicação em redes exclusivamente internas continua indisponível e os perfis seguem parados. Próxima proposta, sujeita a aprovação: comparação em Docker Engine Linux isolado. |
+| I-03.2 · Segurança de rede | **Evidência NAT Linux obtida. Homologação integrada pendente.** O [comparativo Linux](evidence/i03-2-linux-comparison.md) completou 6/6 positivos em cada rodada. Com roteamento direto ativado, 4/12 conexões negativas abriram. Com a opção desativada, 12/12 foram bloqueadas. O controle separado de publicação em bridge exclusivamente interna em Linux ficou inconclusivo. No [Docker Desktop](evidence/i03-2-maintenance-result.md), o bloqueio local continua vigente. A [proposta de ambientes](incremental-ci-plan.md) prioriza TEST no CI e não depende de nova investigação do Desktop. |
 | I-03.3 a I-03.5 · Homologação | **Pendentes.** Após aceite de I-03.2 e aprovação explícita, avaliar a biblioteca isoladamente. Delegação Java e homologação em TEST permanecem futuras. G-01 continua aberto. I-06 depende desse aceite e de I-02 |
 
 ## Backlog com critérios de aceite
@@ -84,7 +97,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-02 / P0 | Fundação BFF server-side — frontend | I-01, instruções 11–13 | Configuração validada por ambiente, módulos exclusivos de servidor, allowlists, nenhuma chamada de negócio em build/cliente; nenhuma credencial/host interno em bundle/HTML/RSC. Sem proxy arbitrário ou acesso a bancos |
 | I-03 / P0 | [Identidade e delegação](identity-i03.md) — segurança, frontend, IdP e Java | I-01 D-06 e fundação offline de I-02 | Provar PKCE, sessão protegida e revogável, tokens por audiência, autorização por operação e objeto, rejeições e autoria individual em Knowledge e MCP. Aprovar riscos residuais e registrar resultados em TEST |
 | I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | GET públicos completos por escopo, relações/totalizadores/evidências sem privados; Record visibility distinta de code visibility; builds por perfil e autorização internos homologados. Fixtures de ataque por IDs/relacionamentos/corpus não vazam dados |
-| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | I-02 e contratos homologados | DTOs validados em runtime; JSON, texto e Problem Details limitados; 400/401/403/404/409/5xx separados; correlações BFF/upstream relacionadas; timeout/abort testados sem replay de resultado incerto |
+| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | Proposta de execução offline com I-02 e contratos fixados. Ativação somente com contrato homologado e gates da superfície | DTOs validados em runtime; JSON, texto e Problem Details limitados; 400/401/403/404/409/5xx separados; correlações BFF/upstream relacionadas; timeout/abort testados sem replay de resultado incerto |
 | I-06 / P0 | Sessão administrativa compartilhada — frontend/segurança | I-02/I-03 | Studio e MCP reconhecem a mesma sessão real; cookie seguro/store/TTL/rotação/CSRF; Logout/expiração retiram dados em abas/caches e impedem chegada tardia. Preview não consegue chamar handlers protegidos |
 | I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | Dashboard, listas e detalhes reais com mesma política; 1-based↔0-based correto; total/IDs/curso únicos coerentes; filtros/ordenação globais apenas se suportados; foco/temas/Modular Assembly preservados |
 | I-08 / P1 | Studio consulta administrativa, fontes e auditoria — frontend/Knowledge | I-05/I-06 | Views mínimas autorizadas por objeto; auditoria mostra eventos reais e ator; importados/protegidos e relações identificados. Fontes globais/anexos ausentes continuam indisponíveis; nada restrito no payload público |
