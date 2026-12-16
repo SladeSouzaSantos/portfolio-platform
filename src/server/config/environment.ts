@@ -1,0 +1,104 @@
+import "server-only";
+import { BffFault } from "../http/errors.ts";
+
+export type BffEnvironment = "dev" | "test";
+export type DeadlineKind = "catalog" | "administration" | "discovery" | "execution" | "chat";
+export interface ServerConfig {
+  readonly environment: BffEnvironment;
+  readonly integrationEnabled: false;
+  readonly upstreams: Readonly<{ knowledge: string; mcp: string; assistant: string }>;
+  readonly deadlines: Readonly<Record<DeadlineKind, number>>;
+  readonly limits: Readonly<{ requestBytes: number; responseBytes: number }>;
+}
+
+type EnvironmentValues = Readonly<Record<string, string | undefined>>;
+const upstreamKeys = ["KNOWLEDGE_SERVICE_BASE_URL", "MCP_SERVER_URL", "PORTFOLIO_AI_BASE_URL"] as const;
+const deadlineKeys: Record<DeadlineKind, string> = {
+  catalog: "BFF_CATALOG_TIMEOUT_MS",
+  administration: "BFF_ADMIN_TIMEOUT_MS",
+  discovery: "BFF_DISCOVERY_TIMEOUT_MS",
+  execution: "BFF_EXECUTION_TIMEOUT_MS",
+  chat: "BFF_CHAT_TIMEOUT_MS",
+};
+const knownKeys = new Set([
+  "BFF_ENV", "BFF_INTEGRATION_ENABLED", ...upstreamKeys, ...Object.values(deadlineKeys),
+  "BFF_HTTP_MAX_REQUEST_BYTES", "BFF_HTTP_MAX_RESPONSE_BYTES",
+]);
+const validatedConfigs = new WeakSet<ServerConfig>();
+
+/** Só o objeto congelado e validado aqui pode fornecer destinos ao transporte. */
+export function isServerConfig(value: ServerConfig): boolean {
+  return validatedConfigs.has(value);
+}
+
+export class ConfigurationError extends BffFault {
+  readonly fields: readonly string[];
+  constructor(fields: string[]) {
+    super("CONFIGURATION_INVALID");
+    // Só nomes conhecidos; nem valores rejeitados nem chaves arbitrárias do ambiente.
+    this.fields = Object.freeze([...new Set(fields.filter(key => knownKeys.has(key)))]);
+  }
+}
+
+function integer(env: EnvironmentValues, key: string, fallback: number, max: number): number {
+  const raw = env[key];
+  if (raw === undefined) return fallback;
+  const value = Number(raw);
+  if (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(value) || value > max) throw new ConfigurationError([key]);
+  return value;
+}
+
+function localDestination(raw: string | undefined, key: string, path: string): string {
+  if (!raw || !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]):[1-9]\d{0,4}(\/mcp|\/)?$/i.test(raw)) {
+    throw new ConfigurationError([key]);
+  }
+  try {
+    const url = new URL(raw);
+    if (!url.port || url.username || url.password || url.search || url.hash || url.pathname !== path) throw new Error();
+    return url.origin + (path === "/" ? "" : path);
+  } catch { throw new ConfigurationError([key]); }
+}
+
+/** Leitura explícita/lazy: importar o módulo ou executar next build não lê nem chama serviços. */
+export function readServerConfig(env: EnvironmentValues = process.env): ServerConfig {
+  if (env.BFF_ENV !== "dev" && env.BFF_ENV !== "test") throw new ConfigurationError(["BFF_ENV"]);
+  if (env.BFF_INTEGRATION_ENABLED !== undefined && env.BFF_INTEGRATION_ENABLED !== "false") throw new ConfigurationError(["BFF_INTEGRATION_ENABLED"]);
+  for (const key of Object.keys(env)) {
+    const normalized = key.toUpperCase();
+    const publicKey = normalized.startsWith("NEXT_PUBLIC_") && normalized.slice("NEXT_PUBLIC_".length);
+    if ((normalized.startsWith("BFF_") && !knownKeys.has(key)) ||
+        (publicKey && (publicKey.startsWith("BFF_") || knownKeys.has(publicKey)))) {
+      throw new ConfigurationError([]);
+    }
+  }
+  const development = env.BFF_ENV === "dev";
+  const upstreams = Object.freeze({
+    knowledge: localDestination(env.KNOWLEDGE_SERVICE_BASE_URL ?? (development ? "http://127.0.0.1:8084" : undefined), upstreamKeys[0], "/"),
+    mcp: localDestination(env.MCP_SERVER_URL ?? (development ? "http://127.0.0.1:8083/mcp" : undefined), upstreamKeys[1], "/mcp"),
+    assistant: localDestination(env.PORTFOLIO_AI_BASE_URL ?? (development ? "http://127.0.0.1:8081" : undefined), upstreamKeys[2], "/"),
+  });
+  // Trocar apenas BFF_ENV no exemplo não pode apontar TEST para serviços de DEV.
+  const ports = Object.values(upstreams).map(destination => new URL(destination).port);
+  if (new Set(ports).size !== ports.length || (!development && ports.some(port => ["8084", "8083", "8081"].includes(port)))) {
+    throw new ConfigurationError([...upstreamKeys]);
+  }
+  const deadline = (kind: DeadlineKind, fallback: number) => integer(env, deadlineKeys[kind], fallback, 300_000);
+  const config: ServerConfig = Object.freeze({
+    environment: env.BFF_ENV,
+    integrationEnabled: false,
+    upstreams,
+    deadlines: Object.freeze({
+      catalog: deadline("catalog", 5_000),
+      administration: deadline("administration", 10_000),
+      discovery: deadline("discovery", 10_000),
+      execution: deadline("execution", 35_000),
+      chat: deadline("chat", 120_000),
+    }),
+    limits: Object.freeze({
+      requestBytes: integer(env, "BFF_HTTP_MAX_REQUEST_BYTES", 16_384, 65_536),
+      responseBytes: integer(env, "BFF_HTTP_MAX_RESPONSE_BYTES", 1_048_576, 8_388_608),
+    }),
+  });
+  validatedConfigs.add(config);
+  return config;
+}

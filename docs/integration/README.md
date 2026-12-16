@@ -1,4 +1,8 @@
-# Integração dos backends — Fase 0
+# Integração dos backends
+
+**Atualização de 15/12/2026** — [I-01](decisions/i01-local-foundation.md) registra decisões e alternativas. [I-02](foundation-i02.md) implementa a fundação local com transporte testado offline e integração desabilitada. O [roadmap](roadmap.md) separa o aceite local das homologações pendentes. A Fase 0 foi documentada em `4aa6cf9`. O inventário abaixo mantém as referências originais.
+
+## Fase 0
 
 **Data:** 13/12/2026. **Status:** arquitetura proposta e inventário estático concluídos; nenhuma integração de negócio implementada ou habilitada. Ambiente de produção não homologado.
 
@@ -13,7 +17,7 @@
 
 O HEAD local de `dev` corresponde à referência remota e o workspace estava limpo no início. Os backends foram lidos por GitHub GET, sem checkout, clone, escrita ou execução dos serviços. [references.json](references.json) registra árvores completas e arquivos inspecionados com blob SHA; as referências dos contratos usam commits imutáveis. Não foram consultadas outras branches.
 
-**RAGAS:** não foi encontrado artefato/dependência RAGAS nos caminhos, POMs e documentação inspecionados dessas referências. Os requisitos documentais anteriores também não presumem sua implementação. Há RAG real no agente, com PGVector, embeddings, guardrails e sincronização incremental, que permanece intacto. A afirmação de que estas versões incluem RAGAS exige confirmação de arquivo/artefato e revisão compatível, sem substituir silenciosamente `pos-ia`. Essa lacuna não impede o inventário, mas bloqueia declarar uma baseline de avaliação RAGAS preservada/verificada.
+**RAGAS** não foi localizado na inspeção da Fase 0 e está intencionalmente fora do escopo por [D-01](decisions/i01-local-foundation.md). Essa decisão encerra G-09 sem afirmar que houve avaliação. RAG, PGVector, embeddings, MCP, guardrails e memória permanecem intactos.
 
 ## Organização
 
@@ -48,12 +52,12 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 | G-06 | UI fala em conexão/inicialização; suíte usa revisão transitória `2026-07-28` com `server/discover` | Não implementar `initialize`/sessão legados como requisito da baseline |
 | G-07 | Agente aceita `Session-Id` arbitrário, não o devolve quando gerado e usa memória em processo sem política de TTL/ownership | BFF controla vínculo anônimo/conversa; definir armazenamento, retenção e isolamento antes de exposição pública |
 | G-08 | Snapshot é leitura atual; atualização vetorial somente no startup e sem API de status/refresh. Memórias antigas podem conservar fatos | Gate de revogação/publicação; não prometer atualização imediata nem habilitar sincronização fictícia |
-| G-09 | RAGAS não localizado nas revisões permitidas | Confirmar proveniência; manter código, referências e avaliações existentes intactos |
+| G-09 | RAGAS não localizado nas revisões permitidas | Encerrado por decisão de escopo em I-01. Preservar referências e avaliações existentes |
 | G-10 | LLM/embeddings têm timeout de 360s por chamada; host/deadline global do BFF não definido | Homologar budgets e comportamento de resultado desconhecido; não somar timeouts ingenuamente |
 | G-11 | Sem contratos de fontes globais/download, histórico de snapshots, publicação, refresh RAG ou histórico/exclusão de chats | Manter ações condicionais; registrar demanda de backend em fases próprias |
 | G-12 | Quarkus 4.0.1/Jackson novo no Knowledge e 3.40.1.1 no MCP/AI; seed não contém reconciliações administrativas históricas | Testar wire real e catálogo sintético/versão de dados; não alinhar versões nem seed automaticamente |
 
-## Evidência e limites
+## Evidência e limites da Fase 0
 
 Foram inspecionados Resources, DTOs, Tools, Services/policies relevantes, configurações, POMs, documentação e testes. Declarações de schema no código não equivalem a OpenAPI/JSON Schema gerado por uma instância em execução. As contagens de testes e homologações dos READMEs Java são históricas e são identificadas como tal no plano de testes; não foram reexecutadas nesta Fase 0.
 

@@ -17,9 +17,9 @@ O seed é didático e restrito a DEV/TEST. Reconciliações administrativas hist
 
 `/q/health`/live/ready estão documentados no Knowledge (incluindo datasource). Não presumir os mesmos endpoints nos outros dois POMs. Um listener/live reload do Quarkus ativo não prova startup bem-sucedido ou geração RAG publicada.
 
-## Configuração futura do BFF
+## Configuração do BFF
 
-Somente nomes **propostos**, não variáveis instaladas ou valores para copiar:
+A tabela registra a proposta da Fase 0. Em I-02, [a configuração local](foundation-i02.md) aceita somente DEV/TEST explícitos e mantém a integração desabilitada. O [exemplo](../../.env.example) lista os nomes implementados. As opções de identidade, habilitação por capacidade e PROD permanecem pendentes.
 
 | Grupo | Configuração a decidir |
 |---|---|
@@ -43,7 +43,7 @@ Em containers/hosts separados, localhost do BFF não é o host dos serviços. Pl
 | Execução MCP | Java gateway connect 1s/read 3s, retry 1×/200ms, circuito 5s; agregação pode atravessar várias páginas. Cliente MCP do agente limita Tool a 30s | 35s para chamada do Console, validar catálogo/tamanho e custo total |
 | Chat | Inferência e embedding 360s por chamada, possíveis Tools/reprompts; nenhum deadline total demonstrado | Referência de produto de 120s; **não habilitar** antes de alinhar limite do Java/proxy/hosting e consequência para memória/custo |
 
-Esses budgets não são configurações aplicadas nem SLOs aprovados. Debater o contrato total em vez de elevar timeout do browser a cada falha. Em geral, limite de processamento deve caber dentro da fronteira upstream/BFF/edge/browser com margens medidas; inferência e paginação agregadas precisam de orçamento global, não mera soma de defaults. Se o host não sustentar o tempo necessário, um contrato de job assíncrono exige evolução do backend — não simular polling com endpoint inexistente.
+I-02 usa os prazos propostos como valores locais para testes offline. Nenhum SLO foi aprovado. O limite de processamento deve caber nas margens medidas entre upstream, BFF, edge e navegador. Inferência e paginação agregadas precisam de orçamento global. Se o host não sustentar o tempo necessário, um contrato de job assíncrono exige evolução do backend.
 
 Estados distintos: loading inicial, atualização com dado permitido anterior, empty confirmado, falha de validação, falha parcial, stale com evidência, indisponibilidade, timeout e resultado de execução desconhecido. Indicar demora sem porcentagem/etapas fictícias. Abortar uma requisição Java não é garantia de cancelamento do trabalho; em MCP 2026 a interrupção da resposta sinaliza cancelamento, mas a efetividade da Tool Java ainda precisa de teste. Nunca replay automático de chat/escrita ou execução ambígua.
 
@@ -69,4 +69,4 @@ O script distribuído usa os endereços DEV e dados de catálogo reconciliado. N
 6. **Propagação e revogação:** commit → novo snapshot → geração publicada → caches/memórias, incluindo alteração de metadados, exclusão, rollback e startup indisponível. Falha de qualquer confirmação impede selo de sincronização global.
 7. **E2E visual:** desktop/tablet/mobile, ambos os temas, teclado/foco/diálogos, seleção/cópia integral e movimento reduzido. Home, AI, Pixel Grid, Modular Assembly, Header e preferências sem regressão.
 
-Cada execução registra commit, perfil, origem de dados, configuração não sensível, verificações, skips e limitações. Relatório sem payloads privados. RAGAS/avaliação semântica terá dataset/revisão/métricas rastreáveis depois da confirmação G-09; não inventar nota, limiar ou resultado aprovado.
+Cada execução registra commit, perfil, origem de dados, configuração não sensível, verificações, skips e limitações. Relatório sem payloads privados. G-09 foi encerrado por decisão de escopo. Uma avaliação semântica futura exige dados e métricas rastreáveis, sem pressupor RAGAS ou resultados aprovados.

@@ -28,8 +28,14 @@ Projete e revise a fronteira de confiança entre navegador, Next.js BFF, provedo
 - Fixar destinos upstream no servidor, bloquear redirecionamentos inesperados e validar esquemas/hosts/portas. Não permitir URLs livres de MCP, downloads internos ou proxy genérico. CORS não impede chamadas servidor-servidor nem substitui autenticação.
 - Definir limite de corpo, resposta, taxa, concorrência e orçamento por sessão/operação; considerar custo do LLM e paginação agregada das Tools. Limites do formulário não bastam.
 - Renderizar texto e conteúdo externo sem HTML executável ou carregamento automático de imagens/links. Markdown rico somente após solução de sanitização autorizada. Não executar código, SQL ou comandos obtidos de Tools ou fontes.
-- Guardrails e juiz de saída permanecem no Java, mas não substituem autorização, isolamento, factualidade ou avaliação RAGAS. Não enviar corpus restrito a um modelo público esperando que ele faça redação de segredos.
+- Guardrails e juiz de saída permanecem no Java. Verificar autorização, isolamento e factualidade separadamente. Não enviar corpus restrito a um modelo público esperando que ele faça redação de segredos.
 - Minimizar logs: evento, status, código e correlação segura; não registrar perguntas, senhas, cookies, Authorization, JSON integral de evidências ou SQL. Auditar no serviço responsável, sem eventos de negócio fabricados no BFF.
+
+## Erros seguros e internacionalização
+
+- Serialize apenas códigos permitidos e metadados mínimos validados. Não repasse mensagens de backend, exceções, stack, desafios, identificadores externos ou detalhes do provedor ao catálogo ou à UI. Não interpole valores rejeitados em traduções.
+- Normalize falhas desconhecidas para um código genérico, sem refletir a entrada. Resolva a mensagem segura no catálogo do idioma. Rejeite chaves herdadas. Em autenticação, evite textos que revelem a existência de contas, objetos privados ou motivos internos de recusa.
+- Preserve a distinção operacional entre 401, 403 e indisponibilidade sem usar traduções como prova de identidade, autorização, expiração ou sucesso.
 
 ## Gates e validação
 

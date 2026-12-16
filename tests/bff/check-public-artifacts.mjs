@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+
+// Executar após o build. Não imprimir trechos, valores de ambiente ou conteúdo de páginas.
+const app = ".next/server/app";
+const counts = { js: 0, html: 0, rsc: 0 };
+const internal = /(?:127\.0\.0\.1|localhost|\[::1\]):(?:808[134]|908[134])\b|KNOWLEDGE_SERVICE_BASE_URL|MCP_SERVER_URL|PORTFOLIO_AI_BASE_URL|BFF_(?:ENV|HTTP_|INTEGRATION_|[A-Z]+_TIMEOUT_MS)|bff-private-canary/iu;
+
+function scan(directory, extensions) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      scan(file, extensions);
+      continue;
+    }
+    const extension = path.extname(file).slice(1);
+    if (!extensions.includes(extension)) continue;
+    assert.ok(!internal.test(readFileSync(file, "utf8")), "Referência interna em " + file);
+    counts[extension]++;
+  }
+}
+
+for (const page of ["index", "portfolio-ai", "portfolio-knowledge-service", "mcp-portfolio-server"]) {
+  for (const extension of ["html", "rsc"]) {
+    const file = path.join(app, page + "." + extension);
+    assert.ok(existsSync(file), "Artefato ausente em " + file);
+  }
+}
+scan(".next/static", ["js"]);
+scan(app, ["html", "rsc"]);
+assert.ok(counts.js > 0);
+console.log(JSON.stringify(counts));

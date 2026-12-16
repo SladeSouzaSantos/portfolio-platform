@@ -1,0 +1,27 @@
+/** Contrato público mínimo. Nunca recebe a mensagem ou os headers do upstream. */
+export const bffErrorCodes = Object.freeze([
+  "CONFIGURATION_INVALID",
+  "INTEGRATION_DISABLED",
+  "REQUEST_INVALID",
+  "REQUEST_CANCELLED",
+  "UPSTREAM_TIMEOUT",
+  "UPSTREAM_UNAVAILABLE",
+  "UPSTREAM_HTTP_ERROR",
+  "UPSTREAM_REDIRECT_BLOCKED",
+  "UPSTREAM_RESPONSE_INVALID",
+  "UPSTREAM_RESPONSE_TOO_LARGE",
+  "INTERNAL_ERROR",
+] as const);
+
+export type BffErrorCode = (typeof bffErrorCodes)[number];
+
+export function isBffErrorCode(value: unknown): value is BffErrorCode {
+  return bffErrorCodes.some(code => code === value);
+}
+
+export interface SafeBffError {
+  readonly code: BffErrorCode;
+  readonly correlationId: string;
+  /** Interromper a espera não comprova que o serviço interrompeu a execução. */
+  readonly outcome: "not-started" | "unknown";
+}

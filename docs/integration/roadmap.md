@@ -34,7 +34,7 @@
 
 ```mermaid
 flowchart TD
-    F0[Fase 0: inventário e decisões documentadas] --> I01[I-01: proveniência e decisões abertas]
+    F0[Fase 0: inventário e decisões documentadas] --> I01[I-01: decisões arquiteturais]
     I01 --> I02[I-02: fundação server-side BFF]
     I01 --> I03[I-03: identidade e delegação]
     I01 --> I04[I-04: recorte público e PROD Java]
@@ -58,11 +58,24 @@ flowchart TD
 
 O grafo expressa precedências, não execução paralela autorizada. I-11 pode ser exercido em TEST isolado sem publicação pública; operações de visibilidade/exclusão expostas publicamente continuam bloqueadas até I-12/I-13.
 
+## Aceite de I-01 e I-02 em 15/12/2026
+
+| Critério | Evidência e situação |
+|---|---|
+| I-01 · Escopo e responsabilidades | **Atendido.** [D-01 a D-05](decisions/i01-local-foundation.md) registram BFF, Java independente, acesso e ambiente inicial. G-09 encerrado por decisão explícita de excluir RAGAS |
+| I-01 · Identidade e auditoria | **Pendente.** P-01 a P-04 documentam alternativas. Faltam aprovações de IdP, biblioteca, store, ciclo da sessão, capacidades e delegação por ator |
+| I-01 · Visibilidade | **Pendente.** P-05 exige contrato público por registro, atributo, fonte, relação e total, com revogação em MCP, RAG, memória e caches |
+| I-01 · Operação | **Parcial.** P-06 registra DEV/TEST e recusa PROD. Faltam topologia de TEST, hosting, segurança de PROD, limites de taxa, concorrência, custo e prazos medidos fim a fim |
+| I-02 · Configuração e transporte | **Atendido offline.** [Fundação](foundation-i02.md) valida perfis locais, destinos, operações, limites, cancelamento, correlação e ausência de replay. Cliente real bloqueado, sem rota, proxy ou banco |
+| I-02 · Erros e i18n | **Atendido offline.** Contrato sem texto, catálogos íntegros, 11 códigos cobertos e mensagem genérica para desconhecidos |
+| I-02 · Isolamento | **Atendido no build local.** [Validação](evidence/i01-i02/validation.json) inclui compilação negativa no cliente e inspeção de JS, HTML e RSC das demos. Sem credenciais reais, sessões ou serviços em execução |
+| I-02 · Aceite integrado | **Pendente.** Revalidar isolamento, destinos e prazos na topologia aprovada. Não há evidência de operação real ou segurança de PROD. I-03 em diante permanecem fora desta entrega |
+
 ## Backlog com critérios de aceite
 
 | ID / prioridade | Escopo e responsável principal | Dependências | Critérios de aceite verificáveis |
 |---|---|---|---|
-| I-01 / P0 | Confirmar proveniência RAGAS, política pública e decisões de identidade/hosting — arquitetura, produto e responsáveis Java | G-01/02/09/10 | Artefato/commit RAGAS confirmado sem sair das branches autorizadas ou divergência aceita explicitamente; definição de registro/campo público; IdP/delegação/store, perfil e budgets registrados. Não declarar corpus público com base só em URL mascarada |
+| I-01 / P0 | Decidir política pública, identidade e ambientes — arquitetura, produto e responsáveis Java | G-01/02/03/08/10 | Definição de registro e campo público, IdP, biblioteca, delegação, sessão, perfis e limites aprovados. Não declarar corpus público com base só em URL mascarada |
 | I-02 / P0 | Fundação BFF server-side — frontend | I-01, instruções 11–13 | Configuração validada por ambiente, módulos exclusivos de servidor, allowlists, nenhuma chamada de negócio em build/cliente; nenhuma credencial/host interno em bundle/HTML/RSC. Sem proxy arbitrário ou acesso a bancos |
 | I-03 / P0 | Contrato real de identidade/delegação — segurança, IdP e Java | I-01 | OIDC/protocolo aprovado, mapeamento de capacidades, audiência e ator auditável; Knowledge/MCP aceitam mecanismo confiável. Basic local não apresentado como SSO; testes de negação e de claims inválidas |
 | I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | GET públicos completos por escopo, relações/totalizadores/evidências sem privados; Record visibility distinta de code visibility; builds por perfil e autorização internos homologados. Fixtures de ataque por IDs/relacionamentos/corpus não vazam dados |
@@ -75,7 +88,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-11 / P1 | CRUD por agregado, somente em contexto autorizado — frontend/Knowledge | I-08 e isolamento TEST | Create/Update por DTO exato, version obrigatório, conflitos 409 recuperáveis; importados e dependências preservados; ator e estados auditados após commit real. Sem PATCH/PUT genérico, bulk ou retries cegos. Primeiro em dados sintéticos, sem alterar seed histórico |
 | I-12 / P0 | Propagação/revogação verificável — Knowledge/MCP/AI e operação | I-04/I-11 | Revisão/recorte/generation conhecidos por contrato de status; mudança e exclusão não permanecem em MCP/RAG/memória/cache além da política aprovada; falha bloqueia acesso inseguro, rollback preserva última geração permitida, testes de corpus retirado e conversas antigas |
 | I-13 / P0 | Habilitar publicação/visibilidade/exclusão públicas — frontend e Java | I-12 | Nenhuma ação promete publicação/sincronização sem contrato e confirmação de todos os estágios; política de retirada homologada; atualização somente no startup não aceita como revogação imediata |
-| I-14 / P1 | Homologação fim a fim, UX e avaliação — QA/arquitetura | Incrementos escolhidos concluídos e gates resolvidos | Suítes de contrato/segurança/resiliência em TEST, quatro rotas/temas/viewport/teclado/redução de movimento, sem regressão. Evidências separadas de testes determinísticos e avaliação semântica/RAGAS; skips e limitações explícitos; nenhuma promoção PROD automática |
+| I-14 / P1 | Homologação fim a fim, UX e avaliação — QA/arquitetura | Incrementos escolhidos concluídos e gates resolvidos | Suítes de contrato/segurança/resiliência em TEST, quatro rotas/temas/viewport/teclado/redução de movimento, sem regressão. Evidências separadas de testes determinísticos e avaliação semântica, skips e limitações explícitos, nenhuma promoção PROD automática |
 
 ### Recorte recomendável para os primeiros incrementos
 

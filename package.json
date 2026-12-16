@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:bff": "node --conditions=react-server --import ./tests/bff/register-server-only.mjs --test tests/bff/*.test.mts",
+    "test:bff:boundary": "node tests/bff/check-next-boundary.mjs",
+    "test:bff:artifacts": "node tests/bff/check-public-artifacts.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

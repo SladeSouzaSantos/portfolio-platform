@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "branch": "dev",
+  "baseCommit": "4aa6cf927badef64a1a63d01feff61fca19200a6",
+  "workingTree": "I-01 e I-02 locais, sem commit",
+  "references": "../../references.json",
+  "environment": {
+    "platform": "Windows",
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "eslint": "9.39.5",
+    "packageManager": "Yarn 4.19.0 sem cache local no Corepack. Scripts via npm e binários de node_modules preservados.",
+    "profiles": "DEV e TEST sintéticos. Build otimizado da UI com BFF_ENV=test e marcador sintético de servidor.",
+    "dependenciesInstalled": false
+  },
+  "checks": {
+    "recoveredOfflineTests": 58,
+    "test:bff": { "passed": 71, "failed": 0, "skipped": 0 },
+    "i18n": { "locale": "pt-BR", "catalogs": 5, "integrationCodes": 11, "unknownFallback": "INTERNAL_ERROR" },
+    "test:bff:boundary": { "serverComponentBuild": 0, "clientPresentationBuild": 0, "clientServerImportRejected": true, "expectedNegativeBuildExit": 1 },
+    "tsc --noEmit --incremental false": 0,
+    "eslint .": { "errors": 0, "warnings": 4, "warningSource": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs" },
+    "next build": { "exit": 0, "staticApplicationRoutes": 4 },
+    "test:bff:artifacts": { "js": 23, "html": 6, "rsc": 29, "internalPatternMatches": 0 }
+  },
+  "limitations": [
+    "Node emitiu MODULE_TYPELESS_PACKAGE_JSON durante a execução da suíte.",
+    "Inspeção limitada aos padrões do teste de artefatos. Nenhuma credencial real fornecida.",
+    "Sem execução de Java, chamadas de negócio, autenticação, testes visuais ou homologação integrada de TEST ou PROD.",
+    "Os prazos e limites validados offline não foram homologados em infraestrutura real."
+  ]
+}

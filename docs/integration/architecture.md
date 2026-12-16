@@ -1,6 +1,6 @@
 # Arquitetura proposta de integração
 
-Estado observado e referências: [baseline da Fase 0](README.md). Todos os caminhos `src/server/`, `src/contracts/`, `src/app/api/` e `tests/` apresentados abaixo são **propostas**, não arquivos implementados.
+Consulte a [baseline da Fase 0](README.md) e as [decisões de I-01](decisions/i01-local-foundation.md). A [fundação I-02](foundation-i02.md) implementa configuração, transporte isolado, contratos mínimos de erro e testes offline. Rotas, autenticação, adapters e fluxos integrados abaixo permanecem propostas.
 
 ## Fronteiras e fluxo
 
@@ -65,7 +65,7 @@ Manter três representações: DTO upstream validado em runtime; resultado segur
 
 Os métodos e schemas exatos das entradas BFF serão decididos no incremento correspondente. Não gerar stubs nem tratá-las como APIs já existentes. Um segmento dinâmico de recurso administrativo só será aceitável com allowlist de contrato/método/campos, jamais como proxy irrestrito.
 
-Resultado do BFF deve distinguir sucesso vazio de falha. Para falhas de entrada, autorização, conflito, upstream, protocolo, timeout e resultado desconhecido, propor `code`, mensagem segura, `correlationId`, violações de campo sanitizadas quando existentes e indicação de recuperabilidade. Não atribuir certeza de não execução a uma desconexão. Não devolver bodies/headers de upstream sem revisão.
+O BFF deve distinguir sucesso vazio de falha. Em I-02, `SafeBffError` contém apenas `code`, `correlationId` e `outcome`. A apresentação traduz códigos usando o [catálogo de integração](../../src/utils/integration.pt-BR.json). Violações de campos, recuperabilidade e mapeamentos de domínio exigem contratos próprios. Não atribuir certeza de não execução a uma desconexão nem devolver bodies ou headers de upstream.
 
 ## Estrutura futura proposta
 

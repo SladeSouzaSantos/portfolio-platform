@@ -1,0 +1,13 @@
+{
+  "CONFIGURATION_INVALID": "A integração está indisponível.",
+  "INTEGRATION_DISABLED": "A integração ainda não está disponível.",
+  "REQUEST_INVALID": "Revise os dados da solicitação.",
+  "REQUEST_CANCELLED": "A espera pela resposta foi interrompida.",
+  "UPSTREAM_TIMEOUT": "O tempo de espera pela resposta terminou.",
+  "UPSTREAM_UNAVAILABLE": "Não foi possível obter uma resposta do serviço.",
+  "UPSTREAM_HTTP_ERROR": "Não foi possível confirmar o resultado da solicitação.",
+  "UPSTREAM_REDIRECT_BLOCKED": "Não foi possível acessar o serviço com segurança.",
+  "UPSTREAM_RESPONSE_INVALID": "Não foi possível interpretar a resposta do serviço.",
+  "UPSTREAM_RESPONSE_TOO_LARGE": "A resposta excedeu o limite de tamanho.",
+  "INTERNAL_ERROR": "Não foi possível confirmar o resultado da solicitação."
+}

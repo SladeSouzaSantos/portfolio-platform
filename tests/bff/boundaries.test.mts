@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const walk = (directory: string): string[] => readdirSync(directory, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(path.join(directory, item.name)) : [path.join(directory, item.name)]);
+
+test("Marker original incluído no Next rejeita importação fora de react-server", () => {
+  const child = spawnSync(process.execPath, ["--import", new URL("./register-server-only.mjs", import.meta.url).href, "--input-type=module", "-e", `await import(${JSON.stringify(new URL("../../src/server/config/environment.ts", import.meta.url).href)})`], { encoding: "utf8", cwd: root });
+  assert.notEqual(child.status, 0); assert.match(child.stderr, /cannot be imported from a Client Component/);
+});
+
+test("Todos os módulos da fundação marcam fronteira; UI/app não importam a integração", () => {
+  for (const file of walk(path.join(root, "src/server"))) assert.match(readFileSync(file, "utf8"), /^import "server-only";/);
+  for (const directory of ["src/app", "src/components", "src/lib", "src/data"]) for (const file of walk(path.join(root, directory)).filter(file => /\.[cm]?[jt]sx?$/.test(file))) assert.doesNotMatch(readFileSync(file, "utf8"), /(?:@\/server\/|(?:\.\.\/)+server\/)/, file);
+  assert.ok(!walk(path.join(root, "src/app")).some(file => /(?:^|[\\/])route\.[jt]s$/.test(file)));
+});
+
+test("Referências fixadas e dependências da baseline permanecem inalteradas", () => {
+  const refs = JSON.parse(readFileSync(path.join(root, "docs/integration/references.json"), "utf8"));
+  assert.deepEqual(refs.repositories.map((repo: { repository: string; referenceBranch: string; commit: string }) => [repo.repository, repo.referenceBranch, repo.commit]), [
+    ["portfolio-platform", "dev", "664a69e857e1c4f28d01cb6bd538b7520ea94c70"],
+    ["portfolio-knowledge-service", "pos-ia", "27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1"],
+    ["mcp-portfolio-server", "pos-ia", "3ded6b0c47ce73e4b146046f135e1c695b75728d"],
+    ["portfolio-ai", "pos-ia", "b2bb933eb5faaeabddd8d605744aed8a58c30a64"],
+  ]);
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  assert.deepEqual(pkg.dependencies, { "@gsap/react": "^2.1.2", gsap: "^3.15.1", next: "16.5.1", react: "19.3.1", "react-dom": "19.3.1" });
+});

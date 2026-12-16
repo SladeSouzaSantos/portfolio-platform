@@ -10,7 +10,7 @@ Defina testes que comprovem contratos, isolamento e comportamento observável, s
 2. Classifique a operação como leitura, inferência com custo/memória, escrita administrativa, migração ou alteração de índice. Um POST MCP de consulta não é autorização para executar mutações arbitrárias. Teste chamado de "read-only" pode ainda ter opções de inferência e dependências iniciadas com escrita no índice.
 3. Use TEST isolado, dados sintéticos e recursos descartáveis explicitamente destinados ao teste. Não executar CRUD, reconciliação, Flyway, testes de PGVector ou inicialização com ingestão sobre DEV persistente/PROD por conveniência.
 4. Inspecione scripts antes de executá-los. Flags como `--reconcile`, smoke com LLM, indisponibilidade intencional e testes de banco exigem seu escopo específico; não os executar na Fase 0 documental.
-5. Preserve RAGAS, datasets, métricas e resultados quando existirem na referência autorizada. Se não forem encontrados, registre a pendência de proveniência; não rotule smoke HTTP ou aprovação de juiz como avaliação semântica RAGAS.
+5. Preserve datasets, métricas e resultados existentes. RAGAS está fora do escopo por decisão de produto. Smoke HTTP e aprovação de juiz não comprovam qualidade semântica.
 
 ## Camadas de teste para implementação futura
 
@@ -34,6 +34,12 @@ Defina testes que comprovem contratos, isolamento e comportamento observável, s
 - Na baseline MCP `2026-07-28`, não aceitar sessão persistente/handshake legado silenciosamente. Testar ambos Content-Types e não interpretar cada bloco textual como um objeto único agregado.
 - RAG desatualizado e memória anterior não comprovam revogação. Capturar evidência separada de catálogo alterado, snapshot projetado e geração indexada; nenhuma afirmação de sincronização sem contrato de status.
 - Conteúdo malicioso em resposta, fonte ou Tool permanece texto inerte. Sem exfiltração para URL, imagem ou analytics.
+
+## Internacionalização e contratos
+
+- Valide offline a leitura UTF-8 e a estrutura dos catálogos JSON de runtime. Verifique se cada chave referenciada tem tradução utilizável em cada idioma suportado, inicialmente pt-BR. Cubra acessos dinâmicos com conjuntos explícitos de códigos e confira referências estáticas com TypeScript.
+- Teste códigos conhecidos, futuros, malformados e herdados. Comprove que a apresentação usa a mensagem genérica do catálogo em caso desconhecido, sem ecoar entradas ou exceções, e que o contrato serializado permanece independente do idioma.
+- Verifique que mensagens de integração e autenticação não expõem credenciais, causas internas, URLs ou dados privados e que o cancelamento local não é apresentado como confirmação remota.
 
 ## Execução e relatório
 

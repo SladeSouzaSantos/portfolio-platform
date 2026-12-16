@@ -68,6 +68,6 @@ Antes de habilitar edição de visibilidade/exclusão em integração pública, 
 - Mapeamento de identidades/claims às capacidades e forma de delegação para Java/MCP, preservando ator individual auditável.
 - Recorte público por registro/atributo/fonte, inclusive agregações e corpus/memórias; política de retenção e exclusão de chat.
 - Limites de uso, budgets e operação segura em infraestrutura concreta; status verificável de revogação.
-- Evidência RAGAS da revisão solicitada e avaliação semântica/segurança separadas dos testes determinísticos.
+- Avaliação semântica e de segurança separada dos testes determinísticos. RAGAS foi excluído do escopo em [I-01](decisions/i01-local-foundation.md).
 
 Referências de apoio: [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) e guias de autenticação/data security do Next.js instalado. São diretrizes, não prova de que os controles já estão implementados.
