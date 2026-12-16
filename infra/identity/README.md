@@ -1,6 +1,6 @@
 # Operação local de identidade · I-03.2
 
-**Bloqueado em 16/12/2026.** Manter DEV e TEST parados. O [relatório de rede](../../docs/integration/evidence/i03-2.md) registra o acesso entre bridges e a origem compartilhada no HAProxy. O lançador recusa `up` e `verify` com `ISOLATION_REVIEW_REQUIRED` antes de criar arquivos ou processos Docker. Não há variável para ignorar a revisão. Não executar `docker compose up` diretamente.
+**Bloqueado em 16/12/2026.** Manter DEV e TEST parados. O lançador recusa `up` e `verify` com `ISOLATION_REVIEW_REQUIRED` antes de criar arquivos ou processos Docker. Não executar `docker compose up` diretamente. A [reconciliação pós-formatação](../../docs/integration/evidence/i03-2-environment.md) registra as opções efetivas do daemon, a colisão de CIDRs e o ensaio controlado proposto. Os [testes anteriores](../../docs/integration/evidence/i03-2.md) documentam o acesso entre bridges e a rejeição do HAProxy.
 
 ## Pré-requisitos e limites
 

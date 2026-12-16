@@ -1,6 +1,6 @@
 # Integração dos backends
 
-**Atualização de 16/12/2026** · A retomada de `dev@5d73aeb` preserva [I-01](decisions/i01-local-foundation.md), a [fundação BFF offline](foundation-i02.md) e o [contrato de I-03.1](identity-i03.md). Para I-03.2, consulte o [desenho original](identity-lab-i03.md), a [operação local](../../infra/identity/README.md), as [evidências de isolamento](evidence/i03-2.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
+**Atualização de 16/12/2026** · A retomada de `dev@78f5b53` preserva [I-01](decisions/i01-local-foundation.md), a [fundação BFF offline](foundation-i02.md) e o [contrato de I-03.1](identity-i03.md). I-03.2 continua bloqueado após a [reconciliação do Windows, WSL e Docker](evidence/i03-2-environment.md). Consulte a [operação local](../../infra/identity/README.md), os [ensaios de conectividade](evidence/i03-2.md) e o [roadmap](roadmap.md). O inventário da Fase 0, documentado em `4aa6cf9`, mantém as referências originais.
 
 ## Fase 0
 
