@@ -6,6 +6,7 @@ export type DeadlineKind = "catalog" | "administration" | "discovery" | "executi
 export interface ServerConfig {
   readonly environment: BffEnvironment;
   readonly integrationEnabled: false;
+  readonly publicProjectsDevEnabled: boolean;
   readonly upstreams: Readonly<{ knowledge: string; mcp: string; assistant: string }>;
   readonly deadlines: Readonly<Record<DeadlineKind, number>>;
   readonly limits: Readonly<{ requestBytes: number; responseBytes: number }>;
@@ -21,7 +22,7 @@ const deadlineKeys: Record<DeadlineKind, string> = {
   chat: "BFF_CHAT_TIMEOUT_MS",
 };
 const knownKeys = new Set([
-  "BFF_ENV", "BFF_INTEGRATION_ENABLED", ...upstreamKeys, ...Object.values(deadlineKeys),
+  "BFF_ENV", "BFF_INTEGRATION_ENABLED", "BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED", ...upstreamKeys, ...Object.values(deadlineKeys),
   "BFF_HTTP_MAX_REQUEST_BYTES", "BFF_HTTP_MAX_RESPONSE_BYTES",
 ]);
 const validatedConfigs = new WeakSet<ServerConfig>();
@@ -29,6 +30,11 @@ const validatedConfigs = new WeakSet<ServerConfig>();
 /** Só o objeto congelado e validado aqui pode fornecer destinos ao transporte. */
 export function isServerConfig(value: ServerConfig): boolean {
   return validatedConfigs.has(value);
+}
+
+export function isPublicProjectsDevEnabled(env: EnvironmentValues = process.env): boolean {
+  return env.NODE_ENV === "development" && env.BFF_ENV === "dev" &&
+    env.BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED === "true";
 }
 
 export class ConfigurationError extends BffFault {
@@ -63,6 +69,10 @@ function localDestination(raw: string | undefined, key: string, path: string): s
 export function readServerConfig(env: EnvironmentValues = process.env): ServerConfig {
   if (env.BFF_ENV !== "dev" && env.BFF_ENV !== "test") throw new ConfigurationError(["BFF_ENV"]);
   if (env.BFF_INTEGRATION_ENABLED !== undefined && env.BFF_INTEGRATION_ENABLED !== "false") throw new ConfigurationError(["BFF_INTEGRATION_ENABLED"]);
+  const enablePublicProjects = env.BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED;
+  if (enablePublicProjects !== undefined && enablePublicProjects !== "false" && enablePublicProjects !== "true") {
+    throw new ConfigurationError(["BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED"]);
+  }
   for (const key of Object.keys(env)) {
     const normalized = key.toUpperCase();
     const publicKey = normalized.startsWith("NEXT_PUBLIC_") && normalized.slice("NEXT_PUBLIC_".length);
@@ -82,10 +92,15 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
   if (new Set(ports).size !== ports.length || (!development && ports.some(port => ["8084", "8083", "8081"].includes(port)))) {
     throw new ConfigurationError([...upstreamKeys]);
   }
+  const publicProjectsDevEnabled = isPublicProjectsDevEnabled(env);
+  if (publicProjectsDevEnabled && (!upstreams.knowledge.startsWith("https://") || env.NODE_TLS_REJECT_UNAUTHORIZED === "0")) {
+    throw new ConfigurationError([upstreamKeys[0]]);
+  }
   const deadline = (kind: DeadlineKind, fallback: number) => integer(env, deadlineKeys[kind], fallback, 300_000);
   const config: ServerConfig = Object.freeze({
     environment: env.BFF_ENV,
     integrationEnabled: false,
+    publicProjectsDevEnabled,
     upstreams,
     deadlines: Object.freeze({
       catalog: deadline("catalog", 5_000),

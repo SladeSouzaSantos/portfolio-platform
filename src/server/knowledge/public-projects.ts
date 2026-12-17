@@ -1,4 +1,5 @@
 import "server-only";
+import type { PublicProjectsPage } from "../../contracts/bff/public-projects.ts";
 import type { ServerConfig } from "../config/environment.ts";
 import { requestUpstream } from "../http/client.ts";
 import type { RequestContext } from "../http/context.ts";
@@ -6,14 +7,6 @@ import { BffFault } from "../http/errors.ts";
 import type { UpstreamResponse } from "../http/transport.ts";
 import { knowledgeProjectsPagination, type KnowledgePublicProjectsRequest } from "../http/upstreams.ts";
 import { isRecord, readProjectPageQuery } from "./project-pagination.ts";
-
-export interface PublicProjectsPage {
-  readonly page: number;
-  readonly size: number;
-  readonly total: number;
-  readonly hasNext: boolean;
-  readonly items: readonly Readonly<{ id: string; name: string }>[];
-}
 
 type PublicProjectsTransport = (
   config: ServerConfig,

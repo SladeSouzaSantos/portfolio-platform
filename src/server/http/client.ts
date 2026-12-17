@@ -1,16 +1,19 @@
 import "server-only";
-import type { ServerConfig } from "../config/environment.ts";
+import { isServerConfig, type ServerConfig } from "../config/environment.ts";
 import type { RequestContext } from "./context.ts";
 import { BffFault } from "./errors.ts";
+import { executeHttpRequest, type UpstreamResponse } from "./transport.ts";
 import type { UpstreamRequest } from "./upstreams.ts";
 
-/** Fronteira para uso futuro. I-02 não habilita chamadas, mesmo em DEV/TEST. */
-export function requestUpstream(
+export async function requestUpstream(
   config: ServerConfig,
   request: UpstreamRequest,
   context: RequestContext,
   signal?: AbortSignal,
-): Promise<never>;
-export async function requestUpstream(): Promise<never> {
-  throw new BffFault("INTEGRATION_DISABLED");
+): Promise<UpstreamResponse> {
+  if (process.env.NODE_ENV !== "development" || !isServerConfig(config) || !config.publicProjectsDevEnabled ||
+      request.operation !== "knowledge.public.projects") {
+    throw new BffFault("INTEGRATION_DISABLED");
+  }
+  return executeHttpRequest(config, request, context, fetch, signal);
 }

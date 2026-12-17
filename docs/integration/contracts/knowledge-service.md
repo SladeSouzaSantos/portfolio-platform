@@ -61,7 +61,7 @@ Os totais de Overview são globais do catálogo. `cataloguedSkills` e `skillVoca
 
 O adapter exige HTTP 200 com JSON, campos exatos da página e de cada item, identificadores únicos na página e `total` inteiro seguro e não negativo. Exige que `page` e `size` correspondam à consulta e que a página tenha exatamente a quantidade esperada pelo total publicado. Entrega `{ page, size, total, hasNext, items }` com apenas `id` e `name` por item. O limite de navegação respeita o último índice aceito pelo Java. A ordem por ID vem do serviço. [Validador público](../../../src/server/knowledge/public-projects.ts).
 
-As falhas usam os códigos e traduções existentes do catálogo `integration.pt-BR.json`. O cliente padrão continua bloqueado antes de qualquer acesso de rede. Neste incremento, a operação é executada pelo transporte restrito da sonda DEV. [Evidências do I-04](../evidence/i04-public-projects.md) · [Homologação BFF em DEV](../evidence/i05-knowledge-public-dev.md).
+As falhas usam os códigos e traduções existentes do catálogo `integration.pt-BR.json`. A rota de mesma origem `GET /api/knowledge/public/projects` foi acrescentada no I-07. O cliente continua bloqueado por padrão e só encaminha essa operação no `next dev`, com `BFF_ENV=dev` e `BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED=true`. A rota aceita apenas `page` e `size` e envia `Cache-Control: no-store` também nos erros. [Evidências do I-04](../evidence/i04-public-projects.md) · [Homologação BFF em DEV](../evidence/i05-knowledge-public-dev.md) · [Ensaio ponta a ponta](../evidence/i07-knowledge-studio-dev.md).
 
 ## Adapter I-05.1
 

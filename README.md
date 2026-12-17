@@ -1,6 +1,6 @@
 # Portfolio Platform
 
-Base modular em português do Brasil que reúne três projetos independentes. A estrutura semântica e o roteamento da Fase 01 foram preservados. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta a demonstração conversacional local baseada no Premium Concept aprovado no Figma. O MCP Portfolio Server oferece um Developer Console demonstrativo com catálogo, parâmetros, resultados e histórico em memória. O Portfolio Knowledge Service apresenta o [Knowledge Studio demonstrativo](ui-ux/prototypes/portfolio-knowledge-service/README.md), com consulta pública, prévia administrativa com Login/Logout, indicadores calculados, oito áreas, filtros, seleção e inspeção de fixtures fictícias. Não há integração com backends.
+Base modular em português do Brasil que reúne três projetos independentes. A Home e a navegação compartilhada consomem os Design Tokens. O Portfolio AI apresenta a demonstração conversacional local baseada no Premium Concept aprovado no Figma. O MCP Portfolio Server oferece um Developer Console demonstrativo com catálogo, parâmetros, resultados e histórico em memória. O [Knowledge Studio](ui-ux/prototypes/portfolio-knowledge-service/README.md) apresenta consulta e administração demonstrativas. A área **Projetos** do visitante tem [integração opcional em DEV](docs/integration/knowledge-studio-dev.md) com o catálogo público do Knowledge Service.
 
 | Rota | Módulo | Subtítulo |
 | --- | --- | --- |
@@ -145,9 +145,9 @@ A partir de `xl`, `DesktopNavigation` desloca um indicador entre links reais, si
 
 Em telas menores, `ResponsiveNavigation` preserva o hamburger, a expansão reversível, nomes acessíveis, `aria-expanded`, `aria-controls`, foco e links inertes quando fechado. O painel continua ancorado abaixo dos controles, com rolagem limitada; fecha por Escape, clique externo, saída do foco e seleção de rota. Seu chunk de efeitos permanece sob demanda. A descrição contextual do header aparece somente no desktop. Consulte o [relatório histórico do menu responsivo](ui-ux/prototypes/portfolio-platform/responsive-menu-refinement/README.md) e a [consolidação visual anterior](ui-ux/prototypes/portfolio-platform/final-experience-refinement/README.md). Links e switch preservam foco visível e alvos dos tokens. Os metadados declaram um favicon SVG vazio; a automação das transições ainda registrou uma busca incidental por `favicon.ico`, documentada no relatório.
 
-## Engenharia de integração — Fase 0
+## Engenharia de integração
 
-A [arquitetura BFF e o inventário dos contratos Java/Quarkus](docs/integration/README.md) registram a análise das referências `dev`/`pos-ia`, a política pública/administrativa proposta, bloqueadores e roadmap com critérios de aceite. As [instruções permanentes de engenharia](docs/instructions/README.md) são referenciadas pelo `AGENTS.md`. Esta fase é documental: as interfaces e demonstrações permanecem sem integração de negócio.
+A [arquitetura BFF e o inventário dos contratos Java/Quarkus](docs/integration/README.md) registram a análise das referências `dev`/`pos-ia`, os requisitos de acesso e o roadmap. As [instruções permanentes de engenharia](docs/instructions/README.md) são referenciadas pelo `AGENTS.md`. O [ensaio ponta a ponta do I-07](docs/integration/evidence/i07-knowledge-studio-dev.md) documenta o primeiro recorte funcional em DEV.
 
 ## Validação
 

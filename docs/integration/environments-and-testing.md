@@ -25,7 +25,7 @@ O seed é didático e restrito a DEV/TEST. Reconciliações administrativas hist
 
 ## Configuração do BFF
 
-A tabela registra propostas da Fase 0. A [configuração atual](foundation-i02.md) aceita `BFF_ENV=dev` para DEV e `BFF_ENV=test` no contexto automatizado. `BFF_INTEGRATION_ENABLED=false` permanece obrigatório. O [exemplo](../../.env.example) lista os nomes implementados. A habilitação por capacidade, a identidade e PROD permanecem pendentes.
+A [configuração atual](foundation-i02.md) aceita `BFF_ENV=dev` para DEV e `BFF_ENV=test` no contexto automatizado. `BFF_INTEGRATION_ENABLED=false` permanece obrigatório. No I-07, `BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED=true` habilita somente a lista pública de Projetos no `next dev` com `BFF_ENV=dev` e origem HTTPS de loopback. O [exemplo](../../.env.example) mantém a opção desligada. Identidade, operação administrativa e PROD permanecem pendentes.
 
 | Grupo | Configuração a decidir |
 |---|---|
@@ -39,9 +39,9 @@ A configuração do BFF usa nomes próprios. Nomes Java como `PORTFOLIO_KNOWLEDG
 
 ### Quando configurar `.env.local` em DEV
 
-1. Aguarde a aprovação da primeira operação real e dos controles de acesso e visibilidade aplicáveis, do transporte e dos destinos DEV. O adapter I-05.1 e suas fixtures funcionam sem criar o arquivo.
+1. Para a lista sintética de Projetos, siga a [configuração DEV aprovada](knowledge-studio-dev.md). A demonstração e a suíte offline funcionam sem `.env.local`. Use a revisão dos valores reais antes de ligar o fluxo a um catálogo real.
 2. Na raiz do Next.js, se `.env.local` ainda não existir, use `.env.example` como referência para criar a cópia local. Se existir, preserve-o e revise apenas os nomes pertinentes. Verifique que o Git ignora o arquivo com `git check-ignore .env.local`.
-3. Use `BFF_ENV=dev` e mantenha `BFF_INTEGRATION_ENABLED=false` até uma mudança de código autorizada. Configure somente valores DEV confirmados para as variáveis existentes. Os endereços de loopback no exemplo registram os defaults existentes. Eles não homologam TLS nem autorizam chamadas. Não inclua tokens, credenciais Basic ou chaves em exemplos, logs ou commits.
+3. Use `BFF_ENV=dev` e mantenha `BFF_INTEGRATION_ENABLED=false`. Se ativar a lista, substitua o destino HTTP de exemplo pela origem HTTPS verificada e forneça `NODE_EXTRA_CA_CERTS` ao processo antes do startup. Credenciais, chaves e tokens ficam fora dos exemplos, logs e commits.
 4. Reinicie o processo Next.js de DEV após uma configuração local aprovada. Variáveis fornecidas ao processo têm precedência sobre `.env.local`. Confirme apenas o perfil, os destinos autorizados e o estado do bloqueio, sem imprimir o ambiente. TEST fornece valores por execução em contexto descartável. [Ordem de carga no Next.js](https://nextjs.org/docs/app/guides/environment-variables#environment-variable-load-order)
 
 Em containers/hosts separados, localhost do BFF não é o host dos serviços. Planejar DNS/egress privado/TLS e isolamento por ambiente antes da integração; não abrir bancos ou Admin API ao navegador para solucionar conectividade. Decisão de secret manager ou infraestrutura depende do ambiente escolhido.

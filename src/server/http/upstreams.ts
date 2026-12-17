@@ -1,4 +1,5 @@
 import "server-only";
+import { publicProjectsMaxPage } from "../../contracts/bff/public-projects.ts";
 import { isServerConfig, type ServerConfig } from "../config/environment.ts";
 import type { RequestContext } from "./context.ts";
 import { isCorrelationId } from "./context.ts";
@@ -14,7 +15,7 @@ const operations = {
 } as const;
 export type UpstreamOperation = keyof typeof operations;
 
-export const knowledgeProjectsPagination = Object.freeze({ maxPageIndex: 10_000, maxSize: 100, defaultSize: 50 });
+export const knowledgeProjectsPagination = Object.freeze({ maxPageIndex: publicProjectsMaxPage - 1, maxSize: 100, defaultSize: 50 });
 
 type KnowledgeProjectsOperation = "knowledge.projects" | "knowledge.public.projects";
 
