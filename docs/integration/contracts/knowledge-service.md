@@ -1,6 +1,6 @@
 # Contratos observados — Portfolio Knowledge Service
 
-Baseline dos contratos internos: `pos-ia` em `27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1`, com Java 25, Quarkus 4.0.1 e PostgreSQL 18. O recorte I-04 descrito abaixo é uma adição local na mesma branch. [Baseline e limites da inspeção](../README.md).
+Baseline dos contratos internos: `pos-ia` em `27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1`, com Java 25, Quarkus 4.0.1 e PostgreSQL 18. A listagem pública tem revisão própria em `pos-ia`. [Baseline e limites da inspeção](../README.md) · [Resource fixado em `d57bec0`](https://github.com/SladeSouzaSantos/portfolio-knowledge-service/blob/d57bec0d1f6c067de8b440b090c3bb4b4e8aed14/src/main/java/dev/knowledge/catalog/resource/PublicProjectResource.java).
 
 ## Disponibilidade e confiança
 
@@ -55,7 +55,13 @@ Os totais de Overview são globais do catálogo. `cataloguedSkills` e `skillVoca
 }
 ```
 
-O próximo adapter BFF pode reaproveitar paginação, allowlist, transporte, timeout, cancelamento e erros seguros de I-02/I-05.1. A operação e o validador de DTO serão próprios. A página pública não é aceita pelo validador do catálogo interno, que exige campos adicionais. A futura operação deverá validar parâmetros e inteiros seguros, evitar cache e traduzir as falhas com o catálogo de integração. [Evidências e limites do recorte](../evidence/i04-public-projects.md).
+### Adapter BFF público
+
+`knowledge.public.projects` fixa o `GET /api/v1/public/projects` para a origem HTTPS do Knowledge validada no servidor. A requisição admite somente `page` e `size`, com corpo ausente, `cache: no-store`, redirecionamento bloqueado e credenciais omitidas. A entrada BFF começa em 1 e o Java recebe o índice da página a partir de 0. [Allowlist de operações](../../../src/server/http/upstreams.ts).
+
+O adapter exige HTTP 200 com JSON, campos exatos da página e de cada item, identificadores únicos na página e `total` inteiro seguro e não negativo. Exige que `page` e `size` correspondam à consulta e que a página tenha exatamente a quantidade esperada pelo total publicado. Entrega `{ page, size, total, hasNext, items }` com apenas `id` e `name` por item. O limite de navegação respeita o último índice aceito pelo Java. A ordem por ID vem do serviço. [Validador público](../../../src/server/knowledge/public-projects.ts).
+
+As falhas usam os códigos e traduções existentes do catálogo `integration.pt-BR.json`. O cliente padrão continua bloqueado antes de qualquer acesso de rede. Neste incremento, a operação é executada pelo transporte restrito da sonda DEV. [Evidências do I-04](../evidence/i04-public-projects.md) · [Homologação BFF em DEV](../evidence/i05-knowledge-public-dev.md).
 
 ## Adapter I-05.1
 

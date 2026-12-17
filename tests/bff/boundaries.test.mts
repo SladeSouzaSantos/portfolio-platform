@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const walk = (directory: string): string[] => readdirSync(directory, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(path.join(directory, item.name)) : [path.join(directory, item.name)]);
 
 test("Marker original incluído no Next rejeita importação fora de react-server", () => {
-  for (const entry of ["../../src/server/config/environment.ts", "../../src/server/knowledge/projects.ts"]) {
+  for (const entry of ["../../src/server/config/environment.ts", "../../src/server/knowledge/projects.ts", "../../src/server/knowledge/public-projects.ts"]) {
     const child = spawnSync(process.execPath, ["--import", new URL("./register-server-only.mjs", import.meta.url).href, "--input-type=module", "-e", `await import(${JSON.stringify(new URL(entry, import.meta.url).href)})`], { encoding: "utf8", cwd: root });
     assert.notEqual(child.status, 0);
     assert.match(child.stderr, /cannot be imported from a Client Component/);
@@ -30,6 +30,14 @@ test("Referências fixadas e dependências da baseline permanecem inalteradas", 
     ["mcp-portfolio-server", "pos-ia", "3ded6b0c47ce73e4b146046f135e1c695b75728d"],
     ["portfolio-ai", "pos-ia", "b2bb933eb5faaeabddd8d605744aed8a58c30a64"],
   ]);
+  assert.deepEqual(refs.contractRevisions, [{
+    repository: "portfolio-knowledge-service",
+    referenceBranch: "pos-ia",
+    commit: "d57bec0d1f6c067de8b440b090c3bb4b4e8aed14",
+    tree: "2de27c299c8a9f722e6c6ef94c85f0cacf59effe",
+    method: "GET",
+    path: "/api/v1/public/projects",
+  }]);
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   assert.deepEqual(pkg.dependencies, { "@gsap/react": "^2.1.2", gsap: "^3.15.1", next: "16.5.1", react: "19.3.1", "react-dom": "19.3.1" });
 });

@@ -5,6 +5,7 @@ import type { RequestContext } from "../http/context.ts";
 import { BffFault } from "../http/errors.ts";
 import type { UpstreamResponse } from "../http/transport.ts";
 import { knowledgeProjectsPagination, type KnowledgeProjectsRequest } from "../http/upstreams.ts";
+import { isRecord, readProjectPageQuery } from "./project-pagination.ts";
 
 /** Projeção interna do catálogo. A publicação exige um recorte autorizado no domínio. */
 export interface KnowledgeProjectsPage {
@@ -20,25 +21,6 @@ type ProjectsTransport = (
   context: RequestContext,
   signal?: AbortSignal,
 ) => Promise<UpstreamResponse>;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) return false;
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
-}
-
-function pageQuery(input: unknown): KnowledgeProjectsRequest["query"] {
-  if (!isRecord(input) || Object.keys(input).some(key => key !== "page" && key !== "size")) {
-    throw new BffFault("REQUEST_INVALID");
-  }
-  const page = Object.hasOwn(input, "page") ? input.page : 1;
-  const size = Object.hasOwn(input, "size") ? input.size : knowledgeProjectsPagination.defaultSize;
-  if (typeof page !== "number" || !Number.isInteger(page) || page < 1 || page > knowledgeProjectsPagination.maxPageIndex + 1 ||
-      typeof size !== "number" || !Number.isInteger(size) || size < 1 || size > knowledgeProjectsPagination.maxSize) {
-    throw new BffFault("REQUEST_INVALID");
-  }
-  return { page: page - 1, size };
-}
 
 function projectItem(value: unknown) {
   if (!isRecord(value)) return;
@@ -93,7 +75,7 @@ export async function listKnowledgeProjects(
   context: RequestContext,
   { signal, transport = requestUpstream }: { signal?: AbortSignal; transport?: ProjectsTransport } = {},
 ): Promise<KnowledgeProjectsPage> {
-  const query = pageQuery(input);
+  const query = readProjectPageQuery(input);
   if (signal?.aborted) throw new BffFault("REQUEST_CANCELLED");
   const response = await transport(config, { operation: "knowledge.projects", query }, context, signal);
   if (signal?.aborted) throw new BffFault("REQUEST_CANCELLED", "unknown");

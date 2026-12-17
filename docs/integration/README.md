@@ -26,7 +26,7 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 | Documento | Conteúdo |
 |---|---|
 | [Arquitetura](architecture.md) | Limites BFF/Java, fluxos, decisões, contratos BFF propostos e estrutura futura |
-| [Knowledge Service](contracts/knowledge-service.md) | Catalog/Document/Admin APIs, DTOs, paginação, evidências, auditoria e concorrência |
+| [Knowledge Service](contracts/knowledge-service.md) | Catalog/Document/Admin APIs da revisão histórica e listagem pública de projetos fixada em [`d57bec0`](https://github.com/SladeSouzaSantos/portfolio-knowledge-service/tree/d57bec0d1f6c067de8b440b090c3bb4b4e8aed14) |
 | [MCP Server](contracts/mcp-server.md) | 17 Tools, contratos e diferenças da UI, protocolo `2026-07-28` |
 | [Portfolio AI](contracts/portfolio-ai.md) | Texto, memória, erros, limites, RAG e contratos ausentes |
 | [Segurança e acesso](security-and-access.md) | Consulta pública, identidade compartilhada, isolamento e gates |

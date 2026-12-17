@@ -107,7 +107,7 @@ test("DTO exige metadados coerentes e tipos dos campos do backend, inclusive os 
   }
 });
 
-test("A página pública precisa de operação e validação próprias no BFF", async () => {
+test("O adapter interno rejeita uma página do contrato público", async () => {
   const publicPage = {
     page: 1,
     size: 2,
@@ -116,9 +116,6 @@ test("A página pública precisa de operação e validação próprias no BFF", 
   };
   await assert.rejects(listKnowledgeProjects(config, query, context, withFetch(async () => json(publicPage))),
     fault("UPSTREAM_RESPONSE_INVALID"));
-  assert.throws(() => prepareUpstreamRequest(config, {
-    operation: "knowledge.public.projects",
-  } as unknown as UpstreamRequest, context), fault("REQUEST_INVALID"));
 });
 
 test("Erros HTTP preservam status e correlação somente no servidor e descartam o corpo", async () => {

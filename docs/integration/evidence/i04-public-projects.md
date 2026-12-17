@@ -13,7 +13,7 @@ O recorte acrescenta `GET /api/v1/public/projects` no Portfolio Knowledge Servic
 
 O teste `PublicProjectResourceTest` usa quatro registros sintéticos. Confere o fechamento padrão sobre os registros da migração anterior, o conjunto exato de campos do JSON, `Cache-Control: no-store`, a primeira e a segunda página, páginas vazias com total preservado, limites de entrada, ausência de detalhe público e a leitura após revogação de uma publicação sintética. O GET interno é exercitado com os mesmos registros para verificar a conservação de seu DTO e sua visibilidade de código.
 
-O teste offline do Portfolio Platform confirma que a página pública mínima não é aceita pelo parser interno e que a nova operação ainda está fora da allowlist. Os dois contratos têm o mesmo envelope `page`, `size`, `total`, `items`. Essa compatibilidade permite reutilizar a infraestrutura BFF e manter os validadores específicos de cada operação.
+Na conclusão do I-04, o teste offline do Portfolio Platform confirmou que a página pública mínima não é aceita pelo parser interno e que a operação ainda estava fora da allowlist. Os dois contratos têm o mesmo envelope `page`, `size`, `total`, `items`. O [recorte posterior do BFF](i05-knowledge-public-dev.md) acrescentou a operação e o validador exclusivos, mantendo a rejeição pelo parser interno.
 
 ## Execução em 17/12/2026
 

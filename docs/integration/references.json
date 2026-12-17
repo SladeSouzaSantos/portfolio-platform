@@ -782,6 +782,16 @@
       ]
     }
   ],
+  "contractRevisions": [
+    {
+      "repository": "portfolio-knowledge-service",
+      "referenceBranch": "pos-ia",
+      "commit": "d57bec0d1f6c067de8b440b090c3bb4b4e8aed14",
+      "tree": "2de27c299c8a9f722e6c6ef94c85f0cacf59effe",
+      "method": "GET",
+      "path": "/api/v1/public/projects"
+    }
+  ],
   "ragas": {
     "status": "Não localizado nos caminhos, dependências e documentos inspecionados das referências autorizadas. Não comprova ausência em artefatos externos ou outras revisões, que não foram consultadas.",
     "action": "Preservar referências e RAG existentes; confirmar proveniência de RAGAS antes da etapa de avaliação."

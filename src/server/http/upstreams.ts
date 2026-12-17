@@ -8,6 +8,7 @@ import { BffFault } from "./errors.ts";
 const operations = {
   "knowledge.summary": { service: "knowledge", path: "/api/v1/catalog/summary", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.projects": { service: "knowledge", path: "/api/v1/catalog/projects", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.projects": { service: "knowledge", path: "/api/v1/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.exchange": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution" },
   "assistant.message": { service: "assistant", path: "/portfolio", method: "POST", accept: "text/plain", contentType: "text/plain; charset=utf-8", deadline: "chat" },
 } as const;
@@ -15,14 +16,19 @@ export type UpstreamOperation = keyof typeof operations;
 
 export const knowledgeProjectsPagination = Object.freeze({ maxPageIndex: 10_000, maxSize: 100, defaultSize: 50 });
 
-export interface KnowledgeProjectsRequest {
-  readonly operation: "knowledge.projects";
+type KnowledgeProjectsOperation = "knowledge.projects" | "knowledge.public.projects";
+
+interface PaginatedProjectsRequest<Operation extends KnowledgeProjectsOperation> {
+  readonly operation: Operation;
   readonly query: Readonly<{ page: number; size: number }>;
   readonly body?: never;
 }
 
-export type UpstreamRequest = KnowledgeProjectsRequest | {
-  readonly operation: Exclude<UpstreamOperation, "knowledge.projects">;
+export type KnowledgeProjectsRequest = PaginatedProjectsRequest<"knowledge.projects">;
+export type KnowledgePublicProjectsRequest = PaginatedProjectsRequest<"knowledge.public.projects">;
+
+export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjectsRequest | {
+  readonly operation: Exclude<UpstreamOperation, KnowledgeProjectsOperation>;
   readonly body?: string;
 };
 
@@ -43,11 +49,15 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   if (!isServerConfig(config)) throw new BffFault("CONFIGURATION_INVALID");
   if (!request || typeof request.operation !== "string" || !Object.hasOwn(operations, request.operation) || !isCorrelationId(context?.correlationId)) throw new BffFault("REQUEST_INVALID");
   // Impede que uma chamada interna futura encaminhe acidentalmente opções de browser/proxy.
-  const acceptsQuery = request.operation === "knowledge.projects";
+  const acceptsQuery = request.operation === "knowledge.projects" || request.operation === "knowledge.public.projects";
   if (Object.keys(request).some(key => key !== "operation" && key !== "body" && !(acceptsQuery && key === "query"))) {
     throw new BffFault("REQUEST_INVALID");
   }
   const operation = operations[request.operation];
+  const destination = config.upstreams[operation.service];
+  if (request.operation === "knowledge.public.projects" && !destination.startsWith("https://")) {
+    throw new BffFault("CONFIGURATION_INVALID");
+  }
   if ((operation.method === "GET" && request.body !== undefined) || (operation.method === "POST" && typeof request.body !== "string")) throw new BffFault("REQUEST_INVALID");
   if (request.body !== undefined && Buffer.byteLength(request.body, "utf8") > config.limits.requestBytes) {
     throw new BffFault("REQUEST_INVALID");
@@ -55,7 +65,7 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   const headers = new Headers({ Accept: operation.accept, "X-Correlation-ID": context.correlationId });
   if ("contentType" in operation) headers.set("Content-Type", operation.contentType);
   return {
-    url: config.upstreams[operation.service] + operation.path + (acceptsQuery ? projectsSearch(request.query) : ""),
+    url: destination + operation.path + (acceptsQuery ? projectsSearch(request.query) : ""),
     timeoutMs: config.deadlines[operation.deadline],
     responseBytes: config.limits.responseBytes,
     init: { method: operation.method, headers, body: request.body, redirect: "manual", cache: "no-store", credentials: "omit" } satisfies RequestInit,
