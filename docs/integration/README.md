@@ -47,8 +47,8 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 | ID | Evidência e impacto | Resolução / etapa |
 |---|---|---|
 | G-01 | Sem identidade administrativa compartilhada nas revisões fixadas. Knowledge usa Basic local e MCP não autentica | D-06 aprova avaliação local. Homologar [sessão, delegação, capacidades e auditoria por ator](identity-i03.md) antes de administração real |
-| G-02 | Visibilidade Java descreve código; Studio restringe registros. Não há filtro público uniforme em agregações/relacionamentos; evidências podem conter `path`/URL privada | Aprovar política de publicação e contrato público no Java, cobrindo REST, MCP e corpus RAG |
-| G-03 | Catalog/Document/Admin Resources dependem de flags de build desligadas no PROD | Contratos e segurança de produção exigem mudança futura do backend e build próprio; mudar variável do BFF não os habilita |
+| G-02 | A listagem de projetos no I-04 exige publicação explícita do registro e projeta `id` e `name`. Agregações, relacionamentos, evidências, MCP e corpus RAG ainda precisam de recortes próprios | Homologar seleção e retirada de registros reais, aprovar cada projeção adicional e verificar a política nos consumidores. [Contrato da lista de projetos](contracts/knowledge-service.md#listagem-pública-de-projetos-i-04) |
+| G-03 | Catalog/Document/Admin Resources e a nova listagem pública de projetos têm flags de build próprias. A listagem pública usa opt-in | Homologar os builds e a autorização de cada superfície em produção. A ativação do BFF depende da disponibilidade e da homologação dos contratos no Java |
 | G-04 | UI tem busca/ordenação/filtros globais locais; REST possui paginação e filtros de pai específicos | Negociar suporte no serviço ou limitar explicitamente o escopo, sem resultado global fictício |
 | G-05 | Demos MCP usam 10 nomes; Java expõe 17, com parâmetros e tipos divergentes | Adapters e schemas descobertos; mapeamento em [MCP](contracts/mcp-server.md) |
 | G-06 | UI fala em conexão/inicialização; suíte usa revisão transitória `2026-07-28` com `server/discover` | Não implementar `initialize`/sessão legados como requisito da baseline |

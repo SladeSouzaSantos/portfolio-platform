@@ -107,6 +107,20 @@ test("DTO exige metadados coerentes e tipos dos campos do backend, inclusive os 
   }
 });
 
+test("A página pública precisa de operação e validação próprias no BFF", async () => {
+  const publicPage = {
+    page: 1,
+    size: 2,
+    total: 3,
+    items: [{ id: "synthetic-published-03", name: "Projeto publicado 03" }],
+  };
+  await assert.rejects(listKnowledgeProjects(config, query, context, withFetch(async () => json(publicPage))),
+    fault("UPSTREAM_RESPONSE_INVALID"));
+  assert.throws(() => prepareUpstreamRequest(config, {
+    operation: "knowledge.public.projects",
+  } as unknown as UpstreamRequest, context), fault("REQUEST_INVALID"));
+});
+
 test("Erros HTTP preservam status e correlação somente no servidor e descartam o corpo", async () => {
   const upstream = createRequestContext();
   for (const status of [400, 401, 403, 404, 429, 500]) {

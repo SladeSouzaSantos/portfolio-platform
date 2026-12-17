@@ -1,6 +1,6 @@
 # Contratos observados — Portfolio Knowledge Service
 
-Referência exclusiva: `pos-ia` em `27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1`. [Baseline e limites da inspeção](../README.md). Java 25, Quarkus 4.0.1, PostgreSQL 18; sem alteração ou execução do serviço.
+Baseline dos contratos internos: `pos-ia` em `27e4b9c5ac2672ff946f5e8a7b32d0adfc033ee1`, com Java 25, Quarkus 4.0.1 e PostgreSQL 18. O recorte I-04 descrito abaixo é uma adição local na mesma branch. [Baseline e limites da inspeção](../README.md).
 
 ## Disponibilidade e confiança
 
@@ -36,6 +36,26 @@ Todos os caminhos abaixo são GET sob `/api/v1/catalog`, retornam JSON e estão 
 Os totais de Overview são globais do catálogo. `cataloguedSkills` e `skillVocabulary` não são a mesma unidade. Cursos contam IDs únicos; total não é soma de trilhas sobrepostas. Ausência de vínculo não prova ausência de habilidade.
 
 **Revisão pública obrigatória:** EvidenceSource contém `sourceKey,type,url,path,note`; claims podem incluir nomes/IDs de registros não públicos. `CatalogService` não aplica um recorte público uniforme a essas projeções ou aos totais. Não encaminhar esses DTOs integralmente ao navegador, ao MCP público ou ao corpus público.
+
+## Listagem pública de projetos (I-04)
+
+`GET /api/v1/public/projects` devolve `application/json` com `Cache-Control: no-store`. O resource permite leitura sem credenciais e depende de `knowledge.public-projects-api.enabled=true` na construção do serviço. A configuração padrão é `false`. A disponibilização pelo BFF e a homologação do perfil PROD são etapas posteriores.
+
+- `visibility` continua descrevendo o acesso ao código-fonte. `portfolio_published` descreve a autorização para publicar `id` e `name` do registro. Um projeto com código privado pode ser publicado após revisão explícita desses dois campos.
+- Flyway V7 adiciona a coluna com `NOT NULL DEFAULT false`. Registros anteriores e novos começam retidos. A aprovação exige revisão dos valores visíveis, inclusive de slugs que possam revelar informações privadas. O fluxo operacional de publicação de registros reais permanece pendente.
+- `page` usa índice de 0 a 10000, com padrão 0. `size` aceita de 1 a 100, com padrão 50. A ordenação é por `id`. O filtro de publicação antecede a contagem e a paginação, que compartilham o mesmo snapshot da transação de leitura. Uma página além do último item retorna `items: []` e mantém o `total` de publicados.
+- A lista de campos permitidos é `page`, `size`, `total` e `items`, com `id` e `name` por item. URLs, repositórios, visibilidade de código, fontes, descrições, vínculos e metadados internos ficam fora do contrato. Este recorte oferece somente a listagem.
+
+```json
+{
+  "page": 0,
+  "size": 1,
+  "total": 2,
+  "items": [{ "id": "projeto-sintetico-02", "name": "Projeto sintético 02" }]
+}
+```
+
+O próximo adapter BFF pode reaproveitar paginação, allowlist, transporte, timeout, cancelamento e erros seguros de I-02/I-05.1. A operação e o validador de DTO serão próprios. A página pública não é aceita pelo validador do catálogo interno, que exige campos adicionais. A futura operação deverá validar parâmetros e inteiros seguros, evitar cache e traduzir as falhas com o catálogo de integração. [Evidências e limites do recorte](../evidence/i04-public-projects.md).
 
 ## Adapter I-05.1
 
@@ -130,5 +150,5 @@ Problem Details com media type `application/problem+json`: type, title, status, 
 
 AdminVocabularyTest, AdminAcademicTest e AdminProfessionalTest cobrem 401/403, ciclo de vida, versão, referências, auditoria e importados. CatalogSeedTest/AcademicCatalogStatisticsTest verificam limites, detalhe, semântica e contagens. KnowledgeDocumentServiceTest/DocumentFingerprintTest verificam hashes, mudança após commit e redação de caminhos/URLs. ApiProblemTest, ProblemMappingTest e HealthEndpointTest verificam erros, correlação e saúde.
 
-Essas fontes foram lidas, não executadas. A homologação histórica relata 50 testes; não valida a nova política pública uniforme, SSO, autorização de produção ou revogação em consumidores. Veja [plano de testes](../environments-and-testing.md) e gates G-01–G-04/G-08.
+Na inspeção da baseline, o relatório histórico registrava 50 testes. As validações do recorte I-04 estão na [evidência da listagem de projetos](../evidence/i04-public-projects.md). Política pública das demais projeções, SSO, autorização de produção e revogação em consumidores continuam no [plano de testes](../environments-and-testing.md) e nos gates G-01–G-04/G-08.
 
