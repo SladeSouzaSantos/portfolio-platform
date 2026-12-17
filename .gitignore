@@ -37,6 +37,9 @@ yarn-error.log*
 # I-03.2 local identity lab (private keys, secrets, generated realm)
 /infra/identity/.local/
 
+# Material local do Knowledge Studio DEV e pacote Java fixado
+/infra/dev/.local/
+
 # vercel
 .vercel
 

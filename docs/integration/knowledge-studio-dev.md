@@ -68,12 +68,21 @@ docker port $db 5432/tcp
 docker exec $db pg_isready -h 127.0.0.1 -d studio_catalog -U postgres
 ```
 
-Depois que o banco aceitar conexões, aplique somente os arquivos estruturais e a fixture. Defina `$pgPort` com a porta retornada por `docker port`. O seed V2 fica fora do ensaio.
+Depois que o banco aceitar conexões, aplique a lista explícita de arquivos estruturais V1 e V3–V7 e a fixture. Defina `$pgPort` com a porta retornada por `docker port`. O seed V2 fica fora do ensaio, inclusive se for movido para o diretório de migrações em outra revisão.
 
 ```powershell
-foreach ($migration in (Get-ChildItem -LiteralPath "$lab/java/src/main/resources/db/migration" -Filter 'V*.sql' | Sort-Object Name)) {
-  $target = '/tmp/' + $migration.Name
-  docker cp $migration.FullName "${db}:$target"
+$structuralMigrations = @(
+  'V1__create_knowledge_schema.sql',
+  'V3__admin_vocabulary_and_audit.sql',
+  'V4__admin_academic_management.sql',
+  'V5__admin_professional_management.sql',
+  'V6__project_source_type.sql',
+  'V7__project_portfolio_publication.sql'
+)
+foreach ($file in $structuralMigrations) {
+  $migration = Join-Path "$lab/java/src/main/resources/db/migration" $file
+  $target = '/tmp/' + $file
+  docker cp $migration "${db}:$target"
   if ($LASTEXITCODE -ne 0) { throw 'Falha na cópia da migration' }
   docker exec $db psql -qX -U postgres -d studio_catalog -v ON_ERROR_STOP=1 -f $target
   if ($LASTEXITCODE -ne 0) { throw 'Falha na migration descartável' }
@@ -122,6 +131,8 @@ npm.cmd run dev -- --hostname 127.0.0.1
 Abra `http://127.0.0.1:3000/portfolio-knowledge-service` e selecione **Projetos**. Os quatro primeiros parâmetros podem ser configurados no `.env.local` ignorado pelo Git. Use `NODE_EXTRA_CA_CERTS` no ambiente do processo antes de iniciar o Node. A origem e a CA ficam no servidor. Ao terminar, encerre o Next e o Java, pare somente o container de ID `$db` e remova a rede de ID `$network`. Descarte o diretório privado do ensaio após confirmar que os serviços pararam.
 
 ## Revisar projetos reais
+
+O [procedimento para o catálogo persistente](knowledge-studio-persistent-dev.md) trata da operação DEV autorizada. Os comandos acima pertencem somente ao catálogo sintético descartável.
 
 1. Prepare em canal privado uma lista de revisão com o ID e o nome exatos de cada projeto candidato. Considere slugs, siglas, nomes de clientes e qualquer contexto contratual que um identificador possa revelar.
 2. Registre a autorização explícita de cada par de valores e dos responsáveis pela revisão e retirada. A visibilidade do código-fonte é tratada separadamente. Homologue o mesmo recorte inicialmente em catálogo descartável.
