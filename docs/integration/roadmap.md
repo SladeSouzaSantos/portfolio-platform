@@ -38,7 +38,7 @@ O [plano de integração incremental e CI/CD](incremental-ci-plan.md) mantém `d
 
 | Ordem | Entrega | Condições para avançar |
 |---|---|---|
-| 1 · I-05.1 | **Implementado offline.** [Lista paginada de projetos](contracts/knowledge-service.md#adapter-i-051), adapter server-side, contratos validados em runtime e fixtures sintéticas | O cliente real permanece desabilitado. Exigir contrato de visibilidade ou escopo interno autorizado, destinos protegidos e homologação de segurança aplicável antes da primeira chamada real |
+| 1 · I-05.1 | **Adapter offline e primeira leitura real validados.** [Evidência da sonda DEV](evidence/i05-knowledge-dev.md) com três projetos sintéticos, HTTPS e paginação | O cliente padrão permanece desabilitado. Para o Studio público, aprovar contrato de visibilidade no Java (I-04) antes de integrar I-07. A administração continua condicionada a I-03/I-06 |
 | 2 · I-05.2 | Descoberta e catálogo de schemas do MCP com JSON-RPC e tratamento JSON/SSE em testes offline | Sem execução real de Tools. Descoberta autorizada e primeira Tool de leitura ficam condicionadas a I-03/I-06 e ao escopo aprovado de I-09 |
 | 3 · I-05.3 | Adapter textual do Portfolio AI, limites e testes de conversa em fixtures | Chat real depende de I-04 e I-10, com corpus autorizado, isolamento de sessão/memória e controle de custo |
 | Trilha de homologação | Topologia, identidade, sessão e autorização em TEST descartável. I-03.2 → I-03.3–I-03.5 → I-06 | Nenhuma consulta ou escrita administrativa real antes do aceite ponta a ponta. I-04 permanece condição da consulta pública |
@@ -110,7 +110,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 
 ### Recorte recomendável para os primeiros incrementos
 
-O próximo recorte a aprovar é uma leitura controlada de `GET /api/v1/catalog/projects` em DEV, somente no servidor e com catálogo sintético. Antes dele, aprovar o caráter interno da operação, a origem DEV protegida, a política de autorização e a mudança que liberaria apenas essa chamada. Validar a projeção sob o mesmo contrato observado e registrar o resultado sanitizado. A consulta pública do Studio exige I-04. A descoberta MCP real exige I-03/I-06 e autorização. O chat público isolado depende do corpus e do orçamento aprovados. Dados demonstrativos continuam separados.
+A [primeira leitura interna em DEV](evidence/i05-knowledge-dev.md) foi validada por HTTPS com catálogo sintético e projeção mínima. O próximo recorte recomendado é aprovar e testar no Knowledge a projeção pública de projetos, com filtragem por registro e atributo, paginação e totais calculados após o filtro (I-04). Só então avaliar a ligação ao Studio visitante em I-07. Descoberta MCP real e chat público preservam seus gates de identidade, corpus e limites. Dados demonstrativos continuam separados.
 
 Para CRUD, iniciar com um recurso suportado e bem delimitado em TEST, como vocabulário ou registro manual, antes de operações profissionais com vínculos. Publicação, sincronização, fontes globais, anexos e histórico remoto exigem contratos adicionais; não são obrigatoriamente parte do primeiro release integrado.
 
