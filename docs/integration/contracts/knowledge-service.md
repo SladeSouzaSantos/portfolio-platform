@@ -79,6 +79,14 @@ A experiência preserva datas e a referência temporal de um vínculo em curso. 
 
 O Next fornece `GET /api/knowledge/public/career/experiences` e `GET /api/knowledge/public/career/education`, com detalhe por `?id=…` e páginas iniciadas em 1. A opção local `BFF_KNOWLEDGE_PUBLIC_CAREER_DEV_ENABLED` requer HTTPS verificado. Ela e a opção Java `knowledge.public-career.enabled` são desligadas por padrão e foram habilitadas apenas na [configuração local homologada em DEV](../evidence/i07-public-career-dev.md).
 
+### Cursos, competências e tecnologias
+
+O Knowledge fornece `GET /api/v1/public/courses` e `GET /api/v1/public/competencies`, com detalhe por `/{id}`. A V10 cria aprovações separadas, vazias por padrão, e duas views de leitura restrita. Cursos podem devolver instituição, situação, horas e trilhas aprovadas. Data de conclusão, certificação e evidência são opcionais. O certificado exige aprovação de título, curso concluído e evidência pública verificada na origem. A conclusão ou o indicador documental, isoladamente, não gera uma certificação.
+
+O catálogo de competências e tecnologias exige um vínculo existente com o perfil e aprovação expressa do registro. Termos de vocabulário, semântica e vínculos indiretos não bastam. Uma associação no detalhe exige aprovação, vínculo de origem vigente e destino público em Projetos, Experiências, Formação ou Cursos. O contrato distingue associação declarada, estudo, aplicação prática e aplicação profissional. A categoria da tecnologia exige que a classificação aprovada continue consistente na origem. O contrato não inclui níveis de proficiência.
+
+Os GET de lista aplicam pesquisa literal, filtros, ordenação estável e facetas ao conjunto publicado antes de paginar. O filtro principal seleciona situação do curso ou tipo do registro. O segundo seleciona trilha ou contexto. O Next serve a lista e o detalhe por `/api/knowledge/public/learning/{courses|competencies}` e `?id=…`. Os dois opt-ins, `knowledge.public-learning.enabled` e `BFF_KNOWLEDGE_PUBLIC_LEARNING_DEV_ENABLED`, ficam desligados por padrão. A ativação DEV depende da V10, da revisão dos valores e da leitura restrita nas duas views.
+
 ## Adapter I-05.1
 
 O [adapter server-side](../../../src/server/knowledge/projects.ts) implementa apenas a leitura paginada de projetos com o contrato fixado acima. A entrada do BFF é 1-based, com padrões 1/50 e limites de 1 a 10001 para página e 1 a 100 para tamanho. O [registro de operações](../../../src/server/http/upstreams.ts) serializa somente `page` e `size` para o GET fixo. O Java recebe a página zero-based.

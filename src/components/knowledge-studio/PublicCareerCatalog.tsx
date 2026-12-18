@@ -13,9 +13,11 @@ const labels = text.publicCareer;
 const missing = text.messages.KS_VALUE_MISSING.title;
 const defaultQuery: PublicCareerQuery = { page: 1, size: 5, q: "", filter: "", tag: "", order: "nameAsc" };
 
-export function PublicCareerCatalog({ area, onProject }: { area: PublicCareerArea; onProject?: (id: string) => void }) {
+export function PublicCareerCatalog({ area, onProject, initialId }: {
+  area: PublicCareerArea; onProject?: (id: string) => void; initialId?: string;
+}) {
   const { query, setQuery, selection, setSelection, result, previous, details, refresh } =
-    usePublicCatalog<PublicCareerQuery, PublicCareerPage, PublicCareerDetail>(publicCareerPath(area), defaultQuery);
+    usePublicCatalog<PublicCareerQuery, PublicCareerPage, PublicCareerDetail>(publicCareerPath(area), defaultQuery, initialId);
   const page = result && "data" in result ? result.data : undefined;
   const lastData = previous && "data" in previous ? previous.data : undefined;
   const scope = labels[area];

@@ -5,7 +5,7 @@ import path from "node:path";
 // Executar após o build. Não imprimir trechos, valores de ambiente ou conteúdo de páginas.
 const app = ".next/server/app";
 const counts = { js: 0, html: 0, rsc: 0 };
-const internal = /(?:127\.0\.0\.1|localhost|\[::1\]):(?:808[134]|908[134])\b|KNOWLEDGE_SERVICE_BASE_URL|MCP_SERVER_URL|PORTFOLIO_AI_BASE_URL|BFF_(?:ENV|HTTP_|INTEGRATION_|KNOWLEDGE_PUBLIC_(?:PROJECTS|PROJECT_DETAILS|CAREER)_DEV_ENABLED|[A-Z]+_TIMEOUT_MS)|\/api\/v[12]\/public\/(?:projects|experiences|education)|bff-private-canary/iu;
+const internal = /(?:127\.0\.0\.1|localhost|\[::1\]):(?:808[134]|908[134])\b|KNOWLEDGE_SERVICE_BASE_URL|MCP_SERVER_URL|PORTFOLIO_AI_BASE_URL|BFF_(?:ENV|HTTP_|INTEGRATION_|KNOWLEDGE_PUBLIC_(?:PROJECTS|PROJECT_DETAILS|CAREER|LEARNING)_DEV_ENABLED|[A-Z]+_TIMEOUT_MS)|\/api\/v[12]\/public\/(?:projects|experiences|education|courses|competencies)|bff-private-canary/iu;
 
 function scan(directory, extensions) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {

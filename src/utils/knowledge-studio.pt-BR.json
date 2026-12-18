@@ -99,6 +99,62 @@
       "empty": "Nenhuma formação publicada no momento."
     }
   },
+  "publicLearning": {
+    "provider": "Instituição ou plataforma",
+    "hours": "Carga horária",
+    "hourUnit": "h",
+    "completedOn": "Data de conclusão",
+    "certificate": "Certificação",
+    "evidence": "Evidência autorizada",
+    "relations": "Contextos associados",
+    "contextHelp": "Os vínculos descrevem como o tema aparece no portfólio. A lista não atribui nível de proficiência.",
+    "category": "Categoria",
+    "statuses": {
+      "completed": "Concluído",
+      "in_progress": "Em andamento",
+      "planned": "Planejado",
+      "pending_completion": "Conclusão pendente",
+      "abandoned": "Abandonado"
+    },
+    "kinds": {
+      "skill": "Competência",
+      "technology": "Tecnologia"
+    },
+    "bases": {
+      "declared": "Associação declarada",
+      "study": "Estudo",
+      "practice": "Aplicação prática",
+      "professional": "Aplicação profissional"
+    },
+    "categories": {
+      "database": "Banco de dados",
+      "framework": "Framework",
+      "infrastructure": "Infraestrutura",
+      "language": "Linguagem",
+      "library": "Biblioteca",
+      "other": "Outra",
+      "platform": "Plataforma",
+      "tool": "Ferramenta"
+    },
+    "courses": {
+      "list": "Cursos publicados",
+      "description": "Cursos e certificações autorizados para publicação no portfólio.",
+      "filter": "Situação",
+      "allFilters": "Todas as situações",
+      "tag": "Trilha",
+      "allTags": "Todas as trilhas",
+      "empty": "Nenhum curso publicado no momento."
+    },
+    "competencies": {
+      "list": "Competências e tecnologias publicadas",
+      "description": "Competências e tecnologias associadas ao perfil e autorizadas para publicação.",
+      "filter": "Tipo",
+      "allFilters": "Todos os tipos",
+      "tag": "Contexto de utilização",
+      "allTags": "Todos os contextos",
+      "empty": "Nenhuma competência ou tecnologia publicada no momento."
+    }
+  },
   "readOnly": "Consulta demonstrativa",
   "writeHelp": "Cadastro, edição, exclusão, visibilidade, publicação e sincronização dependem de contratos e permissões do backend.",
   "newRecord": "Novo registro",

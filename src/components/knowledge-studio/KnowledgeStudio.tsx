@@ -21,9 +21,11 @@ import { getReducedMotion } from "@/lib/motion-preference";
 import { PublicProjectsList } from "./PublicProjectsList";
 import { PublicProjectCatalog } from "./PublicProjectCatalog";
 import { PublicCareerCatalog } from "./PublicCareerCatalog";
+import { PublicLearningCatalog } from "./PublicLearningCatalog";
+import type { PublicLearningRelation } from "@/contracts/bff/public-learning";
 
-export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetailsDev = false, publicCareerDev = false }: {
-  publicProjectsDev?: boolean; publicProjectDetailsDev?: boolean; publicCareerDev?: boolean;
+export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetailsDev = false, publicCareerDev = false, publicLearningDev = false }: {
+  publicProjectsDev?: boolean; publicProjectDetailsDev?: boolean; publicCareerDev?: boolean; publicLearningDev?: boolean;
 }) {
   const [session, setSession] = useState<SessionPresentation>({ kind: "visitor" });
   const [loginOpen, setLoginOpen] = useState(false), [notice, setNotice] = useState<AccessNotice | null>(null);
@@ -37,11 +39,13 @@ export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetail
   const [selections, setSelections] = useState(() => Object.fromEntries(domains.map(domain => [domain, [] as string[]])) as Record<Domain, string[]>);
   const [previews, setPreviews] = useState<Partial<Record<Area, PreviewState>>>({});
   const [trail, setTrail] = useState<string[]>([]), [focusRequest, setFocusRequest] = useState(0);
-  const [linkedProject, setLinkedProject] = useState<string>();
+  const [linkedRecord, setLinkedRecord] = useState<string>();
   const heading = useRef<HTMLHeadingElement>(null), lastFocus = useRef(0);
   const liveProjects = publicProjectsDev && !administrative && area === "projects";
   const liveCareer = publicCareerDev && !administrative && (area === "experiences" || area === "education") ? area : undefined;
-  const liveArea = liveProjects || liveCareer !== undefined;
+  const liveLearning = publicLearningDev && !administrative && (area === "courses" || area === "skills") ?
+    (area === "courses" ? "courses" : "competencies") : undefined;
+  const liveArea = liveProjects || liveCareer !== undefined || liveLearning !== undefined;
   const state = liveArea ? "ready" : previews[area] ?? "ready";
   const record = liveArea ? undefined : recordById(trail.at(-1) ?? "", records);
   useLayoutEffect(() => {
@@ -52,19 +56,20 @@ export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetail
     if (bounds && (bounds.top < 0 || bounds.bottom > innerHeight)) element?.scrollIntoView({ block: "nearest", behavior: "instant" });
     lastFocus.current = focusRequest;
   }, [focusRequest]);
-  function navigate(next: Area, completed = false, projectId?: string) {
-    setLinkedProject(projectId);
+  function navigate(next: Area, completed = false, recordId?: string) {
+    setLinkedRecord(recordId);
     const immediate = getReducedMotion() || !!document.activeElement?.matches(":focus-visible");
     setRequest(previous => ({ area: next, immediate, completed, sequence: previous.sequence + 1 }));
   }
   function commitArea(next: Area) {
     if (request.completed && next === "courses") setQueries(previous => ({ ...previous, courses: { ...defaultQuery, courseStatus: "completed" } }));
     if (!administrative && ((publicProjectsDev && next === "projects") ||
-        (publicCareerDev && (next === "experiences" || next === "education")))) setTrail([]);
+        (publicCareerDev && (next === "experiences" || next === "education")) ||
+        (publicLearningDev && (next === "courses" || next === "skills")))) setTrail([]);
     setArea(next);
   }
   function changeSession(next: SessionPresentation, nextNotice: AccessNotice | null = null) {
-    accessFocus.current = true; setSession(next); setNotice(nextNotice); setLoginOpen(false); setOperation(null); setTrail([]); setLinkedProject(undefined);
+    accessFocus.current = true; setSession(next); setNotice(nextNotice); setLoginOpen(false); setOperation(null); setTrail([]); setLinkedRecord(undefined);
     if (next.kind === "visitor") {
       setQueries(Object.fromEntries(domains.map(domain => [domain, { ...defaultQuery }])) as Record<Domain, Query>);
       setSelections(Object.fromEntries(domains.map(domain => [domain, [] as string[]])) as Record<Domain, string[]>);
@@ -84,6 +89,11 @@ export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetail
   function updateQuery(domain: Domain, patch: Partial<Query>) { setQueries(previous => ({ ...previous, [domain]: { ...previous[domain], ...patch, page: patch.page ?? 1 } })); }
   function select(domain: Domain, ids: string[], checked: boolean) { setSelections(previous => ({ ...previous, [domain]: checked ? [...new Set([...previous[domain], ...ids])] : previous[domain].filter(id => !ids.includes(id)) })); }
   const restore = () => setPreviews(previous => ({ ...previous, [area]: "ready" }));
+  const publicRelations = {
+    canOpen: (type: PublicLearningRelation["type"]) => type === "projects" ? publicProjectsDev && publicProjectDetailsDev :
+      type === "courses" ? publicLearningDev : publicCareerDev,
+    open: (type: PublicLearningRelation["type"], id: string) => navigate(type, false, id),
+  };
   return <div className="ks-shell">
     <header className="ks-product-header"><div><p className="ks-eyebrow">{text.name}</p><h1 id="page-title">{text.title}<span className="ks-badge">{liveArea ? text.publicProjects.devBadge : text.local}</span></h1><p className="ks-product-subtitle">{text.subtitle}</p></div><SessionControls animatedLogin session={session} onLogin={() => { setNotice(null); setLoginOpen(true); }} onLogout={() => changeSession({ kind: "visitor" }, "logout")} onAccessDenied={() => setNotice("denied")} onSessionExpired={() => changeSession({ kind: "visitor" }, "expired")} /></header>
     <div className="ks-demo-notice"><StudioIcon name="info" /><p>{liveArea ? <><strong>{text.publicCareer.devTitle}.</strong> {text.publicCareer.demoSeparation}</> : <><strong>{text.messages.KS_DEMO_MODE.title}.</strong> {text.demoScope}</>}</p></div>
@@ -91,10 +101,10 @@ export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetail
     {notice && <aside role={notice === "logout" ? "status" : "alert"} className="ks-notice"><StudioIcon name="info" /><div><h2 className="text-caption">{notice === "denied" ? text.messages.KS_ACCESS_DENIED.title : notice === "expired" ? text.messages.KS_SESSION_EXPIRED.title : accessText.logoutTitle}</h2><p className="ks-field-help">{notice === "denied" ? accessText.deniedHelp : notice === "expired" ? accessText.expiredHelp : accessText.logoutHelp}</p></div>{notice === "expired" && <button type="button" className="ks-button" onClick={() => setLoginOpen(true)}>{accessText.loginAgain}</button>}<button type="button" className="ks-text-button" onClick={() => setNotice(null)}>{accessText.dismiss}</button></aside>}
     <div className="ks-workspace" data-collapsed={collapsed}><StudioSidebar area={area} target={request.area} immediate={request.immediate} collapsed={collapsed} liveProjects={liveArea} onCollapse={() => setCollapsed(value => !value)} onNavigate={navigate} /><section id="ks-area" className="ks-workspace-main" aria-labelledby="ks-area-title">
       <ModularAssemblyTransition value={area} request={request} onCommit={commitArea} onSettled={settleArea}>
-      <header className="ks-area-header"><div data-assembly-unit="structure"><div className="ks-area-title"><StudioIcon name={area} /><h2 id="ks-area-title" ref={heading} tabIndex={-1}>{text.areas[area]}</h2></div><p>{liveCareer ? text.publicCareer[liveCareer].description : liveProjects ? text.publicProjects.description : text.areaDescriptions[area]}</p></div>{!liveArea && <details className="ks-preview" data-assembly-unit="structure"><summary>{text.preview}</summary><div><p>{text.previewHelp}</p><label><span className="sr-only">{text.preview}</span><select className="ks-control" aria-label={text.preview} value={state} onChange={event => setPreviews(previous => ({ ...previous, [area]: event.target.value as PreviewState }))}>{Object.entries(text.states).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div></details>}</header>
+      <header className="ks-area-header"><div data-assembly-unit="structure"><div className="ks-area-title"><StudioIcon name={area} /><h2 id="ks-area-title" ref={heading} tabIndex={-1}>{text.areas[area]}</h2></div><p>{liveLearning ? text.publicLearning[liveLearning].description : liveCareer ? text.publicCareer[liveCareer].description : liveProjects ? text.publicProjects.description : text.areaDescriptions[area]}</p></div>{!liveArea && <details className="ks-preview" data-assembly-unit="structure"><summary>{text.preview}</summary><div><p>{text.previewHelp}</p><label><span className="sr-only">{text.preview}</span><select className="ks-control" aria-label={text.preview} value={state} onChange={event => setPreviews(previous => ({ ...previous, [area]: event.target.value as PreviewState }))}>{Object.entries(text.states).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div></details>}</header>
       {area !== "dashboard" && !liveArea && <div className="ks-write-scope" data-assembly-unit="structure"><p>{administrative ? text.writeHelp : text.publicReadOnly}</p>{administrative && <button type="button" className="ks-button" onClick={() => openOperation("create")}>{text.newRecord}</button>}</div>}
       <PreviewNotice state={state} dashboard={area === "dashboard"} onRestore={restore} />
-      <StudioMotion identity={`${area}-${state}`} busy={state === "loading"}>{liveProjects ? (publicProjectDetailsDev ? <PublicProjectCatalog initialId={linkedProject} /> : <PublicProjectsList />) : liveCareer ? <PublicCareerCatalog key={liveCareer} area={liveCareer} onProject={publicProjectDetailsDev ? id => navigate("projects", false, id) : undefined} /> : area === "dashboard" ? <StudioDashboard state={state} records={records} administrative={administrative} onNavigate={navigate} onInspect={id => setTrail([id])} /> : <CatalogTable domain={area} records={records} administrative={administrative} query={queries[area]} selected={selections[area]} state={state} onQuery={patch => updateQuery(area, patch)} onSelect={(ids, checked) => select(area, ids, checked)} onClear={() => setQueries(previous => ({ ...previous, [area]: { ...defaultQuery } }))} onInspect={id => setTrail([id])} />}</StudioMotion>
+      <StudioMotion identity={`${area}-${state}`} busy={state === "loading"}>{liveProjects ? (publicProjectDetailsDev ? <PublicProjectCatalog initialId={linkedRecord} /> : <PublicProjectsList />) : liveCareer ? <PublicCareerCatalog key={liveCareer} area={liveCareer} initialId={linkedRecord} onProject={publicProjectDetailsDev ? id => navigate("projects", false, id) : undefined} /> : liveLearning ? <PublicLearningCatalog key={liveLearning} area={liveLearning} initialId={linkedRecord} completed={request.completed} relations={publicRelations} /> : area === "dashboard" ? <StudioDashboard state={state} records={records} administrative={administrative} onNavigate={navigate} onInspect={id => setTrail([id])} /> : <CatalogTable domain={area} records={records} administrative={administrative} query={queries[area]} selected={selections[area]} state={state} onQuery={patch => updateQuery(area, patch)} onSelect={(ids, checked) => select(area, ids, checked)} onClear={() => setQueries(previous => ({ ...previous, [area]: { ...defaultQuery } }))} onInspect={id => setTrail([id])} />}</StudioMotion>
       </ModularAssemblyTransition>
       <footer className="ks-workspace-footer"><span className="ks-status-dot" aria-hidden="true" /><p>{liveArea ? text.publicCareer.readOnly : <>{administrative ? text.administrativeScope : text.publicScope} · {text.noAudit}</>}</p></footer>
     </section></div>

@@ -1,0 +1,17 @@
+# I-07 · Cursos, competências e tecnologias do visitante
+
+O ensaio usou o Portfolio Platform sobre `36b2a57` e o Knowledge Service sobre `a49cf94`, com as alterações deste recorte. O fluxo usou Next.js e Knowledge em portas efêmeras, PostgreSQL 18.7 descartável e TLS com a CA de TEST. As [fixtures sintéticas](../../../tests/integration/knowledge-studio-learning-fixture.sql) e a [sonda HTTPS](../../../tests/integration/knowledge-public-learning.mjs) cobrem autorizações de campos, publicação, paginação, filtros, totais e detalhe.
+
+| Verificação | Resultado |
+| --- | --- |
+| Flyway e papel restrito | V1–V10 aplicadas pelo Flyway no banco descartável de regressão. As novas tabelas de aprovação iniciaram vazias. No catálogo de ensaio, somente as views foram concedidas ao papel restrito, com TLS e negação de leitura das origens e de escrita. |
+| Cursos | A fixture publicou seis registros. A API exibiu data, certificado e evidência de um curso sintético aprovado, preservou um curso em andamento e ocultou evidência privada, links internos e trilhas sem aprovação. |
+| Competências e tecnologias | A fixture publicou seis registros com vínculo efetivo. Vocabulário sem associação, relações sem aprovação, alvos privados e uma tentativa de promoção para aplicação profissional ficaram fora da projeção. |
+| Interface | Playwright verificou busca sem acentos, filtros combinados, estado vazio, ordenação, paginação, detalhes, abertura de relações entre abas e restauração de foco. A verificação incluiu desktop claro e mobile escuro. |
+| Retirada | A retirada de um curso e de uma tecnologia sintéticos reduziu os dois totais de seis para cinco. Java e BFF devolveram 404 sem cache para os detalhes retirados. O Playwright confirmou o desaparecimento da segunda página e do vínculo com o curso retirado. |
+| Testes automatizados | 52 testes Java, 116 testes BFF, TypeScript, ESLint, build Next.js e inspeção de artefatos públicos passaram. As sondas HTTPS das três áreas já integradas também passaram no catálogo sintético. |
+| Regressão em DEV | O BFF e o Playwright confirmaram 28 projetos, 4 experiências e 9 formações com detalhes acessíveis. A descoberta do MCP retornou 17 Tools e `listProjects` verificou 28 projetos. O snapshot entregue à identidade do Portfolio AI manteve a correspondência com o manifesto de referência, com 392 documentos e 545 chunks. A V10 continuou ausente no banco persistente, e as duas novas rotas BFF responderam 404 em DEV. |
+
+A lista privada, extraída somente em leitura, reúne 130 cursos concluídos, 6 trilhas, 106 competências e 87 tecnologias associadas ao perfil. O vocabulário completo tem 110 competências e 89 tecnologias. O índice curado tem 55 competências e constitui um recorte próprio. As evidências dos 130 cursos estão classificadas como privadas, e o catálogo não mantém campos estruturados de data de conclusão ou título de certificado nesses registros. A revisão lista datas, certificados e evidências como indisponíveis e distingue relações com destinos já públicos das que dependem de publicação do curso.
+
+A V10 e os novos opt-ins permanecem pendentes em DEV. Após aprovação, aplicar a migration incremental em janela própria, gravar apenas os valores e vínculos revisados e conceder `SELECT` somente sobre `public.public_course_projection` e `public.public_competency_projection`. A revisão das evidências públicas e dos certificados depende de fonte autorizada. A ativação preserva a configuração local das três áreas homologadas.

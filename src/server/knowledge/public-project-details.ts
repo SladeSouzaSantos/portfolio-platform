@@ -34,7 +34,7 @@ function names(value: unknown, limit: number): readonly string[] {
   return items;
 }
 
-function link(value: unknown): string | null {
+export function readPublicProjectLink(value: unknown): string | null {
   if (value === null) return null;
   const raw = string(value, 2000);
   try {
@@ -102,5 +102,5 @@ export async function getPublicProjectDetails(config: ServerConfig, id: unknown,
   const item = record(payload(response), [...summaryKeys, "technicalSummary", "repositoryUrl", "demoUrl"]);
   const common = summary(item);
   if (common.id !== id) return invalidResponse();
-  return { ...common, technicalSummary: optional(item.technicalSummary, 8000), repositoryUrl: link(item.repositoryUrl), demoUrl: link(item.demoUrl) };
+  return { ...common, technicalSummary: optional(item.technicalSummary, 8000), repositoryUrl: readPublicProjectLink(item.repositoryUrl), demoUrl: readPublicProjectLink(item.demoUrl) };
 }

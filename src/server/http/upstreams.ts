@@ -10,6 +10,7 @@ import { BffFault } from "./errors.ts";
 import { isPublicProjectId, readPublicProjectQuery } from "../knowledge/project-details-query.ts";
 import { knowledgeProjectsPagination } from "../knowledge/project-pagination.ts";
 import { readPublicCareerSelection, type PublicCareerSelection } from "../knowledge/public-career-query.ts";
+import { readPublicLearningSelection } from "../knowledge/public-learning-query.ts";
 
 /** Destinos de contratos existentes. Registro não concede autenticação/capacidade. */
 const operations = {
@@ -20,6 +21,8 @@ const operations = {
   "knowledge.public.project.detail": { service: "knowledge", path: "/api/v2/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.experiences": { service: "knowledge", path: "/api/v1/public/experiences", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.education": { service: "knowledge", path: "/api/v1/public/education", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.courses": { service: "knowledge", path: "/api/v1/public/courses", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.competencies": { service: "knowledge", path: "/api/v1/public/competencies", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
@@ -43,6 +46,7 @@ export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjects
   { readonly operation: "knowledge.public.projects.v2"; readonly query: PublicProjectQuery } |
   { readonly operation: "knowledge.public.project.detail"; readonly id: string } |
   { readonly operation: "knowledge.public.experiences" | "knowledge.public.education"; readonly selection: PublicCareerSelection } |
+  { readonly operation: "knowledge.public.courses" | "knowledge.public.competencies"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
   { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
@@ -55,6 +59,8 @@ const operationFields = {
   "knowledge.public.project.detail": ["id"],
   "knowledge.public.experiences": ["selection"],
   "knowledge.public.education": ["selection"],
+  "knowledge.public.courses": ["selection"],
+  "knowledge.public.competencies": ["selection"],
   "mcp.discover": [],
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],
@@ -72,6 +78,12 @@ function projectsSearch(query: unknown): string {
     throw new BffFault("REQUEST_INVALID");
   }
   return "?" + new URLSearchParams({ page: String(page), size: String(size) });
+}
+
+function collectionSuffix(selection: PublicCareerSelection): string {
+  if ("id" in selection) return "/" + encodeURIComponent(selection.id);
+  const { page, size, ...filters } = selection.query;
+  return "?" + new URLSearchParams({ page: String(page), size: String(size), ...filters });
 }
 
 export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRequest, context: RequestContext) {
@@ -117,13 +129,11 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   }
   if (request.operation === "knowledge.public.experiences" || request.operation === "knowledge.public.education") {
     const area = request.operation === "knowledge.public.experiences" ? "experiences" : "education";
-    const selection = readPublicCareerSelection(area, request.selection, true);
-    if ("id" in selection) {
-      suffix = "/" + encodeURIComponent(selection.id);
-    } else {
-      const { page, size, ...filters } = selection.query;
-      suffix = "?" + new URLSearchParams({ page: String(page), size: String(size), ...filters });
-    }
+    suffix = collectionSuffix(readPublicCareerSelection(area, request.selection, true));
+  }
+  if (request.operation === "knowledge.public.courses" || request.operation === "knowledge.public.competencies") {
+    const area = request.operation === "knowledge.public.courses" ? "courses" : "competencies";
+    suffix = collectionSuffix(readPublicLearningSelection(area,request.selection,true));
   }
   return {
     url: destination + operation.path + suffix,
