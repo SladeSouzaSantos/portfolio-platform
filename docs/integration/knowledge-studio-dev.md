@@ -2,6 +2,8 @@
 
 A lista **Projetos** do visitante usa o BFF de mesma origem. O Next.js acessa somente o GET público do Knowledge Service, em HTTPS, com verificação da CA. A demonstração padrão funciona sem o backend. [Contrato](contracts/knowledge-service.md#adapter-bff-público).
 
+No DEV consolidado, a área Projetos usa o v2 para exibir os valores aprovados e oferecer busca, filtros, ordenação e detalhe. A rotina continua sendo iniciar os backends pela tarefa **Portfolio: Iniciar Backends** e executar `yarn dev`. A configuração local do Knowledge habilita o recurso no perfil `consolidated`, e o `.env.local` do Next habilita apenas a leitura pública de Projetos. [Ativação, validações e retorno](evidence/i07-public-projects-v2-dev.md).
+
 ## Preparar o Knowledge descartável
 
 Use Java 25, Maven, Docker e OpenSSL já instalados. Abra o PowerShell na raiz do Portfolio Platform. Defina `$knowledgeRepo` com o caminho do checkout do Knowledge e confirme que o commit fixado está presente. Execute o ensaio com um diretório privado em `infra/identity/.local/` e portas livres em loopback. Isso permite repetir a leitura sem apontar para bases persistentes.
