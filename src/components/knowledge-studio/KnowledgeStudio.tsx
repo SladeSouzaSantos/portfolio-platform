@@ -19,8 +19,9 @@ import accessText from "@/utils/access.pt-BR.json";
 import { AdministrativePreview, type OperationPreview } from "./AdministrativePreview";
 import { getReducedMotion } from "@/lib/motion-preference";
 import { PublicProjectsList } from "./PublicProjectsList";
+import { PublicProjectCatalog } from "./PublicProjectCatalog";
 
-export function KnowledgeStudio({ publicProjectsDev = false }: { publicProjectsDev?: boolean }) {
+export function KnowledgeStudio({ publicProjectsDev = false, publicProjectDetailsDev = false }: { publicProjectsDev?: boolean; publicProjectDetailsDev?: boolean }) {
   const [session, setSession] = useState<SessionPresentation>({ kind: "visitor" });
   const [loginOpen, setLoginOpen] = useState(false), [notice, setNotice] = useState<AccessNotice | null>(null);
   const [operation, setOperation] = useState<OperationPreview | null>(null);
@@ -85,7 +86,7 @@ export function KnowledgeStudio({ publicProjectsDev = false }: { publicProjectsD
       <header className="ks-area-header"><div data-assembly-unit="structure"><div className="ks-area-title"><StudioIcon name={area} /><h2 id="ks-area-title" ref={heading} tabIndex={-1}>{text.areas[area]}</h2></div><p>{liveProjects ? text.publicProjects.description : text.areaDescriptions[area]}</p></div>{!liveProjects && <details className="ks-preview" data-assembly-unit="structure"><summary>{text.preview}</summary><div><p>{text.previewHelp}</p><label><span className="sr-only">{text.preview}</span><select className="ks-control" aria-label={text.preview} value={state} onChange={event => setPreviews(previous => ({ ...previous, [area]: event.target.value as PreviewState }))}>{Object.entries(text.states).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div></details>}</header>
       {area !== "dashboard" && !liveProjects && <div className="ks-write-scope" data-assembly-unit="structure"><p>{administrative ? text.writeHelp : text.publicReadOnly}</p>{administrative && <button type="button" className="ks-button" onClick={() => openOperation("create")}>{text.newRecord}</button>}</div>}
       <PreviewNotice state={state} dashboard={area === "dashboard"} onRestore={restore} />
-      <StudioMotion identity={`${area}-${state}`} busy={state === "loading"}>{liveProjects ? <PublicProjectsList /> : area === "dashboard" ? <StudioDashboard state={state} records={records} administrative={administrative} onNavigate={navigate} onInspect={id => setTrail([id])} /> : <CatalogTable domain={area} records={records} administrative={administrative} query={queries[area]} selected={selections[area]} state={state} onQuery={patch => updateQuery(area, patch)} onSelect={(ids, checked) => select(area, ids, checked)} onClear={() => setQueries(previous => ({ ...previous, [area]: { ...defaultQuery } }))} onInspect={id => setTrail([id])} />}</StudioMotion>
+      <StudioMotion identity={`${area}-${state}`} busy={state === "loading"}>{liveProjects ? (publicProjectDetailsDev ? <PublicProjectCatalog /> : <PublicProjectsList />) : area === "dashboard" ? <StudioDashboard state={state} records={records} administrative={administrative} onNavigate={navigate} onInspect={id => setTrail([id])} /> : <CatalogTable domain={area} records={records} administrative={administrative} query={queries[area]} selected={selections[area]} state={state} onQuery={patch => updateQuery(area, patch)} onSelect={(ids, checked) => select(area, ids, checked)} onClear={() => setQueries(previous => ({ ...previous, [area]: { ...defaultQuery } }))} onInspect={id => setTrail([id])} />}</StudioMotion>
       </ModularAssemblyTransition>
       <footer className="ks-workspace-footer"><span className="ks-status-dot" aria-hidden="true" /><p>{liveProjects ? text.publicProjects.readOnly : <>{administrative ? text.administrativeScope : text.publicScope} · {text.noAudit}</>}</p></footer>
     </section></div>

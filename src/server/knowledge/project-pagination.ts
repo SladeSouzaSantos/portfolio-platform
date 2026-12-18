@@ -1,6 +1,8 @@
 import "server-only";
 import { BffFault } from "../http/errors.ts";
-import { knowledgeProjectsPagination } from "../http/upstreams.ts";
+import { publicProjectsMaxPage } from "../../contracts/bff/public-projects.ts";
+
+export const knowledgeProjectsPagination = Object.freeze({ maxPageIndex: publicProjectsMaxPage - 1, maxSize: 100, defaultSize: 50 });
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) return false;

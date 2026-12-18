@@ -63,6 +63,12 @@ O adapter exige HTTP 200 com JSON, campos exatos da página e de cada item, iden
 
 As falhas usam os códigos e traduções existentes do catálogo `integration.pt-BR.json`. A rota de mesma origem `GET /api/knowledge/public/projects` foi acrescentada no I-07. O cliente continua bloqueado por padrão e só encaminha essa operação no `next dev`, com `BFF_ENV=dev` e `BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED=true`. A rota aceita apenas `page` e `size` e envia `Cache-Control: no-store` também nos erros. [Evidências do I-04](../evidence/i04-public-projects.md) · [Homologação BFF em DEV](../evidence/i05-knowledge-public-dev.md) · [Ensaio ponta a ponta](../evidence/i07-knowledge-studio-dev.md).
 
+### Projetos públicos v2
+
+`GET /api/v2/public/projects` preserva o conjunto de registros publicados e inclui resumo funcional, natureza, tipo de aplicação e tecnologias quando aprovados. A página expõe o total público, o total filtrado e as opções públicas de tecnologia. `GET /api/v2/public/projects/{id}` inclui descrição técnica e links autorizados, com o mesmo 404 para registros inexistentes e retirados. A lista aceita `q`, `nature`, `technology`, `quality`, `order`, `page` e `size`. Busca literal sem distinção de maiúsculas e acentos usuais do português, filtros e ordenação são aplicados no PostgreSQL antes da paginação. O ID desempata a ordenação.
+
+O Next oferece `GET /api/knowledge/public/projects/v2` na mesma origem. A variante `?id=…` consulta o detalhe. O BFF recebe página iniciada em 1, valida parâmetros e projeções em runtime e usa `no-store` também nas falhas. A UI reutiliza filtros, tabela, paginação e o comportamento de foco do inspetor. Campos adicionais sem revisão aparecem como indisponíveis. O contrato v1 continua independente. [Homologação e etapas para ativação](../evidence/i07-public-projects-v2.md).
+
 ## Adapter I-05.1
 
 O [adapter server-side](../../../src/server/knowledge/projects.ts) implementa apenas a leitura paginada de projetos com o contrato fixado acima. A entrada do BFF é 1-based, com padrões 1/50 e limites de 1 a 10001 para página e 1 a 100 para tamanho. O [registro de operações](../../../src/server/http/upstreams.ts) serializa somente `page` e `size` para o GET fixo. O Java recebe a página zero-based.

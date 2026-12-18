@@ -33,7 +33,26 @@
     "projectMany": "projetos publicados",
     "updating": "Atualizando projetos…",
     "refresh": "Atualizar lista",
-    "empty": "Nenhum projeto publicado no momento."
+    "empty": "Nenhum projeto publicado no momento.",
+    "nature": "Natureza do projeto",
+    "natures": {
+      "personal": "Pessoal",
+      "professional": "Profissional",
+      "study": "Estudo",
+      "contribution": "Contribuição",
+      "unknown": "Indefinida"
+    },
+    "allNatures": "Todas as naturezas",
+    "applicationType": "Tipo de aplicação",
+    "technologies": "Tecnologias",
+    "allTechnologies": "Todas as tecnologias",
+    "incompleteOnly": "Com informações públicas incompletas",
+    "incomplete": "Informações incompletas",
+    "complete": "Informações disponíveis",
+    "technicalSummary": "Descrição técnica",
+    "links": "Links do projeto",
+    "repository": "Abrir repositório",
+    "demo": "Abrir demonstração"
   },
   "readOnly": "Consulta demonstrativa",
   "writeHelp": "Cadastro, edição, exclusão, visibilidade, publicação e sincronização dependem de contratos e permissões do backend.",

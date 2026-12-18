@@ -14,6 +14,7 @@ export const bffErrorCodes = Object.freeze([
   "MCP_TOOL_ERROR",
   "CONVERSATION_UNAVAILABLE",
   "CAPACITY_EXCEEDED",
+  "PUBLIC_PROJECT_NOT_FOUND",
   "INTERNAL_ERROR",
 ] as const);
 

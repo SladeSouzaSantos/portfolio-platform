@@ -19,14 +19,15 @@ test("Marker original incluído no Next rejeita importação fora de react-serve
 test("Somente as entradas server-side aprovadas do Studio importam a integração", () => {
   for (const file of walk(path.join(root, "src/server"))) assert.match(readFileSync(file, "utf8"), /^import "server-only";/);
   const route = "src/app/api/knowledge/public/projects/route.ts";
-  const approved = new Set([route, "src/app/portfolio-knowledge-service/page.tsx"]);
+  const v2 = "src/app/api/knowledge/public/projects/v2/route.ts";
+  const approved = new Set([route, v2, "src/app/portfolio-knowledge-service/page.tsx"]);
   const relative = (file: string) => path.relative(root, file).replaceAll("\\", "/");
   for (const directory of ["src/app", "src/components", "src/lib", "src/data"]) for (const file of walk(path.join(root, directory)).filter(file => /\.[cm]?[jt]sx?$/.test(file))) {
     const source = readFileSync(file, "utf8");
     if (approved.has(relative(file))) assert.doesNotMatch(source, /^['"]use client['"]/m);
     else assert.doesNotMatch(source, /(?:@\/server\/|(?:\.\.\/)+server\/)/, file);
   }
-  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)), [route]);
+  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)).sort(), [route, v2]);
 });
 
 test("Referências fixadas e dependências da baseline permanecem inalteradas", () => {

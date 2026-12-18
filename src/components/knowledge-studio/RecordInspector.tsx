@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type CatalogRecord } from "@/data/knowledge-studio-demo";
+import type { PublicProjectDetail } from "@/contracts/bff/public-project-details";
 import { recordById, recordFields, references, snapshotComparison } from "@/lib/knowledge-studio-demo";
 import type { AdministrativeOperation } from "@/lib/access-presentation";
 import text from "@/utils/knowledge-studio.pt-BR.json";
@@ -11,16 +12,22 @@ import { StudioMotion } from "./StudioMotion";
 
 const tabs = ["overview", "relations", "governance"] as const;
 type Tab = typeof tabs[number];
-export function RecordInspector({ record, records, administrative, onOperation, canGoBack, partial, onNavigate, onBack, onClose, onRestoreSources }: { record: CatalogRecord; records: CatalogRecord[]; administrative: boolean; onOperation: (type: AdministrativeOperation, id: string) => void; canGoBack: boolean; partial: boolean; onNavigate: (id: string) => void; onBack: () => void; onClose: () => void; onRestoreSources: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null), title = useRef<HTMLHeadingElement>(null), tabRefs = useRef<(HTMLButtonElement | null)[]>([]), id = useId();
-  const [tab, setTab] = useState<Tab>("overview");
+function useInspectorDialog(focusKey: string) {
+  const dialog = useRef<HTMLDialogElement>(null), title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const element = dialog.current, origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!element) return;
     element.showModal(); title.current?.focus({ preventScroll: true });
     return () => { element.close(); if (origin?.isConnected) origin.focus({ preventScroll: true }); };
   }, []);
-  useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, [record.id]);
+  useLayoutEffect(() => { title.current?.focus({ preventScroll: true }); }, [focusKey]);
+  return { dialog, title };
+}
+
+export function RecordInspector({ record, records, administrative, onOperation, canGoBack, partial, onNavigate, onBack, onClose, onRestoreSources }: { record: CatalogRecord; records: CatalogRecord[]; administrative: boolean; onOperation: (type: AdministrativeOperation, id: string) => void; canGoBack: boolean; partial: boolean; onNavigate: (id: string) => void; onBack: () => void; onClose: () => void; onRestoreSources: () => void }) {
+  const { dialog, title } = useInspectorDialog(record.id);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]), id = useId();
+  const [tab, setTab] = useState<Tab>("overview");
   const navigate = (target: string) => { setTab("overview"); onNavigate(target); };
   function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next = event.key === "ArrowRight" ? (index + 1) % tabs.length : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
@@ -40,6 +47,40 @@ export function RecordInspector({ record, records, administrative, onOperation, 
     <footer className="ks-inspector-footer"><span className="ks-badge">{text.local}</span><button type="button" className="ks-button" onClick={onClose}>{text.close}</button></footer>
   </dialog>;
 }
+export function PublicProjectInspector({ project, loading, error, onClose }: {
+  project?: PublicProjectDetail; loading: boolean; error?: string; onClose: () => void;
+}) {
+  const id = useId(), { dialog, title } = useInspectorDialog(project?.id ?? "");
+  const labels = text.publicProjects;
+  const missing = text.messages.KS_VALUE_MISSING.title;
+  return <dialog ref={dialog} className="ks-inspector" aria-labelledby={`${id}-title`} aria-describedby={`${id}-scope`} onCancel={event => { event.preventDefault(); onClose(); }}>
+    <header className="ks-inspector-header">
+      <div className="flex items-center justify-between gap-ds-md"><p className="ks-eyebrow">{text.detailTitle}</p><button type="button" className="ks-icon-button ds-press" onClick={onClose} aria-label={text.close}><StudioIcon name="close" /></button></div>
+      {project && <p className="ks-record-id">{project.id} / {text.areas.projects}</p>}
+      <h2 ref={title} tabIndex={-1} id={`${id}-title`}>{project?.name ?? text.areas.projects}</h2>
+      <p id={`${id}-scope`} className="ks-field-help">{labels.readOnly}</p>
+    </header>
+    <div className="ks-inspector-body" aria-busy={loading}>
+      {loading && <p role="status">{text.messages.KS_RECORDS_LOADING.title}</p>}
+      {error && <p role="alert" className="ks-notice text-error">{error}</p>}
+      {project && <StudioMotion identity={project.id}>
+        {project.summary && <p className="ks-summary">{project.summary}</p>}
+        <dl className="ks-fields">
+          <div><dt>{labels.nature}</dt><dd>{project.nature ? labels.natures[project.nature] : missing}</dd></div>
+          <div><dt>{labels.applicationType}</dt><dd>{project.applicationType ?? missing}</dd></div>
+          <div><dt>{labels.technologies}</dt><dd>{project.technologies.length ? project.technologies.join(" · ") : missing}</dd></div>
+        </dl>
+        {project.technicalSummary && <section className="ks-detail-section"><h3>{labels.technicalSummary}</h3><p className="whitespace-pre-wrap">{project.technicalSummary}</p></section>}
+        {(project.repositoryUrl || project.demoUrl) && <section className="ks-detail-section"><h3>{labels.links}</h3><ul className="ks-bullets">
+          {project.repositoryUrl && <li><a className="ks-text-button" href={project.repositoryUrl} rel="noreferrer">{labels.repository}</a></li>}
+          {project.demoUrl && <li><a className="ks-text-button" href={project.demoUrl} rel="noreferrer">{labels.demo}</a></li>}
+        </ul></section>}
+      </StudioMotion>}
+    </div>
+    <footer className="ks-inspector-footer"><span className="ks-badge">{labels.devBadge}</span><button type="button" className="ks-button" onClick={onClose}>{text.close}</button></footer>
+  </dialog>;
+}
+
 function RelationList({ title, items, records, onNavigate }: { title?: string; records: CatalogRecord[]; items: { target: string; label: string }[]; onNavigate: (id: string) => void }) {
   return <section className="ks-detail-section">{title && <h3>{title}</h3>}{!items.length ? <p className="ks-field-help">{text.emptyRelations}</p> : <ul className="ks-relations">{items.map((item, index) => { const target = recordById(item.target, records); return <li key={`${item.target}-${index}`}>{target ? <button type="button" onClick={() => onNavigate(target.id)}><span><span className="ks-record-id">{item.label} / {target.id}</span><strong>{target.title}</strong></span><StudioIcon name="arrow" /></button> : <div className="ks-missing-relation"><StudioIcon name="info" /><span>{item.target}<span className="ks-field-help">{text.unavailableRelation}</span></span></div>}</li>; })}</ul>}</section>;
 }

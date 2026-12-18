@@ -1,5 +1,5 @@
 import "server-only";
-import { publicProjectsMaxPage } from "../../contracts/bff/public-projects.ts";
+import type { PublicProjectQuery } from "../../contracts/bff/public-project-details.ts";
 import { isServerConfig, type ServerConfig } from "../config/environment.ts";
 import { mcpIds, mcpRequest, mcpVersion } from "../mcp/protocol.ts";
 import { readToolCall } from "../mcp/tools.ts";
@@ -7,12 +7,16 @@ import { readQuestion } from "../portfolio-ai/message.ts";
 import type { RequestContext } from "./context.ts";
 import { isCorrelationId } from "./context.ts";
 import { BffFault } from "./errors.ts";
+import { isPublicProjectId, readPublicProjectQuery } from "../knowledge/project-details-query.ts";
+import { knowledgeProjectsPagination } from "../knowledge/project-pagination.ts";
 
 /** Destinos de contratos existentes. Registro não concede autenticação/capacidade. */
 const operations = {
   "knowledge.summary": { service: "knowledge", path: "/api/v1/catalog/summary", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.projects": { service: "knowledge", path: "/api/v1/catalog/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.projects": { service: "knowledge", path: "/api/v1/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.projects.v2": { service: "knowledge", path: "/api/v2/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.project.detail": { service: "knowledge", path: "/api/v2/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
@@ -20,7 +24,7 @@ const operations = {
 } as const;
 export type UpstreamOperation = keyof typeof operations;
 
-export const knowledgeProjectsPagination = Object.freeze({ maxPageIndex: publicProjectsMaxPage - 1, maxSize: 100, defaultSize: 50 });
+export { knowledgeProjectsPagination };
 
 type KnowledgeProjectsOperation = "knowledge.projects" | "knowledge.public.projects";
 
@@ -33,6 +37,8 @@ export type KnowledgeProjectsRequest = PaginatedProjectsRequest<"knowledge.proje
 export type KnowledgePublicProjectsRequest = PaginatedProjectsRequest<"knowledge.public.projects">;
 
 export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjectsRequest |
+  { readonly operation: "knowledge.public.projects.v2"; readonly query: PublicProjectQuery } |
+  { readonly operation: "knowledge.public.project.detail"; readonly id: string } |
   { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
   { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
@@ -41,6 +47,8 @@ const operationFields = {
   "knowledge.summary": [],
   "knowledge.projects": ["query"],
   "knowledge.public.projects": ["query"],
+  "knowledge.public.projects.v2": ["query"],
+  "knowledge.public.project.detail": ["id"],
   "mcp.discover": [],
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],
@@ -71,7 +79,7 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   }
   const operation = operations[request.operation];
   const destination = config.upstreams[operation.service];
-  if (request.operation === "knowledge.public.projects" && !destination.startsWith("https://")) {
+  if (request.operation.startsWith("knowledge.public.") && !destination.startsWith("https://")) {
     throw new BffFault("CONFIGURATION_INVALID");
   }
   const headers = new Headers({ Accept: operation.accept, "X-Correlation-ID": context.correlationId });
@@ -92,8 +100,17 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
     body = readQuestion(request.question);
   }
   if (body !== undefined && Buffer.byteLength(body, "utf8") > config.limits.requestBytes) throw new BffFault("REQUEST_INVALID");
+  let suffix = acceptsQuery ? projectsSearch(request.query) : "";
+  if (request.operation === "knowledge.public.projects.v2") {
+    const { page, size, ...filters } = readPublicProjectQuery(request.query, true);
+    suffix = "?" + new URLSearchParams({ page: String(page), size: String(size), ...filters });
+  }
+  if (request.operation === "knowledge.public.project.detail") {
+    if (!isPublicProjectId(request.id)) throw new BffFault("REQUEST_INVALID");
+    suffix = "/" + encodeURIComponent(request.id);
+  }
   return {
-    url: destination + operation.path + (acceptsQuery ? projectsSearch(request.query) : ""),
+    url: destination + operation.path + suffix,
     timeoutMs: config.deadlines[operation.deadline],
     responseBytes: config.limits.responseBytes,
     init: { method: operation.method, headers, body, redirect: "manual", cache: "no-store", credentials: "omit" } satisfies RequestInit,

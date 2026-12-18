@@ -7,6 +7,7 @@ export interface ServerConfig {
   readonly environment: BffEnvironment;
   readonly integrationEnabled: false;
   readonly publicProjectsDevEnabled: boolean;
+  readonly publicProjectDetailsDevEnabled: boolean;
   readonly upstreams: Readonly<{ knowledge: string; mcp: string; assistant: string }>;
   readonly deadlines: Readonly<Record<DeadlineKind, number>>;
   readonly limits: Readonly<{ requestBytes: number; responseBytes: number }>;
@@ -22,7 +23,8 @@ const deadlineKeys: Record<DeadlineKind, string> = {
   chat: "BFF_CHAT_TIMEOUT_MS",
 };
 const knownKeys = new Set([
-  "BFF_ENV", "BFF_INTEGRATION_ENABLED", "BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED", ...upstreamKeys, ...Object.values(deadlineKeys),
+  "BFF_ENV", "BFF_INTEGRATION_ENABLED", "BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED",
+  "BFF_KNOWLEDGE_PUBLIC_PROJECT_DETAILS_DEV_ENABLED", ...upstreamKeys, ...Object.values(deadlineKeys),
   "BFF_HTTP_MAX_REQUEST_BYTES", "BFF_HTTP_MAX_RESPONSE_BYTES",
 ]);
 const validatedConfigs = new WeakSet<ServerConfig>();
@@ -35,6 +37,10 @@ export function isServerConfig(value: ServerConfig): boolean {
 export function isPublicProjectsDevEnabled(env: EnvironmentValues = process.env): boolean {
   return env.NODE_ENV === "development" && env.BFF_ENV === "dev" &&
     env.BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED === "true";
+}
+
+export function isPublicProjectDetailsDevEnabled(env: EnvironmentValues = process.env): boolean {
+  return isPublicProjectsDevEnabled(env) && env.BFF_KNOWLEDGE_PUBLIC_PROJECT_DETAILS_DEV_ENABLED === "true";
 }
 
 export class ConfigurationError extends BffFault {
@@ -73,6 +79,10 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
   if (enablePublicProjects !== undefined && enablePublicProjects !== "false" && enablePublicProjects !== "true") {
     throw new ConfigurationError(["BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED"]);
   }
+  const enableDetails = env.BFF_KNOWLEDGE_PUBLIC_PROJECT_DETAILS_DEV_ENABLED;
+  if (enableDetails !== undefined && enableDetails !== "false" && enableDetails !== "true") {
+    throw new ConfigurationError(["BFF_KNOWLEDGE_PUBLIC_PROJECT_DETAILS_DEV_ENABLED"]);
+  }
   for (const key of Object.keys(env)) {
     const normalized = key.toUpperCase();
     const publicKey = normalized.startsWith("NEXT_PUBLIC_") && normalized.slice("NEXT_PUBLIC_".length);
@@ -101,6 +111,7 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
     environment: env.BFF_ENV,
     integrationEnabled: false,
     publicProjectsDevEnabled,
+    publicProjectDetailsDevEnabled: isPublicProjectDetailsDevEnabled(env),
     upstreams,
     deadlines: Object.freeze({
       catalog: deadline("catalog", 5_000),

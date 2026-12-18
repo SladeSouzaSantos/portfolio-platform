@@ -125,13 +125,12 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 
 Reutilizar os [endpoints existentes](contracts/knowledge-service.md) quando atenderem à semântica e às permissões da área. Evoluir os contratos Java somente diante de uma lacuna comprovada e homologar a projeção correspondente antes de substituir os dados demonstrativos. Visitantes consultam os registros, campos e relações destinados ao portfólio. Cada entrega segue as dependências e os critérios de aceite existentes.
 
-### Próximo recorte dos Projetos do visitante
+### Projetos do visitante · projeção enriquecida
 
 A [consolidação do Knowledge Service](knowledge-consolidation.md) reuniu as três superfícies na instância original em DEV. A [homologação](evidence/i07-knowledge-consolidated-dev.md) confirmou as permissões distintas, o datasource restrito, os 28 projetos e os consumidores MCP e Portfolio AI. O leitor 8444 fica reservado para retorno. O aceite da autenticação delegada do BFF e o de PROD continuam pendentes.
 
-1. **Projeção pública enriquecida.** Revisar, por projeto, a descrição curta destinada à lista, os nomes de tecnologias e a classificação exibida. A aprovação atual cobre `id` e `name`. Propor um contrato público v2 com campos opcionais aprovados e um vocabulário estável para a classificação, traduzido no Studio. Manter o v1 consumido pelo BFF, cujo validador exige campos exatos. Os DTOs internos de catálogo incluem dados que precisam continuar restritos.
-2. **Busca e filtros no conjunto publicado.** Buscar por ID, nome e resumo público. Filtrar por tecnologia aprovada e classificação, com ordenação estável e total filtrado. Aplicar a publicação e os filtros antes da paginação. Habilitar no Studio apenas controles efetivamente representados no contrato e validar termos e parâmetros no BFF.
-3. **Detalhe público.** Definir a leitura por ID para um inspetor somente leitura, com descrição ampliada, tecnologias e links que tenham autorização explícita. Registros inexistentes ou despublicados devolvem o mesmo 404. URLs privadas, fontes internas e evidências ficam fora dessa projeção.
+1. **Implementado em TEST.** O contrato v2 fornece campos opcionais aprovados, busca e filtros anteriores à paginação, totais públicos e detalhe somente leitura. A publicação do registro continua independente da visibilidade do código-fonte. O v1 permanece como a consulta ativa em DEV.
+2. **Pendente em DEV.** Aprovar os valores adicionais por projeto na lista privada e homologar a ativação conforme o [procedimento de revisão e publicação v2](evidence/i07-public-projects-v2.md). A aprovação atual cobre apenas `id` e `name`. O DTO v2 omite fontes internas e evidências, e o repositório só é exibido se o código ainda for público.
 
 Cada etapa deve verificar o isolamento de campos e registros, a retirada sem cache e a regressão do v1 e das APIs internas. A aprovação do contrato e dos valores antecede a habilitação em DEV. A interface reaproveita os componentes do Studio conforme cada operação for autorizada.
 

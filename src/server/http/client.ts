@@ -12,7 +12,9 @@ export async function requestUpstream(
   signal?: AbortSignal,
 ): Promise<UpstreamResponse> {
   if (process.env.NODE_ENV !== "development" || !isServerConfig(config) || !config.publicProjectsDevEnabled ||
-      request.operation !== "knowledge.public.projects") {
+      (request.operation !== "knowledge.public.projects" &&
+       !(config.publicProjectDetailsDevEnabled && (request.operation === "knowledge.public.projects.v2" ||
+         request.operation === "knowledge.public.project.detail")))) {
     throw new BffFault("INTEGRATION_DISABLED");
   }
   return executeHttpRequest(config, request, context, fetch, signal);
