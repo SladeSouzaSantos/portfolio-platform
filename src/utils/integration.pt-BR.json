@@ -9,5 +9,9 @@
   "UPSTREAM_REDIRECT_BLOCKED": "Não foi possível acessar o serviço com segurança.",
   "UPSTREAM_RESPONSE_INVALID": "Não foi possível interpretar a resposta do serviço.",
   "UPSTREAM_RESPONSE_TOO_LARGE": "A resposta excedeu o limite de tamanho.",
+  "MCP_PROTOCOL_ERROR": "Não foi possível estabelecer a comunicação com o servidor de ferramentas.",
+  "MCP_TOOL_ERROR": "A ferramenta não conseguiu concluir a consulta.",
+  "CONVERSATION_UNAVAILABLE": "Esta conversa não está disponível. Inicie uma nova conversa.",
+  "CAPACITY_EXCEEDED": "O limite desta operação foi atingido.",
   "INTERNAL_ERROR": "Não foi possível confirmar o resultado da solicitação."
 }

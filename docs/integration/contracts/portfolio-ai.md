@@ -62,6 +62,10 @@ Respostas/links do modelo são dados não confiáveis. Não executar HTML/códig
 
 ## Testes e qualidade
 
+**I-05.3.** O [adapter server-side](../../../src/server/portfolio-ai/chat.ts) devolve texto integral e mantém IDs distintos para a conversa e a memória Java. O vínculo local recebe a identidade que uma fronteira futura terá de validar no servidor. Os testes simulam dois usuários, duas conversas, TTL, capacidade, uma espera por conversa, timeout, cancelamento, erros e descarte de respostas tardias. Quando a execução remota fica incerta, o adapter aposenta o vínculo local e não reaproveita a chave da memória. A sonda real na 8081 confirmou `400` para pergunta vazia e `413` acima de 4.000 unidades UTF-16, antes do modelo. As respostas de sucesso foram simuladas.
+
+**Primeira ligação ao chat.** `DemoConversationFlow`, `MessageComposer`, `AssistantProcessing` e `CopyResponseButton` oferecem o fluxo de composição, espera e cópia. `AssistantMessage` precisa de um caminho para texto seguro integral antes de usar uma resposta real. I-10 ainda exige identidade anônima validada no servidor, propriedade da conversa, armazenamento e expiração definidos, proteção da rota, recorte público do corpus e das Tools, retirada da memória e orçamento de taxa, concorrência e custo entre instâncias. Os limites locais do adapter cobrem a espera do BFF. Cancelar o BFF não confirma o fim do trabalho no Java. O chat permanece sem rota real.
+
 Foram lidos testes de QuestionPolicy/guardrails, reprompt, falhas de execução, snapshot, plano incremental e banco vetorial. A suíte Python valida 400/413 sem chamar LLM por padrão; opções de smoke/inferência exigem escopo e custo próprios. O README relata 46 testes Java e resultados distribuídos históricos; não são execuções desta tarefa.
 
 A homologação registra erros semânticos em respostas apesar dos checks técnicos aprovados. Juiz PASS, 200 HTTP ou hashes corretos não certificam factualidade. RAG está presente; RAGAS não foi localizado nas referências inspecionadas. Preservar dados/avaliações existentes e confirmar proveniência antes de estabelecer a baseline semântica ou adotar métricas novas.

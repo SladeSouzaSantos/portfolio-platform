@@ -54,8 +54,8 @@ if (mode === "read" || mode === "revoked") {
   for (const request of [
     { operation: "knowledge.projects", query: { page: 0, size: 2 } },
     { operation: "knowledge.summary" },
-    { operation: "mcp.exchange", body: "{}" },
-    { operation: "assistant.message", body: "Synthetic probe" },
+    { operation: "mcp.discover" },
+    { operation: "assistant.message", question: "Synthetic probe", sessionId: "11111111-1111-4111-8111-111111111111" },
   ] as const) {
     await assert.rejects(probeTransport(config, request, context), isFault("INTEGRATION_DISABLED"));
   }

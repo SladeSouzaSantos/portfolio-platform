@@ -42,7 +42,7 @@ const options = { transport: probeTransport };
 
 if (mode === "read") {
   for (const request of [{ operation: "knowledge.summary" },
-    { operation: "mcp.exchange", body: "{}" }, { operation: "assistant.message", body: "Synthetic probe" }] as const) {
+    { operation: "mcp.discover" }, { operation: "assistant.message", question: "Synthetic probe", sessionId: "11111111-1111-4111-8111-111111111111" }] as const) {
     await assert.rejects(probeTransport(config, request, context), isFault("INTEGRATION_DISABLED"));
   }
   await assert.rejects(listKnowledgeProjects(config, {}, context), isFault("INTEGRATION_DISABLED"));

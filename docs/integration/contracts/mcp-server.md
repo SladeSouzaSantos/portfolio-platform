@@ -13,7 +13,7 @@ O servidor usa Streamable HTTP no caminho `/mcp`; endereço e credenciais serão
 
 O [transporte oficial 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) é por requisição e remove sessões protocolares/GET stream legados. A compatibilidade deve ser explicitamente implementada e testada. Não aplicar automaticamente o handshake de 2025, deduzir versão pela data da biblioteca ou usar uma sessão MCP como autenticação de administrador. Headers de metadados devem concordar com o corpo e ser construídos pelo BFF.
 
-Esse wire é evidência de fonte/teste histórico, sem execução nova na Fase 0. InputSchema exato gerado, capabilities e resposta de descoberta precisam ser capturados em TEST antes de habilitar o Console integrado. A baseline de teste confirma 17 Tools e não possui nextCursor; o adapter deverá reconhecer paginação/alteração de contrato em vez de ignorá-la.
+Na Fase 0, o wire vinha de fonte e teste histórico. A baseline confirma 17 Tools e catálogo sem cursor. I-05.2 valida o catálogo inteiro e rejeita paginação ou alteração de contrato até que haja uma nova homologação.
 
 ## Inventário das 17 Tools
 
@@ -78,6 +78,10 @@ RepositoryAccessPolicy é pré-filtro para uma futura inspeção de código púb
 
 ## Testes e lacunas
 
+**I-05.2.** A [sonda de TEST](../../../tests/integration/mcp-discovery-test.mts) usa o adapter server-side e é restrita a `server/discover` e `tools/list`. A revisão `2026-07-28` e os 17 schemas passaram em uma cópia Quarkus descartável de `3ded6b0`. Um segundo ensaio executou as 17 Tools dessa revisão por meio do adapter, com catálogo HTTP sintético e portas efêmeras de loopback. O ensaio confirmou também `found=false`, lista vazia e ausência de URLs de repositório e de fonte em um projeto com código privado. Fixtures cobriram JSON-RPC, SSE fragmentado com correlação, erros e cancelamento. O transporte padrão mantém o MCP desabilitado. A descoberta e a execução na 8083 aguardam autorização administrativa e proteção BFF → MCP. [Transporte Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).
+
+**Primeira ligação ao Console.** Em I-09, `DeveloperConsole` pode alimentar `ToolCatalog` e `ToolInspector` em modo de schema com uma descoberta administrativa somente leitura. A rota depende de sessão real, capacidade de descoberta, transporte protegido e modelo serializável sem metadados internos. `ResultPanel`, execução e histórico só usam dados reais após autorização por Tool e objeto, política de conteúdo, limites e verificação de Logout/revogação. Os parâmetros e os estados das demos permanecem independentes.
+
 37 testes são relatados historicamente pelo README; fontes lidas incluem Services de projetos/experiências/educação/habilidades, RepositoryAccessPolicy e ToolExecution. A suíte distribuída verifica discovery, schemas, os 17 resultados e igualdade com REST; possui cenário explícito de Knowledge indisponível. Nenhum foi executado nesta fase.
 
-Permanecem: autenticação de produção, autorização por operação/objeto, recorte público consistente, orçamento global, discovery real no BFF, critérios de cache do schema e classificação de formatos não suportados. Tráfego DEV tem logging habilitado no MCP; precisa de revisão para não registrar payload privado em uma implantação futura.
+Permanecem autenticação de produção, autorização por operação e objeto, recorte público consistente, orçamento global e descoberta administrativa no BFF. Tráfego DEV tem logging habilitado no MCP e precisa de revisão de privacidade antes da ativação.

@@ -2,6 +2,8 @@ import "server-only";
 import type { ServerConfig } from "../config/environment.ts";
 import { isCorrelationId, type RequestContext } from "./context.ts";
 import { BffFault } from "./errors.ts";
+import { invalidResponse } from "./payload.ts";
+import { sseResponse } from "./sse.ts";
 import { prepareUpstreamRequest, type UpstreamRequest } from "./upstreams.ts";
 
 export type HttpFetch = (input: string, init: RequestInit) => Promise<Response>;
@@ -48,13 +50,20 @@ export async function executeHttpRequest(config: ServerConfig, request: Upstream
       if (response.url && response.url !== prepared.url) throw new BffFault("UPSTREAM_REDIRECT_BLOCKED", "unknown");
       const correlation = response.headers.get("X-Correlation-ID");
       if (!response.ok) throw new BffFault("UPSTREAM_HTTP_ERROR", "unknown", response.status, correlation);
+      if (prepared.rpcId !== undefined && (response.status !== 200 || response.headers.has("Mcp-Session-Id"))) return invalidResponse();
       const contentType = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() ?? null;
       if (response.status !== 204 && (!contentType || !prepared.mediaTypes.includes(contentType))) throw new BffFault("UPSTREAM_RESPONSE_INVALID", "unknown");
+      const metadata = {
+        status: response.status,
+        contentType,
+        ...(isCorrelationId(correlation) ? { upstreamCorrelationId: correlation } : {}),
+      };
       const declared = response.headers.get("Content-Length");
       if (declared !== null && (!/^\d+$/.test(declared) || !Number.isSafeInteger(Number(declared)) || Number(declared) > prepared.responseBytes)) throw new BffFault("UPSTREAM_RESPONSE_TOO_LARGE", "unknown");
       let size = 0;
       let bytes = new Uint8Array(0);
       reader = response.body?.getReader();
+      const stream = prepared.rpcId !== undefined && contentType === "text/event-stream" ? sseResponse(prepared.rpcId) : undefined;
       if (reader) {
         while (true) {
           const chunk = await reader.read();
@@ -62,6 +71,13 @@ export async function executeHttpRequest(config: ServerConfig, request: Upstream
           if (chunk.done) break;
           const nextSize = size + chunk.value.byteLength;
           if (nextSize > prepared.responseBytes) throw new BffFault("UPSTREAM_RESPONSE_TOO_LARGE", "unknown");
+          if (stream) {
+            size = nextSize;
+            const body = stream(chunk.value);
+            checkDeadline();
+            if (body !== undefined) return Object.freeze({ ...metadata, body });
+            continue;
+          }
           // Não reter uma lista ilimitada de fragmentos ou seus buffers de origem.
           if (nextSize > bytes.length) {
             const capacity = Math.min(prepared.responseBytes, Math.max(nextSize, bytes.length * 2));
@@ -73,11 +89,12 @@ export async function executeHttpRequest(config: ServerConfig, request: Upstream
           size = nextSize;
         }
       }
+      if (stream) return invalidResponse();
       let body: string;
       try { body = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size)); }
       catch { throw new BffFault("UPSTREAM_RESPONSE_INVALID", "unknown"); }
       checkDeadline();
-      return Object.freeze({ status: response.status, body, contentType, ...(isCorrelationId(correlation) ? { upstreamCorrelationId: correlation } : {}) });
+      return Object.freeze({ ...metadata, body });
     } finally {
       if (reader) { void reader.cancel().catch(() => {}); reader.releaseLock(); }
       else { void response.body?.cancel().catch(() => {}); }

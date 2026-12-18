@@ -10,6 +10,7 @@ import { requestUpstream } from "../../src/server/http/client.ts";
 
 const config = (values: Record<string, string> = {}) => readServerConfig({ BFF_ENV: "dev", ...values });
 const request: UpstreamRequest = { operation: "knowledge.summary" };
+const sessionId = "11111111-1111-4111-8111-111111111111";
 const response = (body = "{}") => new Response(body, { headers: { "Content-Type": "application/json" } });
 const fault = (code: string) => (error: unknown) => error instanceof BffFault && error.code === code;
 
@@ -20,12 +21,12 @@ test("Destinos/métodos/headers são fechados; não há forwarding de cookies ou
   assert.equal(get.init.method, "GET"); assert.equal(get.init.redirect, "manual"); assert.equal(get.init.cache, "no-store"); assert.equal(get.init.credentials, "omit");
   assert.deepEqual([...get.init.headers.keys()].sort(), ["accept", "x-correlation-id"]);
   assert.equal(get.init.headers.get("X-Correlation-ID"), context.correlationId);
-  const mcp = prepareUpstreamRequest(config(), { operation: "mcp.exchange", body: "{}" }, context);
+  const mcp = prepareUpstreamRequest(config(), { operation: "mcp.discover" }, context);
   assert.equal(mcp.url, "http://127.0.0.1:8083/mcp"); assert.equal(mcp.init.method, "POST");
   assert.equal(mcp.init.headers.get("Accept"), "application/json, text/event-stream");
-  const ai = prepareUpstreamRequest(config(), { operation: "assistant.message", body: "Pergunta fictícia" }, context);
+  const ai = prepareUpstreamRequest(config(), { operation: "assistant.message", sessionId, question: "Pergunta fictícia" }, context);
   assert.equal(ai.url, "http://127.0.0.1:8081/portfolio"); assert.equal(ai.init.headers.get("Content-Type"), "text/plain; charset=utf-8");
-  assert.equal(ai.init.headers.get("Session-Id"), null);
+  assert.equal(ai.init.headers.get("Session-Id"), sessionId);
 });
 
 test("Operação arbitrária, opções de proxy e contexto injetado são rejeitados antes do transporte", async () => {
@@ -37,8 +38,8 @@ test("Operação arbitrária, opções de proxy e contexto injetado são rejeita
 
 test("Limite de corpo conta bytes UTF-8 e não unidades de texto", async () => {
   let calls = 0; const fetch: HttpFetch = async () => { calls++; return response(); };
-  await assert.rejects(executeHttpRequest(config({ BFF_HTTP_MAX_REQUEST_BYTES: "3" }), { operation: "assistant.message", body: "😀" }, createRequestContext(), fetch), fault("REQUEST_INVALID"));
-  await assert.rejects(executeHttpRequest(config(), { operation: "assistant.message" }, createRequestContext(), fetch), fault("REQUEST_INVALID")); assert.equal(calls, 0);
+  await assert.rejects(executeHttpRequest(config({ BFF_HTTP_MAX_REQUEST_BYTES: "3" }), { operation: "assistant.message", sessionId, question: "😀" }, createRequestContext(), fetch), fault("REQUEST_INVALID"));
+  await assert.rejects(executeHttpRequest(config(), { operation: "assistant.message" } as UpstreamRequest, createRequestContext(), fetch), fault("REQUEST_INVALID")); assert.equal(calls, 0);
 });
 
 test("Uma cópia com destino substituído não contorna a validação da configuração", async () => {
@@ -63,9 +64,13 @@ test("Respostas JSON/texto/SSE são limitadas, preservando texto integral e vazi
   assert.equal(json.body, '{"zero":0,"unknown":null}'); assert.ok(Object.isFrozen(json));
   assert.equal(getEventListeners(controller.signal, "abort").length, 0);
   const text = "Resposta fictícia íntegra\n\n- Um\n- Dois 😀";
-  const ai = await executeHttpRequest(config(), { operation: "assistant.message", body: "exemplo" }, createRequestContext(), async () => new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })); assert.equal(ai.body, text);
-  const sse = "data: {\"result\":{}}\n\n";
-  const mcp = await executeHttpRequest(config(), { operation: "mcp.exchange", body: "{}" }, createRequestContext(), async () => new Response(sse, { headers: { "Content-Type": "text/event-stream" } })); assert.equal(mcp.body, sse);
+  const ai = await executeHttpRequest(config(), { operation: "assistant.message", sessionId, question: "exemplo" }, createRequestContext(), async () => new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })); assert.equal(ai.body, text);
+  const message = '{"jsonrpc":"2.0","id":1,"result":{}}';
+  const upstreamId = createRequestContext().correlationId;
+  const mcp = await executeHttpRequest(config(), { operation: "mcp.discover" }, createRequestContext(), async () =>
+    new Response("data: " + message + "\n\n", { headers: { "Content-Type": "text/event-stream", "X-Correlation-ID": upstreamId } }));
+  assert.equal(mcp.body, message);
+  assert.equal(mcp.upstreamCorrelationId, upstreamId);
   const empty = await executeHttpRequest(config(), request, createRequestContext(), async () => new Response(null, { status: 204 })); assert.equal(empty.body, ""); assert.equal(empty.contentType, null);
 });
 

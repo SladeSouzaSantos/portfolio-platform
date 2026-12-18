@@ -56,7 +56,8 @@ test("DEV rejeita parâmetros duplicados, limites e tentativas de trocar o desti
     assert.equal(HEAD().status, 405);
     for (const request of [
       { operation: "knowledge.projects", query: { page: 0, size: 5 } }, { operation: "knowledge.summary" },
-      { operation: "mcp.exchange", body: "{}" }, { operation: "assistant.message", body: "synthetic" },
+      { operation: "mcp.discover" }, { operation: "mcp.call", tool: "listProjects", arguments: {} },
+      { operation: "assistant.message", question: "synthetic", sessionId: "11111111-1111-4111-8111-111111111111" },
     ] as const) {
       await assert.rejects(requestUpstream(readServerConfig(enabled), request, createRequestContext()), { message: "INTEGRATION_DISABLED" });
     }

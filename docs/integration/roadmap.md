@@ -7,7 +7,7 @@
 | Área atual / origem | Contrato real identificado | Compatibilidade, limitação e ação futura |
 |---|---|---|
 | Home e navegação compartilhada | Não dependem de backend | Preservar interfaces, motion, temas, tooltips e URLs |
-| Studio visitante | Projetos usa a [lista pública via BFF](evidence/i07-knowledge-studio-dev.md), com ativação por operação em DEV | Homologação sintética. A aprovação de IDs e nomes reais e as demais superfícies seguem condicionadas a G-02/G-03 |
+| Studio visitante | A lista básica de Projetos usa a [consulta pública via BFF](evidence/i07-knowledge-consolidated-dev.md), com ativação por operação em DEV | Os 28 pares de ID e nome aprovados foram homologados com dados reais. As demais superfícies aguardam [contrato, autorização e aceite próprios](#continuidade-da-integração-do-knowledge-studio) |
 | Studio Dashboard: catalogMetrics, IDs únicos, cursos concluídos | GET catalog/summary e courses/statistics | Adaptar unidades e recorte; fontes/snapshots/incompletude não possuem os mesmos indicadores reais. Não preencher ausência com zero |
 | Projetos | Catalog projects/list/detail; Admin projects e vínculos | Resumos de leitura diferentes de View administrativa; nature/visibility/verification separados. DTO de Update por recurso, version e proteção de importados |
 | Experiências | Catalog experiences/list/detail; Admin experiences, areas/notes/evidence/technologies/skills/projects | Leitura usa meses; escrita usa LocalDate com primeiro dia. Relações exigem mesmo domínio/perfil quando aplicável |
@@ -39,8 +39,8 @@ O [plano de integração incremental e CI/CD](incremental-ci-plan.md) mantém `d
 | Ordem | Entrega | Condições para avançar |
 |---|---|---|
 | 1 · I-05.1 | Adapters interno e público separados. [Sonda interna em DEV](evidence/i05-knowledge-dev.md) e [sonda pública em DEV](evidence/i05-knowledge-public-dev.md) com catálogo sintético | O I-07 usa somente a operação pública com opt-in em DEV. Administração continua condicionada a I-03/I-06 |
-| 2 · I-05.2 | Descoberta e catálogo de schemas do MCP com JSON-RPC e tratamento JSON/SSE em testes offline | Sem execução real de Tools. Descoberta autorizada e primeira Tool de leitura ficam condicionadas a I-03/I-06 e ao escopo aprovado de I-09 |
-| 3 · I-05.3 | Adapter textual do Portfolio AI, limites e testes de conversa em fixtures | Chat real depende de I-04 e I-10, com corpus autorizado, isolamento de sessão/memória e controle de custo |
+| 2 · I-05.2 | **Adapter implementado.** Descoberta dos 17 schemas e execução das Tools no Java descartável com catálogo sintético. SSE e falhas cobertos em fixtures | Descoberta DEV administrativa e execução de Tools dependem de I-03/I-06 e da autorização de I-09 |
+| 3 · I-05.3 | **Adapter implementado.** Texto, isolamento e limites locais em fixtures. Validação independente de entrada na 8081 antes do modelo | Chat público depende de I-04 e I-10, com corpus autorizado, política de sessão/memória e controle de custo |
 | Trilha de homologação | Topologia, identidade, sessão e autorização em TEST descartável. I-03.2 → I-03.3–I-03.5 → I-06 | Nenhuma consulta ou escrita administrativa real antes do aceite ponta a ponta. I-04 permanece condição da consulta pública |
 
 O grafo geral abaixo mantém as dependências de ativação real. A trilha offline de I-05 depende da fundação e dos contratos fixados. A ativação exige contratos homologados e o aceite da superfície correspondente. I-11 a I-13 continuam condicionados à política de autorização, auditoria e revogação.
@@ -97,7 +97,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-02 / P0 | Fundação BFF server-side — frontend | I-01, instruções 11–13 | Configuração validada por ambiente, módulos exclusivos de servidor, allowlists, nenhuma chamada de negócio em build/cliente; nenhuma credencial/host interno em bundle/HTML/RSC. Sem proxy arbitrário ou acesso a bancos |
 | I-03 / P0 | [Identidade e delegação](identity-i03.md) — segurança, frontend, IdP e Java | I-01 D-06 e fundação offline de I-02 | Provar PKCE, sessão protegida e revogável, tokens por audiência, autorização por operação e objeto, rejeições e autoria individual em Knowledge e MCP. Aprovar riscos residuais e registrar resultados em TEST |
 | I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | **Parcial.** A [listagem de projetos](evidence/i04-public-projects.md) aplica publicação explícita por registro, DTO próprio e total filtrado. Permanecem pendentes os demais GET públicos, relações, evidências, corpus, fluxo de aprovação/retirada e homologação de perfis e autorização interna |
-| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | Execução offline com I-02 e contratos fixados. Ativação depende do aceite por superfície | I-05.1 separa as leituras interna e pública do Knowledge, com DTOs validados em runtime, erros seguros, correlação, timeout e cancelamento. Adapters MCP e AI pendentes |
+| I-05 / P1 | Clients/parsers, erros e deadlines — frontend | I-02 e contratos fixados. Ativação depende do aceite por superfície | I-05.1 separa as leituras interna e pública do Knowledge. [I-05.2](contracts/mcp-server.md#testes-e-lacunas) e [I-05.3](contracts/portfolio-ai.md#testes-e-qualidade) entregam adapters server-side e testes com os gates de interface preservados |
 | I-06 / P0 | Sessão administrativa compartilhada — frontend/segurança | I-02/I-03 | Studio e MCP reconhecem a mesma sessão real; cookie seguro/store/TTL/rotação/CSRF; Logout/expiração retiram dados em abas/caches e impedem chegada tardia. Preview não consegue chamar handlers protegidos |
 | I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | **Parcial.** Lista de Projetos do visitante homologada com catálogo sintético e com os projetos aprovados no [catálogo persistente DEV](evidence/i07-knowledge-studio-persistent-dev.md). V7, TLS/SCRAM do leitor, paginação, atualização e retirada verificados. Dashboard, detalhes, demais listas e PROD aguardam aceite próprio |
 | I-08 / P1 | Studio consulta administrativa, fontes e auditoria — frontend/Knowledge | I-05/I-06 | Views mínimas autorizadas por objeto; auditoria mostra eventos reais e ator; importados/protegidos e relações identificados. Fontes globais/anexos ausentes continuam indisponíveis; nada restrito no payload público |
@@ -111,6 +111,19 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 ### Recorte recomendável para os primeiros incrementos
 
 A [primeira leitura interna em DEV](evidence/i05-knowledge-dev.md) e o [recorte público](evidence/i05-knowledge-public-dev.md) usam referências e operações separadas. O I-07 integrou somente a lista visitante de Projetos, com ativação explícita em DEV. A [homologação persistente](evidence/i07-knowledge-studio-persistent-dev.md) cobriu o conjunto de IDs e nomes aprovado, a retirada e a atualização do total. Novas publicações exigem revisão explícita dos registros. Os builds de PROD, dashboard, detalhes e demais projeções têm aceite próprio. Descoberta MCP real e chat público preservam seus gates de identidade, corpus e limites.
+
+### Continuidade da integração do Knowledge Studio
+
+Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados demonstrativos do Studio pelos dados reais dos serviços Java existentes. Preservar os componentes, o layout, o Design System e o Motion System conforme cada recorte for integrado. O estado integrado atual se limita à listagem básica de Projetos do visitante.
+
+| Abrangência futura | Incrementos e condições |
+|---|---|
+| Dashboard e Projetos, incluindo detalhes, tecnologias, busca, filtros e classificações | I-04/I-07. Homologar campos, agregações, filtros e totais sobre o conjunto autorizado ao visitante. |
+| Experiências profissionais, formação acadêmica, cursos e certificações, competências e tecnologias | I-04/I-07. Integrar listas, detalhes e relações conforme as projeções públicas aprovadas em cada área. |
+| Fontes e evidências, documentos e snapshots | I-04/I-07 para projeções explicitamente públicas e I-08 para as leituras de gestão autorizadas. O snapshot interno mantém acesso próprio. |
+| Autenticação e funcionalidades administrativas | I-03/I-06 para identidade e sessão, I-08/I-11 para consulta e gestão e I-12/I-13 para propagação e retirada. Cadastro, edição, exclusão, publicação e demais ações de gestão exigem autorização administrativa por operação e objeto. |
+
+Reutilizar os [endpoints existentes](contracts/knowledge-service.md) quando atenderem à semântica e às permissões da área. Evoluir os contratos Java somente diante de uma lacuna comprovada e homologar a projeção correspondente antes de substituir os dados demonstrativos. Visitantes consultam os registros, campos e relações destinados ao portfólio. Cada entrega segue as dependências e os critérios de aceite existentes.
 
 ### Próximo recorte dos Projetos do visitante
 

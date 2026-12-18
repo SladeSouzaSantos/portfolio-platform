@@ -1,6 +1,9 @@
 import "server-only";
 import { publicProjectsMaxPage } from "../../contracts/bff/public-projects.ts";
 import { isServerConfig, type ServerConfig } from "../config/environment.ts";
+import { mcpIds, mcpRequest, mcpVersion } from "../mcp/protocol.ts";
+import { readToolCall } from "../mcp/tools.ts";
+import { readQuestion } from "../portfolio-ai/message.ts";
 import type { RequestContext } from "./context.ts";
 import { isCorrelationId } from "./context.ts";
 import { BffFault } from "./errors.ts";
@@ -10,7 +13,9 @@ const operations = {
   "knowledge.summary": { service: "knowledge", path: "/api/v1/catalog/summary", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.projects": { service: "knowledge", path: "/api/v1/catalog/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.projects": { service: "knowledge", path: "/api/v1/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
-  "mcp.exchange": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution" },
+  "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
+  "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
+  "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
   "assistant.message": { service: "assistant", path: "/portfolio", method: "POST", accept: "text/plain", contentType: "text/plain; charset=utf-8", deadline: "chat" },
 } as const;
 export type UpstreamOperation = keyof typeof operations;
@@ -22,16 +27,25 @@ type KnowledgeProjectsOperation = "knowledge.projects" | "knowledge.public.proje
 interface PaginatedProjectsRequest<Operation extends KnowledgeProjectsOperation> {
   readonly operation: Operation;
   readonly query: Readonly<{ page: number; size: number }>;
-  readonly body?: never;
 }
 
 export type KnowledgeProjectsRequest = PaginatedProjectsRequest<"knowledge.projects">;
 export type KnowledgePublicProjectsRequest = PaginatedProjectsRequest<"knowledge.public.projects">;
 
-export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjectsRequest | {
-  readonly operation: Exclude<UpstreamOperation, KnowledgeProjectsOperation>;
-  readonly body?: string;
-};
+export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjectsRequest |
+  { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
+  { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
+  { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
+
+const operationFields = {
+  "knowledge.summary": [],
+  "knowledge.projects": ["query"],
+  "knowledge.public.projects": ["query"],
+  "mcp.discover": [],
+  "mcp.list": [],
+  "mcp.call": ["tool", "arguments"],
+  "assistant.message": ["question", "sessionId"],
+} satisfies Record<UpstreamOperation, readonly string[]>;
 
 function projectsSearch(query: unknown): string {
   if (!query || typeof query !== "object" || Array.isArray(query) ||
@@ -51,7 +65,8 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   if (!request || typeof request.operation !== "string" || !Object.hasOwn(operations, request.operation) || !isCorrelationId(context?.correlationId)) throw new BffFault("REQUEST_INVALID");
   // Impede que uma chamada interna futura encaminhe acidentalmente opções de browser/proxy.
   const acceptsQuery = request.operation === "knowledge.projects" || request.operation === "knowledge.public.projects";
-  if (Object.keys(request).some(key => key !== "operation" && key !== "body" && !(acceptsQuery && key === "query"))) {
+  const fields: readonly string[] = operationFields[request.operation];
+  if (!Object.hasOwn(request, "operation") || Object.keys(request).length !== fields.length + 1 || !fields.every(key => Object.hasOwn(request, key))) {
     throw new BffFault("REQUEST_INVALID");
   }
   const operation = operations[request.operation];
@@ -59,17 +74,30 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   if (request.operation === "knowledge.public.projects" && !destination.startsWith("https://")) {
     throw new BffFault("CONFIGURATION_INVALID");
   }
-  if ((operation.method === "GET" && request.body !== undefined) || (operation.method === "POST" && typeof request.body !== "string")) throw new BffFault("REQUEST_INVALID");
-  if (request.body !== undefined && Buffer.byteLength(request.body, "utf8") > config.limits.requestBytes) {
-    throw new BffFault("REQUEST_INVALID");
-  }
   const headers = new Headers({ Accept: operation.accept, "X-Correlation-ID": context.correlationId });
   if ("contentType" in operation) headers.set("Content-Type", operation.contentType);
+  let body: string | undefined;
+  if ("rpc" in operation) {
+    const tool = request.operation === "mcp.call" ? readToolCall(request.tool, request.arguments) : undefined;
+    headers.set("MCP-Protocol-Version", mcpVersion);
+    headers.set("Mcp-Method", operation.rpc);
+    if (tool) headers.set("Mcp-Name", tool.name);
+    body = mcpRequest(operation.rpc, mcpIds[operation.rpc], tool);
+  }
+  if (request.operation === "assistant.message") {
+    if (typeof request.sessionId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(request.sessionId)) {
+      throw new BffFault("REQUEST_INVALID");
+    }
+    headers.set("Session-Id", request.sessionId);
+    body = readQuestion(request.question);
+  }
+  if (body !== undefined && Buffer.byteLength(body, "utf8") > config.limits.requestBytes) throw new BffFault("REQUEST_INVALID");
   return {
     url: destination + operation.path + (acceptsQuery ? projectsSearch(request.query) : ""),
     timeoutMs: config.deadlines[operation.deadline],
     responseBytes: config.limits.responseBytes,
-    init: { method: operation.method, headers, body: request.body, redirect: "manual", cache: "no-store", credentials: "omit" } satisfies RequestInit,
+    init: { method: operation.method, headers, body, redirect: "manual", cache: "no-store", credentials: "omit" } satisfies RequestInit,
     mediaTypes: operation.accept.split(", "),
+    rpcId: "rpc" in operation ? mcpIds[operation.rpc] : undefined,
   };
 }
