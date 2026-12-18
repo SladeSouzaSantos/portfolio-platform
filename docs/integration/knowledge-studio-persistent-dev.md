@@ -4,6 +4,8 @@
 
 A V7 está aplicada e a lista visitante está habilitada em DEV para os 28 pares de ID e nome aprovados. O PostgreSQL mantém o volume e a porta locais existentes e exige TLS/SCRAM para o papel exclusivo do Studio. A homologação registrou a retirada e a republicação controladas de um dos registros. [Evidências da manutenção](evidence/i07-knowledge-studio-persistent-dev.md).
 
+A [consolidação na instância original](knowledge-consolidation.md) foi validada em TEST e incorporada à rotina DEV. A 8444 é a origem reservada para retorno. [Evidências da consolidação em DEV](evidence/i07-knowledge-consolidated-dev.md).
+
 ## Inspeção inicial em modo somente leitura
 
 O PostgreSQL DEV do Knowledge foi identificado pelo container persistente e pela porta `127.0.0.1:5433`. A consulta executou por socket local, com transação `READ ONLY` e limites de espera. Antes da manutenção, encontrou PostgreSQL 18.7, **28 projetos**, histórico Flyway V1–V6 com sucesso, ausência de `projects.portfolio_published`, TLS desligado e ausência do papel `knowledge_studio_reader`. O parâmetro `ssl` tinha contexto `sighup` e os arquivos PostgreSQL e HBA já ficavam no volume atual.
@@ -14,7 +16,11 @@ O perfil DEV do Java interno tem `quarkus.flyway.migrate-at-start=true` na confi
 
 ## Operação diária
 
-Reutilizar o PostgreSQL e seu volume atuais. Manter a tarefa de backends e o serviço interno do Knowledge para seus consumidores. Usar um **processo Quarkus complementar**, a partir do mesmo Knowledge fixado em `d57bec0`, na porta local `8444`. Esse processo usa somente a lista pública, com as APIs local e administrativa desabilitadas no build. Ele não executa Flyway na inicialização.
+Execute **Portfolio: Iniciar Backends** no VS Code e `yarn dev` na raiz do Portfolio Platform. O Knowledge original atende a consulta pública em `https://127.0.0.1:8084`. Abra `http://127.0.0.1:3000/portfolio-knowledge-service` e selecione **Projetos**. [Configuração consolidada e retorno](knowledge-consolidation.md).
+
+## Topologia anterior para retorno
+
+O procedimento anterior usa um **processo Quarkus complementar** a partir do Knowledge fixado em `d57bec0`, na porta local `8444`. Esse processo oferece somente a lista pública, com as APIs local e administrativa desabilitadas no build e Flyway desabilitado na inicialização.
 
 | Caminho | Configuração |
 |---|---|
@@ -35,9 +41,9 @@ A entrada HTTPS separada preserva o listener e as configurações do Java intern
 
 Antes de habilitar a interface com dados reais, conferir Flyway V7 registrada, permissões efetivas do papel (inclusive as herdadas de `PUBLIC`), TLS positivo com a CA e falha sem ela, HEAD e rotas fora da lista bloqueados no leitor e funcionamento da consulta interna já usada pelos consumidores. Manter evidências de dados reais em local privado.
 
-## Comandos depois da aprovação
+## Comandos do leitor de retorno
 
-O pacote, os certificados, o papel do leitor e as quatro entradas do `.env.local` já foram preparados neste DEV. Para o uso diário, vá para [Iniciar e encerrar](#iniciar-e-encerrar). A preparação única fica documentada para uma instalação futura.
+O pacote, os certificados e o papel do leitor estão preparados neste DEV. Use os comandos abaixo para ativar temporariamente a origem anterior quando o procedimento de retorno for necessário.
 
 ### Preparação única
 
@@ -48,6 +54,8 @@ powershell.exe -NoProfile -File .\infra\dev\knowledge-studio.ps1 -Mode Prepare -
 ```
 
 O comando reutiliza o pacote Java e os certificados já preparados enquanto válidos. Na primeira execução, prepara o pacote Maven offline e o par de certificados em `infra/dev/.local/studio-public`, com ACL privada. A CA dura 90 dias e os certificados, 60 dias. Material inválido ou incompleto exige revisão antes da reutilização. O comando não acessa bancos. Após a configuração de TLS, V7 e papel aprovados, armazene a credencial independente no arquivo privado `reader.pass` desse diretório, em UTF-8 sem BOM. A etapa de manutenção usa uma credencial separada do leitor.
+
+O pacote é identificado pela revisão do Knowledge e pelos argumentos de build. Uma alteração nesses argumentos gera um pacote separado. Depois de executar `Prepare`, reinicie somente a tarefa **Portfolio: Leitor público Knowledge DEV** para usar o pacote novo. O Next.js pode continuar aberto se a origem HTTPS e a CA forem as mesmas. [Revisão da autenticação e do TLS](evidence/i07-public-reader-startup.md).
 
 Preserve o `.env.local` existente e revise somente estas quatro entradas. Este bloco usa valores DEV e fica fora do Git.
 

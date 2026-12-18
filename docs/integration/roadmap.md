@@ -112,6 +112,16 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 
 A [primeira leitura interna em DEV](evidence/i05-knowledge-dev.md) e o [recorte público](evidence/i05-knowledge-public-dev.md) usam referências e operações separadas. O I-07 integrou somente a lista visitante de Projetos, com ativação explícita em DEV. A [homologação persistente](evidence/i07-knowledge-studio-persistent-dev.md) cobriu o conjunto de IDs e nomes aprovado, a retirada e a atualização do total. Novas publicações exigem revisão explícita dos registros. Os builds de PROD, dashboard, detalhes e demais projeções têm aceite próprio. Descoberta MCP real e chat público preservam seus gates de identidade, corpus e limites.
 
+### Próximo recorte dos Projetos do visitante
+
+A [consolidação do Knowledge Service](knowledge-consolidation.md) reuniu as três superfícies na instância original em DEV. A [homologação](evidence/i07-knowledge-consolidated-dev.md) confirmou as permissões distintas, o datasource restrito, os 28 projetos e os consumidores MCP e Portfolio AI. O leitor 8444 fica reservado para retorno. O aceite da autenticação delegada do BFF e o de PROD continuam pendentes.
+
+1. **Projeção pública enriquecida.** Revisar, por projeto, a descrição curta destinada à lista, os nomes de tecnologias e a classificação exibida. A aprovação atual cobre `id` e `name`. Propor um contrato público v2 com campos opcionais aprovados e um vocabulário estável para a classificação, traduzido no Studio. Manter o v1 consumido pelo BFF, cujo validador exige campos exatos. Os DTOs internos de catálogo incluem dados que precisam continuar restritos.
+2. **Busca e filtros no conjunto publicado.** Buscar por ID, nome e resumo público. Filtrar por tecnologia aprovada e classificação, com ordenação estável e total filtrado. Aplicar a publicação e os filtros antes da paginação. Habilitar no Studio apenas controles efetivamente representados no contrato e validar termos e parâmetros no BFF.
+3. **Detalhe público.** Definir a leitura por ID para um inspetor somente leitura, com descrição ampliada, tecnologias e links que tenham autorização explícita. Registros inexistentes ou despublicados devolvem o mesmo 404. URLs privadas, fontes internas e evidências ficam fora dessa projeção.
+
+Cada etapa deve verificar o isolamento de campos e registros, a retirada sem cache e a regressão do v1 e das APIs internas. A aprovação do contrato e dos valores antecede a habilitação em DEV. A interface reaproveita os componentes do Studio conforme cada operação for autorizada.
+
 Para CRUD, iniciar com um recurso suportado e bem delimitado em TEST, como vocabulário ou registro manual, antes de operações profissionais com vínculos. Publicação, sincronização, fontes globais, anexos e histórico remoto exigem contratos adicionais; não são obrigatoriamente parte do primeiro release integrado.
 
 ## Critérios de encerramento desta Fase 0

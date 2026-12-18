@@ -11,11 +11,23 @@ $ErrorActionPreference = 'Stop'
 $workspace = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
 $local = Join-Path $PSScriptRoot '.local/studio-public'
 $revision = 'd57bec0d1f6c067de8b440b090c3bb4b4e8aed14'
-$source = Join-Path $local 'java'
+$authFlags = @('-Dquarkus.http.auth.basic=false','-Dquarkus.security.users.embedded.enabled=false')
+$buildArguments = @('-o','-B','-ntp','-DskipTests','-Dquarkus.profile=dev',
+    '-Dquarkus.datasource.devservices.enabled=false','-Dquarkus.flyway.migrate-at-start=false',
+    '-Dknowledge.public-projects-api.enabled=true','-Dknowledge.local-api.enabled=false',
+    '-Dknowledge.admin-api.enabled=false') + $authFlags + 'package'
+$utf8 = [Text.UTF8Encoding]::new($false)
+$sha = [Security.Cryptography.SHA256]::Create()
+try {
+    $buildInput = (@($revision) + $buildArguments) -join [char]10
+    $digest = $sha.ComputeHash($utf8.GetBytes($buildInput))
+    $buildKey = [BitConverter]::ToString($digest).Replace('-','').Substring(0,16).ToLowerInvariant()
+} finally { $sha.Dispose() }
+$source = Join-Path $local "java-$buildKey"
 $jar = Join-Path $source 'target/quarkus-app/quarkus-run.jar'
+$buildReady = Join-Path $source '.build-ready'
 $ca = Join-Path $local 'ca.crt'
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().User
-$utf8 = [Text.UTF8Encoding]::new($false)
 
 function Invoke-Tool([string] $Program, [string[]] $Arguments) {
     & $Program @Arguments
@@ -74,20 +86,23 @@ if ($Mode -eq 'Prepare') {
         Invoke-Tool $OpenSsl @('verify','-CAfile','ca.crt','-verify_ip','127.0.0.1','java.crt','postgres.crt')
     } finally { Pop-Location }
 
-    if (!(Test-Path -LiteralPath $jar -PathType Leaf)) {
-        $archive = Join-Path $local 'knowledge-source.zip'
-        if (!(Test-Path -LiteralPath (Join-Path $source 'pom.xml') -PathType Leaf)) {
-            Invoke-Tool git @('-C',$repository,'archive','--format=zip',"--output=$archive",$revision)
-            Expand-Archive -LiteralPath $archive -DestinationPath $source
+    $buildLock = [IO.File]::Open((Join-Path $local "build-$buildKey.lock"), 'OpenOrCreate', 'ReadWrite', 'None')
+    try {
+        if (!(Test-Path -LiteralPath $buildReady -PathType Leaf) -or !(Test-Path -LiteralPath $jar -PathType Leaf)) {
+            if (Test-Path -LiteralPath $buildReady -PathType Leaf) { Remove-Item -LiteralPath $buildReady }
+            $sourceReady = Join-Path $source '.source-ready'
+            if (!(Test-Path -LiteralPath $sourceReady -PathType Leaf)) {
+                $archive = Join-Path $local "knowledge-source-$buildKey.zip"
+                Invoke-Tool git @('-C',$repository,'archive','--format=zip',"--output=$archive",$revision)
+                Expand-Archive -LiteralPath $archive -DestinationPath $source -Force
+                New-Item -ItemType File -Path $sourceReady | Out-Null
+            }
+            Push-Location -LiteralPath $source
+            try { Invoke-Tool mvn.cmd $buildArguments } finally { Pop-Location }
+            if (!(Test-Path -LiteralPath $jar -PathType Leaf)) { throw 'O build nao gerou o pacote Quarkus.' }
+            New-Item -ItemType File -Path $buildReady -Force | Out-Null
         }
-        Push-Location -LiteralPath $source
-        try {
-            Invoke-Tool mvn.cmd @('-o','-B','-ntp','-DskipTests','-Dquarkus.profile=dev',
-                '-Dquarkus.datasource.devservices.enabled=false','-Dquarkus.flyway.migrate-at-start=false',
-                '-Dknowledge.public-projects-api.enabled=true','-Dknowledge.local-api.enabled=false',
-                '-Dknowledge.admin-api.enabled=false','package')
-        } finally { Pop-Location }
-    }
+    } finally { $buildLock.Dispose() }
     Write-Output 'Pacote DEV e material TLS local prontos. Prepare nao acessa o PostgreSQL.'
     return
 }
@@ -100,7 +115,6 @@ if ($Mode -eq 'Studio') {
     if (!(Test-Path -LiteralPath $envFile -PathType Leaf)) { throw 'Configure .env.local para o Studio DEV.' }
     $settings = @{
         BFF_ENV = 'dev'; BFF_INTEGRATION_ENABLED = 'false'; BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED = 'true'
-        KNOWLEDGE_SERVICE_BASE_URL = 'https://127.0.0.1:8444'
     }
     foreach ($entry in $settings.GetEnumerator()) {
         $assignment = @((Get-Content -LiteralPath $envFile) -cmatch ('^\s*' + $entry.Key + '\s*='))
@@ -110,6 +124,16 @@ if ($Mode -eq 'Studio') {
             ($null -ne $inherited -and $inherited -cne $entry.Value)) {
             throw "Revise $($entry.Key) em .env.local e no ambiente do processo."
         }
+    }
+    $origin = @((Get-Content -LiteralPath $envFile) -cmatch '^\s*KNOWLEDGE_SERVICE_BASE_URL\s*=')
+    $loopback = '^\s*KNOWLEDGE_SERVICE_BASE_URL\s*=\s*(https://127\.0\.0\.1:(?:8084|8444))\s*(?:#.*)?$'
+    if ($origin.Count -ne 1) {
+        throw 'Revise a origem HTTPS local do Knowledge em .env.local.'
+    }
+    $destination = [regex]::Match($origin[0], $loopback)
+    if (!$destination.Success -or
+        ($env:KNOWLEDGE_SERVICE_BASE_URL -and $env:KNOWLEDGE_SERVICE_BASE_URL -cne $destination.Groups[1].Value)) {
+        throw 'A origem do Knowledge herdada diverge de .env.local.'
     }
     if ($env:NODE_TLS_REJECT_UNAUTHORIZED -eq '0') { throw 'O Studio requer validacao TLS no Node.' }
     $previousCA = $env:NODE_EXTRA_CA_CERTS
@@ -128,8 +152,8 @@ foreach ($name in 'JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','QUARKU
     if ([Environment]::GetEnvironmentVariable($name)) { throw "Inicie o leitor DEV sem a variavel herdada $name." }
 }
 
-foreach ($file in @($jar, (Join-Path $local 'java.crt'), (Join-Path $local 'java.key'), (Join-Path $local 'reader.pass'))) {
-    if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Falta o pacote, o certificado ou a credencial aprovada do leitor DEV.' }
+foreach ($file in @($buildReady, $jar, (Join-Path $local 'java.crt'), (Join-Path $local 'java.key'), (Join-Path $local 'reader.pass'))) {
+    if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Execute Prepare para a configuracao atual e confira a credencial do leitor DEV.' }
 }
 
 $jdbcCA = [uri]::EscapeDataString($ca.Replace('\','/'))
@@ -141,13 +165,13 @@ $flags = @(
     "-Dquarkus.datasource.jdbc.url=jdbc:postgresql://127.0.0.1:5433/portfolio_knowledge?sslmode=verify-full&sslrootcert=$jdbcCA",
     '-Dquarkus.datasource.username=knowledge_studio_reader',
     '-Dknowledge.public-projects-api.enabled=true','-Dknowledge.local-api.enabled=false','-Dknowledge.admin-api.enabled=false',
-    '-Dquarkus.http.auth.basic=false','-Dquarkus.security.users.embedded.enabled=false','-Dquarkus.security.users.embedded.users.admin=disabled-in-public-reader',
+    '-Dquarkus.security.users.embedded.users.admin=disabled-in-public-reader',
     '-Dquarkus.http.host=127.0.0.1','-Dquarkus.http.ssl-port=8444','-Dquarkus.http.insecure-requests=disabled',
     "-Dquarkus.http.ssl.certificate.files=$cert","-Dquarkus.http.ssl.certificate.key-files=$key",
     '-Dquarkus.http.auth.permission.public-projects.paths=/api/v1/public/projects',
     '-Dquarkus.http.auth.permission.public-projects.methods=GET','-Dquarkus.http.auth.permission.public-projects.policy=permit',
     '-Dquarkus.http.auth.permission.default-deny.paths=/*','-Dquarkus.http.auth.permission.default-deny.policy=deny'
-)
+) + $authFlags
 
 $inheritedJava = @(Get-ChildItem Env: | Where-Object Name -Match '^(QUARKUS_|KNOWLEDGE_)')
 Push-Location -LiteralPath $local
