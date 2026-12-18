@@ -1,14 +1,18 @@
 # Catálogo persistente do Knowledge Studio em DEV
 
-## Inspeção somente leitura
+## Estado após a manutenção de DEV
 
-O PostgreSQL DEV do Knowledge foi identificado pelo container persistente e pela porta `127.0.0.1:5433`. A consulta executou por socket local, com transação `READ ONLY` e limites de espera. Encontrou PostgreSQL 18.7, **28 projetos**, histórico Flyway V1–V6 com sucesso e ausência de `projects.portfolio_published`. A V7 ainda precisa ser aplicada. TLS do PostgreSQL estava desabilitado e o papel `knowledge_studio_reader` ainda não existe. O parâmetro `ssl` tem contexto `sighup` e os arquivos PostgreSQL e HBA estão no volume atual, portanto o plano é validar a configuração e recarregá-la com cópia de recuperação.
+A V7 está aplicada e a lista visitante está habilitada em DEV para os 28 pares de ID e nome aprovados. O PostgreSQL mantém o volume e a porta locais existentes e exige TLS/SCRAM para o papel exclusivo do Studio. A homologação registrou a retirada e a republicação controladas de um dos registros. [Evidências da manutenção](evidence/i07-knowledge-studio-persistent-dev.md).
+
+## Inspeção inicial em modo somente leitura
+
+O PostgreSQL DEV do Knowledge foi identificado pelo container persistente e pela porta `127.0.0.1:5433`. A consulta executou por socket local, com transação `READ ONLY` e limites de espera. Antes da manutenção, encontrou PostgreSQL 18.7, **28 projetos**, histórico Flyway V1–V6 com sucesso, ausência de `projects.portfolio_published`, TLS desligado e ausência do papel `knowledge_studio_reader`. O parâmetro `ssl` tinha contexto `sighup` e os arquivos PostgreSQL e HBA já ficavam no volume atual.
 
 A lista de revisão contém somente IDs e nomes, em um JSON privado, fora do versionamento. Cada linha é uma candidata. A revisão de uma linha autoriza seus valores exatos. Código público ou privado continua uma dimensão independente.
 
-O perfil DEV do Java tem `quarkus.flyway.migrate-at-start=true` na configuração versionada. Até a manutenção autorizada, evite iniciar uma instância do checkout `d57bec0` apontada para o banco persistente com essa opção efetiva. A tarefa atual de backends permanece disponível com sua configuração original. O leitor adicional usa Flyway desabilitado.
+O perfil DEV do Java interno tem `quarkus.flyway.migrate-at-start=true` na configuração versionada. A tarefa atual de backends conserva sua configuração. O leitor adicional usa Flyway desabilitado. Uma nova migration exige avaliação própria antes de iniciar outra revisão do Knowledge contra o banco persistente.
 
-## Operação diária proposta
+## Operação diária
 
 Reutilizar o PostgreSQL e seu volume atuais. Manter a tarefa de backends e o serviço interno do Knowledge para seus consumidores. Usar um **processo Quarkus complementar**, a partir do mesmo Knowledge fixado em `d57bec0`, na porta local `8444`. Esse processo usa somente a lista pública, com as APIs local e administrativa desabilitadas no build. Ele não executa Flyway na inicialização.
 
@@ -22,7 +26,7 @@ Reutilizar o PostgreSQL e seu volume atuais. Manter a tarefa de backends e o ser
 
 A entrada HTTPS separada preserva o listener e as configurações do Java interno. Os dois certificados de servidor têm chaves independentes e são assinados por uma CA local exclusiva deste fluxo. A configuração do Windows e do Docker Desktop fica fora da operação. [TLS no Quarkus](https://quarkus.io/guides/http-reference#ssl) · [TLS com verificação no JDBC](https://jdbc.postgresql.org/documentation/ssl/).
 
-## Aprovações e sequência proposta
+## Procedimento de manutenção e recuperação
 
 1. **Backup e V7.** Confirmar o alvo DEV pelo container, banco e histórico de V1–V6. Fazer `pg_dump` em formato custom para diretório privado e restringir seu acesso. Preservar também as configurações efetivas do servidor, o `pg_hba.conf` e as permissões necessárias para recuperação. Validar o arquivo com `pg_restore --list` e testar a recuperação em um PostgreSQL descartável. Nesse clone, homologar a V7 a partir do build fixado, com os mesmos locais Flyway de DEV (`db/migration` e `db/seed`), validação do histórico e `clean` e `repair` desabilitados. O histórico já contém a V2. A versão pendente esperada é somente a V7. Executar a mesma migração no persistente exclusivamente após autorização. As versões anteriores e seus dados devem permanecer intactos. [pg_dump](https://www.postgresql.org/docs/18/app-pgdump.html) · [pg_restore](https://www.postgresql.org/docs/18/app-pgrestore.html) · [Validação Flyway](https://documentation.red-gate.com/flyway/reference/commands/validate).
 2. **TLS e papel do leitor.** Aprovar a configuração TLS no próprio PostgreSQL DEV. Instalar no volume atual somente o certificado e a chave de servidor do PostgreSQL, com leitura da chave restrita ao seu processo. Manter a chave da CA fora do container. O `pg_hba.conf` deve permitir TLS/SCRAM ao papel dedicado, para o banco e a origem efetivamente observada, e rejeitar conexões desse papel que alcancem outras regras. Preservar as entradas dos consumidores existentes. Criar o papel com segredo próprio, sem capacidade administrativa, escrita ou migração. Conceder conexão ao banco, uso do schema e leitura das três colunas após a V7. Recarregar com `pg_reload_conf()` no momento aprovado, observar `ssl=on`, validar `verify-full` e verificar as conexões existentes. Se a configuração falhar, restaurar os arquivos originais preservados e confirmar o estado efetivo. Um eventual reinício requer nova decisão se o reload não for suficiente. [SSL no PostgreSQL](https://www.postgresql.org/docs/18/ssl-tcp.html) · [Ordem de regras do pg_hba.conf](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html).
@@ -32,6 +36,8 @@ A entrada HTTPS separada preserva o listener e as configurações do Java intern
 Antes de habilitar a interface com dados reais, conferir Flyway V7 registrada, permissões efetivas do papel (inclusive as herdadas de `PUBLIC`), TLS positivo com a CA e falha sem ela, HEAD e rotas fora da lista bloqueados no leitor e funcionamento da consulta interna já usada pelos consumidores. Manter evidências de dados reais em local privado.
 
 ## Comandos depois da aprovação
+
+O pacote, os certificados, o papel do leitor e as quatro entradas do `.env.local` já foram preparados neste DEV. Para o uso diário, vá para [Iniciar e encerrar](#iniciar-e-encerrar). A preparação única fica documentada para uma instalação futura.
 
 ### Preparação única
 
@@ -66,4 +72,4 @@ powershell.exe -NoProfile -File .\infra\dev\knowledge-studio.ps1 -Mode Studio
 
 No VS Code, **Portfolio: Leitor público Knowledge DEV** e **Portfolio: Knowledge Studio DEV** executam os mesmos comandos. Abra `http://127.0.0.1:3000/portfolio-knowledge-service` e selecione **Projetos**. Encerre somente essas duas tarefas, ou use `Ctrl+C` nos respectivos terminais. [Tarefas do VS Code](https://code.visualstudio.com/docs/debugtest/tasks).
 
-Na preparação, `Prepare` foi validado em diretório descartável com o build Maven offline e a verificação dos dois certificados. A segunda execução reutilizou o material. Os modos de início recusaram a configuração incompleta antes de iniciar serviços. A regressão BFF aprovou 89 testes. A execução com o banco persistente depende das aprovações acima.
+Na preparação, `Prepare` foi validado em diretório descartável com o build Maven offline e a verificação dos dois certificados. A segunda execução reutilizou o material. Os modos de início recusaram a configuração incompleta antes de iniciar serviços. A execução posterior com o banco persistente está registrada nas evidências da manutenção.
