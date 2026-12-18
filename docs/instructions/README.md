@@ -10,3 +10,5 @@ Leia as instruções aplicáveis antes de planejar alterações. Este índice é
 | Interface, componentes, conteúdo ou motion | [Índice UI/UX](../../ui-ux/docs/README.md), [07 — Acessibilidade](../../ui-ux/docs/instructions/system/07-a11y-component-generator.md), [10 — Motion](../../ui-ux/docs/instructions/system/10-motion-experience-engineering.md) | Briefings, requisitos e tokens existentes |
 
 As instruções 11–13 regem as futuras implementações autorizadas. Na Fase 0, seus critérios geram decisões e pendências documentais: não iniciar implementação, provisionamento, autenticação ou chamadas de negócio para satisfazê-los automaticamente.
+
+Use o [acompanhamento de tarefas](../integration/TASKS.md) durante a execução das instruções 11–13. Registre critérios, validações e aprovações por tarefa e atualize o checkpoint após cada subtarefa significativa. Ao retomar uma sessão, confirme o registro com Git e com o ambiente em execução.

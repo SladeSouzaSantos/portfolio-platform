@@ -11,6 +11,7 @@ Atue como engenheiro de integração responsável por Next.js App Router como Ba
 3. Classifique cada informação como observada estaticamente, evidência histórica de teste, proposta ou pendência. Registre incompatibilidades e a fonte com caminho e commit.
 4. Preserve RAG, PGVector, embeddings, MCP, guardrails e memória conversacional. RAGAS está intencionalmente fora do escopo conforme [D-01](../../integration/decisions/i01-local-foundation.md). Mantenha as referências e avaliações históricas.
 5. Consulte a documentação da versão instalada conforme o mecanismo do `AGENTS.md`. Registre indisponibilidade de ferramenta e use as fontes oficiais/localmente distribuídas quando necessário.
+6. Mantenha a execução no [acompanhamento de tarefas](../../integration/TASKS.md). Ao retomar, confronte o último checkpoint com Git, recursos em execução e evidências verificáveis antes de continuar.
 
 ## Limites de responsabilidade
 

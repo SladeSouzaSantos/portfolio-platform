@@ -120,7 +120,7 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 |---|---|
 | Dashboard e Projetos, incluindo detalhes, tecnologias, busca, filtros e classificações | I-04/I-07. Homologar campos, agregações, filtros e totais sobre o conjunto autorizado ao visitante. |
 | Experiências profissionais e formação acadêmica | I-04/I-07. Projeções, tabelas, detalhes e relações homologados em [TEST descartável](evidence/i07-public-career-test.md) e [DEV](evidence/i07-public-career-dev.md). A V9 e a leitura restrita nas duas views estão ativas em DEV. |
-| Cursos e certificações, competências e tecnologias | I-04/I-07. Projeções, listas, detalhes e relações homologadas em [TEST descartável](evidence/i07-public-learning-test.md). A ativação em DEV depende da aprovação privada de registros, campos e relações, da aplicação da V10 e de concessão de leitura nas duas views. |
+| Cursos e certificações, competências e tecnologias | I-04/I-07. Projeções, listas, detalhes e relações homologadas em [TEST descartável](evidence/i07-public-learning-test.md). A [preparação em DEV](evidence/i07-public-learning-dev.md) validou o backup e a projeção em clone. Acompanhe a ativação e as aprovações em [Tarefas](TASKS.md). |
 | Fontes e evidências, documentos e snapshots | I-04/I-07 para projeções explicitamente públicas e I-08 para as leituras de gestão autorizadas. O snapshot interno mantém acesso próprio. |
 | Autenticação e funcionalidades administrativas | I-03/I-06 para identidade e sessão, I-08/I-11 para consulta e gestão e I-12/I-13 para propagação e retirada. Cadastro, edição, exclusão, publicação e demais ações de gestão exigem autorização administrativa por operação e objeto. |
 

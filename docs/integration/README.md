@@ -32,6 +32,7 @@ O HEAD local de `dev` corresponde à referência remota e o workspace estava lim
 | [Segurança e acesso](security-and-access.md) | Consulta pública, identidade compartilhada, isolamento e gates |
 | [Ambientes e testes](environments-and-testing.md) | DEV/TEST/PROD, timeouts, evidências existentes e plano de validação |
 | [Mapeamento e roadmap](roadmap.md) | Demos → contratos, dependências e backlog com critérios de aceite |
+| [Tarefas e retomada](TASKS.md) | Checkpoint da execução, validações e aprovações pendentes |
 | [Instruções permanentes](../instructions/README.md) | Despacho para instruções 11, 12 e 13, integrado ao AGENTS.md |
 
 ## Decisões da Fase 0

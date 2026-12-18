@@ -28,3 +28,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Orientação de engenharia e integração
 
 Consulte o [índice de instruções por tarefa](docs/instructions/README.md) para integração BFF, segurança/autenticação e testes. O [inventário e as decisões da integração](docs/integration/README.md) registram referências, contratos e pendências; as instruções canônicas permanecem nos arquivos indicados pelo índice.
+
+Para iniciar ou retomar uma integração, confronte o [acompanhamento de tarefas](docs/integration/TASKS.md) com as branches, revisões, diffs e recursos em execução. Atualize o checkpoint depois de cada subtarefa significativa, com o estado, a validação, as aprovações pendentes e a próxima ação.

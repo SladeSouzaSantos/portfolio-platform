@@ -11,6 +11,7 @@ Defina testes que comprovem contratos, isolamento e comportamento observável, s
 3. Trate TEST como contexto temporário de testes automatizados. Comece por mocks e fixtures sintéticas. Quando o teste precisar de serviços reais, use recursos isolados e descartáveis destinados à execução e descarte-os ao terminar. Preserve DEV para desenvolvimento e homologação funcional e PROD para produção. Nunca execute testes destrutivos, CRUD, reconciliação, Flyway ou PGVector sobre dados persistentes de DEV ou PROD.
 4. Inspecione scripts antes de executá-los. Flags como `--reconcile`, smoke com LLM, indisponibilidade intencional e testes de banco exigem seu escopo específico; não os executar na Fase 0 documental.
 5. Preserve datasets, métricas e resultados existentes. RAGAS está fora do escopo por decisão de produto. Smoke HTTP e aprovação de juiz não comprovam qualidade semântica.
+6. Registre no [acompanhamento de tarefas](../../integration/TASKS.md) o estado e as validações após cada subtarefa significativa. Vincule as evidências, anote bloqueios e preserve o próximo passo de retomada.
 
 ## Camadas de teste para implementação futura
 
