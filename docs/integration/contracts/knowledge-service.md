@@ -77,7 +77,7 @@ A lista aceita `page`, `size`, `q`, `filter`, `tag` e `order`. A pesquisa é lit
 
 A experiência preserva datas e a referência temporal de um vínculo em curso. Um projeto relacionado exige aprovação da associação, vínculo existente e projeto público no momento da consulta. A formação distingue conclusão registrada de previsão e mantém a semântica do status do catálogo. O modelo interno não oferece data de início da formação para esta projeção. As competências aparecem como associações à formação, sem atribuição de proficiência.
 
-O Next fornece `GET /api/knowledge/public/career/experiences` e `GET /api/knowledge/public/career/education`, com detalhe por `?id=…` e páginas iniciadas em 1. A opção local `BFF_KNOWLEDGE_PUBLIC_CAREER_DEV_ENABLED` nasce desligada e requer HTTPS verificado. O gate Java `knowledge.public-career.enabled` permanece desligado até autorização para a V9 e publicação em DEV.
+O Next fornece `GET /api/knowledge/public/career/experiences` e `GET /api/knowledge/public/career/education`, com detalhe por `?id=…` e páginas iniciadas em 1. A opção local `BFF_KNOWLEDGE_PUBLIC_CAREER_DEV_ENABLED` requer HTTPS verificado. Ela e a opção Java `knowledge.public-career.enabled` são desligadas por padrão e foram habilitadas apenas na [configuração local homologada em DEV](../evidence/i07-public-career-dev.md).
 
 ## Adapter I-05.1
 
