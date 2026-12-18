@@ -34,10 +34,14 @@ export function readPublicProjectQuery(input: unknown, zeroBased = false): Publi
 }
 
 export function parsePublicProjectRequest(url: URL) {
+  return parsePublicCatalogRequest(url, listKeys);
+}
+
+export function parsePublicCatalogRequest(url: URL, allowedKeys: ReadonlySet<string>) {
   if (url.search.length > 3500) throw new BffFault("REQUEST_INVALID");
   const input: Record<string, string | number> = {};
   for (const [name, value] of url.searchParams) {
-    if ((!listKeys.has(name) && name !== "id") || Object.hasOwn(input, name)) throw new BffFault("REQUEST_INVALID");
+    if ((!allowedKeys.has(name) && name !== "id") || Object.hasOwn(input, name)) throw new BffFault("REQUEST_INVALID");
     if (name === "page" || name === "size") {
       if (!/^[1-9]\d{0,4}$/.test(value)) throw new BffFault("REQUEST_INVALID");
       input[name] = Number(value);

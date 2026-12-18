@@ -119,7 +119,8 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 | Abrangência futura | Incrementos e condições |
 |---|---|
 | Dashboard e Projetos, incluindo detalhes, tecnologias, busca, filtros e classificações | I-04/I-07. Homologar campos, agregações, filtros e totais sobre o conjunto autorizado ao visitante. |
-| Experiências profissionais, formação acadêmica, cursos e certificações, competências e tecnologias | I-04/I-07. Integrar listas, detalhes e relações conforme as projeções públicas aprovadas em cada área. |
+| Experiências profissionais e formação acadêmica | I-04/I-07. Projeções, tabelas e detalhes homologados em [TEST descartável](evidence/i07-public-career-test.md). A ativação em DEV depende da aprovação privada dos campos e relações, aplicação da V9 e concessão de leitura nas duas views. |
+| Cursos e certificações, competências e tecnologias | I-04/I-07. Integrar listas, detalhes e relações conforme as projeções públicas aprovadas em cada área. |
 | Fontes e evidências, documentos e snapshots | I-04/I-07 para projeções explicitamente públicas e I-08 para as leituras de gestão autorizadas. O snapshot interno mantém acesso próprio. |
 | Autenticação e funcionalidades administrativas | I-03/I-06 para identidade e sessão, I-08/I-11 para consulta e gestão e I-12/I-13 para propagação e retirada. Cadastro, edição, exclusão, publicação e demais ações de gestão exigem autorização administrativa por operação e objeto. |
 

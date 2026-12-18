@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { publicProjectsMaxPage } from "@/contracts/bff/public-projects";
 import {
   publicProjectDetailsPath, publicProjectNatures,
   type PublicProjectDetail, type PublicProjectDetailsPage, type PublicProjectQuery, type PublicProjectSummary,
@@ -12,67 +10,18 @@ import { CatalogOrder, CatalogPagination, CatalogSearch, CatalogTableSurface } f
 import { PublicProjectInspector } from "./RecordInspector";
 import { StudioIcon } from "./StudioIcon";
 import { StudioSkeleton } from "./StudioParts";
+import { publicCatalogLastPage, usePublicCatalog } from "./usePublicCatalog";
 
 const labels = text.publicProjects;
 const defaultQuery: PublicProjectQuery = { page: 1, size: 5, q: "", nature: "", technology: "", quality: "all", order: "nameAsc" };
-type ResponseData<T> = { data: T } | { error: unknown };
-type Selection = { id: string };
-const lastPage = ({ size, total }: PublicProjectDetailsPage) => Math.max(1, Math.min(publicProjectsMaxPage, Math.ceil(total / size)));
 const incomplete = (item: PublicProjectSummary) => !item.summary || !item.nature || item.nature === "unknown" ||
   !item.applicationType || item.technologies.length === 0;
 
-async function read<T>(parameters: Record<string, string>, signal: AbortSignal): Promise<ResponseData<T>> {
-  try {
-    const response = await fetch(`${publicProjectDetailsPath}?${new URLSearchParams(parameters)}`, {
-      signal, cache: "no-store", redirect: "error", credentials: "omit",
-    });
-    if (response.ok) return { data: await response.json() as T };
-    return { error: (await response.json().catch(() => null))?.code };
-  } catch {
-    return { error: "UPSTREAM_UNAVAILABLE" };
-  }
-}
-
-export function PublicProjectCatalog() {
-  const [query, setQuery] = useState<PublicProjectQuery>(defaultQuery);
-  const [list, setList] = useState<{ key: PublicProjectQuery; response: ResponseData<PublicProjectDetailsPage> }>();
-  const [selection, setSelection] = useState<Selection>();
-  const [detail, setDetail] = useState<{ key: Selection; response: ResponseData<PublicProjectDetail> }>();
-  const result = list?.key === query ? list.response : undefined;
+export function PublicProjectCatalog({ initialId }: { initialId?: string }) {
+  const { query, setQuery, selection, setSelection, result, previous, details, refresh } =
+    usePublicCatalog<PublicProjectQuery, PublicProjectDetailsPage, PublicProjectDetail>(publicProjectDetailsPath, defaultQuery, initialId);
   const page = result && "data" in result ? result.data : undefined;
-  const details = detail?.key === selection ? detail?.response : undefined;
-  const technologyOptions = list && "data" in list.response ? list.response.data.technologyOptions : [];
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void read<PublicProjectDetailsPage>({ ...query, page: String(query.page), size: String(query.size) }, controller.signal)
-      .then(response => {
-        if (controller.signal.aborted) return;
-        if ("data" in response && response.data.page > lastPage(response.data)) {
-          setQuery(current => current === query ? { ...current, page: lastPage(response.data) } : current);
-        } else setList({ key: query, response });
-      });
-    return () => controller.abort();
-  }, [query]);
-
-  useEffect(() => {
-    if (!selection) return;
-    const controller = new AbortController();
-    void read<PublicProjectDetail>({ id: selection.id }, controller.signal).then(response => {
-      if (!controller.signal.aborted) setDetail({ key: selection, response });
-    });
-    return () => controller.abort();
-  }, [selection]);
-
-  function refresh() {
-    setQuery(current => ({ ...current }));
-    setSelection(current => current ? { ...current } : current);
-  }
-  useEffect(() => {
-    function restore(event: PageTransitionEvent) { if (event.persisted) refresh(); }
-    window.addEventListener("pageshow", restore);
-    return () => window.removeEventListener("pageshow", restore);
-  }, []);
+  const technologyOptions = previous && "data" in previous ? previous.data.technologyOptions : [];
 
   function filter(patch: Partial<PublicProjectQuery>) {
     setQuery(current => ({ ...current, ...patch, page: patch.page ?? 1 }));
@@ -88,7 +37,7 @@ export function PublicProjectCatalog() {
     </div>
     <div className="ks-list-context" data-assembly-unit="structure">
       <p role="status">{page ? `${page.total} ${page.total === 1 ? text.resultOne : text.results} · ${page.catalogTotal} ${page.catalogTotal === 1 ? labels.projectOne : labels.projectMany}` :
-        !result ? (list ? labels.updating : text.messages.KS_RECORDS_LOADING.title) : null}</p>
+        !result ? (previous ? labels.updating : text.messages.KS_RECORDS_LOADING.title) : null}</p>
       <div className="flex flex-wrap gap-ds-sm"><button type="button" className="ks-text-button" onClick={() => setQuery({ ...defaultQuery })}>{text.clearFilters}</button><button type="button" className="ks-text-button" onClick={refresh}>{labels.refresh}</button></div>
     </div>
     {!result && <StudioSkeleton />}
@@ -108,7 +57,7 @@ export function PublicProjectCatalog() {
           </tr>;
         })}</tbody>
       </CatalogTableSurface>
-      <CatalogPagination page={page.page} pages={lastPage(page)} size={page.size} onPage={page => filter({ page })} onSize={size => filter({ size })} />
+      <CatalogPagination page={page.page} pages={publicCatalogLastPage(page)} size={page.size} onPage={page => filter({ page })} onSize={size => filter({ size })} />
     </>}
     {selection && <PublicProjectInspector project={details && "data" in details ? details.data : undefined}
       error={details && "error" in details ? integrationErrorMessage(details.error) : undefined}

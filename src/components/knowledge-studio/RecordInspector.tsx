@@ -12,7 +12,7 @@ import { StudioMotion } from "./StudioMotion";
 
 const tabs = ["overview", "relations", "governance"] as const;
 type Tab = typeof tabs[number];
-function useInspectorDialog(focusKey: string) {
+export function useInspectorDialog(focusKey: string) {
   const dialog = useRef<HTMLDialogElement>(null), title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const element = dialog.current, origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;

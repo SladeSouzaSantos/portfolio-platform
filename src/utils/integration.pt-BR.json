@@ -14,5 +14,6 @@
   "CONVERSATION_UNAVAILABLE": "Esta conversa não está disponível. Inicie uma nova conversa.",
   "CAPACITY_EXCEEDED": "O limite desta operação foi atingido.",
   "PUBLIC_PROJECT_NOT_FOUND": "Este projeto não está disponível no portfólio.",
+  "PUBLIC_CAREER_RECORD_NOT_FOUND": "Este registro não está disponível no portfólio.",
   "INTERNAL_ERROR": "Não foi possível confirmar o resultado da solicitação."
 }

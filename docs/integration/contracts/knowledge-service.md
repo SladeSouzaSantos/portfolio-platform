@@ -69,6 +69,16 @@ As falhas usam os códigos e traduções existentes do catálogo `integration.pt
 
 O Next oferece `GET /api/knowledge/public/projects/v2` na mesma origem. A variante `?id=…` consulta o detalhe. O BFF recebe página iniciada em 1, valida parâmetros e projeções em runtime e usa `no-store` também nas falhas. A UI reutiliza filtros, tabela, paginação e o comportamento de foco do inspetor. Campos adicionais sem revisão aparecem como indisponíveis. O contrato v1 continua independente. [Homologação e etapas para ativação](../evidence/i07-public-projects-v2.md).
 
+### Experiências profissionais e formação acadêmica
+
+O Knowledge fornece `GET /api/v1/public/experiences` e `GET /api/v1/public/education`, com detalhe em `/{id}` e o leitor JDBC restrito compartilhado com Projetos. A V9 cria duas tabelas vazias de valores revisados e duas views com barreira de segurança. Cada registro exige aprovação e publicação explícitas. As views não incluem fontes, caminhos, evidências, emissores internos ou níveis de comprovação.
+
+A lista aceita `page`, `size`, `q`, `filter`, `tag` e `order`. A pesquisa é literal e ignora caixa e acentos usuais do português. `filter` seleciona área de atuação na experiência ou situação acadêmica na formação. `tag` seleciona tecnologia ou competência associada. Publicação, filtros e totais são calculados antes da paginação. As opções de filtro vêm somente do catálogo publicado. O detalhe tem o mesmo 404 para retirada e inexistência e usa `no-store`, assim como a listagem.
+
+A experiência preserva datas e a referência temporal de um vínculo em curso. Um projeto relacionado exige aprovação da associação, vínculo existente e projeto público no momento da consulta. A formação distingue conclusão registrada de previsão e mantém a semântica do status do catálogo. O modelo interno não oferece data de início da formação para esta projeção. As competências aparecem como associações à formação, sem atribuição de proficiência.
+
+O Next fornece `GET /api/knowledge/public/career/experiences` e `GET /api/knowledge/public/career/education`, com detalhe por `?id=…` e páginas iniciadas em 1. A opção local `BFF_KNOWLEDGE_PUBLIC_CAREER_DEV_ENABLED` nasce desligada e requer HTTPS verificado. O gate Java `knowledge.public-career.enabled` permanece desligado até autorização para a V9 e publicação em DEV.
+
 ## Adapter I-05.1
 
 O [adapter server-side](../../../src/server/knowledge/projects.ts) implementa apenas a leitura paginada de projetos com o contrato fixado acima. A entrada do BFF é 1-based, com padrões 1/50 e limites de 1 a 10001 para página e 1 a 100 para tamanho. O [registro de operações](../../../src/server/http/upstreams.ts) serializa somente `page` e `size` para o GET fixo. O Java recebe a página zero-based.

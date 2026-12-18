@@ -15,6 +15,7 @@ export const bffErrorCodes = Object.freeze([
   "CONVERSATION_UNAVAILABLE",
   "CAPACITY_EXCEEDED",
   "PUBLIC_PROJECT_NOT_FOUND",
+  "PUBLIC_CAREER_RECORD_NOT_FOUND",
   "INTERNAL_ERROR",
 ] as const);
 

@@ -54,6 +54,51 @@
     "repository": "Abrir repositório",
     "demo": "Abrir demonstração"
   },
+  "publicCareer": {
+    "devTitle": "Catálogo público em DEV",
+    "demoSeparation": "As áreas integradas consultam o catálogo publicado. As demais áreas do Studio são demonstrativas.",
+    "readOnly": "Consulta pública em DEV. Os registros exibidos são somente para leitura.",
+    "updating": "Atualizando lista…",
+    "recordOne": "registro publicado",
+    "recordMany": "registros publicados",
+    "period": "Período",
+    "startMonth": "Início",
+    "endMonth": "Término",
+    "currentAsOf": "Vínculo em curso na data de referência",
+    "level": "Nível",
+    "completedAt": "Conclusão registrada",
+    "expectedWindow": "Previsão registrada",
+    "descriptions": "Responsabilidades",
+    "projects": "Projetos relacionados",
+    "associationHelp": "A associação indica relação com a formação. A lista não atesta proficiência.",
+    "statuses": {
+      "completed": "Concluída",
+      "in_progress": "Em andamento",
+      "pending_completion": "Conclusão pendente",
+      "interrupted": "Interrompida",
+      "unknown": "Não informado",
+      "planned": "Planejada",
+      "abandoned": "Abandonada"
+    },
+    "experiences": {
+      "list": "Experiências publicadas",
+      "description": "Vínculos e responsabilidades autorizados para publicação no portfólio.",
+      "filter": "Áreas de atuação",
+      "allFilters": "Todas as áreas",
+      "tags": "Tecnologias",
+      "allTags": "Todas as tecnologias",
+      "empty": "Nenhuma experiência publicada no momento."
+    },
+    "education": {
+      "list": "Formações publicadas",
+      "description": "Formações autorizadas para publicação no portfólio.",
+      "filter": "Situação acadêmica",
+      "allFilters": "Todas as situações",
+      "tags": "Competências associadas",
+      "allTags": "Todas as competências associadas",
+      "empty": "Nenhuma formação publicada no momento."
+    }
+  },
   "readOnly": "Consulta demonstrativa",
   "writeHelp": "Cadastro, edição, exclusão, visibilidade, publicação e sincronização dependem de contratos e permissões do backend.",
   "newRecord": "Novo registro",

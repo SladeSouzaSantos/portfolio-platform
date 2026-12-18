@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { KnowledgeStudio } from "@/components/knowledge-studio/KnowledgeStudio";
 import { portfolioKnowledgeService } from "@/data/modules";
-import { isPublicProjectDetailsDevEnabled, isPublicProjectsDevEnabled } from "@/server/config/environment";
+import { isPublicCareerDevEnabled, isPublicProjectDetailsDevEnabled, isPublicProjectsDevEnabled } from "@/server/config/environment";
 import { studioMono, studioSans } from "./fonts";
 import "./studio.css";
 
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioKnowledgeServicePage() {
-  return <div data-module="knowledge-studio" className={`${studioSans.variable} ${studioMono.variable}`}><KnowledgeStudio publicProjectsDev={isPublicProjectsDevEnabled()} publicProjectDetailsDev={isPublicProjectDetailsDevEnabled()} /></div>;
+  return <div data-module="knowledge-studio" className={`${studioSans.variable} ${studioMono.variable}`}><KnowledgeStudio publicProjectsDev={isPublicProjectsDevEnabled()} publicProjectDetailsDev={isPublicProjectDetailsDevEnabled()} publicCareerDev={isPublicCareerDevEnabled()} /></div>;
 }

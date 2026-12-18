@@ -9,6 +9,7 @@ import { isCorrelationId } from "./context.ts";
 import { BffFault } from "./errors.ts";
 import { isPublicProjectId, readPublicProjectQuery } from "../knowledge/project-details-query.ts";
 import { knowledgeProjectsPagination } from "../knowledge/project-pagination.ts";
+import { readPublicCareerSelection, type PublicCareerSelection } from "../knowledge/public-career-query.ts";
 
 /** Destinos de contratos existentes. Registro não concede autenticação/capacidade. */
 const operations = {
@@ -17,6 +18,8 @@ const operations = {
   "knowledge.public.projects": { service: "knowledge", path: "/api/v1/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.projects.v2": { service: "knowledge", path: "/api/v2/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.project.detail": { service: "knowledge", path: "/api/v2/public/projects", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.experiences": { service: "knowledge", path: "/api/v1/public/experiences", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.education": { service: "knowledge", path: "/api/v1/public/education", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
@@ -39,6 +42,7 @@ export type KnowledgePublicProjectsRequest = PaginatedProjectsRequest<"knowledge
 export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjectsRequest |
   { readonly operation: "knowledge.public.projects.v2"; readonly query: PublicProjectQuery } |
   { readonly operation: "knowledge.public.project.detail"; readonly id: string } |
+  { readonly operation: "knowledge.public.experiences" | "knowledge.public.education"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
   { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
@@ -49,6 +53,8 @@ const operationFields = {
   "knowledge.public.projects": ["query"],
   "knowledge.public.projects.v2": ["query"],
   "knowledge.public.project.detail": ["id"],
+  "knowledge.public.experiences": ["selection"],
+  "knowledge.public.education": ["selection"],
   "mcp.discover": [],
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],
@@ -108,6 +114,16 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   if (request.operation === "knowledge.public.project.detail") {
     if (!isPublicProjectId(request.id)) throw new BffFault("REQUEST_INVALID");
     suffix = "/" + encodeURIComponent(request.id);
+  }
+  if (request.operation === "knowledge.public.experiences" || request.operation === "knowledge.public.education") {
+    const area = request.operation === "knowledge.public.experiences" ? "experiences" : "education";
+    const selection = readPublicCareerSelection(area, request.selection, true);
+    if ("id" in selection) {
+      suffix = "/" + encodeURIComponent(selection.id);
+    } else {
+      const { page, size, ...filters } = selection.query;
+      suffix = "?" + new URLSearchParams({ page: String(page), size: String(size), ...filters });
+    }
   }
   return {
     url: destination + operation.path + suffix,

@@ -11,10 +11,13 @@ export async function requestUpstream(
   context: RequestContext,
   signal?: AbortSignal,
 ): Promise<UpstreamResponse> {
-  if (process.env.NODE_ENV !== "development" || !isServerConfig(config) || !config.publicProjectsDevEnabled ||
-      (request.operation !== "knowledge.public.projects" &&
-       !(config.publicProjectDetailsDevEnabled && (request.operation === "knowledge.public.projects.v2" ||
-         request.operation === "knowledge.public.project.detail")))) {
+  if (process.env.NODE_ENV !== "development" || !isServerConfig(config)) throw new BffFault("INTEGRATION_DISABLED");
+  const allowed = (config.publicProjectsDevEnabled && request.operation === "knowledge.public.projects") ||
+    (config.publicProjectDetailsDevEnabled && (request.operation === "knowledge.public.projects.v2" ||
+      request.operation === "knowledge.public.project.detail")) ||
+    (config.publicCareerDevEnabled && (request.operation === "knowledge.public.experiences" ||
+      request.operation === "knowledge.public.education"));
+  if (!allowed) {
     throw new BffFault("INTEGRATION_DISABLED");
   }
   return executeHttpRequest(config, request, context, fetch, signal);
