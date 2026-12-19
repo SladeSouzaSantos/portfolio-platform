@@ -12,11 +12,19 @@ O PostgreSQL DEV do Knowledge foi identificado pelo container persistente e pela
 
 A lista de revisão contém somente IDs e nomes, em um JSON privado, fora do versionamento. Cada linha é uma candidata. A revisão de uma linha autoriza seus valores exatos. Código público ou privado continua uma dimensão independente.
 
-O perfil DEV do Java interno tem `quarkus.flyway.migrate-at-start=true` na configuração versionada. A tarefa atual de backends conserva sua configuração. O leitor adicional usa Flyway desabilitado. Uma nova migration exige avaliação própria antes de iniciar outra revisão do Knowledge contra o banco persistente.
+O perfil DEV do Java interno tem `quarkus.flyway.migrate-at-start=true` como padrão na configuração versionada. A tarefa consolidada substitui esse valor por `false` ao iniciar o Knowledge original. As migrations persistentes exigem execução autorizada, backup e prova de restauração.
 
 ## Operação diária
 
 Execute **Portfolio: Iniciar Backends** no VS Code e `yarn dev` na raiz do Portfolio Platform. O Knowledge original atende a consulta pública em `https://127.0.0.1:8084`. Abra `http://127.0.0.1:3000/portfolio-knowledge-service` e selecione **Projetos**. [Configuração consolidada e retorno](knowledge-consolidation.md).
+
+### Fontes e evidências
+
+O ambiente consolidado possui Flyway V1–V11. O papel `knowledge_studio_reader` recebeu apenas `SELECT` sobre a nova view `public.public_studio_source_projection` para esta área. O perfil local do Knowledge usa `%consolidated.knowledge.public-sources.enabled=true` em `config/application.properties`, e o `.env.local` ignorado pelo Git usa `BFF_KNOWLEDGE_PUBLIC_SOURCES_DEV_ENABLED=true`. O Next conserva `BFF_INTEGRATION_ENABLED=false`. Os valores versionados partem de `false`.
+
+Selecione **Fontes e evidências** para verificar a integração. O resultado esperado é HTTP 200 e “Nenhuma fonte foi publicada.”. A área usa o BFF de mesma origem e a conexão HTTPS do Knowledge original. Um detalhe sem aprovação fica indisponível com HTTP 404. A publicação de qualquer fonte exige autorização própria.
+
+Para suspender a leitura pública, ajuste primeiro o opt-in local do BFF para `false` e confirme o bloqueio da rota. Depois desligue o opt-in local do Knowledge e confirme o 404 por HTTPS. Se for preciso desfazer toda a configuração desta ativação, use as cópias privadas para restaurar somente os valores alterados, preservando alterações locais posteriores. A V11 é aditiva e permanece registrada. Uma eventual restauração integral do banco exige análise das alterações posteriores ao backup. [Evidências da V11 em DEV](evidence/i07-public-sources-dev.md).
 
 ## Topologia anterior para retorno
 

@@ -2,7 +2,7 @@
 
 A consulta do visitante usa o BFF de mesma origem para os GET públicos autorizados no Knowledge Service, em HTTPS, com verificação da CA. A demonstração padrão funciona sem o backend. [Contratos públicos](contracts/knowledge-service.md#adapter-bff-público).
 
-No DEV consolidado, inicie os três backends pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e abra o [Knowledge Studio local](http://127.0.0.1:3000/portfolio-knowledge-service). Projetos, Experiências, Formação, Cursos e Competências usam as projeções aprovadas. Os opt-ins de leitura ficam na configuração local do perfil `consolidated` e no `.env.local` do Next, com `BFF_INTEGRATION_ENABLED=false`. [Ativação e retorno de Cursos e Competências](evidence/i07-public-learning-dev.md).
+No DEV consolidado, inicie os três backends pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e abra o [Knowledge Studio local](http://127.0.0.1:3000/portfolio-knowledge-service). Projetos, Experiências, Formação, Cursos e Competências usam as projeções aprovadas. A aba **Fontes e evidências** consulta a V11 e exibe “Nenhuma fonte foi publicada.” porque o catálogo público está vazio por decisão de privacidade. Os opt-ins ficam na configuração local do perfil `consolidated` e no `.env.local` do Next, com `BFF_INTEGRATION_ENABLED=false`. [Ativação de Fontes e evidências](evidence/i07-public-sources-dev.md) · [Ativação de Cursos e Competências](evidence/i07-public-learning-dev.md).
 
 ## Preparar o Knowledge descartável
 

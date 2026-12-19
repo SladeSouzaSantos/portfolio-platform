@@ -49,3 +49,18 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 - [x] Implementar projeções, BFF e interface.
 - [x] Homologar em TEST e conferir regressões.
 - [x] Gerar lista privada em leitura e fechar as evidências.
+
+## I-07 · Ativação de Fontes e evidências em DEV
+
+- **Estado** — Homologado em DEV.
+- **Repositórios** — Portfolio Platform `dev@ec7e925` e Knowledge Service `pos-ia@ec6076f`.
+- **Dependências e aceite** — Backup com restauração validada, Flyway V11, leitura restrita e catálogo vazio confirmado em Java, BFF e Playwright.
+- **Aprovação** — Aplicar a V11 e ativar somente a leitura pública, com zero publicações. Manter registros, documentos, vínculos e classificações privados.
+- **Último checkpoint** — Java, BFF e Playwright confirmaram a listagem real vazia. Os quatro cenários de tela e tema passaram. As regressões preservaram as áreas publicadas, 17 Tools MCP e o manifesto vetorial com 392 documentos e 545 chunks. Os recursos descartáveis foram encerrados. [Evidências de DEV](evidence/i07-public-sources-dev.md).
+- **Próxima ação** — Aguardar revisão do usuário antes de iniciar outro recorte ou aprovar fontes públicas.
+
+- [x] Reconciliar Git, serviços, histórico Flyway e autorização.
+- [x] Fazer backup e validar a restauração descartável.
+- [x] Aplicar somente a V11 e validar dados e privilégios.
+- [x] Ativar as duas fronteiras e homologar a interface vazia.
+- [x] Conferir regressões e encerrar a documentação.
