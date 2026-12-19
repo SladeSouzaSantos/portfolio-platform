@@ -1,4 +1,5 @@
 import "server-only";
+import type { McpCatalogTool } from "../../contracts/bff/mcp-catalog.ts";
 import { BffFault } from "../http/errors.ts";
 import { invalidResponse, isRecord } from "../http/payload.ts";
 
@@ -49,20 +50,10 @@ export function readToolCall(name: unknown, args: unknown) {
   return { name, arguments: { [argument.key]: value } };
 }
 
-export interface ToolDefinition {
-  readonly name: ToolName;
-  readonly description: string;
-  readonly inputSchema: {
-    readonly type: "object";
-    readonly properties: Readonly<Record<string, { type: "string"; description?: string; enum?: readonly string[] }>>;
-    readonly required: readonly string[];
-    readonly additionalProperties: false;
-  };
-}
-
-function readDefinition(value: unknown): ToolDefinition {
+function readDefinition(value: unknown): McpCatalogTool {
   if (!isRecord(value) || !isToolName(value.name) || typeof value.description !== "string" ||
-      !value.description.trim() || value.description.length > 2048 || !isRecord(value.inputSchema)) return invalidResponse();
+      !value.description.trim() || value.description.length > 2048 || !isRecord(value.inputSchema) ||
+      Object.keys(value).some(key => !["name", "description", "inputSchema"].includes(key))) return invalidResponse();
   const { name, description, inputSchema } = value;
   const argument: Argument | null = tools[name];
   const { properties = {}, required = [] } = inputSchema;
@@ -70,12 +61,17 @@ function readDefinition(value: unknown): ToolDefinition {
       Object.keys(inputSchema).some(key => !["type", "properties", "required", "additionalProperties"].includes(key)) ||
       (inputSchema.additionalProperties !== undefined && typeof inputSchema.additionalProperties !== "boolean") ||
       Object.keys(properties).length !== (argument ? 1 : 0) || required.length !== (argument ? 1 : 0)) return invalidResponse();
-  const fields: ToolDefinition["inputSchema"]["properties"] = argument ? {
+  const fields = argument ? {
     [argument.key]: readProperty(properties[argument.key], required[0], argument),
   } : {};
   return {
     name, description,
-    inputSchema: { type: "object", properties: fields, required: argument ? [argument.key] : [], additionalProperties: false },
+    inputSchema: {
+      type: "object",
+      ...(inputSchema.properties === undefined ? {} : { properties: fields }),
+      ...(inputSchema.required === undefined ? {} : { required: argument ? [argument.key] : [] }),
+      ...(inputSchema.additionalProperties === undefined ? {} : { additionalProperties: inputSchema.additionalProperties }),
+    },
   };
 }
 
@@ -91,14 +87,15 @@ function readProperty(value: unknown, required: unknown, argument: Argument) {
     ? !Array.isArray(enumValues) || enumValues.length !== expected.length || !expected.every(item => enumValues.includes(item))
     : enumValues !== undefined) return invalidResponse();
   return { type: "string" as const, ...(value.description === undefined ? {} : { description: value.description }),
-    ...(argument.values ? { enum: argument.values } : {}) };
+    ...(expected ? { enum: (enumValues as string[]).slice() } : {}) };
 }
 
-export function readToolCatalog(result: Record<string, unknown>): readonly ToolDefinition[] {
-  if (Object.hasOwn(result, "nextCursor") || !Array.isArray(result.tools) || result.tools.length !== toolNames.length) {
+export function readToolCatalog(result: Record<string, unknown>, requireComplete: boolean): readonly McpCatalogTool[] {
+  if (Object.hasOwn(result, "nextCursor") || !Array.isArray(result.tools) || result.tools.length > toolNames.length ||
+      (requireComplete && result.tools.length !== toolNames.length)) {
     return invalidResponse();
   }
   const definitions = result.tools.map(readDefinition);
-  if (new Set(definitions.map(tool => tool.name)).size !== toolNames.length) return invalidResponse();
+  if (new Set(definitions.map(tool => tool.name)).size !== definitions.length) return invalidResponse();
   return definitions;
 }

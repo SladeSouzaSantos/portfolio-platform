@@ -16,7 +16,7 @@ test("Marker original incluído no Next rejeita importação fora de react-serve
   }
 });
 
-test("Somente as entradas server-side aprovadas do Studio importam a integração", () => {
+test("Somente as entradas server-side aprovadas importam a integração", () => {
   for (const file of walk(path.join(root, "src/server"))) assert.match(readFileSync(file, "utf8"), /^import "server-only";/);
   const route = "src/app/api/knowledge/public/projects/route.ts";
   const v2 = "src/app/api/knowledge/public/projects/v2/route.ts";
@@ -25,14 +25,16 @@ test("Somente as entradas server-side aprovadas do Studio importam a integraçã
   const sources = "src/app/api/knowledge/public/sources/route.ts";
   const documents = "src/app/api/knowledge/public/documents/route.ts";
   const summary = "src/app/api/knowledge/public/summary/route.ts";
-  const approved = new Set([route, v2, career, learning, sources, documents, summary, "src/app/portfolio-knowledge-service/page.tsx"]);
+  const mcpCatalog = "src/app/api/mcp/catalog/route.ts";
+  const routes = [career, documents, learning, route, v2, sources, summary, mcpCatalog];
+  const approved = new Set([...routes, "src/app/portfolio-knowledge-service/page.tsx"]);
   const relative = (file: string) => path.relative(root, file).replaceAll("\\", "/");
   for (const directory of ["src/app", "src/components", "src/lib", "src/data"]) for (const file of walk(path.join(root, directory)).filter(file => /\.[cm]?[jt]sx?$/.test(file))) {
     const source = readFileSync(file, "utf8");
     if (approved.has(relative(file))) assert.doesNotMatch(source, /^['"]use client['"]/m);
     else assert.doesNotMatch(source, /(?:@\/server\/|(?:\.\.\/)+server\/)/, file);
   }
-  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)).sort(), [career, documents, learning, route, v2, sources, summary]);
+  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)).sort(), routes.sort());
 });
 
 test("Referências fixadas e dependências da baseline permanecem inalteradas", () => {

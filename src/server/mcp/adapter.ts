@@ -8,20 +8,17 @@ import { mcpIds, mcpResult, mcpVersion } from "./protocol.ts";
 import { readToolResult } from "./results.ts";
 import { readToolCall, readToolCatalog, type ToolName } from "./tools.ts";
 
-/** O transporte padrão mantém a operação bloqueada enquanto a autorização estiver pendente. */
-export async function discoverMcp(
+export async function discoverMcpCatalog(
   config: ServerConfig,
   context: RequestContext,
-  { signal, transport = requestUpstream, allowedTools = [] }: {
+  { signal, transport = requestUpstream, requireComplete = false }: {
     signal?: AbortSignal;
     transport?: typeof requestUpstream;
-    /** Capacidades decididas no servidor. Descoberta não concede execução. */
-    allowedTools?: readonly ToolName[];
+    requireComplete?: boolean;
   } = {},
 ) {
   if (!isServerConfig(config)) throw new BffFault("CONFIGURATION_INVALID");
   if (signal?.aborted) throw new BffFault("REQUEST_CANCELLED");
-  const permitted = new Set(allowedTools);
   const expiresAt = performance.now() + config.deadlines.discovery;
   const deadline = AbortSignal.timeout(config.deadlines.discovery);
   const discoverySignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
@@ -44,15 +41,30 @@ export async function discoverMcp(
     const listing = await transport(config, { operation: "mcp.list" }, context, discoverySignal);
     checkDiscoveryDeadline();
     if (listing.status !== 200) return invalidResponse();
-    tools = readToolCatalog(mcpResult(listing.body, mcpIds["tools/list"]));
+    tools = readToolCatalog(mcpResult(listing.body, mcpIds["tools/list"]), requireComplete);
     checkDiscoveryDeadline();
   } catch (error) {
     if (deadline.aborted && discoverySignal.reason === deadline.reason) throw new BffFault("UPSTREAM_TIMEOUT", "unknown");
     throw error;
   }
+  return { version: mcpVersion, tools };
+}
+
+/** O transporte padrão mantém a operação bloqueada enquanto a autorização estiver pendente. */
+export async function discoverMcp(
+  config: ServerConfig,
+  context: RequestContext,
+  { signal, transport = requestUpstream, allowedTools = [] }: {
+    signal?: AbortSignal;
+    transport?: typeof requestUpstream;
+    /** Capacidades decididas no servidor. Descoberta não concede execução. */
+    allowedTools?: readonly ToolName[];
+  } = {},
+) {
+  const permitted = new Set(allowedTools);
+  const catalog = await discoverMcpCatalog(config, context, { signal, transport, requireComplete: true });
   return {
-    version: mcpVersion,
-    tools,
+    ...catalog,
     async execute(name: unknown, args: unknown, request: RequestContext, signal?: AbortSignal) {
       const tool = readToolCall(name, args);
       if (!permitted.has(tool.name)) throw new BffFault("INTEGRATION_DISABLED");

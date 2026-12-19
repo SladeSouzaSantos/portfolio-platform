@@ -123,9 +123,11 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 - [x] Homologar a interface e registrar regressões e qualidade.
 - [x] Atualizar roadmap, guias, evidências e próximo checkpoint.
 
-## I-09 · Próximo checkpoint do MCP Console
+## I-09 · Descoberta e inspeção de schemas do MCP Console
 
-- **Estado** — Pendente.
-- **Dependências e aceite** — Revisar o adapter do I-05.2 e delimitar a descoberta de Tools e schemas que o Console pode apresentar, conforme identidade e sessão de I-03/I-06.
-- **Bloqueadores e aprovações** — A revisão do usuário antecede o início do recorte. A exposição das Tools e a autorização de execução têm aceite próprio.
-- **Próxima ação** — Após revisão, confirmar a fronteira de descoberta e os cenários de homologação em TEST.
+- **Estado** — Descoberta e inspeção concluídas no recorte de TEST. Revisões limpas verificadas antes do recorte: Platform `1f46b93`, MCP `3ded6b0`, Knowledge `101ade3` e AI `b2bb933`.
+- **Evidência inicial** — Java descartável em loopback confirmou `2026-07-28` e 17 Tools com nome, descrição e schema de entrada. O servidor não anunciou títulos, anotações ou schemas de saída. Nenhuma Tool foi executada.
+- **Bloqueadores** — I-03/I-06 ainda não entregaram sessão OIDC revogável, capacidade de descoberta nem transporte protegido BFF → MCP. DEV e PROD permanecem fechados. Contextos sintéticos ficam nos testes.
+- **Implementado** — GET dedicado e fechado por padrão, revalidação de sessão antes da entrega, projeção dos schemas anunciados e página de inspeção separada da prévia. Sete testes BFF específicos passaram, incluindo JSON/SSE, ausência de sessão, acesso cruzado, resposta inválida, timeout e revogação.
+- **Homologação** — Igualdade dos 17 schemas entre Java e BFF. Playwright passou em quatro combinações de viewport e tema, nos estados de sessão e falha, na recuperação e na negação de execução. Os 131 testes BFF e o build passaram. Regressão do Studio e manifesto vetorial conferida em leitura. [Evidências](evidence/i09-mcp-console-test.md).
+- **Próxima ação** — Após revisão, homologar I-03/I-06 para a capacidade `mcp.discover`, com sessão real, delegação e autorização por método no Java. A descoberta DEV e a execução de Tools pela interface permanecem pendentes.

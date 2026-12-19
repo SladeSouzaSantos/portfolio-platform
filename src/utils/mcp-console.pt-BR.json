@@ -11,6 +11,22 @@
   "noServer": "Não configurada",
   "noServerHelp": "Nenhuma sessão MCP foi estabelecida.",
   "catalog": "Catálogo",
+  "discovery": {
+    "title": "Catálogo de ferramentas MCP",
+    "open": "Consultar catálogo MCP",
+    "back": "Voltar ao console demonstrativo",
+    "loading": "Consultando o catálogo…",
+    "empty": "O servidor não anunciou ferramentas.",
+    "select": "Selecione uma ferramenta para inspecionar o schema.",
+    "refresh": "Atualizar catálogo",
+    "version": "Versão do protocolo",
+    "allParameters": "Qualquer quantidade de parâmetros",
+    "withParameters": "Com parâmetros",
+    "withoutParameters": "Sem parâmetros",
+    "order": "Ordenação",
+    "ascending": "Nome (A–Z)",
+    "descending": "Nome (Z–A)"
+  },
   "execution": "Execução",
   "waiting": "Aguardando demonstração",
   "nav": {
