@@ -99,6 +99,39 @@
       "empty": "Nenhuma formação publicada no momento."
     }
   },
+  "publicSources": {
+    "description": "Consulte referências e evidências autorizadas do portfólio.",
+    "list": "Fontes publicadas",
+    "empty": "Nenhuma fonte foi publicada.",
+    "classification": "Classificação",
+    "allClasses": "Todas as classificações",
+    "owner": "Área vinculada",
+    "allOwners": "Todas as áreas vinculadas",
+    "type": "Tipo de fonte",
+    "summary": "Descrição",
+    "link": "Referência externa",
+    "openLink": "Abrir referência pública",
+    "relations": "Registros relacionados",
+    "classes": {
+      "declared": "Registro declarado",
+      "reference": "Referência de apoio",
+      "documented": "Evidência documental"
+    },
+    "classHelp": {
+      "declared": "Informação declarada no portfólio, sem comprovação documental.",
+      "reference": "Material de apoio que contextualiza o registro relacionado.",
+      "documented": "Evidência documental reconhecida na publicação do curso."
+    },
+    "types": {
+      "documentation": "Documentação",
+      "configuration": "Configuração",
+      "portfolio_record": "Registro do portfólio",
+      "source_code": "Código-fonte",
+      "test": "Teste",
+      "other": "Outra referência",
+      "course_evidence": "Evidência de curso"
+    }
+  },
   "publicLearning": {
     "provider": "Instituição ou plataforma",
     "hours": "Carga horária",

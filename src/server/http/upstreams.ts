@@ -11,6 +11,7 @@ import { isPublicProjectId, readPublicProjectQuery } from "../knowledge/project-
 import { knowledgeProjectsPagination } from "../knowledge/project-pagination.ts";
 import { readPublicCareerSelection, type PublicCareerSelection } from "../knowledge/public-career-query.ts";
 import { readPublicLearningSelection } from "../knowledge/public-learning-query.ts";
+import { readPublicSourceSelection } from "../knowledge/public-sources-query.ts";
 
 /** Destinos de contratos existentes. Registro não concede autenticação/capacidade. */
 const operations = {
@@ -23,6 +24,7 @@ const operations = {
   "knowledge.public.education": { service: "knowledge", path: "/api/v1/public/education", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.courses": { service: "knowledge", path: "/api/v1/public/courses", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.competencies": { service: "knowledge", path: "/api/v1/public/competencies", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.sources": { service: "knowledge", path: "/api/v1/public/sources", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
@@ -47,6 +49,7 @@ export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjects
   { readonly operation: "knowledge.public.project.detail"; readonly id: string } |
   { readonly operation: "knowledge.public.experiences" | "knowledge.public.education"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.public.courses" | "knowledge.public.competencies"; readonly selection: PublicCareerSelection } |
+  { readonly operation: "knowledge.public.sources"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
   { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
@@ -61,6 +64,7 @@ const operationFields = {
   "knowledge.public.education": ["selection"],
   "knowledge.public.courses": ["selection"],
   "knowledge.public.competencies": ["selection"],
+  "knowledge.public.sources": ["selection"],
   "mcp.discover": [],
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],
@@ -134,6 +138,9 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
   if (request.operation === "knowledge.public.courses" || request.operation === "knowledge.public.competencies") {
     const area = request.operation === "knowledge.public.courses" ? "courses" : "competencies";
     suffix = collectionSuffix(readPublicLearningSelection(area,request.selection,true));
+  }
+  if (request.operation === "knowledge.public.sources") {
+    suffix = collectionSuffix(readPublicSourceSelection(request.selection, true));
   }
   return {
     url: destination + operation.path + suffix,

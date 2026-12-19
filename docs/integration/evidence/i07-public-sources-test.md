@@ -1,0 +1,18 @@
+# I-07 · Fontes e evidências em TEST
+
+Bases da implementação: Portfolio Platform `dev@5b2859a` e Knowledge Service `pos-ia@d561ac9`. O ensaio usou o PostgreSQL 18.7 descartável fixado por digest, o Knowledge consolidado com TLS e um Next.js isolado. A fonte de dados foi a [fixture sintética](../../../tests/integration/knowledge-studio-sources-fixture.sql). A V11 passou pelo Flyway na base descartável de regressão; V1–V10 mantiveram seus arquivos.
+
+| Verificação | Resultado |
+|---|---|
+| Leitura pública | Java HTTPS e BFF de mesma origem retornaram seis fontes, com os três tipos de classificação. A consulta validou busca sem acentos, filtros por classificação e área, ordenação, facetas, paginação de cinco mais um e coerência dos totais. |
+| Restrições | Seis origens ficaram ausentes, incluindo código privado, caminho local, URL com parâmetro, ausência de aprovação, projeto retirado e curso sem evidência publicada. O BFF rejeitou campos fora do DTO, classes incoerentes e vínculos inválidos. Um URL aprovado divergente da referência atual foi omitido. |
+| Privilégios | `knowledge_studio_reader` retornou seis fontes e quatro vínculos. O papel teve `SELECT` na view pública e nenhuma permissão de escrita nela. As tabelas de aprovação, a view de elegibilidade, evidências internas e documentos ficaram inacessíveis ao papel. Os métodos não permitidos e as rotas internas e administrativas foram recusados. |
+| Interface | Playwright verificou paginação, ordenação, busca e filtros no desktop, link autorizado, navegação para o projeto relacionado e fechamento de detalhes por teclado. Em 390 × 844 no tema escuro, verificou navegação, detalhes, lista vazia e ausência de rolagem horizontal da página. Após a parada do Java de TEST, a interface exibiu a mensagem traduzida de indisponibilidade, com HTTP 503 e código seguro `UPSTREAM_UNAVAILABLE`. |
+| Retirada | Uma fonte sintética retirada reduziu o total de seis para cinco e eliminou os dois vínculos associados. A atualização no navegador refletiu o total, e os detalhes retornaram 404 em Java e no BFF com `no-store`. |
+| Qualidade | 52 testes Java e 118 testes BFF. TypeScript, ESLint nos diretórios de código e testes, build do Next.js, verificação de fronteira server-side e inspeção dos artefatos públicos concluídos. |
+
+No DEV persistente, a consulta somente leitura confirmou Flyway V1–V10, 28 projetos, 4 experiências, 9 formações, 130 cursos, 6 trilhas, 106 competências, 87 tecnologias e 467 relações. O MCP anunciou 17 Tools e a leitura de projetos retornou 28 itens. A leitura do snapshot pela identidade mTLS do Portfolio AI e a consulta ao PGVector ativo confirmaram o mesmo manifesto de 392 documentos e 545 chunks. A verificação não aciona inferência, embeddings nem reindexação.
+
+A recarga do Quarkus após a transferência dos arquivos causou uma falha transitória de conexão. As sondas seguintes confirmaram a recuperação do HTTPS, os contratos existentes do MCP e do Portfolio AI e os totais das cinco áreas ativas. As novas rotas Java e BFF retornaram 404 em DEV.
+
+A revisão privada encontrou **zero fontes elegíveis** para esta política. Foram excluídas 47 referências locais de projetos e 4 de experiências. Os 130 registros de evidências de cursos classificados como privados e os 47 documentos internos ficaram fora da projeção. As contagens representam categorias distintas e não devem ser somadas como registros de uma única coleção. A revisão privada está fora do Git e contém apenas informações necessárias à decisão. A V11 e os opt-ins de Fontes permanecem pendentes de aprovação para DEV. [Contrato público](../contracts/knowledge-service.md#projeção-visitante-de-fontes-e-evidências-i-07).

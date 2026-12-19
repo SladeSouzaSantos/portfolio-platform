@@ -151,6 +151,21 @@ Todos os recursos administrativos têm paginação de lista `page,size` e role `
 
 ## Auditoria, fontes e documentos
 
+### Projeção visitante de fontes e evidências (I-07)
+
+O Knowledge consolidado oferece `GET /api/v1/public/sources` e `GET /api/v1/public/sources/{id}` com a V11 e opt-in `knowledge.public-sources.enabled`. O BFF resolve esses destinos fixos pela operação `knowledge.public.sources`. O navegador utiliza somente `GET /api/knowledge/public/sources` na mesma origem e pede detalhe com `id`. O BFF valida DTOs, rejeita chaves extras e converte a página visitante (base 1) para a página Java (base 0). As respostas do fluxo usam `Cache-Control: no-store`.
+
+| Leitura | Contrato público |
+|---|---|
+| Lista | `page`, `size`, `total`, `catalogTotal`, `classifications`, `owners`, `items`. O BFF também informa `hasNext`. |
+| Registro | `id`, `title`, `summary` opcional, `ownerType`, `originType`, `classification`. |
+| Detalhe | `entry`, `url` HTTPS opcional e `relations` com `type`, `id`, `name`. Detalhes retirados ou ausentes retornam 404, com `PUBLIC_SOURCE_NOT_FOUND` no BFF. |
+| Consulta | `q` pesquisa apenas título e resumo publicados, sem distinção de caixa e acentos previstos. `filter` restringe a classificação e `tag` a área. `order` aceita `nameAsc`, `nameDesc` e `idAsc`, com desempate pelo ID. Elegibilidade e filtros precedem totais e paginação. |
+
+A V11 registra aprovação individual de fonte e de vínculos. A publicação do pai é condição de visibilidade e cada vínculo precisa de aprovação própria. São projetáveis as referências de projetos e experiências e as evidências de curso que já atendem à publicação documental da V10. `portfolio_record` é declaração. As demais referências catalogadas contextualizam o registro. A classificação `documented` exige a projeção de curso previamente qualificada. Para tecnologia, exige-se também vínculo nativo entre a evidência e o claim do mesmo pai, além do contexto público da tecnologia. Formações e competências declaradas não possuem vínculo documental direto elegível neste recorte.
+
+O link deve ser aprovado separadamente e coincidir com a referência elegível vigente. A projeção barra caminhos locais, URLs com credenciais ou parâmetros e código-fonte privado. Notas, chaves de origem, conteúdo de documentos e metadados internos ficam na superfície original. O papel de leitura pública recebe somente `SELECT` na view `public_studio_source_projection` durante a ativação autorizada. Essa concessão não faz parte da migration. A configuração do Java e `BFF_KNOWLEDGE_PUBLIC_SOURCES_DEV_ENABLED` ficam desligadas por padrão.
+
 `GET /api/v1/admin/audit` retorna Page de `AuditView(id,actor,entityType,entityId,action,occurredAt,beforeState,afterState)`; sem filtro por entidade/período ou endpoint de detalhe observado. O ator deriva de SecurityIdentity. Uma conta técnica compartilhada no BFF perderia identificação individual; ela não pode ser disfarçada com um header de ator enviado pelo cliente. Estados antes/depois podem conter dados privados e precisam de acesso/minimização.
 
 Não existe Resource global de SourceDocument, download/upload de anexos, histórico de snapshots, criação/publicação de snapshot ou API de revisão/aprovação. `source_documents` inclui acervo bruto e snapshots manuais internos de proveniência; não equivale a uma biblioteca pública de documentos.

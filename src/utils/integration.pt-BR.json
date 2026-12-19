@@ -16,5 +16,6 @@
   "PUBLIC_PROJECT_NOT_FOUND": "Este projeto não está disponível no portfólio.",
   "PUBLIC_CAREER_RECORD_NOT_FOUND": "Este registro não está disponível no portfólio.",
   "PUBLIC_LEARNING_RECORD_NOT_FOUND": "Este registro não está disponível no catálogo público.",
+  "PUBLIC_SOURCE_NOT_FOUND": "Esta fonte não está disponível no catálogo público.",
   "INTERNAL_ERROR": "Não foi possível confirmar o resultado da solicitação."
 }

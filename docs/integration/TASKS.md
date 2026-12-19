@@ -24,13 +24,28 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 
 ## I-07 · Revisão da ativação e definição do próximo recorte
 
-- **Estado** — Aguardando aprovação.
+- **Estado** — Implementado.
 - **Repositórios** — Portfolio Platform e Knowledge Service.
 - **Dependências e aceite** — Concluir a homologação em DEV e obter a revisão do usuário. Registrar o próximo recorte no roadmap com critérios verificáveis.
 - **Validações** — Homologação de Cursos e Competências concluída em DEV.
-- **Bloqueadores e aprovações** — Revisão do incremento atual.
-- **Último checkpoint** — Ativação encerrada e evidências registradas.
-- **Próxima ação** — Revisar os resultados e determinar a próxima área com o usuário.
+- **Bloqueadores e aprovações** — O recorte seguinte foi definido pelo usuário.
+- **Último checkpoint** — Fontes e evidências autorizadas para implementação e homologação sintética.
+- **Próxima ação** — Executar a tarefa de Fontes e evidências.
 
-- [ ] Revisar a homologação final de Cursos e Competências.
-- [ ] Definir a próxima área sem iniciar sua implementação nesta tarefa.
+- [x] Conferir a homologação de Cursos e Competências.
+- [x] Registrar a próxima área autorizada.
+
+## I-07 · Fontes e evidências do visitante
+
+- **Estado** — Aguardando aprovação.
+- **Repositórios** — Portfolio Platform `dev@5b2859a` e Knowledge Service `pos-ia@d561ac9`.
+- **Dependências e aceite** — Projeções existentes até a V10, aprovação explícita por fonte e relação, integração pela mesma origem e homologação em TEST descartável.
+- **Validações** — 52 testes Java e 118 BFF passaram. Java HTTPS e BFF confirmaram seis fontes sintéticas, seis exclusões e a retirada de uma fonte com seus dois vínculos. O Playwright cobriu desktop, mobile e indisponibilidade. O papel público recebeu somente leitura da view de fontes no banco descartável. [Evidências](evidence/i07-public-sources-test.md).
+- **Bloqueadores e aprovações** — A revisão privada em DEV encontrou zero candidatos à publicação nas classificações vigentes. O escopo não autoriza reclassificar evidências ou ativar a V11 em DEV.
+- **Último checkpoint** — Código Java validado transferido para `pos-ia`. DEV confirmado em V1–V10, com nova rota BFF desabilitada. As 17 Tools MCP, o snapshot e o manifesto vetorial ativo conferiram em leitura.
+- **Próxima ação** — Revisar o inventário privado antes de decidir sobre novas referências públicas, aplicação da V11 e ativação em DEV.
+
+- [x] Inspecionar entidades, contratos, visibilidade e interface.
+- [x] Implementar projeções, BFF e interface.
+- [x] Homologar em TEST e conferir regressões.
+- [x] Gerar lista privada em leitura e fechar as evidências.

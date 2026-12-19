@@ -17,6 +17,7 @@ export const bffErrorCodes = Object.freeze([
   "PUBLIC_PROJECT_NOT_FOUND",
   "PUBLIC_CAREER_RECORD_NOT_FOUND",
   "PUBLIC_LEARNING_RECORD_NOT_FOUND",
+  "PUBLIC_SOURCE_NOT_FOUND",
   "INTERNAL_ERROR",
 ] as const);
 
