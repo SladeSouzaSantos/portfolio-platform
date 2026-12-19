@@ -167,6 +167,8 @@ A busca pesquisa somente título e resumo aprovados. O filtro por classificaçã
 
 O papel público recebe somente `SELECT` na view `public_studio_document_projection` quando a ativação for autorizada. Identificadores de origem, caminhos, URLs, hashes, arquivos, conteúdo e detalhes de ingestão permanecem fora do contrato. A aba apresenta os metadados aprovados e o estado vazio real quando a consulta retorna zero. O snapshot interno conserva seu contrato e sua autorização.
 
+A V12 e a leitura restrita já estão ativas em DEV. O Java e o BFF retornam HTTP 200 com zero itens, por decisão de privacidade. O acesso direto a um documento interno recebe o mesmo contrato HTTP 404 de um ID inexistente. Os opt-ins versionados continuam desligados por padrão. [Evidência de DEV](../evidence/i07-public-documents-dev.md).
+
 ### Projeção visitante de fontes e evidências (I-07)
 
 O Knowledge consolidado oferece `GET /api/v1/public/sources` e `GET /api/v1/public/sources/{id}` com a V11 e opt-in `knowledge.public-sources.enabled`. O BFF resolve esses destinos fixos pela operação `knowledge.public.sources`. O navegador utiliza somente `GET /api/knowledge/public/sources` na mesma origem e pede detalhe com `id`. O BFF valida DTOs, rejeita chaves extras e converte a página visitante (base 1) para a página Java (base 0). As respostas do fluxo usam `Cache-Control: no-store`.

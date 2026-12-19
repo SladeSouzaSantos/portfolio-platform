@@ -67,14 +67,36 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 
 ## I-07 · Documentos e snapshots do visitante
 
-- **Estado** — Aguardando aprovação.
+- **Estado** — Homologado em TEST.
 - **Repositórios** — Portfolio Platform `dev@0d06e6e` e Knowledge Service `pos-ia@ec6076f`.
 - **Dependências e aceite** — Projeção de metadados e relações com aprovação explícita, leitura restrita, integração pela mesma origem e homologação em TEST descartável.
-- **Bloqueadores e aprovações** — A V12 e qualquer publicação em DEV exigem autorização posterior. O corpus, os snapshots internos e a ingestão ficam nas superfícies existentes.
-- **Último checkpoint** — Homologado em TEST com Java, BFF e Playwright. A revisão DEV encontrou 47 documentos internos e zero candidatos. Os quatro arquivos Java em `pos-ia` conferem com o ensaio. DEV mantém V1–V11, responde 404 nas novas rotas e preserva as 42 tabelas anteriores. Os recursos descartáveis foram encerrados. [Evidência](evidence/i07-public-documents-test.md).
-- **Próxima ação** — Revisar o inventário privado e aguardar autorização explícita da V12 e da ativação da área com catálogo inicialmente vazio.
+- **Bloqueadores e aprovações** — A autorização para ativar a leitura vazia foi atendida no checkpoint de DEV. Cada publicação real exige aprovação própria.
+- **Último checkpoint** — Java, BFF e Playwright homologaram a projeção em TEST. A revisão DEV encontrou 47 documentos internos e zero candidatos. Os quatro arquivos Java em `pos-ia` conferiram com o ensaio. [Evidência de TEST](evidence/i07-public-documents-test.md).
+- **Próxima ação** — Consultar o checkpoint de ativação em DEV abaixo.
 
 - [x] Inspecionar os contratos, a origem dos documentos e seus vínculos.
 - [x] Implementar projeção, BFF e interface.
 - [x] Homologar em TEST e conferir regressões.
 - [x] Revisar DEV em leitura e registrar evidências.
+
+## I-07 · Ativação de Documentos e snapshots em DEV
+
+- **Estado** — Homologado em DEV.
+- **Repositórios** — Portfolio Platform `dev@ec1e4d2` e Knowledge Service `pos-ia@1b81e5d`.
+- **Aprovação** — Aplicar somente a V12 e habilitar a consulta pública com zero documentos e vínculos publicados. Preservar os 47 documentos de origem e as superfícies internas.
+- **Dependências e aceite** — Backup privado com restauração validada, histórico íntegro, papel restrito e estado vazio confirmado em Java, BFF e Playwright.
+- **Último checkpoint** — V12 íntegra, 44 tabelas anteriores preservadas e zero documentos ou vínculos publicados. Java, BFF e Playwright confirmaram o vazio real e a privacidade. As seis áreas anteriores, as 17 Tools MCP e o manifesto de 392 documentos e 545 chunks conferiram. A auditoria de retomada confirmou os dois bancos saudáveis e os quatro processos ativos. [Evidência de DEV](evidence/i07-public-documents-dev.md).
+- **Próxima ação** — Aguardar a revisão da homologação antes de iniciar o Dashboard.
+
+- [x] Reconciliar Git, autorização, histórico Flyway e serviços.
+- [x] Validar o backup por restauração integral descartável.
+- [x] Aplicar somente a V12 e auditar integridade e privilégios.
+- [x] Ativar e homologar a aba vazia em DEV.
+- [x] Confirmar as regressões e registrar a evidência.
+
+## I-07 · Dashboard do visitante
+
+- **Estado** — Pendente.
+- **Dependências e aceite** — Confirmar quais métricas do Dashboard podem ser calculadas a partir das projeções públicas já homologadas. Distinguir zero confirmado de métrica indisponível e manter dados internos e demonstrativos fora das agregações reais.
+- **Bloqueadores e aprovações** — A revisão do usuário antecede o início do recorte.
+- **Próxima ação** — Após autorização, revisar o contrato e os critérios de aceite das métricas públicas com base no roadmap.

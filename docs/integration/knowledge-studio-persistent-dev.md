@@ -28,7 +28,9 @@ Para suspender a leitura pública, ajuste primeiro o opt-in local do BFF para `f
 
 ### Documentos e snapshots
 
-O catálogo persistente permanece na V11. A V12 de metadados documentais está homologada em TEST, com os dois opt-ins de Documentos desabilitados em DEV. Os 47 documentos de origem continuam internos e a revisão identificou zero candidatos publicáveis. A autorização para aplicar a V12 e ativar a leitura é uma etapa própria. [Procedimento do próximo checkpoint](knowledge-studio-dev.md#documentos-e-snapshots) · [Evidência de TEST](evidence/i07-public-documents-test.md).
+O catálogo persistente está na V12. A aba visitante usa somente a view de metadados autorizados e retorna HTTP 200 com zero documentos e zero vínculos públicos. Os 47 documentos internos conservam seus conteúdos, metadados e relações. Os opt-ins locais de Documentos estão ativos no Knowledge e no BFF, com `BFF_INTEGRATION_ENABLED=false`. [Configuração da aba](knowledge-studio-dev.md#documentos-e-snapshots) · [Evidência de DEV](evidence/i07-public-documents-dev.md).
+
+Para suspender Documentos, desligue primeiro `BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED` no `.env.local`. Depois ajuste `%consolidated.knowledge.public-documents.enabled` para `false` na configuração local do Knowledge e confirme o 404 nas duas fronteiras. As cópias privadas preservam os valores anteriores de ambos os arquivos. Se necessário, compare com as cópias e restaure somente os valores desta ativação. A V12 aditiva continua registrada no Flyway. Uma restauração integral do banco exige autorização própria e análise das alterações posteriores ao backup.
 
 ## Topologia anterior para retorno
 
