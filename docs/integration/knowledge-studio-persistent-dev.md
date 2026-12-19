@@ -32,6 +32,10 @@ O catálogo persistente está na V12. A aba visitante usa somente a view de meta
 
 Para suspender Documentos, desligue primeiro `BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED` no `.env.local`. Depois ajuste `%consolidated.knowledge.public-documents.enabled` para `false` na configuração local do Knowledge e confirme o 404 nas duas fronteiras. As cópias privadas preservam os valores anteriores de ambos os arquivos. Se necessário, compare com as cópias e restaure somente os valores desta ativação. A V12 aditiva continua registrada no Flyway. Uma restauração integral do banco exige autorização própria e análise das alterações posteriores ao backup.
 
+### Dashboard visitante
+
+O resumo consolidado usa as sete views públicas existentes e o mesmo papel de leitura. A conferência de DEV provou a leitura com as permissões vigentes. A operação permanece com os opt-ins desligados enquanto aguarda aprovação. A ativação autorizada requer somente os ajustes locais documentados. [Procedimento de ativação e retorno](knowledge-studio-dev.md#dashboard-visitante) · [Evidência de TEST](evidence/i07-public-dashboard-test.md).
+
 ## Topologia anterior para retorno
 
 O procedimento anterior usa um **processo Quarkus complementar** a partir do Knowledge fixado em `d57bec0`, na porta local `8444`. Esse processo oferece somente a lista pública, com as APIs local e administrativa desabilitadas no build e Flyway desabilitado na inicialização.

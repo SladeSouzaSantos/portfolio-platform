@@ -145,3 +145,9 @@ O [procedimento para o catálogo persistente](knowledge-studio-persistent-dev.md
 A aba consulta a projeção V12 do Knowledge consolidado. Inicie as três aplicações pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e selecione **Documentos e snapshots** no Studio. O resultado esperado em DEV é HTTP 200 e a mensagem **Nenhum documento foi publicado.** do catálogo pt-BR. O catálogo público está vazio por decisão de privacidade. [Evidência de DEV](evidence/i07-public-documents-dev.md).
 
 Os opt-ins locais são `%consolidated.knowledge.public-documents.enabled=true` em `config/application.properties` do Knowledge e `BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED=true` no `.env.local` do Next. Os valores versionados partem de `false`. O papel público lê a view `public_studio_document_projection` por JDBC com TLS verificado. O snapshot de ingestão mantém acesso mTLS interno. [Contrato público de documentos](contracts/knowledge-service.md#metadados-públicos-de-documentos-i-07) · [Operação e retorno](knowledge-studio-persistent-dev.md#documentos-e-snapshots).
+
+## Dashboard visitante
+
+Para homologar em DEV após aprovação, confirme V1–V12 no Knowledge e a leitura das sete views públicas pelo papel existente. Habilite `%consolidated.knowledge.public-summary.enabled=true` na configuração local do Java, valide HTTP 200 da nova rota por HTTPS com a CA de DEV e então habilite `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED=true` no `.env.local`. Preserve `BFF_INTEGRATION_ENABLED=false`.
+
+Use **Portfolio: Iniciar Backends**, seguido de `yarn dev`, e abra o Dashboard do Knowledge Studio. Compare o resumo com as listagens públicas e acione os atalhos, incluindo Cursos concluídos. Fontes e Documentos devem mostrar zero enquanto seus catálogos públicos estiverem vazios. Para retornar, desligue primeiro o opt-in BFF e depois o Java. [Contrato do resumo](contracts/knowledge-service.md#resumo-do-dashboard-visitante-i-07).

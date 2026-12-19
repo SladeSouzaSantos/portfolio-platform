@@ -12,9 +12,10 @@ export function publicCatalogLastPage({ size, total }: Page) {
   return Math.max(1, Math.min(publicProjectsMaxPage, Math.ceil(total / size)));
 }
 
-async function read<T>(path: string, parameters: Record<string, string>, signal: AbortSignal): Promise<Result<T>> {
+export async function readPublicCatalog<T>(path: string, parameters: Record<string, string>, signal: AbortSignal): Promise<Result<T>> {
+  const search = new URLSearchParams(parameters).toString();
   try {
-    const response = await fetch(`${path}?${new URLSearchParams(parameters)}`, {
+    const response = await fetch(search ? `${path}?${search}` : path, {
       signal, cache: "no-store", redirect: "error", credentials: "omit",
     });
     if (response.ok) return { data: await response.json() as T };
@@ -35,7 +36,7 @@ export function usePublicCatalog<Query extends Paging, List extends Page, Detail
   useEffect(() => {
     const controller = new AbortController();
     const parameters = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, String(value)]));
-    void read<List>(path, parameters, controller.signal).then(response => {
+    void readPublicCatalog<List>(path, parameters, controller.signal).then(response => {
       if (controller.signal.aborted) return;
       if ("data" in response && response.data.page > publicCatalogLastPage(response.data)) {
         setQuery(current => current === query ? { ...current, page: publicCatalogLastPage(response.data) } : current);
@@ -47,7 +48,7 @@ export function usePublicCatalog<Query extends Paging, List extends Page, Detail
   useEffect(() => {
     if (!selection) return;
     const controller = new AbortController();
-    void read<Detail>(path, { id: selection.id }, controller.signal).then(response => {
+    void readPublicCatalog<Detail>(path, { id: selection.id }, controller.signal).then(response => {
       if (!controller.signal.aborted) setDetail({ key: selection, response });
     });
     return () => controller.abort();

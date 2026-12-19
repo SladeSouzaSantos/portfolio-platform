@@ -28,6 +28,7 @@ const operations = {
   "knowledge.public.competencies": { service: "knowledge", path: "/api/v1/public/competencies", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.sources": { service: "knowledge", path: "/api/v1/public/sources", method: "GET", accept: "application/json", deadline: "catalog" },
   "knowledge.public.documents": { service: "knowledge", path: "/api/v1/public/documents", method: "GET", accept: "application/json", deadline: "catalog" },
+  "knowledge.public.summary": { service: "knowledge", path: "/api/v1/public/summary", method: "GET", accept: "application/json", deadline: "catalog" },
   "mcp.discover": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "server/discover" },
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
@@ -53,7 +54,7 @@ export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjects
   { readonly operation: "knowledge.public.experiences" | "knowledge.public.education"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.public.courses" | "knowledge.public.competencies"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.public.sources" | "knowledge.public.documents"; readonly selection: PublicCareerSelection } |
-  { readonly operation: "knowledge.summary" | "mcp.discover" | "mcp.list" } |
+  { readonly operation: "knowledge.summary" | "knowledge.public.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
   { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
 
@@ -69,6 +70,7 @@ const operationFields = {
   "knowledge.public.competencies": ["selection"],
   "knowledge.public.sources": ["selection"],
   "knowledge.public.documents": ["selection"],
+  "knowledge.public.summary": [],
   "mcp.discover": [],
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],

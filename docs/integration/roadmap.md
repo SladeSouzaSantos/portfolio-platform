@@ -118,7 +118,7 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 
 | Abrangência futura | Incrementos e condições |
 |---|---|
-| Dashboard | Próximo recorte do I-07, pendente de revisão. Validar quais métricas podem ser derivadas das projeções públicas e distinguir zero confirmado de métrica indisponível. |
+| Dashboard | Resumo público consolidado, sem nova migration, homologado em [TEST descartável](evidence/i07-public-dashboard-test.md). A ativação em DEV exige aprovação dos dois opt-ins. |
 | Projetos, incluindo detalhes, tecnologias, busca, filtros e classificações | I-04/I-07. Campos, filtros e totais sobre o conjunto autorizado já homologados em [DEV](evidence/i07-public-projects-v2-dev.md). |
 | Experiências profissionais e formação acadêmica | I-04/I-07. Projeções, tabelas, detalhes e relações homologados em [TEST descartável](evidence/i07-public-career-test.md) e [DEV](evidence/i07-public-career-dev.md). A V9 e a leitura restrita nas duas views estão ativas em DEV. |
 | Cursos e certificações, competências e tecnologias | I-04/I-07. Projeções homologadas em [TEST descartável](evidence/i07-public-learning-test.md) e [DEV](evidence/i07-public-learning-dev.md). A V10 está ativa com 130 cursos, 6 trilhas, 106 competências, 87 tecnologias e 467 relações aprovadas. A revisão do incremento está em [Tarefas](TASKS.md). |

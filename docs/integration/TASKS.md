@@ -96,7 +96,14 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 
 ## I-07 · Dashboard do visitante
 
-- **Estado** — Pendente.
+- **Estado** — Aguardando aprovação.
+- **Repositórios** — Portfolio Platform `dev@8cd319e` e Knowledge Service `pos-ia@1b81e5d`.
 - **Dependências e aceite** — Confirmar quais métricas do Dashboard podem ser calculadas a partir das projeções públicas já homologadas. Distinguir zero confirmado de métrica indisponível e manter dados internos e demonstrativos fora das agregações reais.
-- **Bloqueadores e aprovações** — A revisão do usuário antecede o início do recorte.
-- **Próxima ação** — Após autorização, revisar o contrato e os critérios de aceite das métricas públicas com base no roadmap.
+- **Bloqueadores e aprovações** — Implementação e TEST autorizados. A nova operação em DEV depende de aprovação posterior.
+- **Último checkpoint** — Dashboard homologado em TEST. O resumo, a interface, a retirada, a republicação, o vazio e a recuperação passaram. As regressões das sete áreas e dos consumidores conferiram. Os arquivos Java em `pos-ia` correspondem ao ensaio, DEV segue com a V12 e a nova operação retorna 404 nas duas fronteiras. Os recursos descartáveis foram encerrados. [Evidência](evidence/i07-public-dashboard-test.md).
+- **Próxima ação** — Aguardar aprovação para habilitar e homologar o Dashboard em DEV. O papel público e as migrations vigentes já atendem à consulta.
+
+- [x] Reconciliar Git, contratos, dados disponíveis e UI original.
+- [x] Implementar resumo, adaptação e estados da interface.
+- [x] Homologar com dados sintéticos e conferir regressões.
+- [x] Registrar os critérios para ativação em DEV.

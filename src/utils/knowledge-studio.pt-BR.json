@@ -99,6 +99,25 @@
       "empty": "Nenhuma formação publicada no momento."
     }
   },
+  "publicDashboard": {
+    "summary": "Resumo do catálogo público",
+    "description": "Consulte os totais de projetos, formação, aprendizagem e materiais publicados.",
+    "scope": "Contagens calculadas sobre o catálogo público.",
+    "refresh": "Atualizar Dashboard",
+    "empty": "Nenhum registro foi publicado.",
+    "published": "Registros publicados",
+    "skills": "Competências",
+    "skillUnitOne": "competência",
+    "skillUnit": "competências",
+    "technologyUnitOne": "tecnologia",
+    "technologyUnit": "tecnologias",
+    "documents": "Documentos públicos",
+    "context": "Aprendizagem e relações",
+    "tracks": "Trilhas vinculadas a cursos públicos",
+    "certificates": "Cursos com certificação publicada",
+    "relations": "Relações públicas de competências e tecnologias",
+    "relationHelp": "As relações mantêm seu contexto de declaração, estudo ou uso. O total não indica proficiência ou comprovação documental."
+  },
   "publicDocuments": {
     "description": "Consulte descrições e vínculos autorizados dos documentos do portfólio.",
     "list": "Documentos publicados",

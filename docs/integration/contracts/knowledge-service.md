@@ -151,6 +151,21 @@ Todos os recursos administrativos têm paginação de lista `page,size` e role `
 
 ## Auditoria, fontes e documentos
 
+### Resumo do Dashboard visitante (I-07)
+
+`GET /api/v1/public/summary` usa as sete views públicas existentes sob o papel `knowledge_studio_reader`. Uma instrução SQL calcula todas as contagens no mesmo snapshot de leitura. O BFF usa a operação fixa `knowledge.public.summary` por HTTPS. O navegador consulta `GET /api/knowledge/public/summary` na mesma origem, sem filtros ou destino fornecido pelo cliente. Java e BFF respondem com `Cache-Control: no-store`. [Isolamento de transações no PostgreSQL 18](https://www.postgresql.org/docs/18/transaction-iso.html).
+
+| Campos | Unidade e escopo |
+| --- | --- |
+| `projects`, `experiences`, `education`, `courses`, `sources`, `documents` | Linhas visíveis das respectivas projeções públicas. `documents` mede documentos com metadados publicados. |
+| `completedCourses`, `coursesWithCertificate` | Cursos públicos concluídos e, dentro desse conjunto, cursos com título de certificação efetivamente aprovado na V10. |
+| `tracks` | Nomes distintos de trilha presentes nos cursos publicados, a mesma unidade oferecida pelos filtros de cursos. |
+| `skills`, `technologies`, `competencyRelations` | Contagens por tipo e soma dos contextos públicos vigentes. Cada contexto combina competência ou tecnologia, destino e base do vínculo. |
+
+O DTO contém somente inteiros seguros e não negativos, inclusive zeros confirmados. O BFF rejeita campos extras, subdivisões incoerentes e respostas inválidas, com mensagem pt-BR de erro em vez de totais fictícios. Retirar a publicação de um destino suprime as relações que dependem dele na próxima leitura. O contrato não inclui revisão do corpus, anexos, histórico, cobertura de evidências, auditoria ou estado do RAG.
+
+O opt-in Java `knowledge.public-summary.enabled` e o opt-in BFF `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED` partem de `false`. A operação reutiliza a V12 já homologada e não requer nova migration, tabela ou permissão.
+
 ### Metadados públicos de documentos (I-07)
 
 `source_documents` guarda documentos de origem e declarações administrativas, com caminho, hash e conteúdo base64. Os documentos derivados para ingestão são projeções do catálogo existente. O snapshot interno reúne esses documentos para o Portfolio AI e contém texto e metadados próprios de consumo. Chunks são segmentos produzidos na ingestão e embeddings são suas representações vetoriais armazenadas no índice. Contagem, revisão e hash do snapshot descrevem o corpus interno e ficam na superfície mTLS existente.

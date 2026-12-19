@@ -20,7 +20,8 @@ export async function requestUpstream(
     (config.publicLearningDevEnabled && (request.operation === "knowledge.public.courses" ||
       request.operation === "knowledge.public.competencies")) ||
     (config.publicSourcesDevEnabled && request.operation === "knowledge.public.sources") ||
-    (config.publicDocumentsDevEnabled && request.operation === "knowledge.public.documents");
+    (config.publicDocumentsDevEnabled && request.operation === "knowledge.public.documents") ||
+    (config.publicDashboardDevEnabled && request.operation === "knowledge.public.summary");
   if (!allowed) {
     throw new BffFault("INTEGRATION_DISABLED");
   }

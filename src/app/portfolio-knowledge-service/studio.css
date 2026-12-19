@@ -232,7 +232,7 @@
     .ks-filters { grid-template-columns: minmax(0, 1fr); }
     .ks-table :is(th, td) { padding-inline: var(--ds-space-sm); }
     .ks-table:not(.ks-public-projects-table) th:last-child, .ks-table:not(.ks-public-projects-table) td:last-child { display: none; }
-    .ks-map th:last-child, .ks-map td:last-child { display: table-cell; }
+    .ks-table.ks-map th:last-child, .ks-table.ks-map td:last-child { display: table-cell; }
     .ks-check-cell { width: var(--ds-target-min); }
     .ks-table td .ks-badge { padding-inline: var(--ds-space-xs); }
     .ks-table td .ks-badge svg { display: none; }
