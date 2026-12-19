@@ -149,7 +149,9 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
   const development = env.BFF_ENV === "dev";
   const upstreams = Object.freeze({
     knowledge: localDestination(env.KNOWLEDGE_SERVICE_BASE_URL ?? (development ? "http://127.0.0.1:8084" : undefined), upstreamKeys[0], "/"),
-    mcp: localDestination(env.MCP_SERVER_URL ?? (development ? "http://127.0.0.1:8083/mcp" : undefined), upstreamKeys[1], "/mcp"),
+    mcp: !development && env.MCP_SERVER_URL === "https://mcp.test.portfolio.test:9444/mcp"
+      ? env.MCP_SERVER_URL
+      : localDestination(env.MCP_SERVER_URL ?? (development ? "http://127.0.0.1:8083/mcp" : undefined), upstreamKeys[1], "/mcp"),
     assistant: localDestination(env.PORTFOLIO_AI_BASE_URL ?? (development ? "http://127.0.0.1:8081" : undefined), upstreamKeys[2], "/"),
   });
   // Trocar apenas BFF_ENV no exemplo não pode apontar TEST para serviços de DEV.

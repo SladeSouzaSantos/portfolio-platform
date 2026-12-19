@@ -1,0 +1,42 @@
+// Run only in the TEST app container while the observer is signed in.
+import { readFileSync } from "node:fs";
+import {auth,accounts,pool,target,issuer} from "./oidc.mjs";
+import * as oidc from "openid-client";
+import assert from "node:assert/strict";
+import {jwtVerify,createRemoteJWKSet} from "jose";
+
+try {
+  const userId=accounts.find(a=>a.username==="lab-observer").id;
+  const active='from session where "userId"=$1 and "expiresAt">now()';
+  assert.equal((await pool.query("select 1 "+active,[userId])).rowCount,1);
+  const {accessToken}=await auth.api.getAccessToken({body:{accountId:userId,userId}});
+  const clientId="portfolio-bff";
+  const secret=readFileSync("/cert/client","utf8");
+  const config=await oidc.discovery(new URL(issuer),clientId,secret,oidc.ClientSecretBasic(secret));
+  const type="urn:ietf:params:oauth:token-type:access_token";
+  try {
+    const exchange=await oidc.genericGrantRequest(config,"urn:ietf:params:oauth:grant-type:token-exchange",{
+      subject_token:accessToken,subject_token_type:type,requested_token_type:type,
+      audience:"mcp-api",scope:"mcp-console",
+    });
+    const keys=createRemoteJWKSet(new URL(issuer+"/protocol/openid-connect/certs"));
+    const {payload}=await jwtVerify(exchange.access_token,keys,{issuer,subject:userId,audience:"mcp-api",algorithms:["RS256"]});
+    assert.ok(!payload.resource_access?.["mcp-api"]?.roles?.includes("tool-discoverer"));
+    const res=await fetch(target,{method:"POST",redirect:"error",headers:{
+      Authorization:"Bearer "+exchange.access_token,"Content-Type":"application/json",
+      "Mcp-Method":"tools/list","Mcp-Protocol-Version":"2026-07-28",
+    },body:JSON.stringify({jsonrpc:"2.0",method:"tools/list",id:2,params:{_meta:{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}})});
+    assert.equal(res.status,403);
+    console.log("observer Java 403");
+  } catch(error) {
+    if(error.error==="invalid_request" && /audience|scope|permission|role|target/i.test(error.error_description ?? "")) {
+      console.log("audience/scope rejected");
+    } else if(!["invalid_target","access_denied","invalid_scope"].includes(error.error)) throw error;
+    console.log("observer denied at exchange",error.error);
+  }
+  assert.equal((await pool.query("delete "+active,[userId])).rowCount,1);
+  console.log("observer session deleted");
+} catch(error) {
+  console.error(error.name,error.code,error.error,error.stack?.match(/revoke.mjs:\d+/)?.[0]);
+  process.exitCode=1;
+} finally {await pool.end();}

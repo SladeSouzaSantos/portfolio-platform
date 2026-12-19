@@ -1,0 +1,38 @@
+import {auth, app} from "../../../../../oidc.mjs";
+
+function reject(status) {
+  return new Response(null,{status,headers:{"Cache-Control":"no-store"}});
+}
+export async function GET(request) {
+  const url=new URL(request.url);
+  if(url.pathname!=="/api/auth/callback/keycloak") return reject(404);
+  const next = new URL(url.pathname+url.search,app);
+  const result=await auth.handler(new Request(next,{headers:request.headers}));
+  const redirect=new URL(result.headers.get("location") || "/",app);
+  if(redirect.origin!==app || redirect.pathname!=="/mcp-portfolio-server/catalog") {
+    return reject(401);
+  }
+  result.headers.set("referrer-policy","no-referrer");
+  result.headers.set("cache-control","private, no-store");
+  return result;
+}
+
+export async function POST(request) {
+  if(request.headers.get("origin")!==app || request.headers.get("sec-fetch-site")!=="same-origin" ||
+     request.headers.get("x-console-action")!=="session") return reject(403);
+  const headers=request.headers;
+  const url=new URL(request.url);
+  if(url.search || request.headers.has("transfer-encoding") ||
+     Number(request.headers.get("content-length")??0)!==0 || (await request.arrayBuffer()).byteLength) return reject(400);
+  if(url.pathname==="/api/auth/login") {
+    return auth.api.signInSocial({headers,asResponse:true,body:{
+      provider:"keycloak",callbackURL:app+"/mcp-portfolio-server/catalog",disableRedirect:true,
+    }});
+  }
+  if(url.pathname==="/api/auth/logout") {
+    const result=await auth.api.signOut({headers,asResponse:true});
+    if(await auth.api.getSession({headers,query:{disableCookieCache:true}})) return reject(503);
+    return result;
+  }
+  return reject(404);
+}

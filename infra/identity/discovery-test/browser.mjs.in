@@ -1,0 +1,105 @@
+import {firefox} from "playwright";
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const origin="https://app.test.portfolio.test:3100";
+const idp="https://id.test.portfolio.test:9443";
+const api=origin+"/api/mcp/catalog";
+const pageUrl=origin+"/mcp-portfolio-server/catalog";
+const user=process.argv[2];
+const ctx=await firefox.launchPersistentContext("/tmp/ff",{headless:true,reducedMotion:"reduce"});
+try {
+  await ctx.clearCookies();
+  assert.ok(["reader","observer"].includes(user));
+  const p=await ctx.newPage();
+  const statuses=[];
+  p.on("response",r=>{
+    const path=new URL(r.url()).pathname;
+    if (r.url()===api || path.startsWith("/api/auth/")) {statuses.push([path,r.status()]);console.log(path,r.status());}
+  });
+  const visit=await p.goto(pageUrl,{timeout:90000});
+  if(visit.status()!==200) throw Error("page "+visit.status());
+  await p.locator('[data-session-focus]').first().waitFor({timeout:30000});
+  const call=()=>p.evaluate(async()=> {
+    const r=await fetch("/api/mcp/catalog",{cache:"no-store"});
+    const body=await r.json();
+    if (JSON.stringify(body).match(/access_token|id_token|refresh_token|Bearer |eyJ[a-zA-Z0-9_-]+\./)) throw Error("unexpected sensitive content");
+    return {status:r.status,code:body.code,tools:body.tools};
+  });
+  assert.equal((await call()).status,401);
+  await p.locator('[data-session-focus]').first().click();
+  await p.waitForURL(url=>url.origin===idp,{timeout:30000});
+  const redirect=new URL(p.url());
+  assert.equal(redirect.searchParams.get("code_challenge_method"),"S256");
+  for(const key of ["nonce","state","code_challenge"]) assert.ok(redirect.searchParams.get(key));
+  assert.equal(redirect.searchParams.get("redirect_uri"),origin+"/api/auth/callback/keycloak");
+  await p.locator('#username').fill("lab-"+user);
+  await p.locator('#password').fill(readFileSync("/cert/"+user,"utf8"));
+  await p.locator('#kc-login').click();
+  await p.waitForURL(url=>url.origin===origin,{timeout:30000});
+  if (p.url()!==pageUrl) throw Error("callback rejected "+statuses.at(-1)?.[1]);
+  const cookies=(await ctx.cookies(origin)).filter(c=>c.name.includes("i09-session"));
+  assert.equal(cookies.length,1);
+  const session=cookies[0];
+  assert.ok(session.httpOnly && session.secure && session.sameSite==="Lax" && session.path==="/" && !session.domain.startsWith("."));
+  assert.equal(session.name,"__Host-i09-session");
+  await ctx.addCookies([{...session,value:"invalid"}]);
+  assert.equal((await ctx.request.get(api)).status(),401);
+  console.log("invalid: 401");
+  await ctx.addCookies([session]);
+  const result=await call();
+  console.log({user,status:result.status,code:result.code,tools:result.tools?.length,pkce:true,sessionCookie:session.name});
+  if(process.argv[3]==="unavailable") {
+    assert.equal(result.status,503);
+    assert.equal(result.code,"UPSTREAM_UNAVAILABLE");
+    assert.equal(result.tools,undefined);
+    assert.equal(await p.getByRole("list",{name:"Ferramentas"}).count(),0);
+  } else if(user==="reader"){
+    assert.equal(result.status,200);
+    assert.equal(result.tools.length,17);
+    const list=p.getByRole("list",{name:"Ferramentas"});
+    await list.waitFor();
+    for(const t of result.tools){
+      await list.getByRole("button").filter({hasText:t.name}).click();
+      assert.deepEqual(JSON.parse(await p.locator("pre.mcp-json-code").innerText()),t.inputSchema);
+    }
+    console.log("schemas: 17/17");
+  } else {
+    assert.equal(result.status,403);
+    assert.equal(result.tools,undefined);
+    assert.equal(await p.getByRole("list",{name:"Ferramentas"}).count(),0);
+  }
+  assert.equal((await ctx.request.get(origin+"/api/auth/get-access-token")).status(),404);
+  assert.equal((await ctx.request.post(origin+"/api/auth/logout")).status(),403);
+  assert.equal((await ctx.request.post(api)).status(),405);
+  assert.equal((await ctx.request.get(api+"?method=tools%2Fcall")).status(),400);
+  if(process.argv[3]==="revoke"){
+    console.log("waiting for server revocation");
+    const end=Date.now()+90000;
+    let status=result.status;
+    while(status===result.status && Date.now()<end){
+      await new Promise(resolve=>setTimeout(resolve,1500));
+      status=(await ctx.request.get(api)).status();
+    }
+    assert.equal(status,401);
+    console.log("server revocation: 401");
+  }else if(process.argv[3]==="expiry"){
+    assert.ok(session.expires>0 && session.expires*1000-Date.now()<=181000);
+    await new Promise(resolve=>setTimeout(resolve,Math.max(0,session.expires*1000-Date.now()+2500)));
+    await ctx.addCookies([{...session,expires:Math.floor(Date.now()/1000)+60}]);
+    assert.equal((await ctx.request.get(api)).status(),401);
+    assert.equal(await p.getByRole("list",{name:"Ferramentas"}).count(),0);
+    console.log("expired/replay: 401, UI cleared");
+  }else{
+  const logout=p.waitForResponse(r=>r.url()===origin+"/api/auth/logout");
+  await p.getByRole("button",{name:"Logout",exact:true}).click();
+  assert.equal((await logout).status(),200);
+  await p.waitForLoadState("domcontentloaded");
+  await ctx.addCookies([session]);
+  const replay=await ctx.request.get(api);
+  assert.equal(replay.status(),401);
+  console.log("logout/replay: 401");
+  }
+}catch(e){
+  console.error(e.name,e.stack?.match(/browser.mjs:\d+/)?.[0]);
+  process.exitCode=1;
+}finally{await ctx.clearCookies();await ctx.close();}

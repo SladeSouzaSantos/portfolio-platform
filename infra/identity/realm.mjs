@@ -8,8 +8,6 @@ export const matrix = [
 ];
 
 const bff = "portfolio-bff";
-const resources = ["knowledge-api", "mcp-api"];
-const rolesFor = id => matrix.filter(row => row[0] === id).map(row => row[2]);
 function standardScope(name, protocolMappers) {
   return {
     name, protocol: "openid-connect", protocolMappers,
@@ -38,7 +36,24 @@ const roleMapper = (id, claim) => ({
 });
 
 export function makeRealm(lab, secret) {
+  return buildRealm(lab, secret, matrix, false);
+}
+
+// Exclusive to disposable tests. The previous lab always uses makeRealm.
+export function makeDiscoveryTestRealm(secret) {
+  const app = "https://app.test.portfolio.test:3100";
+  const discovery = matrix.filter(row => row[3] === "mcp.discover");
+  if (discovery.length !== 1) throw new Error("INVALID_DISCOVERY_MATRIX");
+  return buildRealm({
+    realm: "portfolio-mcp-test", app, callback: app + "/api/auth/callback/keycloak",
+  }, secret, discovery, true);
+}
+
+function buildRealm(lab, secret, grants, discoveryOnly) {
   const { realm, app, callback } = lab;
+  const resources = [...new Set(grants.map(row => row[0]))];
+  const rolesFor = id => grants.filter(row => row[0] === id).map(row => row[2]);
+  const scopes = [...new Set(grants.map(row => row[1]))];
   const base = {
     enabled: true, protocol: "openid-connect", publicClient: false, fullScopeAllowed: false,
     implicitFlowEnabled: false, directAccessGrantsEnabled: false, serviceAccountsEnabled: false,
@@ -49,7 +64,7 @@ export function makeRealm(lab, secret) {
     realm, enabled: true, sslRequired: "all", registrationAllowed: false,
     resetPasswordAllowed: false, loginWithEmailAllowed: false, editUsernameAllowed: false,
     rememberMe: false, defaultSignatureAlgorithm: "RS256", bruteForceProtected: true,
-    accessCodeLifespan: 60, accessCodeLifespanLogin: 300, accessTokenLifespan: 300,
+    accessCodeLifespan: 60, accessCodeLifespanLogin: 300, accessTokenLifespan: discoveryOnly ? 60 : 300,
     clientSessionIdleTimeout: 900, clientSessionMaxLifespan: 28800,
     ssoSessionIdleTimeout: 1800, ssoSessionMaxLifespan: 28800,
     revokeRefreshToken: true, refreshTokenMaxReuse: 0,
@@ -63,16 +78,16 @@ export function makeRealm(lab, secret) {
           "post.logout.redirect.uris": app + "/",
           "oauth2.device.authorization.grant.enabled": "false",
           "oidc.ciba.grant.enabled": "false",
-          "standard.token.exchange.enabled": "false",
+          "standard.token.exchange.enabled": String(discoveryOnly),
         },
         defaultClientScopes: ["basic", "profile", "email"],
-        optionalClientScopes: ["ks-admin", "mcp-console"],
+        optionalClientScopes: scopes,
         protocolMappers: [audience(bff), roleMapper(bff, "portfolio_capabilities")],
       },
     ],
     roles: { client: {
-      [bff]: matrix.map(row => ({ name: row[3] })),
-      ...Object.fromEntries(resources.map(id => [id, matrix.filter(row => row[0] === id)
+      [bff]: grants.map(row => ({ name: row[3] })),
+      ...Object.fromEntries(resources.map(id => [id, grants.filter(row => row[0] === id)
         .map(([, , name, capability]) => ({
           name, composite: true, composites: { client: { [bff]: [capability] } },
         }))])),
@@ -91,20 +106,20 @@ export function makeRealm(lab, secret) {
           "user.attribute": "emailVerified", "claim.name": "email_verified", "jsonType.label": "boolean",
         }),
       ]),
-      ...resources.map(id => standardScope(matrix.find(row => row[0] === id)[1],
+      ...resources.map(id => standardScope(grants.find(row => row[0] === id)[1],
         [audience(id), roleMapper(id, "resource_access." + id + ".roles")])),
     ],
     clientScopeMappings: {
-      [bff]: [{ client: bff, roles: matrix.map(row => row[3]) }],
+      [bff]: [{ client: bff, roles: grants.map(row => row[3]) }],
       ...Object.fromEntries(resources.map(id => [id, [{
-        clientScope: matrix.find(row => row[0] === id)[1], roles: rolesFor(id),
+        clientScope: grants.find(row => row[0] === id)[1], roles: rolesFor(id),
       }]])),
     },
-    users: ["reader", "operator"].map(person => ({
+    users: ["reader", discoveryOnly ? "observer" : "operator"].map(person => ({
       username: "lab-" + person, firstName: "Lab", lastName: person, enabled: true,
       email: person + "@" + realm + ".invalid", emailVerified: true,
       credentials: [{ type: "password", value: secret(person), temporary: false }],
-      clientRoles: Object.fromEntries(resources.map(id =>
+      clientRoles: person === "observer" ? {} : Object.fromEntries(resources.map(id =>
         [id, person === "reader" ? rolesFor(id).slice(0, 1) : rolesFor(id)])),
     })),
   };

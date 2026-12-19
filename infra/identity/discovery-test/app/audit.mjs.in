@@ -1,0 +1,31 @@
+import {pool} from "./oidc.mjs";
+import {readFileSync, readdirSync, statSync} from "node:fs";
+import assert from "node:assert/strict";
+try {
+  const {rows:[summary]}=await pool.query(`select
+    (select count(*) from session where "expiresAt">now()) as active,
+    (select count(*) from session where "expiresAt">now() and "userId" in (select id from "user" where name='lab-observer')) as observer_active,
+    count(*) as accounts,
+    count("accessToken") as saved_access,
+    count("refreshToken") as saved_refresh,
+    count("idToken") as saved_id,
+    count(*) filter(where "accessToken" like 'eyJ%' or "refreshToken" like 'eyJ%') as raw_jwt,
+    (select ssl from pg_stat_ssl where pid=pg_backend_pid()) as ssl,
+    has_schema_privilege(current_user, current_schema(), 'create') as ddl
+    from account`);
+  console.log(summary);
+  assert.ok(summary.ssl && !summary.ddl && summary.raw_jwt==="0" && summary.saved_id==="0");
+  const secrets=["auth","client","db"].map(k=>readFileSync("/cert/"+k,"utf8"));
+  function inspect(path){
+    const body=readFileSync(path,"utf8");
+    assert.ok(!secrets.some(s=>body.includes(s)) && !/eyJ[A-Za-z0-9_-]{15,}\.|Bearer\s+\S{20,}|BEGIN PRIVATE KEY|[?&]code=[A-Za-z0-9_-]{12,}/.test(body));
+  }
+  inspect("/tmp/start.log");
+  const dir="/tmp/.next/dev/static";
+  const files=readdirSync(dir,{recursive:true}).map(f=>dir+"/"+f).filter(f=>statSync(f).isFile());
+  assert.ok(files.length);
+  for(const f of files) inspect(f);
+  console.log("static checked",files.length);
+} catch {
+  console.error("AUDIT_FAILED");process.exitCode=1;
+} finally {await pool.end();}

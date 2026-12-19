@@ -1,0 +1,15 @@
+"use client";
+import {SessionControls} from "@/components/access/SessionControls";
+import text from "@/utils/access.pt-BR.json";
+export function Access(){
+  async function change(action){
+    const response=await fetch("/api/auth/"+action,{method:"POST",headers:{"X-Console-Action":"session"},cache:"no-store"});
+    if(!response.ok) return;
+    if(action==="login") location.assign((await response.json()).url);
+    else location.reload();
+  }
+  return <div className="flex gap-ds-sm">
+    <SessionControls session={{kind:"visitor"}} onLogin={()=>change("login")} />
+    <button className="mcp-button" onClick={()=>change("logout")}>{text.logout}</button>
+  </div>;
+}

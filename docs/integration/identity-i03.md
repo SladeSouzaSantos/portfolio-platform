@@ -2,6 +2,8 @@
 
 **Estado em 15/12/2026** · Contrato proposto para avaliação local a partir de `dev@2ba1aeb`. A [decisão D-06](decisions/i01-local-foundation.md) aprova a direção técnica. Better Auth continua candidata. Este incremento prepara a avaliação, sem provisionar infraestrutura, emitir tokens ou habilitar rotas. Consulte [versões, fontes, topologia e configuração](identity-lab-i03.md) e o [roadmap](roadmap.md).
 
+**Atualização de 19/12/2026** · O [ensaio restrito de I-03/I-09](evidence/i03-i09-discovery-test.md) demonstrou Login real, sessão em PostgreSQL e autorização de descoberta, somente em cópias de TEST. A autorização de avaliação não inclui adoção. A sessão BFF foi revogável, mas a concessão OAuth é mantida por conta. Não há garantia de exclusão entre sessões, revogação do SSO ou rotação concorrente. Os critérios abaixo continuam valendo para G-01.
+
 ## Limites da confiança
 
 No desenho proposto, Studio e Console compartilham uma sessão opaca do BFF. Cada operação exige autorização no BFF e no serviço de destino. O navegador redireciona o usuário ao Keycloak e retorna ao BFF com um código de uso único. Toda comunicação com APIs administrativas, banco de sessão, endpoint de token e serviços Java fica no servidor. A interface do IdP é a única que coleta credenciais reais.

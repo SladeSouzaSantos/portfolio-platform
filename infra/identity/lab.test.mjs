@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { profile, root } from "./local.mjs";
-import { makeRealm, matrix } from "./realm.mjs";
+import { makeDiscoveryTestRealm, makeRealm, matrix } from "./realm.mjs";
 
 test("I-03.2 blocks both stacks before Docker, including an enabled BFF and unknown profiles", () => {
   for (const [args, expected, enabled = "false"] of [
@@ -20,6 +20,40 @@ test("I-03.2 blocks both stacks before Docker, including an enabled BFF and unkn
     assert.equal(result.stdout, "");
     assert.equal(result.stderr.trim(), expected);
   }
+});
+
+test("MCP discovery realm limits exchange, mappings and grants to one reader and one observer", () => {
+  const secrets = [];
+  const realm = makeDiscoveryTestRealm(key => { secrets.push(key); return key; });
+  assert.deepEqual(secrets.sort(), ["client", "observer", "reader"]);
+  assert.equal(realm.realm, "portfolio-mcp-test");
+  assert.equal(realm.sslRequired, "all");
+  assert.equal(realm.registrationAllowed, false);
+  assert.equal(realm.accessTokenLifespan, 60);
+  assert.deepEqual(realm.clients.map(client => client.clientId), ["mcp-api", "portfolio-bff"]);
+  const [resource, bff] = realm.clients;
+  assert.equal(resource.bearerOnly, true);
+  assert.equal(resource.standardFlowEnabled, false);
+  assert.equal(bff.standardFlowEnabled, true);
+  assert.equal(bff.clientAuthenticatorType, "client-secret");
+  assert.equal(bff.attributes["pkce.code.challenge.method"], "S256");
+  assert.equal(bff.attributes["standard.token.exchange.enabled"], "true");
+  assert.deepEqual(bff.redirectUris, ["https://app.test.portfolio.test:3100/api/auth/callback/keycloak"]);
+  assert.deepEqual(bff.optionalClientScopes, ["mcp-console"]);
+  for (const client of realm.clients) {
+    for (const flag of ["implicitFlowEnabled", "directAccessGrantsEnabled", "serviceAccountsEnabled",
+      "publicClient", "fullScopeAllowed"]) assert.equal(client[flag], false);
+  }
+  assert.deepEqual(realm.users.map(user => [user.username, user.clientRoles]), [
+    ["lab-reader", { "mcp-api": ["tool-discoverer"] }], ["lab-observer", {}],
+  ]);
+  assert.deepEqual(realm.roles.client["mcp-api"], [{ name: "tool-discoverer", composite: true,
+    composites: { client: { "portfolio-bff": ["mcp.discover"] } } }]);
+  assert.deepEqual(realm.clientScopeMappings, {
+    "portfolio-bff": [{ client: "portfolio-bff", roles: ["mcp.discover"] }],
+    "mcp-api": [{ clientScope: "mcp-console", roles: ["tool-discoverer"] }],
+  });
+  assert.doesNotMatch(JSON.stringify(realm), /knowledge-api|ks-admin|project-tool-reader|\.execute/);
 });
 
 for (const [name, https, next] of [["dev", 8443, 3000], ["test", 9443, 3100]]) {
@@ -42,6 +76,7 @@ for (const [name, https, next] of [["dev", 8443, 3000], ["test", 9443, 3100]]) {
       if (interactive) {
         assert.equal(client.clientAuthenticatorType, "client-secret");
         assert.equal(client.attributes["pkce.code.challenge.method"], "S256");
+        assert.equal(client.attributes["standard.token.exchange.enabled"], "false");
         assert.deepEqual(client.optionalClientScopes, ["ks-admin", "mcp-console"]);
       } else {
         assert.equal(client.bearerOnly, true);

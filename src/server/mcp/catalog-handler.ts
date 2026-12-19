@@ -1,6 +1,6 @@
 import "server-only";
 import type { McpCatalog } from "../../contracts/bff/mcp-catalog.ts";
-import type { ServerConfig } from "../config/environment.ts";
+import { isServerConfig, type ServerConfig } from "../config/environment.ts";
 import type { requestUpstream } from "../http/client.ts";
 import { createRequestContext } from "../http/context.ts";
 import { BffFault, toSafeBffError } from "../http/errors.ts";
@@ -8,8 +8,11 @@ import { discoverMcpCatalog } from "./adapter.ts";
 
 type Denial = "INTEGRATION_DISABLED" | "SESSION_REQUIRED" | "SESSION_EXPIRED" | "ACCESS_DENIED";
 type CatalogAccess = {
-  // A fronteira de identidade valida a capacidade de descoberta e vincula o transporte ao sujeito.
+  // Dados resolvidos no store pelo servidor, após verificação da identidade.
   readonly sessionKey: string;
+  readonly issuer: string;
+  readonly subject: string;
+  readonly capabilities: readonly string[];
   readonly expiresAt: number;
   readonly config: ServerConfig;
   readonly transport: typeof requestUpstream;
@@ -28,8 +31,16 @@ export function createMcpCatalogHandler(resolveAccess: ResolveAccess = () => "IN
   async function authorize(request: Request) {
     const access = await resolveAccess(request);
     if (typeof access === "string") throw new BffFault(access);
-    if (!access.sessionKey || !Number.isSafeInteger(access.expiresAt) || access.expiresAt <= Date.now()) {
+    if (!access.sessionKey || !access.issuer || !access.subject) throw new BffFault("SESSION_REQUIRED");
+    if (!Number.isSafeInteger(access.expiresAt) || access.expiresAt <= Date.now()) {
       throw new BffFault("SESSION_EXPIRED");
+    }
+    if (!Array.isArray(access.capabilities) || !access.capabilities.includes("mcp.discover")) {
+      throw new BffFault("ACCESS_DENIED");
+    }
+    if (!isServerConfig(access.config) || access.config.environment !== "test" ||
+        !access.config.upstreams.mcp.startsWith("https://") || process.env.NODE_TLS_REJECT_UNAUTHORIZED === "0") {
+      throw new BffFault("INTEGRATION_DISABLED");
     }
     if (request.signal.aborted) throw new BffFault("REQUEST_CANCELLED");
     return access;
@@ -49,15 +60,24 @@ export function createMcpCatalogHandler(resolveAccess: ResolveAccess = () => "IN
       if ((origin && origin !== url.origin) || site === "cross-site" || site === "same-site") throw new BffFault("ACCESS_DENIED");
 
       const access = await authorize(request);
+      async function revalidate() {
+        const current = await authorize(request);
+        if (current.sessionKey !== access.sessionKey || current.issuer !== access.issuer ||
+            current.subject !== access.subject || access.expiresAt <= Date.now()) {
+          throw new BffFault("SESSION_EXPIRED");
+        }
+        if (current.config.upstreams.mcp !== access.config.upstreams.mcp) throw new BffFault("ACCESS_DENIED");
+        return current;
+      }
       const listing = await discoverMcpCatalog(access.config, context, {
         signal: request.signal,
-        transport(config, operation, context, signal) {
+        async transport(config, operation, context, signal) {
           if (operation.operation !== "mcp.discover" && operation.operation !== "mcp.list") throw new BffFault("ACCESS_DENIED");
-          return access.transport(config, operation, context, signal);
+          const current = operation.operation === "mcp.list" ? await revalidate() : access;
+          return current.transport(config, operation, context, signal);
         },
       });
-      const current = await authorize(request);
-      if (current.sessionKey !== access.sessionKey || access.expiresAt <= Date.now()) throw new BffFault("SESSION_EXPIRED");
+      const current = await revalidate();
       const body: McpCatalog = { ...listing, expiresAt: Math.min(access.expiresAt, current.expiresAt) };
       return Response.json(body, { headers: responseHeaders });
     } catch (error) {

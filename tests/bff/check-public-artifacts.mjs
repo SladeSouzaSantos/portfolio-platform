@@ -16,7 +16,12 @@ function scan(directory, extensions) {
     }
     const extension = path.extname(file).slice(1);
     if (!extensions.includes(extension)) continue;
-    assert.ok(!internal.test(readFileSync(file, "utf8")), "Referência interna em " + file);
+    const content = readFileSync(file, "utf8");
+    assert.ok(!internal.test(content), "Referência interna em " + file);
+    assert.ok(
+      !/(?:mcp|id|app)\.test\.portfolio\.test|__Host-i09-session|portfolio-mcp-test|BEGIN PRIVATE KEY/iu.test(content),
+      "Referência ao laboratório de identidade ou chave em " + file,
+    );
     counts[extension]++;
   }
 }

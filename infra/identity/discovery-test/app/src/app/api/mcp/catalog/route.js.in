@@ -1,0 +1,27 @@
+import { createMcpCatalogHandler } from "../../../../server/mcp/catalog-handler.ts";
+import { readServerConfig } from "../../../../server/config/environment.ts";
+import { executeHttpRequest } from "../../../../server/http/transport.ts";
+import { identity, delegate, issuer, target } from "../../../../../oidc.mjs";
+const config=readServerConfig({ BFF_ENV:"test", MCP_SERVER_URL:target,
+  KNOWLEDGE_SERVICE_BASE_URL:"https://127.0.0.1:1",PORTFOLIO_AI_BASE_URL:"https://127.0.0.1:2" });
+export const GET=createMcpCatalogHandler(async request=>{
+  const principal=await identity(request.headers);
+  if (!principal) return "SESSION_REQUIRED";
+  const {initial,session}=principal;
+  return {
+    config,issuer,subject:initial.sub,sessionKey:session.id,expiresAt:new Date(session.expiresAt).getTime(),
+    capabilities:initial.portfolio_capabilities??[],
+    transport(cfg,op,ctx,signal){
+      return executeHttpRequest(cfg,op,ctx,async(url,init)=>{
+        if(url!==target || init.method!=="POST") throw new Error("INVALID_ENDPOINT");
+        const grant=await delegate(principal);
+        const headers=new Headers(init.headers);
+        headers.set("Authorization","Bearer "+grant.token);
+        const response=await fetch(url,{...init,headers});
+        if(response.status===200 && response.headers.get("x-discovery-guard")!=="checked") throw new Error("GUARD_MISSING");
+        return response;
+      },signal);
+    },
+  };
+});
+export const HEAD=GET;

@@ -1,0 +1,53 @@
+import {auth,accounts,delegate,pool,target,issuer} from "./oidc.mjs";
+import assert from "node:assert/strict";
+import {createRemoteJWKSet,jwtVerify} from "jose";
+const keys = createRemoteJWKSet(new URL(issuer+"/protocol/openid-connect/certs"));
+
+const version="2026-07-28";
+const method="tools/list";
+const packet={jsonrpc:"2.0",id:2,method,params:{_meta:{
+  "io.modelcontextprotocol/protocolVersion":version,
+  "io.modelcontextprotocol/clientInfo":{name:"portfolio-platform",version:"0.1.0"},
+  "io.modelcontextprotocol/clientCapabilities":{},
+}}};
+async function send(label,bearer,expected,body=packet,header=method,suffix="",verb="POST") {
+  const headers={"Mcp-Method":header,"Mcp-Protocol-Version":version,Accept:"application/json, text/event-stream","Content-Type":"application/json"};
+  if (bearer) headers.Authorization="Bearer "+bearer;
+  const res=await fetch(target+suffix,{method:verb,headers,redirect:"error",signal:AbortSignal.timeout(7000),
+    body:verb==="GET"?undefined:typeof body==="string"?body:JSON.stringify(body)});
+  console.log(label,res.status,res.headers.get("X-Discovery-Guard"));
+  assert.ok(expected.includes(res.status));
+  if(res.status===200) {
+    assert.equal(res.headers.get("X-Discovery-Guard"),"checked");
+    const data=await res.json();
+    assert.equal(data.result.tools.length,17);
+  }else {
+    assert.doesNotMatch(await res.text(),/inputSchema|listProjects|eyJ[A-Za-z0-9_-]+\./);
+  }
+}
+try {
+  const userId=accounts.find(a=>a.username==="lab-reader").id;
+  const credentials=await auth.api.getAccessToken({body:{accountId:userId,userId}});
+  const accessToken=credentials.accessToken;
+  const {payload:initial}=await jwtVerify(accessToken,keys,{issuer,subject:userId,audience:"portfolio-bff"});
+  assert.deepEqual(initial.portfolio_capabilities,["mcp.discover"]);
+  const grant=await delegate({initial,accessToken});
+  const token=grant.token;
+  await send("anonymous",null,[401]);
+  await send("wrong-audience",accessToken,[401]);
+  await send("invalid","invalid",[401]);
+  await send("list",token,[200]);
+  const call={...packet,method:"tools/call",params:{...packet.params,name:"listProjects",arguments:{}}};
+  await send("call",token,[403],call,call.method);
+  await send("mismatch",token,[400,403],call);
+  await send("batch",token,[400,403],[packet,call]);
+  await send("invalid-body",token,[400,403],"{");
+  await send("unexpected",token,[400,403],{...packet,method:"resources/list"},"resources/list");
+  await send("legacy",token,[403,404,405],packet,method,"/sse","GET");
+  await send("legacy-post",token,[403,404,405],packet,method,"/messages");
+  await new Promise(resolve=>setTimeout(resolve,Math.max(0,grant.expiresAt-Date.now()+2000)));
+  await send("expired",token,[401]);
+}catch(e){
+  console.error(e.name,e.code??"",e.cause?.error??"",e.stack?.match(/matrix.mjs:\d+/)?.[0]);
+  process.exitCode=1;
+}finally{await pool.end();}

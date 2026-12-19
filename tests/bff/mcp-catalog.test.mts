@@ -9,7 +9,7 @@ import { mcpVersion } from "../../src/server/mcp/protocol.ts";
 
 const url = "http://localhost:3000/api/mcp/catalog";
 const config = readServerConfig({
-  BFF_ENV: "test", MCP_SERVER_URL: "http://127.0.0.1:19083/mcp",
+  BFF_ENV: "test", MCP_SERVER_URL: "https://127.0.0.1:19083/mcp",
   KNOWLEDGE_SERVICE_BASE_URL: "http://127.0.0.1:19084", PORTFOLIO_AI_BASE_URL: "http://127.0.0.1:19081",
   BFF_DISCOVERY_TIMEOUT_MS: "250",
 });
@@ -21,7 +21,8 @@ const discovery = { supportedVersions: [mcpVersion], capabilities: { tools: {} }
 
 function grant(fetch: HttpFetch, sessionKey = "synthetic-session", expiresAt = Date.now() + 60_000) {
   return {
-    config, sessionKey, expiresAt,
+    config, sessionKey, expiresAt, subject: "reader", issuer: "https://identity.test/realms/test",
+    capabilities: ["mcp.discover"],
     transport: (...[cfg, request, context, signal]: Parameters<typeof requestUpstream>) =>
       executeHttpRequest(cfg, request, context, fetch, signal),
   };
@@ -50,6 +51,41 @@ test("Sessões ausentes, inválidas, expiradas ou sem capacidade não alcançam 
 });
 
 const unexpectedFetch: HttpFetch = async () => assert.fail("transporte indevido");
+
+test("A exceção de DNS do laboratório é exata e exclusiva de TEST", () => {
+  const isolated = {
+    BFF_ENV: "test",
+    MCP_SERVER_URL: "https://mcp.test.portfolio.test:9444/mcp",
+    KNOWLEDGE_SERVICE_BASE_URL: "https://127.0.0.1:1",
+    PORTFOLIO_AI_BASE_URL: "https://127.0.0.1:2",
+  };
+  assert.equal(readServerConfig(isolated).upstreams.mcp, isolated.MCP_SERVER_URL);
+  for (const BFF_ENV of ["dev", "prod"]) {
+    assert.throws(() => readServerConfig({ ...isolated, BFF_ENV }));
+  }
+  for (const MCP_SERVER_URL of [
+    "http://mcp.test.portfolio.test:9444/mcp", "https://mcp.test.portfolio.test:9445/mcp",
+    isolated.MCP_SERVER_URL + "?method=tools/list", isolated.MCP_SERVER_URL + "/messages",
+  ]) assert.throws(() => readServerConfig({ ...isolated, MCP_SERVER_URL }));
+});
+
+test("Capacidade exata, TEST e destino HTTPS são obrigatórios mesmo com sessão ativa", async () => {
+  const access = grant(unexpectedFetch);
+  for (const capabilities of [[], ["mcp.listProjects.execute"], ["mcp.discover.extra"], ["tool-discoverer"]]) {
+    const response = await createMcpCatalogHandler(() => ({ ...access, capabilities }))(new Request(url, {
+      headers: { "X-Capability": "mcp.discover", "X-User": "reader" },
+    }));
+    assert.equal(response.status, 403);
+  }
+  for (const config of [
+    readServerConfig({ BFF_ENV: "dev", MCP_SERVER_URL: "https://127.0.0.1:19083/mcp" }),
+    readServerConfig({ BFF_ENV: "test", MCP_SERVER_URL: "http://127.0.0.1:19083/mcp",
+      KNOWLEDGE_SERVICE_BASE_URL: "http://127.0.0.1:19084", PORTFOLIO_AI_BASE_URL: "http://127.0.0.1:19081" }),
+  ]) {
+    const response = await createMcpCatalogHandler(() => ({ ...access, config }))(new Request(url));
+    assert.equal(response.status, 404);
+  }
+});
 
 test("Impede execução, parâmetros arbitrários e acesso cruzado antes de resolver sessão", async () => {
   const handler = createMcpCatalogHandler(() => assert.fail("não deveria resolver sessão"));
@@ -104,16 +140,26 @@ test("Catálogo vazio é válido, enquanto deriva de contrato falha sem devolver
   }
 });
 
-test("Revogação ou troca de sessão durante a descoberta impede a entrega do catálogo", async () => {
+test("Revogação e troca de ator interrompem a próxima operação ou a entrega do catálogo", async () => {
+  let calls = 0;
   const access = grant(async (_, request) => {
+    calls++;
     const { id, method } = JSON.parse(String(request.body));
     return Response.json({ jsonrpc: "2.0", id, result: method === "server/discover" ? discovery : { tools: [tool] } });
   });
-  for (const denied of ["ACCESS_DENIED", { ...access, sessionKey: "different-test-session" }] as const) {
-    let checks = 0;
-    const response = await createMcpCatalogHandler(() => ++checks === 1 ? access : denied)(new Request(url));
-    assert.equal(response.status, typeof denied === "string" ? 403 : 401);
-    assert.ok(!Object.hasOwn(await response.json(), "tools"));
+  for (const [denied, status] of [
+    ["SESSION_REQUIRED", 401], [{ ...access, capabilities: [] }, 403],
+    [{ ...access, sessionKey: "different-test-session" }, 401], [{ ...access, subject: "observer" }, 401],
+    [{ ...access, issuer: "https://other.test" }, 401],
+  ] as const) {
+    for (const changeAt of [2, 3]) {
+      calls = 0;
+      let checks = 0;
+      const response = await createMcpCatalogHandler(() => ++checks < changeAt ? access : denied)(new Request(url));
+      assert.equal(response.status, status);
+      assert.equal(calls, changeAt - 1);
+      assert.ok(!Object.hasOwn(await response.json(), "tools"));
+    }
   }
 });
 

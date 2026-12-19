@@ -2,6 +2,10 @@
 
 Referência: `pos-ia`, commit `3ded6b0c47ce73e4b146046f135e1c695b75728d`. Java 25, Quarkus 3.40.1.1, extensão `quarkus-mcp-server-http` via BOM da plataforma. [Baseline](../README.md). Serviço de Tools determinísticas, sem LLM, banco ou catálogo local. Não há autenticação de produção observada.
 
+## Descoberta autenticada em TEST
+
+Na [cópia de homologação](../evidence/i03-i09-discovery-test.md), o GET de mesma origem exige sessão válida e `mcp.discover`. O BFF aceita apenas a identidade vinculada à sessão e troca o token por ator. O MCP aceita somente POST HTTPS em `/mcp`, com JWT do emissor de TEST, audiência exclusiva `mcp-api`, `azp=portfolio-bff`, role `tool-discoverer` e escopo `mcp-console`. A guarda exige concordância de método e versão para `server/discover` e `tools/list`. Não há autorização de execução. O token inicial e os headers do visitante não são encaminhados. O checkout Java original, o cliente AI e o transporte DEV permanecem inalterados. A rota do checkout Next permanece desabilitada.
+
 ## Transporte, descoberta e compatibilidade
 
 O servidor usa Streamable HTTP no caminho `/mcp`; endereço e credenciais serão configuração exclusiva do BFF. A suíte [test_backend_e2e.py](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/scripts/test_backend_e2e.py) e a [homologação fixada](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/docs/HOMOLOGACAO-END-TO-END.md) registram este contrato:

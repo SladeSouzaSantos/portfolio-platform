@@ -86,6 +86,10 @@ As portas são definidas pelo servidor em configuração confiável. Portas dife
 - Alternativa A para chat: requisição síncrona com deadline total do Java menor que BFF/edge/browser, medido sob Tools/reprompt e cancelamento. Alternativa B: job assíncrono com consulta de status, que exigiria contrato de backend inexistente. Escolha depende de hosting, capacidade e UX; não implementar polling fictício.
 - Timeout atual de 360s por chamada do modelo não cabe automaticamente no orçamento interativo proposto. Aprovação e homologação fim a fim continuam G-10; não declarar resolvido porque um AbortController funciona offline.
 
+## Avaliação de D-06 em 19/12/2026
+
+O [ensaio de descoberta em TEST](../evidence/i03-i09-discovery-test.md) sustenta manter Better Auth como candidata e Token Exchange padrão como alternativa verificada para `mcp-api`. A autorização por capacidade cabe ao BFF e a de operação também ao Java. O ensaio não decide a adoção de bibliotecas, a topologia de DEV nem a autorização de outras audiências. Sessões concorrentes e retenção de concessões após Logout exigem revisão antes da adoção. O bloqueio `ISOLATION_REVIEW_REQUIRED` continua vigente.
+
 ## Gates pendentes e decisão necessária
 
 P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. D-04 define DEV, PROD e o contexto TEST. P-06 mantém abertas a topologia aprovada, a hospedagem e a homologação de segurança. G-03 permanece aberto.
