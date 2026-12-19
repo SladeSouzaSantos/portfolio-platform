@@ -2,7 +2,7 @@
 
 A consulta do visitante usa o BFF de mesma origem para os GET públicos autorizados no Knowledge Service, em HTTPS, com verificação da CA. A demonstração padrão funciona sem o backend. [Contratos públicos](contracts/knowledge-service.md#adapter-bff-público).
 
-No DEV consolidado, inicie os três backends pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e abra o [Knowledge Studio local](http://127.0.0.1:3000/portfolio-knowledge-service). Projetos, Experiências, Formação, Cursos e Competências usam as projeções aprovadas. A aba **Fontes e evidências** consulta a V11 e exibe “Nenhuma fonte foi publicada.” porque o catálogo público está vazio por decisão de privacidade. Os opt-ins ficam na configuração local do perfil `consolidated` e no `.env.local` do Next, com `BFF_INTEGRATION_ENABLED=false`. [Ativação de Fontes e evidências](evidence/i07-public-sources-dev.md) · [Ativação de Cursos e Competências](evidence/i07-public-learning-dev.md).
+No DEV consolidado, inicie os três backends pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e abra o [Knowledge Studio local](http://127.0.0.1:3000/portfolio-knowledge-service). O Dashboard e as sete listagens do visitante usam as projeções públicas homologadas. Fontes e Documentos exibem estados vazios reais por decisão de privacidade. Os opt-ins ficam na configuração local do perfil `consolidated` e no `.env.local` do Next, com `BFF_INTEGRATION_ENABLED=false`. [Homologação das oito áreas](evidence/i07-public-dashboard-dev.md).
 
 ## Preparar o Knowledge descartável
 
@@ -148,6 +148,6 @@ Os opt-ins locais são `%consolidated.knowledge.public-documents.enabled=true` e
 
 ## Dashboard visitante
 
-Para homologar em DEV após aprovação, confirme V1–V12 no Knowledge e a leitura das sete views públicas pelo papel existente. Habilite `%consolidated.knowledge.public-summary.enabled=true` na configuração local do Java, valide HTTP 200 da nova rota por HTTPS com a CA de DEV e então habilite `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED=true` no `.env.local`. Preserve `BFF_INTEGRATION_ENABLED=false`.
+O Dashboard está ativo em DEV com `%consolidated.knowledge.public-summary.enabled=true` na configuração local do Java e `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED=true` no `.env.local`. O Knowledge usa a V12 e o papel atual com acesso de leitura às sete views. O Java atende a rota em HTTPS na porta 8084, e o navegador consulta somente o BFF de mesma origem. `BFF_INTEGRATION_ENABLED=false` continua vigente.
 
-Use **Portfolio: Iniciar Backends**, seguido de `yarn dev`, e abra o Dashboard do Knowledge Studio. Compare o resumo com as listagens públicas e acione os atalhos, incluindo Cursos concluídos. Fontes e Documentos devem mostrar zero enquanto seus catálogos públicos estiverem vazios. Para retornar, desligue primeiro o opt-in BFF e depois o Java. [Contrato do resumo](contracts/knowledge-service.md#resumo-do-dashboard-visitante-i-07).
+Use **Portfolio: Iniciar Backends**, seguido de `yarn dev`, e abra o Dashboard do Knowledge Studio. Use o Mapa do catálogo para navegar pelas sete listagens. O atalho **Cursos concluídos** abre a lista filtrada por situação. Fontes e Documentos mostram zero enquanto seus catálogos públicos estiverem vazios. Para suspender o Dashboard, desligue primeiro o opt-in do BFF e depois o do Java. [Contrato do resumo](contracts/knowledge-service.md#resumo-do-dashboard-visitante-i-07) · [Operação e retorno](knowledge-studio-persistent-dev.md#dashboard-visitante).

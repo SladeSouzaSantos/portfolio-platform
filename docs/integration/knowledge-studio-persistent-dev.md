@@ -34,7 +34,9 @@ Para suspender Documentos, desligue primeiro `BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV
 
 ### Dashboard visitante
 
-O resumo consolidado usa as sete views públicas existentes e o mesmo papel de leitura. A conferência de DEV provou a leitura com as permissões vigentes. A operação permanece com os opt-ins desligados enquanto aguarda aprovação. A ativação autorizada requer somente os ajustes locais documentados. [Procedimento de ativação e retorno](knowledge-studio-dev.md#dashboard-visitante) · [Evidência de TEST](evidence/i07-public-dashboard-test.md).
+O Dashboard está homologado em DEV. O resumo consolidado usa as sete views públicas e o mesmo papel de leitura, com o PostgreSQL Knowledge na V12. Os opt-ins locais foram ativados sobre o perfil consolidado. As configurações anteriores ficam em cópias privadas fora do Git. [Configuração da aba](knowledge-studio-dev.md#dashboard-visitante) · [Evidência de DEV](evidence/i07-public-dashboard-dev.md).
+
+Para suspender somente o Dashboard, desligue `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED` no `.env.local` e depois `%consolidated.knowledge.public-summary.enabled` na configuração local do Knowledge. Confirme o 404 nas duas rotas. Use as cópias privadas como referência para restaurar apenas os dois valores, preservando mudanças locais posteriores. O retorno da operação consiste nos dois opt-ins.
 
 ## Topologia anterior para retorno
 

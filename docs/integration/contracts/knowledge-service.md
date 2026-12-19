@@ -166,6 +166,8 @@ O DTO contém somente inteiros seguros e não negativos, inclusive zeros confirm
 
 O opt-in Java `knowledge.public-summary.enabled` e o opt-in BFF `BFF_KNOWLEDGE_PUBLIC_DASHBOARD_DEV_ENABLED` partem de `false`. A operação reutiliza a V12 já homologada e não requer nova migration, tabela ou permissão.
 
+O resumo está ativo e homologado em DEV nas duas fronteiras. As 12 contagens conferiram com as sete listagens e seus detalhes públicos. Os zeros de Fontes, Documentos e cursos com título de certificação publicado são resultados válidos do catálogo vigente. [Homologação em DEV](../evidence/i07-public-dashboard-dev.md).
+
 ### Metadados públicos de documentos (I-07)
 
 `source_documents` guarda documentos de origem e declarações administrativas, com caminho, hash e conteúdo base64. Os documentos derivados para ingestão são projeções do catálogo existente. O snapshot interno reúne esses documentos para o Portfolio AI e contém texto e metadados próprios de consumo. Chunks são segmentos produzidos na ingestão e embeddings são suas representações vetoriais armazenadas no índice. Contagem, revisão e hash do snapshot descrevem o corpus interno e ficam na superfície mTLS existente.

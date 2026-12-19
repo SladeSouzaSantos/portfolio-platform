@@ -96,14 +96,36 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 
 ## I-07 · Dashboard do visitante
 
-- **Estado** — Aguardando aprovação.
+- **Estado** — Homologado em TEST.
 - **Repositórios** — Portfolio Platform `dev@8cd319e` e Knowledge Service `pos-ia@1b81e5d`.
 - **Dependências e aceite** — Confirmar quais métricas do Dashboard podem ser calculadas a partir das projeções públicas já homologadas. Distinguir zero confirmado de métrica indisponível e manter dados internos e demonstrativos fora das agregações reais.
-- **Bloqueadores e aprovações** — Implementação e TEST autorizados. A nova operação em DEV depende de aprovação posterior.
+- **Bloqueadores e aprovações** — Implementação e TEST concluídos. A autorização para ativar em DEV foi concedida no checkpoint seguinte.
 - **Último checkpoint** — Dashboard homologado em TEST. O resumo, a interface, a retirada, a republicação, o vazio e a recuperação passaram. As regressões das sete áreas e dos consumidores conferiram. Os arquivos Java em `pos-ia` correspondem ao ensaio, DEV segue com a V12 e a nova operação retorna 404 nas duas fronteiras. Os recursos descartáveis foram encerrados. [Evidência](evidence/i07-public-dashboard-test.md).
-- **Próxima ação** — Aguardar aprovação para habilitar e homologar o Dashboard em DEV. O papel público e as migrations vigentes já atendem à consulta.
+- **Próxima ação** — Consultar o checkpoint de ativação em DEV abaixo. O papel público e as migrations vigentes já atendem à consulta.
 
 - [x] Reconciliar Git, contratos, dados disponíveis e UI original.
 - [x] Implementar resumo, adaptação e estados da interface.
 - [x] Homologar com dados sintéticos e conferir regressões.
 - [x] Registrar os critérios para ativação em DEV.
+
+## I-07 · Ativação do Dashboard visitante em DEV
+
+- **Estado** — Homologado em DEV.
+- **Repositórios** — Portfolio Platform `dev@5a8389c` e Knowledge Service `pos-ia@101ade3`.
+- **Aprovação** — Habilitar a leitura do resumo público em DEV pelos dois opt-ins locais.
+- **Dependências e aceite** — Resumo HTTPS e BFF coerentes com as sete listagens, papel restrito, Playwright em desktop e mobile e regressão das APIs e consumidores.
+- **Último checkpoint** — As oito áreas do visitante estão homologadas em DEV. Java, BFF, Playwright e os 323 detalhes confirmaram as contagens. Passaram 52 testes Java e 124 testes BFF, além das verificações de qualidade. As 17 Tools, o manifesto de 392 documentos e 545 chunks, a V12, as 44 tabelas e os serviços ativos conferiram. [Evidências da homologação](evidence/i07-public-dashboard-dev.md).
+- **Próxima ação** — Aguardar a revisão do usuário para definir o recorte do MCP Console.
+
+- [x] Reconciliar revisões, serviços e banco DEV.
+- [x] Habilitar Java e validar HTTPS e privilégios.
+- [x] Habilitar BFF e conferir o resumo com as listagens.
+- [x] Homologar a interface e registrar regressões e qualidade.
+- [x] Atualizar roadmap, guias, evidências e próximo checkpoint.
+
+## I-09 · Próximo checkpoint do MCP Console
+
+- **Estado** — Pendente.
+- **Dependências e aceite** — Revisar o adapter do I-05.2 e delimitar a descoberta de Tools e schemas que o Console pode apresentar, conforme identidade e sessão de I-03/I-06.
+- **Bloqueadores e aprovações** — A revisão do usuário antecede o início do recorte. A exposição das Tools e a autorização de execução têm aceite próprio.
+- **Próxima ação** — Após revisão, confirmar a fronteira de descoberta e os cenários de homologação em TEST.

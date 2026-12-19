@@ -7,7 +7,7 @@
 | Área atual / origem | Contrato real identificado | Compatibilidade, limitação e ação futura |
 |---|---|---|
 | Home e navegação compartilhada | Não dependem de backend | Preservar interfaces, motion, temas, tooltips e URLs |
-| Studio visitante | A lista básica de Projetos usa a [consulta pública via BFF](evidence/i07-knowledge-consolidated-dev.md), com ativação por operação em DEV | Os 28 pares de ID e nome aprovados foram homologados com dados reais. As demais superfícies aguardam [contrato, autorização e aceite próprios](#continuidade-da-integração-do-knowledge-studio) |
+| Studio visitante | Dashboard e sete listagens usam os contratos públicos via BFF, com ativação por operação em DEV | As oito áreas estão [homologadas em DEV](evidence/i07-public-dashboard-dev.md). Administração e PROD aguardam autorização e aceite próprios. |
 | Studio Dashboard: catalogMetrics, IDs únicos, cursos concluídos | GET catalog/summary e courses/statistics | Adaptar unidades e recorte; fontes/snapshots/incompletude não possuem os mesmos indicadores reais. Não preencher ausência com zero |
 | Projetos | Catalog projects/list/detail; Admin projects e vínculos | Resumos de leitura diferentes de View administrativa; nature/visibility/verification separados. DTO de Update por recurso, version e proteção de importados |
 | Experiências | Catalog experiences/list/detail; Admin experiences, areas/notes/evidence/technologies/skills/projects | Leitura usa meses; escrita usa LocalDate com primeiro dia. Relações exigem mesmo domínio/perfil quando aplicável |
@@ -99,7 +99,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-04 / P0 | APIs públicas/produção e recorte de domínio — Knowledge e consumidores | I-01 | **Parcial.** A [listagem de projetos](evidence/i04-public-projects.md) aplica publicação explícita por registro, DTO próprio e total filtrado. Permanecem pendentes os demais GET públicos, relações, evidências, corpus, fluxo de aprovação/retirada e homologação de perfis e autorização interna |
 | I-05 / P1 | Clients/parsers, erros e deadlines — frontend | I-02 e contratos fixados. Ativação depende do aceite por superfície | I-05.1 separa as leituras interna e pública do Knowledge. [I-05.2](contracts/mcp-server.md#testes-e-lacunas) e [I-05.3](contracts/portfolio-ai.md#testes-e-qualidade) entregam adapters server-side e testes com os gates de interface preservados |
 | I-06 / P0 | Sessão administrativa compartilhada — frontend/segurança | I-02/I-03 | Studio e MCP reconhecem a mesma sessão real; cookie seguro/store/TTL/rotação/CSRF; Logout/expiração retiram dados em abas/caches e impedem chegada tardia. Preview não consegue chamar handlers protegidos |
-| I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | **Parcial.** [Projetos](evidence/i07-public-projects-v2-dev.md), [Experiências e Formação](evidence/i07-public-career-dev.md), [Cursos, Competências e tecnologias](evidence/i07-public-learning-dev.md), [Fontes e evidências](evidence/i07-public-sources-dev.md) e [Documentos e snapshots](evidence/i07-public-documents-dev.md) homologados em DEV. Dashboard, administração e PROD aguardam aceite próprio |
+| I-07 / P1 | Studio consulta pública — frontend/Knowledge | I-04/I-05 | **Concluído e homologado em DEV para as oito áreas do visitante.** [Dashboard e consolidação](evidence/i07-public-dashboard-dev.md). A administração do Studio e a homologação de PROD têm critérios próprios. |
 | I-08 / P1 | Studio consulta administrativa, fontes e auditoria — frontend/Knowledge | I-05/I-06 | Views mínimas autorizadas por objeto; auditoria mostra eventos reais e ator; importados/protegidos e relações identificados. Fontes globais/anexos ausentes continuam indisponíveis; nada restrito no payload público |
 | I-09 / P1 | Console discovery e execução de consulta — frontend/MCP | I-05/I-06 e recorte autorizado | server/discover/version/meta/headers corretos; tools/list/schema real e allowlist de 17 Tools revisada; divergências das demos resolvidas; JSON/SSE, isError/found=false/empty e timeout corretos; cópia íntegra, histórico local explicitado, Pixel Grid preservado |
 | I-10 / P0 | Chat público isolado e protegido contra abuso — frontend/AI | I-04/I-05; storage e corpus aprovados | Vínculo anônimo/conversa controlado no servidor, Session-Id não escolhível; duas sessões/abas não se misturam; 4000 UTF-16, uma geração por conversa, rate/concurrency/custo; sem streaming/citações falsos, cópia/seleção/motion íntegros. Hosting sustenta o budget; resposta atrasada/abort não cruza contextos |
@@ -110,7 +110,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 
 ### Recorte recomendável para os primeiros incrementos
 
-A [primeira leitura interna em DEV](evidence/i05-knowledge-dev.md) e o [recorte público](evidence/i05-knowledge-public-dev.md) usam referências e operações separadas. O I-07 integrou somente a lista visitante de Projetos, com ativação explícita em DEV. A [homologação persistente](evidence/i07-knowledge-studio-persistent-dev.md) cobriu o conjunto de IDs e nomes aprovado, a retirada e a atualização do total. Novas publicações exigem revisão explícita dos registros. Os builds de PROD, dashboard, detalhes e demais projeções têm aceite próprio. Descoberta MCP real e chat público preservam seus gates de identidade, corpus e limites.
+A [primeira leitura interna em DEV](evidence/i05-knowledge-dev.md) e o [recorte público](evidence/i05-knowledge-public-dev.md) usam referências e operações separadas. O I-07 começou pela lista de Projetos e concluiu a integração das oito áreas visitantes em DEV. A [homologação persistente de Projetos](evidence/i07-knowledge-studio-persistent-dev.md) cobriu IDs e nomes aprovados, retirada e atualização do total. Novas publicações exigem revisão explícita dos registros. Descoberta no MCP Console e chat público preservam seus gates de identidade, corpus e limites.
 
 ### Continuidade da integração do Knowledge Studio
 
@@ -118,7 +118,7 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 
 | Abrangência futura | Incrementos e condições |
 |---|---|
-| Dashboard | Resumo público consolidado, sem nova migration, homologado em [TEST descartável](evidence/i07-public-dashboard-test.md). A ativação em DEV exige aprovação dos dois opt-ins. |
+| Dashboard | Resumo público consolidado, sem nova migration, homologado em [TEST descartável](evidence/i07-public-dashboard-test.md) e [DEV](evidence/i07-public-dashboard-dev.md). Os indicadores conferem com as sete listagens públicas. |
 | Projetos, incluindo detalhes, tecnologias, busca, filtros e classificações | I-04/I-07. Campos, filtros e totais sobre o conjunto autorizado já homologados em [DEV](evidence/i07-public-projects-v2-dev.md). |
 | Experiências profissionais e formação acadêmica | I-04/I-07. Projeções, tabelas, detalhes e relações homologados em [TEST descartável](evidence/i07-public-career-test.md) e [DEV](evidence/i07-public-career-dev.md). A V9 e a leitura restrita nas duas views estão ativas em DEV. |
 | Cursos e certificações, competências e tecnologias | I-04/I-07. Projeções homologadas em [TEST descartável](evidence/i07-public-learning-test.md) e [DEV](evidence/i07-public-learning-dev.md). A V10 está ativa com 130 cursos, 6 trilhas, 106 competências, 87 tecnologias e 467 relações aprovadas. A revisão do incremento está em [Tarefas](TASKS.md). |
@@ -127,6 +127,8 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 | Autenticação e funcionalidades administrativas | I-03/I-06 para identidade e sessão, I-08/I-11 para consulta e gestão e I-12/I-13 para propagação e retirada. Cadastro, edição, exclusão, publicação e demais ações de gestão exigem autorização administrativa por operação e objeto. |
 
 Reutilizar os [endpoints existentes](contracts/knowledge-service.md) quando atenderem à semântica e às permissões da área. Evoluir os contratos Java somente diante de uma lacuna comprovada e homologar a projeção correspondente antes de substituir os dados demonstrativos. Visitantes consultam os registros, campos e relações destinados ao portfólio. Cada entrega segue as dependências e os critérios de aceite existentes.
+
+O próximo checkpoint é revisar o recorte do **MCP Console (I-09)**. A primeira avaliação deve se concentrar em descoberta e leitura dos schemas das Tools, utilizando o adapter do I-05.2. A exposição no Console requer os gates de identidade e sessão de I-03/I-06 e aprovação das capacidades aplicáveis. A execução de Tools exige revisão de autorização por operação.
 
 ### Projetos do visitante · projeção enriquecida
 
