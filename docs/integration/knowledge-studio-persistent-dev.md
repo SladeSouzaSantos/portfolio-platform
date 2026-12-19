@@ -26,6 +26,10 @@ Selecione **Fontes e evidências** para verificar a integração. O resultado es
 
 Para suspender a leitura pública, ajuste primeiro o opt-in local do BFF para `false` e confirme o bloqueio da rota. Depois desligue o opt-in local do Knowledge e confirme o 404 por HTTPS. Se for preciso desfazer toda a configuração desta ativação, use as cópias privadas para restaurar somente os valores alterados, preservando alterações locais posteriores. A V11 é aditiva e permanece registrada. Uma eventual restauração integral do banco exige análise das alterações posteriores ao backup. [Evidências da V11 em DEV](evidence/i07-public-sources-dev.md).
 
+### Documentos e snapshots
+
+O catálogo persistente permanece na V11. A V12 de metadados documentais está homologada em TEST, com os dois opt-ins de Documentos desabilitados em DEV. Os 47 documentos de origem continuam internos e a revisão identificou zero candidatos publicáveis. A autorização para aplicar a V12 e ativar a leitura é uma etapa própria. [Procedimento do próximo checkpoint](knowledge-studio-dev.md#documentos-e-snapshots) · [Evidência de TEST](evidence/i07-public-documents-test.md).
+
 ## Topologia anterior para retorno
 
 O procedimento anterior usa um **processo Quarkus complementar** a partir do Knowledge fixado em `d57bec0`, na porta local `8444`. Esse processo oferece somente a lista pública, com as APIs local e administrativa desabilitadas no build e Flyway desabilitado na inicialização.

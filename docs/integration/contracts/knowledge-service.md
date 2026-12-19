@@ -151,6 +151,22 @@ Todos os recursos administrativos têm paginação de lista `page,size` e role `
 
 ## Auditoria, fontes e documentos
 
+### Metadados públicos de documentos (I-07)
+
+`source_documents` guarda documentos de origem e declarações administrativas, com caminho, hash e conteúdo base64. Os documentos derivados para ingestão são projeções do catálogo existente. O snapshot interno reúne esses documentos para o Portfolio AI e contém texto e metadados próprios de consumo. Chunks são segmentos produzidos na ingestão e embeddings são suas representações vetoriais armazenadas no índice. Contagem, revisão e hash do snapshot descrevem o corpus interno e ficam na superfície mTLS existente.
+
+O catálogo visitante da V12 consulta somente metadados aprovados. O Knowledge consolidado oferece `GET /api/v1/public/documents` e `GET /api/v1/public/documents/{id}` com opt-in `knowledge.public-documents.enabled`. O navegador usa `GET /api/knowledge/public/documents` na mesma origem e pede detalhe com `id`. O BFF aceita somente a operação fixa `knowledge.public.documents` via HTTPS e converte a paginação pública de base 1 para a base 0 do Java. Lista e detalhes têm `Cache-Control: no-store`.
+
+| Leitura | Campos públicos |
+| --- | --- |
+| Lista | `page`, `size`, `total`, `catalogTotal`, `classifications`, `items`. O BFF acrescenta `hasNext`. |
+| Item | Identificador público independente, título e classificação `documentation` ou `reference`. |
+| Detalhe | `entry`, resumo aprovado opcional e relações aprovadas com `type`, `id` e `name`. O BFF normaliza detalhes ausentes ou retirados para HTTP 404 com `PUBLIC_DOCUMENT_NOT_FOUND`. |
+
+A busca pesquisa somente título e resumo aprovados. O filtro por classificação e a ordenação por título ou ID operam sobre a projeção, antes da paginação. Cada registro parte de `published=false`. A revisão vincula os metadados à versão da origem, usando um hash que permanece interno. As declarações administrativas são excluídas por regra. Uma relação exige aprovação própria, origem documental nativa e destino publicado em Projetos, Experiências, Formação ou Cursos. Retirar o destino suprime a relação. Retirar o documento suprime a lista e o detalhe correspondentes.
+
+O papel público recebe somente `SELECT` na view `public_studio_document_projection` quando a ativação for autorizada. Identificadores de origem, caminhos, URLs, hashes, arquivos, conteúdo e detalhes de ingestão permanecem fora do contrato. A aba apresenta os metadados aprovados e o estado vazio real quando a consulta retorna zero. O snapshot interno conserva seu contrato e sua autorização.
+
 ### Projeção visitante de fontes e evidências (I-07)
 
 O Knowledge consolidado oferece `GET /api/v1/public/sources` e `GET /api/v1/public/sources/{id}` com a V11 e opt-in `knowledge.public-sources.enabled`. O BFF resolve esses destinos fixos pela operação `knowledge.public.sources`. O navegador utiliza somente `GET /api/knowledge/public/sources` na mesma origem e pede detalhe com `id`. O BFF valida DTOs, rejeita chaves extras e converte a página visitante (base 1) para a página Java (base 0). As respostas do fluxo usam `Cache-Control: no-store`.

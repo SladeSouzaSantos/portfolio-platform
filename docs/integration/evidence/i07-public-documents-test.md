@@ -1,0 +1,19 @@
+# I-07 · Documentos e snapshots em TEST
+
+Bases da implementação: Portfolio Platform `dev@0d06e6e` e Knowledge Service `pos-ia@ec6076f`. O ensaio usou PostgreSQL 18.7 fixado por digest, o Knowledge consolidado via HTTPS e um Next.js isolado. A [fixture sintética](../../../tests/integration/knowledge-studio-documents-fixture.sql) contém origens privadas, metadados aprovados, vínculos válidos e entradas que a projeção deve rejeitar. A suíte Java aplicou V1–V12 por Flyway no banco de regressão descartável.
+
+| Verificação | Resultado |
+| --- | --- |
+| Catálogo e detalhes | Java HTTPS e BFF responderam com seis documentos sintéticos. Conferiram pesquisa sem acentos, filtro por classificação, ordenação, paginação de cinco mais um e totais após filtragem. O resumo aprovado apareceu apenas no detalhe. |
+| Negação e minimização | Origem privada acessada diretamente, metadado sem publicação, origem com hash divergente e snapshot administrativo retornaram 404. Conteúdo dos arquivos, caminhos, URLs, hashes e metadados internos ficaram fora dos DTOs. Métodos fora da allowlist e as rotas internas e administrativas testadas foram recusados. |
+| Permissões | O papel `knowledge_studio_reader` leu somente a nova view em relação às tabelas da V12 e às origens. A sonda confirmou seis linhas, quatro vínculos e ausência de escrita ou leitura direta das tabelas de aprovação e `source_documents`. [Views no PostgreSQL 18](https://www.postgresql.org/docs/18/sql-createview.html). |
+| Relações e retirada | Somente vínculos aprovados cujo destino mantém a mesma origem documental e está publicado apareceram. A retirada de um projeto suprimiu o vínculo sem remover o documento. A retirada de um documento reduziu o total de seis para cinco e fez o detalhe responder 404 com `no-store`. |
+| Interface | Playwright em 1440 × 900 no tema claro e 390 × 844 no tema escuro. Verificou busca, ordenação, filtro, paginação, detalhes, teclado e navegação para a formação relacionada. Após retirar as publicações sintéticas, a interface exibiu o estado vazio pt-BR com HTTP 200 e sem dados demonstrativos. |
+| Indisponibilidade e recuperação | A pausa do PostgreSQL descartável produziu HTTP 504 com `UPSTREAM_TIMEOUT` e a mensagem pt-BR correspondente. Após a retomada, a atualização voltou a HTTP 200 e mostrou o estado vazio real, sem reutilizar o erro. |
+| Qualidade | 52 testes Java, 121 testes BFF, TypeScript, ESLint em `src`, `tests` e `scripts`, build, prova de fronteira server-only e inspeção dos artefatos públicos. |
+
+As leituras de regressão confirmaram 28 projetos, 4 experiências, 9 formações, 130 cursos, 6 trilhas, 106 competências, 87 tecnologias e 467 relações. Fontes e evidências preservou o HTTP 200 vazio homologado na V11. O MCP anunciou 17 Tools e `listProjects` leu os 28 projetos. O snapshot mTLS do Portfolio AI conferiu com o manifesto ativo de 392 documentos e 545 chunks. A regressão não exigiu inferência, ingestão, reindexação nem geração de embeddings.
+
+A revisão privada somente leitura confirmou 47 documentos de origem internos, zero candidatos a publicação e zero vínculos candidatos. Título, resumo, classificação e relações são campos passíveis de revisão futura por registro. Nenhum deles substitui a autorização para publicar os bytes do documento ou o snapshot interno. O inventário fica fora do Git. DEV mantém V1–V11 e a nova área aguarda aprovação para aplicar a V12 e habilitar a leitura. [Contrato de documentos](../contracts/knowledge-service.md#metadados-públicos-de-documentos-i-07).
+
+Após a transferência do código Java, a auditoria em DEV confirmou a ausência da V12 e de suas relações no schema. As 42 tabelas persistentes conferiram com as assinaturas do checkpoint da V11. As novas rotas Java e BFF continuaram retornando 404, e os dois bancos persistentes permaneceram saudáveis. As instâncias e credenciais de TEST foram descartadas.

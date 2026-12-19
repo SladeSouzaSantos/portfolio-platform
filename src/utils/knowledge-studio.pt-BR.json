@@ -99,6 +99,19 @@
       "empty": "Nenhuma formação publicada no momento."
     }
   },
+  "publicDocuments": {
+    "description": "Consulte descrições e vínculos autorizados dos documentos do portfólio.",
+    "list": "Documentos publicados",
+    "empty": "Nenhum documento foi publicado.",
+    "classification": "Classificação",
+    "allClasses": "Todas as classificações",
+    "summary": "Descrição",
+    "relations": "Registros relacionados",
+    "classes": {
+      "documentation": "Documentação",
+      "reference": "Referência"
+    }
+  },
   "publicSources": {
     "description": "Consulte referências e evidências autorizadas do portfólio.",
     "list": "Fontes publicadas",

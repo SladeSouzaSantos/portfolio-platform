@@ -64,3 +64,17 @@ Use um dos estados **Pendente**, **Em andamento**, **Implementado**, **Homologad
 - [x] Aplicar somente a V11 e validar dados e privilégios.
 - [x] Ativar as duas fronteiras e homologar a interface vazia.
 - [x] Conferir regressões e encerrar a documentação.
+
+## I-07 · Documentos e snapshots do visitante
+
+- **Estado** — Aguardando aprovação.
+- **Repositórios** — Portfolio Platform `dev@0d06e6e` e Knowledge Service `pos-ia@ec6076f`.
+- **Dependências e aceite** — Projeção de metadados e relações com aprovação explícita, leitura restrita, integração pela mesma origem e homologação em TEST descartável.
+- **Bloqueadores e aprovações** — A V12 e qualquer publicação em DEV exigem autorização posterior. O corpus, os snapshots internos e a ingestão ficam nas superfícies existentes.
+- **Último checkpoint** — Homologado em TEST com Java, BFF e Playwright. A revisão DEV encontrou 47 documentos internos e zero candidatos. Os quatro arquivos Java em `pos-ia` conferem com o ensaio. DEV mantém V1–V11, responde 404 nas novas rotas e preserva as 42 tabelas anteriores. Os recursos descartáveis foram encerrados. [Evidência](evidence/i07-public-documents-test.md).
+- **Próxima ação** — Revisar o inventário privado e aguardar autorização explícita da V12 e da ativação da área com catálogo inicialmente vazio.
+
+- [x] Inspecionar os contratos, a origem dos documentos e seus vínculos.
+- [x] Implementar projeção, BFF e interface.
+- [x] Homologar em TEST e conferir regressões.
+- [x] Revisar DEV em leitura e registrar evidências.

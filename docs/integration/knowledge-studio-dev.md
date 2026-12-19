@@ -139,3 +139,9 @@ O [procedimento para o catálogo persistente](knowledge-studio-persistent-dev.md
 1. Prepare em canal privado uma lista de revisão com o ID e o nome exatos de cada projeto candidato. Considere slugs, siglas, nomes de clientes e qualquer contexto contratual que um identificador possa revelar.
 2. Registre a autorização explícita de cada par de valores e dos responsáveis pela revisão e retirada. A visibilidade do código-fonte é tratada separadamente. Homologue o mesmo recorte inicialmente em catálogo descartável.
 3. Com a lista aprovada, solicite autorização específica para controlar a publicação no catálogo DEV. A operação de publicação de registros reais e o mecanismo de retirada e auditoria dependem dessa autorização. Verifique a leitura BFF, o total e a retirada em DEV antes de considerar outro ambiente.
+
+## Documentos e snapshots
+
+A implementação da aba usa a projeção V12 para consultar metadados e relações de documentos aprovados. Os opt-ins DEV correspondentes são `knowledge.public-documents.enabled` no perfil consolidado do Knowledge e `BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED` no Next. Ambos partem de `false`. No ensaio descartável, habilite a operação com a origem e a CA do ensaio e conceda ao papel leitor somente `SELECT` sobre a nova view. [Contrato público de documentos](contracts/knowledge-service.md#metadados-públicos-de-documentos-i-07).
+
+Uma futura ativação em DEV exige autorização específica, backup com restauração validada, aplicação da V12, auditoria do papel e ativação dos dois opt-ins. Com zero aprovações, a lista conectada deve exibir “Nenhum documento foi publicado.” após HTTP 200. Para suspender a leitura, desabilite primeiro o opt-in do BFF e depois o do Knowledge. O endpoint de snapshots para ingestão permanece na superfície interna.

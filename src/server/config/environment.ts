@@ -11,6 +11,7 @@ export interface ServerConfig {
   readonly publicCareerDevEnabled: boolean;
   readonly publicLearningDevEnabled: boolean;
   readonly publicSourcesDevEnabled: boolean;
+  readonly publicDocumentsDevEnabled: boolean;
   readonly upstreams: Readonly<{ knowledge: string; mcp: string; assistant: string }>;
   readonly deadlines: Readonly<Record<DeadlineKind, number>>;
   readonly limits: Readonly<{ requestBytes: number; responseBytes: number }>;
@@ -30,6 +31,7 @@ const knownKeys = new Set([
   "BFF_KNOWLEDGE_PUBLIC_PROJECT_DETAILS_DEV_ENABLED", "BFF_KNOWLEDGE_PUBLIC_CAREER_DEV_ENABLED",
   "BFF_KNOWLEDGE_PUBLIC_LEARNING_DEV_ENABLED",
   "BFF_KNOWLEDGE_PUBLIC_SOURCES_DEV_ENABLED",
+  "BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED",
   ...upstreamKeys, ...Object.values(deadlineKeys),
   "BFF_HTTP_MAX_REQUEST_BYTES", "BFF_HTTP_MAX_RESPONSE_BYTES",
 ]);
@@ -62,6 +64,11 @@ export function isPublicLearningDevEnabled(env: EnvironmentValues = process.env)
 export function isPublicSourcesDevEnabled(env: EnvironmentValues = process.env): boolean {
   return env.NODE_ENV === "development" && env.BFF_ENV === "dev" &&
     env.BFF_KNOWLEDGE_PUBLIC_SOURCES_DEV_ENABLED === "true";
+}
+
+export function isPublicDocumentsDevEnabled(env: EnvironmentValues = process.env): boolean {
+  return env.NODE_ENV === "development" && env.BFF_ENV === "dev" &&
+    env.BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED === "true";
 }
 
 export class ConfigurationError extends BffFault {
@@ -116,6 +123,10 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
   if (enableSources !== undefined && enableSources !== "false" && enableSources !== "true") {
     throw new ConfigurationError(["BFF_KNOWLEDGE_PUBLIC_SOURCES_DEV_ENABLED"]);
   }
+  const enableDocuments = env.BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED;
+  if (enableDocuments !== undefined && enableDocuments !== "false" && enableDocuments !== "true") {
+    throw new ConfigurationError(["BFF_KNOWLEDGE_PUBLIC_DOCUMENTS_DEV_ENABLED"]);
+  }
   for (const key of Object.keys(env)) {
     const normalized = key.toUpperCase();
     const publicKey = normalized.startsWith("NEXT_PUBLIC_") && normalized.slice("NEXT_PUBLIC_".length);
@@ -139,7 +150,8 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
   const publicCareerDevEnabled = isPublicCareerDevEnabled(env);
   const publicLearningDevEnabled = isPublicLearningDevEnabled(env);
   const publicSourcesDevEnabled = isPublicSourcesDevEnabled(env);
-  if ((publicProjectsDevEnabled || publicCareerDevEnabled || publicLearningDevEnabled || publicSourcesDevEnabled) &&
+  const publicDocumentsDevEnabled = isPublicDocumentsDevEnabled(env);
+  if ((publicProjectsDevEnabled || publicCareerDevEnabled || publicLearningDevEnabled || publicSourcesDevEnabled || publicDocumentsDevEnabled) &&
       (!upstreams.knowledge.startsWith("https://") || env.NODE_TLS_REJECT_UNAUTHORIZED === "0")) {
     throw new ConfigurationError([upstreamKeys[0]]);
   }
@@ -152,6 +164,7 @@ export function readServerConfig(env: EnvironmentValues = process.env): ServerCo
     publicCareerDevEnabled,
     publicLearningDevEnabled,
     publicSourcesDevEnabled,
+    publicDocumentsDevEnabled,
     upstreams,
     deadlines: Object.freeze({
       catalog: deadline("catalog", 5_000),

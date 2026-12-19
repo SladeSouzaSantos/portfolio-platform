@@ -23,14 +23,15 @@ test("Somente as entradas server-side aprovadas do Studio importam a integraçã
   const career = "src/app/api/knowledge/public/career/[area]/route.ts";
   const learning = "src/app/api/knowledge/public/learning/[area]/route.ts";
   const sources = "src/app/api/knowledge/public/sources/route.ts";
-  const approved = new Set([route, v2, career, learning, sources, "src/app/portfolio-knowledge-service/page.tsx"]);
+  const documents = "src/app/api/knowledge/public/documents/route.ts";
+  const approved = new Set([route, v2, career, learning, sources, documents, "src/app/portfolio-knowledge-service/page.tsx"]);
   const relative = (file: string) => path.relative(root, file).replaceAll("\\", "/");
   for (const directory of ["src/app", "src/components", "src/lib", "src/data"]) for (const file of walk(path.join(root, directory)).filter(file => /\.[cm]?[jt]sx?$/.test(file))) {
     const source = readFileSync(file, "utf8");
     if (approved.has(relative(file))) assert.doesNotMatch(source, /^['"]use client['"]/m);
     else assert.doesNotMatch(source, /(?:@\/server\/|(?:\.\.\/)+server\/)/, file);
   }
-  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)).sort(), [career, learning, route, v2, sources]);
+  assert.deepEqual(walk(path.join(root, "src/app")).map(relative).filter(file => /\/route\.[jt]s$/.test(file)).sort(), [career, documents, learning, route, v2, sources]);
 });
 
 test("Referências fixadas e dependências da baseline permanecem inalteradas", () => {
