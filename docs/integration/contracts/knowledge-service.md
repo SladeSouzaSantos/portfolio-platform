@@ -85,7 +85,7 @@ O Knowledge fornece `GET /api/v1/public/courses` e `GET /api/v1/public/competenc
 
 O catálogo de competências e tecnologias exige um vínculo existente com o perfil e aprovação expressa do registro. Termos de vocabulário, semântica e vínculos indiretos não bastam. Uma associação no detalhe exige aprovação, vínculo de origem vigente e destino público em Projetos, Experiências, Formação ou Cursos. O contrato distingue associação declarada, estudo, aplicação prática e aplicação profissional. A categoria da tecnologia exige que a classificação aprovada continue consistente na origem. O contrato não inclui níveis de proficiência.
 
-Os GET de lista aplicam pesquisa literal, filtros, ordenação estável e facetas ao conjunto publicado antes de paginar. O filtro principal seleciona situação do curso ou tipo do registro. O segundo seleciona trilha ou contexto. O Next serve a lista e o detalhe por `/api/knowledge/public/learning/{courses|competencies}` e `?id=…`. Os dois opt-ins, `knowledge.public-learning.enabled` e `BFF_KNOWLEDGE_PUBLIC_LEARNING_DEV_ENABLED`, ficam desligados por padrão. A ativação DEV depende da V10, da revisão dos valores e da leitura restrita nas duas views.
+Os GET de lista aplicam pesquisa literal, filtros, ordenação estável e facetas ao conjunto publicado antes de paginar. O filtro principal seleciona situação do curso ou tipo do registro. O segundo seleciona trilha ou contexto. O Next serve a lista e o detalhe por `/api/knowledge/public/learning/{courses|competencies}` e `?id=…`. Os opt-ins `knowledge.public-learning.enabled` e `BFF_KNOWLEDGE_PUBLIC_LEARNING_DEV_ENABLED` ficam desligados por padrão e foram habilitados na [configuração local homologada em DEV](../evidence/i07-public-learning-dev.md).
 
 ## Adapter I-05.1
 

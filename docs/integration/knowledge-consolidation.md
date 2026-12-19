@@ -4,7 +4,8 @@ O perfil `consolidated` reúne as três superfícies no listener HTTPS do Knowle
 
 | Superfície | Acesso |
 |---|---|
-| `GET /api/v1/public/projects` | Leitura anônima com TLS. Retorna `id`, `name` e paginação sem cache. O Next disponibiliza somente essa leitura ao visitante. |
+| `GET /api/v1/public/projects` | Leitura anônima com TLS. Retorna `id`, `name` e paginação sem cache. |
+| GET de Projetos v2, Experiências, Formação, Cursos e Competências | Leituras públicas com TLS, por caminhos habilitados e com projeção aprovada. O Next disponibiliza lista e detalhe ao visitante. [Contratos públicos](contracts/knowledge-service.md#adapter-bff-público) |
 | `GET /api/v1/catalog/*` | Certificado cliente mapeado ao papel `knowledge-catalog` do MCP Portfolio Server. |
 | `GET /api/v1/knowledge/documents/snapshot` | Certificado cliente mapeado ao papel `knowledge-snapshot` do Portfolio AI. |
 | `/api/v1/admin/*` | Basic do DEV com papel `admin`, restrito a GET, POST, PUT e DELETE. O BFF do visitante não oferece rota administrativa. |

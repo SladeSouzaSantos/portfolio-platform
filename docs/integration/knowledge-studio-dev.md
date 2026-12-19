@@ -1,8 +1,8 @@
 # Knowledge Studio em DEV
 
-A lista **Projetos** do visitante usa o BFF de mesma origem. O Next.js acessa somente o GET público do Knowledge Service, em HTTPS, com verificação da CA. A demonstração padrão funciona sem o backend. [Contrato](contracts/knowledge-service.md#adapter-bff-público).
+A consulta do visitante usa o BFF de mesma origem para os GET públicos autorizados no Knowledge Service, em HTTPS, com verificação da CA. A demonstração padrão funciona sem o backend. [Contratos públicos](contracts/knowledge-service.md#adapter-bff-público).
 
-No DEV consolidado, a área Projetos usa o v2 para exibir os valores aprovados e oferecer busca, filtros, ordenação e detalhe. A rotina continua sendo iniciar os backends pela tarefa **Portfolio: Iniciar Backends** e executar `yarn dev`. A configuração local do Knowledge habilita o recurso no perfil `consolidated`, e o `.env.local` do Next habilita apenas a leitura pública de Projetos. [Ativação, validações e retorno](evidence/i07-public-projects-v2-dev.md).
+No DEV consolidado, inicie os três backends pela tarefa **Portfolio: Iniciar Backends**, execute `yarn dev` e abra o [Knowledge Studio local](http://127.0.0.1:3000/portfolio-knowledge-service). Projetos, Experiências, Formação, Cursos e Competências usam as projeções aprovadas. Os opt-ins de leitura ficam na configuração local do perfil `consolidated` e no `.env.local` do Next, com `BFF_INTEGRATION_ENABLED=false`. [Ativação e retorno de Cursos e Competências](evidence/i07-public-learning-dev.md).
 
 ## Preparar o Knowledge descartável
 
