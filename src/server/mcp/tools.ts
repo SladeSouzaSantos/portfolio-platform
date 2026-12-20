@@ -1,11 +1,11 @@
 import "server-only";
+import { validateMcpArguments } from "../../contracts/bff/mcp-arguments.ts";
 import type { McpCatalogTool } from "../../contracts/bff/mcp-catalog.ts";
 import { BffFault } from "../http/errors.ts";
 import { invalidResponse, isRecord } from "../http/payload.ts";
 
 export const projectCategories = ["PERSONAL", "PROFESSIONAL", "STUDY", "CONTRIBUTION", "UNKNOWN"] as const;
 export const educationStatuses = ["COMPLETED", "IN_PROGRESS", "PENDING_COMPLETION", "INTERRUPTED", "UNKNOWN", "PLANNED", "ABANDONED"] as const;
-export const durationAreas = ["software-development", "engineering"] as const;
 
 type Argument = { readonly key: string; readonly values?: readonly string[]; readonly wireEnum?: true };
 const tools = {
@@ -16,7 +16,7 @@ const tools = {
   listExperiences: null,
   getExperienceDetails: { key: "id" },
   findExperiencesByTechnology: { key: "technology" },
-  calculateExperienceDuration: { key: "area", values: durationAreas },
+  calculateExperienceDuration: { key: "area" },
   listEducations: null,
   findEducationsByStatus: { key: "status", values: educationStatuses, wireEnum: true },
   getEducationDetails: { key: "id" },
@@ -37,17 +37,18 @@ function isToolName(name: unknown): name is ToolName {
 export function readToolCall(name: unknown, args: unknown) {
   if (!isToolName(name) || !isRecord(args)) throw new BffFault("REQUEST_INVALID");
   const argument: Argument | null = tools[name];
-  if (argument === null) {
-    if (Object.keys(args).length !== 0) throw new BffFault("REQUEST_INVALID");
-    return { name, arguments: {} };
-  }
-  const value = args[argument.key];
-  if (Object.keys(args).length !== 1 || !Object.hasOwn(args, argument.key) ||
-      typeof value !== "string" || !value.trim() || value.length > 200 ||
-      /[\u0000-\u001f\u007f\uD800-\uDFFF]/u.test(value) || (argument.values && !argument.values.includes(value))) {
-    throw new BffFault("REQUEST_INVALID");
-  }
-  return { name, arguments: { [argument.key]: value } };
+  const inputSchema = {
+    type: "object" as const,
+    ...(argument && {
+      properties: { [argument.key]: {
+        type: "string" as const,
+        ...(argument.wireEnum && argument.values && { enum: [...argument.values] }),
+      } },
+      required: [argument.key],
+    }),
+  };
+  if (validateMcpArguments({ name, inputSchema }, args).length) throw new BffFault("REQUEST_INVALID");
+  return { name, arguments: argument ? { [argument.key]: args[argument.key] as string } : {} };
 }
 
 function readDefinition(value: unknown): McpCatalogTool {

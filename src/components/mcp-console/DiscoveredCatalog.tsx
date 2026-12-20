@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { mcpCatalogPath, type McpCatalog } from "@/contracts/bff/mcp-catalog";
 import { integrationErrorMessage } from "@/lib/integration-messages";
 import text from "@/utils/mcp-console.pt-BR.json";
 import { ConsoleMotion } from "./ConsoleMotion";
+import { DiscoveredArguments } from "./DiscoveredArguments";
 import { ToolCatalog } from "./ToolCatalog";
 import { ToolSchema } from "./ToolSchema";
 
@@ -104,7 +105,10 @@ export function DiscoveredCatalog() {
           <h2 id="mcp-discovered-tool-title" ref={title} tabIndex={-1} className="mcp-technical-name font-mono font-semibold">{tool?.name ?? copy.select}</h2>
           {tool && <p className="mt-ds-sm text-caption leading-relaxed text-muted-foreground">{tool.description}</p>}
         </ConsoleMotion>
-        {tool && <ToolSchema key={tool.name} value={tool.inputSchema} />}
+        {tool && <Fragment key={tool.name}>
+          <DiscoveredArguments tool={tool} />
+          <ToolSchema value={tool.inputSchema} />
+        </Fragment>}
       </section>
     </div>}
   </div>;

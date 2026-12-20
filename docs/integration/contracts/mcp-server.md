@@ -12,6 +12,12 @@ O [ensaio G-01](../evidence/g01-session-test.md) acrescentou uma identidade de s
 
 O observador recebeu apenas uma role auxiliar de audiência em TEST. O JWT assinado e vigente com audiência `mcp-api` e escopo correto recebeu 403 no MCP. Isso fecha a negativa pendente do primeiro ensaio. A verificação local do JWT continua aceitando uma delegação válida após revogação no provedor até expirar. O contrato interno real de execução do AI não foi alterado ou homologado por esta prova de descoberta.
 
+### Formulários da descoberta
+
+O formulário usa `inputSchema` da resposta validada do BFF. Na revisão fixada, dez Tools recebem uma string obrigatória e sete recebem `{}`. Somente categoria de projeto e status de formação usam seletores de enum. `calculateExperienceDuration.area` permanece texto e é validado pelos dois valores aceitos pelo adapter. O limite de texto, a recusa de chaves extras e a checagem de caracteres são regras do BFF. O JSON Schema exibido mantém o conteúdo anunciado.
+
+O formulário valida em memória. A troca de Tool, a atualização ou a expiração do catálogo removem seu rascunho. O Playground demonstrativo segue separado. A execução requer autorização real por Tool e objeto e nova validação no servidor. Consulte as [evidências dos formulários](../evidence/i09-mcp-forms-test.md).
+
 ### Validade de uma descoberta após revogação
 
 O [ensaio de endurecimento](../evidence/g01-hardening-test.md) trata 35 s como alvo para `mcp.discover` em TEST. O protótipo anterior admite `exp - iat` até 60 s no BFF. A política proposta exige teto também no recurso, tolerância e relógios medidos, vínculo à sessão ativa e autorização atual antes de trocar, enviar e entregar a resposta. Sem nova delegação quando a sessão ou concessão ficar incerta. Descartar respostas tardias e exigir novo Login.

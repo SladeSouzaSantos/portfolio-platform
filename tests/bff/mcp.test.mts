@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { validateMcpArguments } from "../../src/contracts/bff/mcp-arguments.ts";
+import { readToolCall } from "../../src/server/mcp/tools.ts";
+import text from "../../src/utils/mcp-console.pt-BR.json" with { type: "json" };
 import { readServerConfig } from "../../src/server/config/environment.ts";
 import type { requestUpstream } from "../../src/server/http/client.ts";
 import { createRequestContext } from "../../src/server/http/context.ts";
@@ -87,6 +90,12 @@ test("Negocia descoberta e valida os parâmetros e os resultados das 17 Tools fi
   })));
   assert.equal(client.version, mcpVersion);
   assert.equal(client.tools.length, 17);
+  assert.equal(client.tools.filter(tool => !Object.keys(tool.inputSchema.properties ?? {}).length).length, 7);
+  for (const [name, args] of cases) {
+    const tool = client.tools.find(tool => tool.name === name)!;
+    assert.deepEqual(validateMcpArguments(tool, args), [], name);
+    assert.deepEqual(readToolCall(name, args), { name, arguments: args });
+  }
   for (const [name, args, rows, kind] of cases) {
     const result = await client.execute(name, args, context);
     assert.equal(result.kind, kind);
@@ -94,6 +103,31 @@ test("Negocia descoberta e valida os parâmetros e os resultados das 17 Tools fi
     if (result.kind === "list") assert.deepEqual(result.items, rows);
   }
   assert.equal(called, 17);
+});
+
+test("Formulários do catálogo usam as mesmas negativas do validador server-side", async () => {
+  const client = await discoverMcp(config, context, via(provider(() => assert.fail("execução indevida"))));
+  const invalid = [
+    ["listProjects", { limit: 1 }, "unexpected"],
+    ["listSkills", [], "object"],
+    ["getProjectDetails", {}, "required"],
+    ["getExperienceDetails", { id: " " }, "required"],
+    ["getEducationDetails", { id: 1 }, "text"],
+    ["getSkillEvidence", { skill: "a".repeat(201) }, "length"],
+    ["getSkillEvidence", { skill: "a\u0000b" }, "characters"],
+    ["findProjectsByCategory", { category: "personal" }, "choice"],
+    ["findEducationsByStatus", { status: "complete" }, "choice"],
+    ["calculateExperienceDuration", { area: "all" }, "area"],
+  ] as const;
+  for (const [name, args, code] of invalid) {
+    const tool = client.tools.find(tool => tool.name === name)!;
+    assert.equal(validateMcpArguments(tool, args)[0]?.code, code, name);
+    assert.throws(() => readToolCall(name, args), fault("REQUEST_INVALID"));
+    assert.ok(text.discovery.arguments.issues[code].trim());
+  }
+  const duration = client.tools.find(tool => tool.name === "calculateExperienceDuration")!;
+  assert.equal(duration.inputSchema.properties?.area.enum, undefined);
+  assert.deepEqual(validateMcpArguments(duration, { area: "software-development" }), []);
 });
 
 test("Execução sem autorização padrão e argumentos ou ferramentas forjadas falham antes do transporte", async () => {

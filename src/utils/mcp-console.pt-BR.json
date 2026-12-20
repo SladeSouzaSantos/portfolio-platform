@@ -25,7 +25,25 @@
     "withoutParameters": "Sem parâmetros",
     "order": "Ordenação",
     "ascending": "Nome (A–Z)",
-    "descending": "Nome (Z–A)"
+    "descending": "Nome (Z–A)",
+    "arguments": {
+      "title": "Preparar parâmetros",
+      "notice": "A validação é local. A execução real está bloqueada.",
+      "empty": "Esta ferramenta recebe um objeto vazio {}.",
+      "select": "Selecione um valor",
+      "lengthHelp": "O BFF aceita até {max} caracteres por campo de texto.",
+      "valid": "Parâmetros válidos.",
+      "issues": {
+        "object": "Informe um objeto de parâmetros.",
+        "unexpected": "Use apenas os parâmetros declarados.",
+        "required": "Preencha este campo.",
+        "text": "Informe um valor de texto.",
+        "length": "O valor excede o limite de caracteres.",
+        "characters": "O valor contém caracteres inválidos.",
+        "choice": "Escolha um dos valores declarados.",
+        "area": "Informe software-development ou engineering."
+      }
+    }
   },
   "execution": "Execução",
   "waiting": "Aguardando demonstração",

@@ -1,7 +1,8 @@
 import "server-only";
 import { BffFault } from "../http/errors.ts";
 import { invalidResponse, isRecord, parseJson } from "../http/payload.ts";
-import { durationAreas, educationStatuses, projectCategories, type ToolName } from "./tools.ts";
+import { durationAreas } from "../../contracts/bff/mcp-arguments.ts";
+import { educationStatuses, projectCategories, type ToolName } from "./tools.ts";
 
 type Decoder<T> = (value: unknown) => T;
 function text(value: unknown): string {
