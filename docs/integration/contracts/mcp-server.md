@@ -18,6 +18,12 @@ O formulário usa `inputSchema` da resposta validada do BFF. Na revisão fixada,
 
 O formulário valida em memória. A troca de Tool, a atualização ou a expiração do catálogo removem seu rascunho. O Playground demonstrativo segue separado. A execução requer autorização real por Tool e objeto e nova validação no servidor. Consulte as [evidências dos formulários](../evidence/i09-mcp-forms-test.md).
 
+### Consulta de projeto em TEST
+
+O ensaio offline fixa a Tool `getProjectDetails` e valida o único argumento, `id`, com o adapter do I-05.2. A política de TEST exige sessão sintética vigente, capacidade `mcp.getProjectDetails.execute` e permissão para o ID canônico resolvido pelo servidor. O Java da revisão fixada converte o ID para minúsculas. A autorização é revalidada durante a consulta simulada e antes da entrega. `mcp.discover` cobre apenas descoberta. O resultado distingue `found=false`, detalhes válidos e falhas. O BFF gera a correlação e descarta a mensagem bruta do MCP.
+
+A guarda homologada do Java rejeita `tools/call`. A Tool original recebe o ID e consulta o catálogo, sem uma verificação da permissão do ator sobre aquele registro. Para habilitar uma consulta real, o Java deve verificar a identidade delegada, o método e o nome da Tool, além da permissão sobre o ID canônico. Também deve garantir que a negação não indique se o objeto existe. A política de TEST e a capacidade proposta aguardam homologação com o provedor e o recurso reais. Consulte as [evidências da consulta simulada](../evidence/i09-mcp-project-trial-test.md).
+
 ### Validade de uma descoberta após revogação
 
 O [ensaio de endurecimento](../evidence/g01-hardening-test.md) trata 35 s como alvo para `mcp.discover` em TEST. O protótipo anterior admite `exp - iat` até 60 s no BFF. A política proposta exige teto também no recurso, tolerância e relógios medidos, vínculo à sessão ativa e autorização atual antes de trocar, enviar e entregar a resposta. Sem nova delegação quando a sessão ou concessão ficar incerta. Descartar respostas tardias e exigir novo Login.
