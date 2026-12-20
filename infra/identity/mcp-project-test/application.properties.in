@@ -1,0 +1,23 @@
+# Replace the original configuration only in the disposable checkout.
+quarkus.http.host=127.0.0.1
+quarkus.http.ssl-port=${TRIAL_MCP_PORT}
+quarkus.http.insecure-requests=disabled
+quarkus.http.ssl.certificate.files=${TRIAL_TLS}/server.crt
+quarkus.http.ssl.certificate.key-files=${TRIAL_TLS}/server.key
+quarkus.http.ssl.certificate.trust-store-file=${TRIAL_TLS}/ca.p12
+quarkus.http.ssl.certificate.trust-store-password=${TRIAL_STORE_PASSWORD}
+quarkus.http.ssl.client-auth=required
+quarkus.http.auth.permission.cert.paths=/*
+quarkus.http.auth.permission.cert.policy=authenticated
+quarkus.http.limits.max-body-size=16K
+quarkus.log.level=WARN
+quarkus.mcp.server.traffic-logging.enabled=false
+quarkus.rest-client.knowledge-api.url=http://127.0.0.1:${TRIAL_KNOWLEDGE_PORT}
+quarkus.rest-client.knowledge-api.connect-timeout=1000
+quarkus.rest-client.knowledge-api.read-timeout=1500
+quarkus.rest-client.knowledge-api.disable-default-mapper=true
+trial.reader=${TRIAL_READER}
+trial.other-project=${TRIAL_OTHER}
+trial.discoverer=${TRIAL_DISCOVERER}
+trial.observer=${TRIAL_OBSERVER}
+trial.ai=${TRIAL_AI}

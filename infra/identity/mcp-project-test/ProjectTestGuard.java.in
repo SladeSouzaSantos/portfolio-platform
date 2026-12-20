@@ -1,0 +1,160 @@
+package dev.ia;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.vertx.ext.web.Router;
+import io.vertx.ext.web.RoutingContext;
+import io.vertx.ext.web.handler.BodyHandler;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
+import jakarta.inject.Inject;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/** Installed exclusively in the disposable MCP copy. Identity comes from the verified TLS session. */
+@ApplicationScoped
+public class ProjectTestGuard {
+    private static final String VERSION = "2026-07-28";
+    private static final String TOOL = "getProjectDetails";
+    private static final String EXECUTE = "mcp.getProjectDetails.execute";
+    private static final Pattern ID = Pattern.compile("[A-Za-z0-9_-]{1,200}");
+    private static final Set<String> DISCOVERY = Set.of("server/discover", "tools/list");
+    private static final Set<String> AI_METHODS = Set.of("initialize", "notifications/initialized", "tools/list");
+    private static final ObjectMapper JSON = new ObjectMapper()
+            .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
+            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+
+    private record Grant(Set<String> abilities, Set<String> projects, boolean ai) { }
+    private final Map<String, Grant> grants;
+
+    @Inject
+    ProjectTestGuard(@ConfigProperty(name = "trial.reader") String reader,
+                     @ConfigProperty(name = "trial.other-project") String otherProject,
+                     @ConfigProperty(name = "trial.discoverer") String discoverer,
+                     @ConfigProperty(name = "trial.observer") String observer,
+                     @ConfigProperty(name = "trial.ai") String ai) {
+        grants = Map.of(
+                reader, new Grant(Set.of("mcp.discover", EXECUTE), Set.of("test-project", "missing-approved"), false),
+                otherProject, new Grant(Set.of("mcp.discover", EXECUTE), Set.of("other-project"), false),
+                discoverer, new Grant(Set.of("mcp.discover"), Set.of(), false),
+                observer, new Grant(Set.of(), Set.of(), false),
+                ai, new Grant(Set.of(), Set.of(), true));
+    }
+
+    void routes(@Observes Router router) {
+        router.route().order(-100).handler(ctx -> {
+            if (!"/mcp".equals(ctx.request().uri()) || !"POST".equals(ctx.request().method().name())) {
+                reject(ctx, 403);
+            } else {
+                ctx.next();
+            }
+        });
+        router.route().order(-99).handler(BodyHandler.create().setBodyLimit(16384).setHandleFileUploads(false));
+        router.route().order(-98).handler(this::check);
+    }
+
+    private void check(RoutingContext ctx) {
+        var request = ctx.request();
+        if (request.sslSession() == null) {
+            reject(ctx, 403);
+            return;
+        }
+
+        Grant grant;
+        try {
+            var peer = request.sslSession().getPeerCertificates()[0];
+            var sha256 = MessageDigest.getInstance("SHA-256");
+            grant = grants.get(HexFormat.of().formatHex(sha256.digest(peer.getEncoded())));
+        } catch (Exception denied) {
+            reject(ctx, 403);
+            return;
+        }
+        if (grant == null || request.headers().contains("Mcp-Session-Id")) {
+            reject(ctx, 403);
+            return;
+        }
+
+        JsonNode call;
+        try {
+            call = JSON.readTree(ctx.body().buffer().getBytes());
+        } catch (Exception invalid) {
+            reject(ctx, 400);
+            return;
+        }
+        if (call == null || !call.isObject() || !"2.0".equals(call.path("jsonrpc").textValue())) {
+            reject(ctx, 400);
+            return;
+        }
+
+        var method = call.path("method").asText("");
+        var params = call.path("params");
+        if (grant.ai()) {
+            if (!AI_METHODS.contains(method) || request.headers().getAll("Mcp-Method").size() > 1 ||
+                    (request.headers().contains("Mcp-Method") && !exact(ctx, "Mcp-Method", method)) ||
+                    request.headers().contains("Mcp-Name")) {
+                reject(ctx, 403);
+                return;
+            }
+            proceed(ctx);
+            return;
+        }
+
+        if (!exact(ctx, "Mcp-Method", method) || !exact(ctx, "Mcp-Protocol-Version", VERSION)) {
+            reject(ctx, 403);
+            return;
+        }
+        if (call.size() != 4 || !call.path("id").isIntegralNumber() || !params.isObject() ||
+                !VERSION.equals(params.path("_meta").path("io.modelcontextprotocol/protocolVersion").textValue())) {
+            reject(ctx, 400);
+            return;
+        }
+        if (DISCOVERY.contains(method) && grant.abilities().contains("mcp.discover") &&
+                params.size() == 1 && !request.headers().contains("Mcp-Name")) {
+            proceed(ctx);
+            return;
+        }
+        if (!"tools/call".equals(method) || !grant.abilities().contains(EXECUTE) ||
+                !TOOL.equals(params.path("name").textValue()) || !exact(ctx, "Mcp-Name", TOOL)) {
+            reject(ctx, 403);
+            return;
+        }
+
+        var arguments = params.path("arguments");
+        var id = arguments.path("id").textValue();
+        if (params.size() != 3 || !arguments.isObject() || arguments.size() != 1 ||
+                id == null || !ID.matcher(id).matches()) {
+            reject(ctx, 400);
+            return;
+        }
+        if (!grant.projects().contains(id.toLowerCase(Locale.ROOT))) {
+            reject(ctx, 403);
+            return;
+        }
+        proceed(ctx);
+    }
+
+    private static boolean exact(RoutingContext ctx, String header, String value) {
+        return ctx.request().headers().getAll(header).size() == 1 && value.equals(ctx.request().getHeader(header));
+    }
+
+    private static void proceed(RoutingContext ctx) {
+        var id = ctx.request().getHeader("X-Correlation-ID");
+        ctx.response().putHeader("Cache-Control", "private, no-store");
+        if (id != null && id.matches("[a-f0-9-]{36}")) {
+            ctx.response().putHeader("X-Correlation-ID", id);
+        }
+        ctx.next();
+    }
+
+    private static void reject(RoutingContext ctx, int status) {
+        ctx.response().putHeader("Cache-Control", "private, no-store").setStatusCode(status).end();
+    }
+}
