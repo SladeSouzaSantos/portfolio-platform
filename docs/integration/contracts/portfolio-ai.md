@@ -72,7 +72,7 @@ O contexto público usa o cliente Streamable HTTP do LangChain4j e exige exatame
 
 ## I-10 · Validação do snapshot público
 
-O consumidor Java de TEST lê apenas o [snapshot de projetos públicos](public-project-snapshot.md) por HTTPS com mTLS. Verifica o contrato, a proveniência, os hashes e o ETag. Revalida o snapshot por HEAD e `If-Match` antes do uso. Uma versão obsoleta ou origem indisponível deve bloquear o uso dos dados. Esse cliente permanece separado de `RemoteIngestion`, PGVector, memória, chat e agente interno.
+O consumidor Java de TEST lê apenas o [snapshot de projetos públicos](public-project-snapshot.md) por HTTPS com mTLS. Verifica o contrato, a proveniência, os hashes e o ETag. Revalida o snapshot por HEAD e `If-Match` antes do uso. Uma versão obsoleta ou origem indisponível bloqueia o uso dos dados. O ensaio vetorial reutiliza esse cliente com manifesto, credenciais PGVector e contexto próprios. O agente interno e o contrato HTTP conversacional permanecem separados desse ensaio. [Plano e limites de consistência](../portfolio-ai-public-rag-plan.md).
 
 ## Testes e qualidade
 
