@@ -60,6 +60,12 @@ Timeouts de inferência/embedding são 360s por chamada; Tool execution no clien
 
 Respostas/links do modelo são dados não confiáveis. Não executar HTML/código nem carregar imagens externas automaticamente. A interface aprovada não será redesenhada para acomodar um formato fictício nesta fase.
 
+## I-10 · Conversa em TEST
+
+O [ensaio](../evidence/i10-chat-trial.md) liga o compositor e o histórico visual ao adapter I-05.3 com transporte em memória. O handler pertence à fixture e recebe um handle opaco de conversa. O adapter emite separadamente um Session-Id para o Java. O painel renderiza texto integral e mostra correlação, sem blocos de citações ou metadados inventados. Fechar ou interromper uma espera aposenta o vínculo de TEST. A interface descarta respostas tardias e um erro de desfecho incerto exige Nova conversa antes de enviar outra mensagem.
+
+A [auditoria](../portfolio-ai-public-i10.md) mostra a diferença entre o corpus interno e as projeções públicas. Sessão anônima distribuída, autorização no AI, recuperação pública, privacidade das Tools, TTL/limpeza da memória, orçamento cumulativo e contrato de erros ainda precisam de aprovação e verificação integrada.
+
 ## Testes e qualidade
 
 **I-05.3.** O [adapter server-side](../../../src/server/portfolio-ai/chat.ts) devolve texto integral e mantém IDs distintos para a conversa e a memória Java. O vínculo local recebe a identidade que uma fronteira futura terá de validar no servidor. Os testes simulam dois usuários, duas conversas, TTL, capacidade, uma espera por conversa, timeout, cancelamento, erros e descarte de respostas tardias. Quando a execução remota fica incerta, o adapter aposenta o vínculo local e não reaproveita a chave da memória. A sonda real na 8081 confirmou `400` para pergunta vazia e `413` acima de 4.000 unidades UTF-16, antes do modelo. As respostas de sucesso foram simuladas.
