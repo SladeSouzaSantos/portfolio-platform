@@ -1,0 +1,170 @@
+name: g01-ephemeral
+x-net: &net
+  internal: true
+  driver_opts: {com.docker.network.bridge.gateway_mode_ipv4: isolated}
+networks:
+  control: *net
+  ai: *net
+  aiid: *net
+  idp: *net
+  sessions: *net
+  api: *net
+  oidc: *net
+  jwks: *net
+  login: *net
+  front: *net
+x-db: &db
+  image: postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+  entrypoint: ["/bin/bash", "/lab/start-db.sh"]
+  tmpfs: [/run/lab:mode=0755, /var/lib/postgresql:mode=0755]
+  security_opt: [no-new-privileges:true]
+  healthcheck:
+    test: ["CMD","bash","/lab/check-db.sh"]
+    interval: 4s
+    timeout: 4s
+    retries: 30
+services:
+  idp-db:
+    <<: *db
+    networks: [idp]
+    environment:
+      POSTGRES_DB: keycloak_test
+      LAB_ROLE: keycloak
+      POSTGRES_PASSWORD_FILE: /run/secrets/root
+    volumes:
+      - ../../db:/lab:ro
+      - ./secrets/idp-root:/run/secrets/root:ro
+      - ./secrets/idp-password:/run/secrets/app-password:ro
+      - ./secrets/idp.key:/run/secrets/server.key:ro
+      - ./secrets/idp.crt:/run/secrets/server.crt:ro
+      - ./secrets/ca.pem:/run/secrets/ca:ro
+  session-db:
+    <<: *db
+    networks: [sessions]
+    environment:
+      POSTGRES_DB: sessions_test
+      LAB_ROLE: sessions
+      POSTGRES_PASSWORD_FILE: /run/secrets/root
+    volumes:
+      - ../../db:/lab:ro
+      - ./secrets/session-root:/run/secrets/root:ro
+      - ./secrets/session-password:/run/secrets/app-password:ro
+      - ./secrets/session.key:/run/secrets/server.key:ro
+      - ./secrets/session.crt:/run/secrets/server.crt:ro
+      - ./secrets/ca.pem:/run/secrets/ca:ro
+  idp:
+    image: quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    depends_on:
+      idp-db:
+        condition: service_healthy
+    networks:
+      idp: {}
+      control: {aliases: [id.test.portfolio.test]}
+      aiid: {aliases: [id.test.portfolio.test]}
+      login: {aliases: [id.test.portfolio.test]}
+      oidc: {aliases: [id.test.portfolio.test]}
+      jwks: {aliases: [id.test.portfolio.test]}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: ["/bin/bash","-ec"]
+    command:
+      - |
+        export KC_DB_PASSWORD="$$(< /cert/db)"
+        exec /opt/keycloak/bin/kc.sh start --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://idp-db:5432/keycloak_test
+      KC_DB_USERNAME: keycloak
+      KC_DB_TLS_MODE: verify-server
+      KC_DB_TLS_TRUST_STORE_FILE: /cert/ca.pem
+      KC_HOSTNAME: https://id.test.portfolio.test:9443
+      KC_HOSTNAME_STRICT: "true"
+      KC_HTTPS_CERTIFICATE_FILE: /cert/id.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /cert/id.key
+      KC_HTTPS_PORT: "9443"
+      KC_HTTP_ENABLED: "false"
+      KC_HTTP_MANAGEMENT_HOST: 127.0.0.1
+      KC_CACHE: local
+      KC_LOG_LEVEL: warn
+    volumes:
+      - ./secrets/idp-password:/cert/db:ro
+      - ./secrets/id.crt:/cert/id.crt:ro
+      - ./secrets/id.key:/cert/id.key:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+      - ./secrets/realm.json:/opt/keycloak/data/import/portfolio-mcp-test-realm.json:ro
+  app:
+    image: node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+    user: node
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      oidc: {}
+      sessions: {}
+      api: {}
+      front: {aliases: [app.test.portfolio.test]}
+    environment:
+      NODE_EXTRA_CA_CERTS: /cert/ca.pem
+      NEXT_TELEMETRY_DISABLED: "1"
+    working_dir: /tmp
+    command: ["sleep","7200"]
+    volumes:
+      - ./secrets/app.key:/cert/app.key:ro
+      - ./secrets/app.crt:/cert/app.crt:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+      - ./secrets/client:/cert/client:ro
+      - ./secrets/auth:/cert/auth:ro
+      - ./secrets/accounts.json:/cert/accounts.json:ro
+      - ./secrets/session-password:/cert/db:ro
+  mcp:
+    image: eclipse-temurin@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      jwks: {}
+      ai: {aliases: [mcp.test.portfolio.test]}
+      api: {aliases: [mcp.test.portfolio.test]}
+    entrypoint: ["java","-jar","/service/quarkus-run.jar"]
+    volumes:
+      - ./mcp/target/quarkus-app:/service:ro
+      - ./secrets/mcp.key:/cert/mcp.key:ro
+      - ./secrets/mcp.crt:/cert/mcp.crt:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+  control:
+    image: node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+    user: node
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [control]
+    environment: {NODE_EXTRA_CA_CERTS: /cert/ca.pem}
+    working_dir: /tmp
+    command: ["sleep","7200"]
+    volumes:
+      - ./secrets/control:/cert/control:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+  ai:
+    image: eclipse-temurin@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [ai, aiid]
+    working_dir: /tmp
+    entrypoint: ["sleep","7200"]
+    volumes:
+      - ./secrets/ai:/cert/ai:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+      - ./ai-lib:/client:ro
+  browser:
+    image: mcr.microsoft.com/playwright@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+    networks: [login, front]
+    user: pwuser
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NODE_EXTRA_CA_CERTS: /cert/ca.pem
+    working_dir: /tmp
+    command: ["sleep","7200"]
+    volumes:
+      - ./secrets/reader:/cert/reader:ro
+      - ./secrets/observer:/cert/observer:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro

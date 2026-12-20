@@ -1,0 +1,53 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.langchain4j.mcp.client.DefaultMcpClient;
+import dev.langchain4j.mcp.client.transport.http.StreamableHttpMcpTransport;
+import java.net.URI;
+import java.net.http.*;
+import java.nio.file.*;
+import java.security.*;
+import java.security.cert.CertificateFactory;
+import javax.net.ssl.*;
+import java.time.Duration;
+import java.util.*;
+
+public class AiCheck {
+    public static void main(String[] args) {
+        try {
+            var ks = KeyStore.getInstance(KeyStore.getDefaultType());
+            ks.load(null, null);
+            try(var in = Files.newInputStream(Path.of("/cert/ca.pem"))) {
+                ks.setCertificateEntry("ca", CertificateFactory.getInstance("X.509").generateCertificate(in));
+            }
+            var tm = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+            tm.init(ks);
+            var tls = SSLContext.getInstance("TLS");
+            tls.init(null,tm.getTrustManagers(),null);
+            var oidc = "https://id.test.portfolio.test:9443/realms/portfolio-mcp-test/protocol/openid-connect/token";
+            var url = "https://mcp.test.portfolio.test:9444/mcp";
+            var client = HttpClient.newBuilder().sslContext(tls).connectTimeout(Duration.ofSeconds(6)).build();
+            var login = HttpRequest.newBuilder(URI.create(oidc)).header("Content-Type","application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("grant_type=client_credentials&client_id=portfolio-ai-test&client_secret="+Files.readString(Path.of("/cert/ai")))).build();
+            var response = client.send(login,HttpResponse.BodyHandlers.ofString());
+            System.out.println("AI grant "+response.statusCode());
+            if(response.statusCode()!=200) throw new IllegalStateException();
+            String bearer = "Bearer "+new ObjectMapper().readTree(response.body()).required("access_token").textValue();
+            var denied = HttpRequest.newBuilder(URI.create(url)).header("Authorization",bearer).header("Content-Type","application/json")
+                .header("Mcp-Method","server/discover").header("Mcp-Protocol-Version","2026-07-28")
+                .POST(HttpRequest.BodyPublishers.ofString("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\"}}}")).build();
+            int code = client.send(denied,HttpResponse.BodyHandlers.discarding()).statusCode();
+            System.out.println("AI on Console method "+code);
+            if(code!=403) throw new IllegalStateException();
+            var transport = new StreamableHttpMcpTransport.Builder().url(url).sslContext(tls)
+                .customHeaders(Map.of("Authorization",bearer)).timeout(Duration.ofSeconds(12))
+                .logRequests(false).logResponses(false).followRedirects(false).build();
+            try(var mcp = new DefaultMcpClient.Builder().key("portfolio-server").transport(transport).build()) {
+                var tools = mcp.listTools();
+                System.out.println("AI tools "+tools.size());
+                if(tools.size()!=17) throw new IllegalStateException();
+            }
+        } catch(Throwable e) {
+            for(Throwable t=e;t!=null;t=t.getCause()) System.err.println(t.getClass().getSimpleName()+" line "+t.getStackTrace()[0].getLineNumber());
+            System.exit(1);
+        }
+    }
+}

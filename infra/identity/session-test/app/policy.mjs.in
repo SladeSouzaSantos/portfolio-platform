@@ -1,0 +1,128 @@
+import * as oidc from "openid-client";
+import {pool,accounts,configuration,use,delegate,verify,open,target} from "./oidc.mjs";
+import assert from "node:assert/strict";
+// Disposable TEST only. No route imports this probe.
+const command=process.argv[2];
+const owner=accounts[process.argv[3]==="observer"?1:0].id;
+const version="2026-07-28";
+async function send(token,method,status){
+  const response=await fetch(target,{redirect:"error",method:"POST",headers:{
+    Authorization:"Bearer "+token,"Mcp-Method":method,"Mcp-Protocol-Version":version,
+    "Content-Type":"application/json",Accept:"application/json, text/event-stream",
+  },body:JSON.stringify({jsonrpc:"2.0",id:2,method,params:{
+    ...(method==="tools/call"?{name:"listProjects",arguments:{}}:{}),
+    _meta:{"io.modelcontextprotocol/protocolVersion":version,
+      "io.modelcontextprotocol/clientInfo":{name:"portfolio-platform",version:"0.1.0"},
+      "io.modelcontextprotocol/clientCapabilities":{}}
+  }})});
+  console.log(method,response.status);
+  assert.equal(response.status,status);
+  if(status===200)assert.equal((await response.json()).result.tools.length,17);
+  else assert.ok(!(await response.text()).includes("inputSchema"));
+}
+async function run(){
+  const active=await pool.query('select s.id, s."userId", g.* from session s join grants g on s.id=g.id where g.owner=$1 order by s."createdAt"',[owner]);
+  console.log(command,"sessions",active.rowCount);
+  const rows=active.rows;
+  const row=rows[0];
+  const config=await configuration();
+  if(command==="audit"){
+    const q=await pool.query('select count(*) n from account where "accessToken" is not null or "refreshToken" is not null or "idToken" is not null');
+    console.log("token fields persisted in accounts",q.rows[0].n,"rotations",rows.map(r=>r.rotations));
+    assert.equal(q.rows[0].n,"0");
+    const grants=await Promise.all(rows.map(g=>open(g.sealed)));
+    for(const k of ["sid","access","refresh"])assert.equal(new Set(grants.map(p=>p[k])).size,rows.length);
+    assert.ok(rows.every(r=>!r.sealed.includes("eyJ")));
+    return;
+  }
+  if(command==="age"){
+    await pool.query("update grants set last_use=now()-interval '600 seconds' where id=$1",[row.id]);return;
+  }
+  if(command==="recent" || command==="untouched"){
+    assert.equal(Date.now()-new Date(row.last_use).valueOf()<60000,command==="recent");
+    console.log("activity verified");return;
+  }
+  if(command==="absolute" || command==="idle"){
+    await pool.query(command==="idle"?"update grants set last_use=now()-interval '901 s' where id=$1":"update session set \"expiresAt\"=now()-interval '1 s' where id=$1",[row.id]);
+    return;
+  }
+  const force=()=>pool.query('update grants set until_at=now() where id=$1',[row.id]);
+  if(command==="negative"){
+    const principal=await use(row);
+    assert.ok(!principal.initial.portfolio_capabilities?.includes("mcp.discover"));
+    const type="urn:ietf:params:oauth:token-type:access_token";
+    const result=await oidc.genericGrantRequest(config,"urn:ietf:params:oauth:grant-type:token-exchange",{
+      subject_token:principal.accessToken,subject_token_type:type,requested_token_type:type,audience:"mcp-api",scope:"mcp-console"});
+    const claims=await verify(result.access_token,"mcp-api",owner);
+    assert.ok(!claims.resource_access?.["mcp-api"]?.roles?.includes("tool-discoverer"));
+    assert.ok(claims.scope.split(" ").includes("mcp-console") && claims.exp>Date.now()/1000);
+    console.log("valid audience and scope, no discovery role");
+    await send(result.access_token,"tools/list",403);
+    return;
+  }
+  if(command==="rotate"){
+    const before=await open(row.sealed);
+    await force();
+    const values=await Promise.all(Array.from({length:8},()=>use(row)));
+    assert.ok(values.every(v=>v?.initial.sub===owner));
+    assert.equal(new Set(values.map(v=>v.accessToken)).size,1);
+    const after=(await pool.query("select * from grants where id=$1",[row.id])).rows[0];
+    assert.equal(after.rotations,row.rotations+1);
+    assert.notEqual((await open(after.sealed)).refresh,before.refresh);
+    console.log("8 concurrent, 1 rotation");
+    const delegated=await delegate(values[0]);
+    await send(delegated.token,"tools/list",200);
+    await send(delegated.token,"tools/call",403);
+    return;
+  }
+  if(command==="rights"){
+    await force();
+    const p=await use(row);
+    console.log("capability",Boolean(p?.initial.portfolio_capabilities?.includes("mcp.discover")));
+    return;
+  }
+  if(command==="admin"){
+    await force();
+    assert.equal(Boolean(await use(row)),false);
+    console.log("provider session terminated");return;
+  }
+  if(command==="reuse"){
+    await force();
+    const old=await open(row.sealed);
+    assert.ok(await use(row));
+    try{await oidc.refreshTokenGrant(config,old.refresh);throw Error("reuse");}
+    catch(e){assert.equal(e.error,"invalid_grant");}
+    console.log("old refresh rejected");
+    await force();console.log("current survives",Boolean(await use(row)));return;
+  }
+  if(["access_token","refresh_token","delegated"].includes(command)){
+    const p=await use(row);
+    const fresh=await open((await pool.query("select sealed from grants where id=$1",[row.id])).rows[0].sealed);
+    const delegated=await delegate(p);
+    const started=Date.now();
+    const revoke=command==="delegated"?delegated.token:command==="access_token"?fresh.access:fresh.refresh;
+    await oidc.tokenRevocation(config,revoke,{token_type_hint:command==="refresh_token"?"refresh_token":"access_token"});
+    console.log("revoked",command);
+    for(const [key,token] of [["access",fresh.access],["refresh",fresh.refresh],["delegated",delegated.token]]){
+      try {console.log(key,"active", (await oidc.tokenIntrospection(config,token)).active);}
+      catch(e){console.log(key,e.error??e.code);}
+    }
+    await send(delegated.token,"tools/list",200);
+    await force();
+    console.log("new refresh accepted",Boolean(await use(row)),"remaining ms",delegated.expiresAt-started);
+    const until=delegated.expiresAt-Date.now();
+    if(until>4500){
+      await new Promise(resolve=>setTimeout(resolve,until-3200));
+      await send(delegated.token,"tools/list",200);
+      console.log("still accepted ms after revocation",Date.now()-started);
+    }
+    await new Promise(resolve=>setTimeout(resolve,Math.max(0,delegated.expiresAt-Date.now()+1200)));
+    await send(delegated.token,"tools/list",401);
+    return;
+  }
+  throw Error("unknown");
+}
+try{await run();}catch(e){
+  console.error(e.name,e.code,e.error,e.stack?.match(/policy.mjs:\d+/)?.[0],e.stack?.match(/oidc.mjs:\d+/)?.[0]);
+  process.exitCode=1;
+}finally{await pool.end();}

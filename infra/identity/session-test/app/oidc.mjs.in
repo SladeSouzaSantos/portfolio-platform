@@ -1,0 +1,123 @@
+import { readFileSync } from "node:fs";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { symmetricEncrypt, symmetricDecrypt } from "better-auth/crypto";
+const current = new AsyncLocalStorage();
+export const callback = handler => current.run({},handler);
+const seal=data=>symmetricEncrypt({key:read("auth"),data:JSON.stringify(data)});
+export const open=async data=>JSON.parse(await symmetricDecrypt({key:read("auth"),data}));
+import assert from "node:assert/strict";
+import { betterAuth } from "better-auth";
+import { genericOAuth, keycloak } from "better-auth/plugins/generic-oauth";
+import { Pool } from "pg";
+import * as oidc from "openid-client";
+import { createRemoteJWKSet, jwtVerify } from "jose";
+const read = key => readFileSync("/cert/" + key, "utf8");
+export const app = "https://app.test.portfolio.test:3100";
+export const issuer = "https://id.test.portfolio.test:9443/realms/portfolio-mcp-test";
+export const target = "https://mcp.test.portfolio.test:9444/mcp";
+const clientId = "portfolio-bff";
+const clientSecret = read("client");
+export const accounts = JSON.parse(read("accounts.json"));
+export const pool = new Pool({
+  host: "session-db", user: "sessions", password: read("db"), database: "sessions_test",
+  ssl: { ca: read("ca.pem"), rejectUnauthorized: true }, max: 3, connectionTimeoutMillis: 4000,
+});
+const provider = keycloak({
+  issuer, clientId, clientSecret, pkce: true, disableSignUp: true, disableImplicitSignUp: true,
+  disableProviderLogout: true, tokenEndpointAuth: {method:"client_secret_basic"},
+});
+async function getUserInfo(tokens){
+  const ctx=current.getStore();
+  if(!ctx || !tokens.idToken || !tokens.refreshToken || !tokens.accessToken) return null;
+  const initial=await verify(tokens.accessToken,clientId);
+  const account=accounts.find(a=>a.id===initial.sub);
+  if(!account || !initial.sid) return null;
+  ctx.id=account.id;
+  ctx.grant=await seal({access:tokens.accessToken,refresh:tokens.refreshToken,sid:initial.sid});
+  ctx.exp=initial.exp;
+  return {sub:account.id,id:account.id,email:account.email,name:account.username,emailVerified:true};
+}
+async function attach(session){
+  const ctx=current.getStore();
+  if(!ctx?.grant || ctx.id!==session.userId) throw Error("NO_GRANT");
+  await pool.query('insert into grants (id, owner, sealed, until_at) values ($1,$2,$3,to_timestamp($4))',
+    [session.id,session.userId,ctx.grant,ctx.exp]);
+}
+const discard = async data => ({data:{...data,accessToken:null,refreshToken:null,idToken:null}});
+export const options = {
+  baseURL: app, secret: read("auth"), database: pool, trustedOrigins: [app],
+  telemetry: { enabled: false }, logger: { disabled: true },
+  account: { accountLinking: { enabled: false }, encryptOAuthTokens: true, storeAccountCookie:false, storeStateStrategy:"database" },
+  session: { expiresIn: 28800, disableSessionRefresh: true, cookieCache: {enabled:false} },
+  databaseHooks: { account: { create: {before:discard}, update:{before:discard} },session:{create:{after:attach}} },
+  advanced: {
+    // Prevent automatic __Secure- prefixing of __Host-. Secure is mandatory below.
+    useSecureCookies:false,
+    defaultCookieAttributes:{httpOnly:true,secure:true,sameSite:"lax",path:"/"},
+    cookies:{session_token:{name:"__Host-i09-session",attributes:{secure:true,httpOnly:true,path:"/",sameSite:"lax"}}},
+  },
+  plugins:[genericOAuth({config:[{...provider,getUserInfo,requireIdTokenVerification:true}]})],
+};
+export const auth = betterAuth(options);
+const keys = createRemoteJWKSet(new URL(issuer+"/protocol/openid-connect/certs"));
+export async function verify(token, audience, subject) {
+  const {payload} = await jwtVerify(token,keys,{issuer,audience,subject,algorithms:["RS256"],requiredClaims:["exp","iat","sub","azp"]});
+  const recipients = [payload.aud].flat();
+  if (recipients.length!==1 || payload.typ!=="Bearer" || payload.azp!==clientId) throw new Error("WRONG_TARGET");
+  return payload;
+}
+export async function identity(headers){
+  const result=await auth.api.getSession({headers,query:{disableCookieCache:true}});
+  if (!result) return null;
+  const account=accounts.find(a=>a.id===result.user.id);
+  if(!account) return null;
+  return use(result.session);
+}
+export const configuration=()=>oidc.discovery(new URL(issuer),clientId,clientSecret,oidc.ClientSecretBasic(clientSecret));
+export async function use(session,interactive=false){
+  const c=await pool.connect();
+  try{
+    await c.query("begin");
+    // Same lock order as logout and ON DELETE CASCADE.
+    const {rows:[s]}=await c.query('select "expiresAt">clock_timestamp() as live from session where id=$1 and "userId"=$2 for update',[session.id,session.userId]);
+    const {rows:[g]}=await c.query("select *, last_use>clock_timestamp()-interval '15 min' as live, until_at<clock_timestamp()+interval '10 sec' as due from grants where id=$1 and owner=$2 for update",[session.id,session.userId]);
+    const close=async()=>{if(s)await c.query('delete from session where id=$1',[session.id]);await c.query("commit");return null;};
+    if(!s?.live || !g?.live) return await close();
+    const old=await open(g.sealed);
+    let accessToken=old.access;
+    if(g.due){
+      let pair,claims;
+      try {
+        pair=await oidc.refreshTokenGrant(await configuration(),old.refresh);
+        if(!pair.refresh_token || pair.refresh_token===old.refresh) throw Error("ROTATION");
+        claims=await verify(pair.access_token,clientId,session.userId);
+        if(claims.sid!==old.sid) throw Error("SSO_CHANGED");
+      } catch { return await close(); }
+      accessToken=pair.access_token;
+      const data=await seal({access:accessToken,refresh:pair.refresh_token,sid:old.sid});
+      await c.query("update grants set sealed=$1,until_at=to_timestamp($2),rotations=rotations+1 where id=$3",[data,claims.exp,session.id]);
+    }
+    const initial=await verify(accessToken,clientId,session.userId);
+    if(initial.sid!==old.sid) return await close();
+    if(interactive) await c.query("update grants set last_use=clock_timestamp() where id=$1",[session.id]);
+    await c.query("commit");
+    return {initial,accessToken,session};
+  }catch(e){await c.query("rollback");throw e;}finally{c.release();}
+}
+export async function delegate(principal) {
+  if (!Array.isArray(principal.initial.portfolio_capabilities) ||
+      !principal.initial.portfolio_capabilities.includes("mcp.discover")) throw new Error("ACCESS_DENIED");
+  const config = await oidc.discovery(new URL(issuer),clientId,clientSecret,oidc.ClientSecretBasic(clientSecret));
+  const endpoint = config.serverMetadata().token_endpoint;
+  assert.equal(endpoint,issuer+"/protocol/openid-connect/token");
+  const tokenType = "urn:ietf:params:oauth:token-type:access_token";
+  const response = await oidc.genericGrantRequest(config,"urn:ietf:params:oauth:grant-type:token-exchange",{
+    subject_token:principal.accessToken,subject_token_type:tokenType,requested_token_type:tokenType,
+    audience:"mcp-api",scope:"mcp-console",
+  });
+  const delegated = await verify(response.access_token,"mcp-api",principal.initial.sub);
+  if (response.refresh_token || !delegated.scope?.split(" ").includes("mcp-console") ||
+      !delegated.resource_access?.["mcp-api"]?.roles?.includes("tool-discoverer") ||
+      delegated.exp-delegated.iat>60) throw new Error("INVALID_DELEGATION");
+  return {token:response.access_token,expiresAt:delegated.exp*1000};
+}

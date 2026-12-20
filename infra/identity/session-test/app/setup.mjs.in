@@ -1,0 +1,25 @@
+import {options,pool,accounts} from "./oidc.mjs";
+import {getMigrations} from "better-auth/db/migration";
+import {writeFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const {compileMigrations}=await getMigrations(options);
+const sql=await compileMigrations();
+if(process.argv[2]==="schema"){
+  assert.ok(!/\b(?:drop|delete|alter|grant|revoke|truncate)\b/i.test(sql.replaceAll(/on delete cascade/ig,"")));
+  writeFileSync("/tmp/schema.sql","BEGIN; SET LOCAL ROLE session_migrator;\n"+sql+`
+    CREATE TABLE grants (
+      id text primary key references session(id) on delete cascade,
+      owner text not null references "user"(id) on delete cascade,
+      sealed text not null, until_at timestamptz not null,
+      rotations int not null default 0, last_use timestamptz not null default now()
+    );
+    COMMIT;`);
+  console.log("generated",sql.length);
+}else {
+  for(const {id,username,email} of accounts){
+    await pool.query('insert into "user" (id,name,email,"emailVerified","createdAt","updatedAt") values ($1,$2,$3,true,now(),now()) on conflict do nothing',[id,username,email]);
+    await pool.query('insert into account (id,"userId","providerId","accountId","createdAt","updatedAt") values ($1,$1,$2,$1,now(),now()) on conflict do nothing',[id,"keycloak"]);
+  }
+  console.log("accounts",(await pool.query('select count(*) from account')).rows[0].count);
+}
+await pool.end();

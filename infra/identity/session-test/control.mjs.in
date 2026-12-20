@@ -1,0 +1,40 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const host="https://id.test.portfolio.test:9443";
+const realm="portfolio-mcp-test";
+const action=process.argv[2];
+try {
+  const r=await fetch(host+"/realms/"+realm+"/protocol/openid-connect/token",{
+    method:"POST",redirect:"error",body:new URLSearchParams({grant_type:"client_credentials",
+      scope:"kc-admin-api",client_id:"g01-control",client_secret:readFileSync("/cert/control","utf8")})});
+  console.log("control",r.status);
+  assert.equal(r.status,200);
+  const token=(await r.json()).access_token;
+  const info=JSON.parse(Buffer.from(token.split(".")[1],"base64url"));
+  console.log("management",!!info.sub,[info.aud].flat().includes("realm-management"),info.resource_access?.["realm-management"]?.roles?.length);
+  async function api(path,method="GET",body){
+    const res=await fetch(host+"/admin/realms/"+realm+path,{method,redirect:"error",
+      headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});
+    if(!res.ok) {
+      const data=await res.json().catch(()=>({}));
+      console.log("denied",res.status,res.headers.get("www-authenticate")?.split(" ")[0],data.error?.replace(/[^a-zA-Z0-9 _-]/g,"").slice(0,65));
+      throw Error("admin "+res.status);
+    }
+    return res.status===204?null:res.json();
+  }
+  const [reader]=await api("/users?username=lab-reader&exact=true");
+  const path="/users/"+reader.id;
+  const count=async()=>console.log("SSO sessions",(await api(path+"/sessions")).length);
+  await count();
+  if(action==="logout"){
+    await api(path+"/logout","POST");await count();
+  }else if(["remove","restore"].includes(action)){
+    const [client]=await api("/clients?clientId=mcp-api");
+    const role=await api("/clients/"+client.id+"/roles/tool-discoverer");
+    const route=path+"/role-mappings/clients/"+client.id;
+    await api(route,action==="remove"?"DELETE":"POST",[role]);
+    const roles=await api(route);
+    assert.equal(roles.some(r=>r.name===role.name),action==="restore");
+    console.log("role",action);
+  }
+}catch(e){console.error(e.name,/^admin \d+$/.test(e.message)?e.message:"",e.stack?.match(/control.mjs:\d+/)?.[0]);process.exitCode=1;}

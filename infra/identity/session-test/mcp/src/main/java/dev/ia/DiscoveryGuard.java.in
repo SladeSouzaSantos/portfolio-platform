@@ -1,0 +1,80 @@
+package dev.ia;
+
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.JsonParser;
+import io.vertx.ext.web.Router;
+import io.vertx.ext.web.RoutingContext;
+import io.vertx.ext.web.handler.BodyHandler;
+import io.quarkus.vertx.http.runtime.security.QuarkusHttpUser;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
+import org.eclipse.microprofile.jwt.JsonWebToken;
+import java.util.Set;
+import java.util.Arrays;
+
+@ApplicationScoped
+public class DiscoveryGuard {
+    private static final ObjectMapper JSON = new ObjectMapper()
+        .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
+        .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+
+    void routes(@Observes Router router) {
+        router.route().order(-99).handler(BodyHandler.create().setBodyLimit(16384).setHandleFileUploads(false));
+        router.route().order(-98).handler(this::check);
+    }
+    void check(RoutingContext context) {
+        var req = context.request();
+        if (!req.uri().equals("/mcp") || !req.method().name().equals("POST")
+            || !(context.user() instanceof QuarkusHttpUser user)
+            || !(user.getSecurityIdentity().getPrincipal() instanceof JsonWebToken jwt)
+            || !jwt.getAudience().equals(Set.of("mcp-api"))
+            || !Set.of("portfolio-bff","portfolio-ai-test").contains(jwt.getClaim("azp"))
+            || !"Bearer".equals(jwt.getClaim("typ"))
+            || jwt.getSubject() == null || jwt.getSubject().isBlank()
+            || !(jwt.getClaim("scope") instanceof String)) {
+            context.response().setStatusCode(403).end();
+            return;
+        }
+        try {
+            var body = JSON.readTree(context.body().buffer().getBytes());
+            String method = body.path("method").asText("");
+            var scopes = Arrays.asList(String.valueOf((Object)jwt.getClaim("scope")).split(" "));
+            boolean ai = "portfolio-ai-test".equals(jwt.getClaim("azp"));
+            if (!user.getSecurityIdentity().hasRole(ai ? "ai-catalog" : "tool-discoverer")
+                || user.getSecurityIdentity().hasRole(ai ? "tool-discoverer" : "ai-catalog")
+                || !scopes.contains(ai ? "ai-read" : "mcp-console")) {
+                context.response().setStatusCode(403).end();
+                return;
+            }
+            if (ai) {
+                if (!body.isObject() || !"2.0".equals(body.path("jsonrpc").textValue())
+                    || !Set.of("initialize","notifications/initialized","tools/list").contains(method)
+                    || req.headers().getAll("Mcp-Method").size()>1
+                    || (req.headers().contains("Mcp-Method") && !method.equals(req.getHeader("Mcp-Method")))) {
+                    context.response().setStatusCode(403).end();
+                    return;
+                }
+                context.response().putHeader("X-Discovery-Guard","ai");
+                context.next();
+                return;
+            }
+            if (!Set.of("server/discover","tools/list").contains(method)
+                || req.headers().getAll("Mcp-Method").size()!=1 || !method.equals(req.getHeader("Mcp-Method"))
+                || req.headers().getAll("Mcp-Protocol-Version").size()!=1
+                || !"2026-07-28".equals(req.getHeader("Mcp-Protocol-Version"))
+                || req.headers().contains("Mcp-Name") || req.headers().contains("Mcp-Session-Id")
+                || !body.isObject() || body.size()!=4 || !body.path("id").isIntegralNumber()
+                || !"2.0".equals(body.path("jsonrpc").textValue()) || body.path("params").size()!=1
+                || !"2026-07-28".equals(body.path("params").path("_meta").path("io.modelcontextprotocol/protocolVersion").textValue())) {
+                context.response().setStatusCode(403).end();
+                return;
+            }
+        } catch(Exception invalid) {
+            context.response().setStatusCode(400).end();
+            return;
+        }
+        context.response().putHeader("X-Discovery-Guard","checked");
+        context.next();
+    }
+}

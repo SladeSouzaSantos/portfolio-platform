@@ -1,0 +1,43 @@
+import { makeDiscoveryTestRealm } from "../../realm.mjs";
+import { randomBytes, randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync,readFileSync } from "node:fs";
+process.chdir(import.meta.dirname);
+mkdirSync("secrets",{mode:0o700});
+process.chdir("secrets");
+const save=(k,v)=>writeFileSync(k,v,{mode:0o600,flag:"wx"});
+const ssl=(...args)=>execFileSync("C:/Program Files/Git/usr/bin/openssl.exe",args,{stdio:"pipe"});
+for(const k of ["client","observer","reader","auth","idp-password","session-password","idp-root","session-root"]) save(k,randomBytes(32).toString("hex"));
+const realm=makeDiscoveryTestRealm(k=>readFileSync(k,"utf8"));
+for(const u of realm.users) u.id=randomUUID();
+// Import the two human identities before adding the dedicated TEST clients.
+save("accounts.json",JSON.stringify(realm.users.map(({id,email,username})=>({id,email,username}))));
+realm.accessTokenLifespan=35;
+const resource="mcp-api";
+realm.roles.client[resource].push({name:"audience-only"},{name:"ai-catalog"});
+realm.users[1].clientRoles[resource]=["audience-only"];
+realm.clientScopeMappings[resource][0].roles.push("audience-only");
+const scope=structuredClone(realm.clientScopes.find(s=>s.name==="mcp-console"));
+scope.name="ai-read";
+realm.clientScopes.push(scope);
+realm.clientScopeMappings[resource].push({clientScope:scope.name,roles:["ai-catalog"]});
+for(const [clientId,key,roles,scopes] of [
+  ["portfolio-ai-test","ai",{[resource]:["ai-catalog"]},["basic","ai-read"]],
+  ["g01-control","control",{"realm-management":["manage-users","view-clients","view-realm"]},["basic","roles"]]
+]){
+  save(key,randomBytes(32).toString("hex"));
+  realm.clients.push({clientId,enabled:true,protocol:"openid-connect",publicClient:false,
+    standardFlowEnabled:false,directAccessGrantsEnabled:false,implicitFlowEnabled:false,
+    clientAuthenticatorType:"client-secret",secret:readFileSync(key,"utf8"),serviceAccountsEnabled:true,
+    fullScopeAllowed:key==="control",defaultClientScopes:scopes,optionalClientScopes:[]});
+  realm.users.push({username:"service-account-"+clientId,enabled:true,serviceAccountClientId:clientId,clientRoles:roles});
+}
+save("realm.json",JSON.stringify(realm));
+const gen=["req","-new","-newkey","rsa:3072","-noenc","-sha256"];
+ssl(...gen,"-x509","-days","2","-subj","/CN=I09-disposable","-addext","basicConstraints=critical,CA:TRUE,pathlen:0","-addext","keyUsage=critical,keyCertSign,cRLSign","-keyout","ca.key","-out","ca.pem");
+for(const [k,name] of Object.entries({idp:"idp-db",session:"session-db",id:"id.test.portfolio.test",app:"app.test.portfolio.test",mcp:"mcp.test.portfolio.test"})){
+  save(k+".ext","basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:"+name+(name.endsWith("-db")?",IP:127.0.0.1":"")+"\n");
+  ssl(...gen,"-subj","/CN="+name,"-keyout",k+".key","-out",k+".csr");
+  ssl("x509","-req","-in",k+".csr","-CA","ca.pem","-CAkey","ca.key","-set_serial","0x"+randomBytes(16).toString("hex"),"-extfile",k+".ext","-days","1","-sha256","-out",k+".crt");
+  ssl("verify","-CAfile","ca.pem","-verify_hostname",name,k+".crt");
+}

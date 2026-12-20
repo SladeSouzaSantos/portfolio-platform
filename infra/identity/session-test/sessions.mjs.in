@@ -1,0 +1,81 @@
+import {firefox} from "playwright";
+import {readFileSync,cpSync,existsSync} from "node:fs";
+import assert from "node:assert/strict";
+const app="https://app.test.portfolio.test:3100";
+const id="https://id.test.portfolio.test:9443";
+const api=app+"/api/mcp/catalog";
+const page=app+"/mcp-portfolio-server/catalog";
+const contexts={};
+async function open(name) {
+  if(contexts[name]) return contexts[name];
+  const dir="/tmp/ff-"+name;
+  if(!existsSync(dir))cpSync("/tmp/ff",dir,{recursive:true});
+  const ctx=await firefox.launchPersistentContext(dir,{headless:true,reducedMotion:"reduce"});
+  const p=await ctx.newPage();
+  p.on("response",r=>{if(r.url().includes("/api/"))console.log(new URL(r.url()).pathname,r.status())});
+  const res=await p.goto(page,{timeout:120000});
+  assert.equal(res.status(),200);
+  return contexts[name]={ctx,p};
+}
+async function check(ctx,status){
+  const r=await ctx.request.get(api,{timeout:35000});
+  const text=await r.text();
+  console.log("catalog",r.status(),r.status()===200?JSON.parse(text).tools.length:JSON.parse(text).code);
+  assert.equal(r.status(),status);
+  assert.ok(!/access_token|refresh_token|id_token|eyJ[a-zA-Z0-9_-]{12,}\.|Bearer |\/cert\//.test(text));
+  if(status===200)assert.equal(JSON.parse(text).tools.length,17);
+  else assert.ok(!text.includes("inputSchema"));
+}
+async function run(arg){
+  const [name,cmd]=arg.split("-");
+  assert.ok(["a","b","o","c","d"].includes(name));
+  const {ctx,p}=await open(name);
+  console.log(name,cmd);
+  if(cmd==="login" || cmd==="sso"){
+    const button=p.locator("[data-session-focus]").first();
+    await button.waitFor({timeout:30000});
+    const callback=p.waitForResponse(r=>r.url().startsWith(app+"/api/auth/callback/"),{timeout:45000});
+    callback.catch(()=>{}); await button.click();
+    if(cmd==="login"){
+      await p.waitForURL(u=>u.origin===id);
+      assert.equal(new URL(p.url()).searchParams.get("code_challenge_method"),"S256");
+      const who=name==="o"?"observer":"reader";
+      await p.locator("#username").fill("lab-"+who);
+      await p.locator("#password").fill(readFileSync("/cert/"+who,"utf8"));
+      await p.locator("#kc-login").click();
+    }
+    const response=await callback;
+    console.log("callback",response.status());
+    assert.equal(response.status(),302);
+    await p.waitForURL(page);
+    const cookies=await ctx.cookies(app);
+    assert.ok(cookies.some(c=>c.name==="__Host-i09-session"&&c.httpOnly&&c.secure));
+    await check(ctx,name==="o"?403:200);
+  }else if(cmd==="logout" || cmd==="all"){
+    const cookies=await ctx.cookies(app);
+    const code=await p.evaluate(async cmd=>(await fetch("/api/auth/"+(cmd==="logout"?"logout":"revoke-all"),{method:"POST",headers:{"X-Console-Action":"session"}})).status,cmd);
+    assert.equal(code,cmd==="logout"?200:204);
+    await ctx.addCookies(cookies);
+    await check(ctx,401);
+  }else if(cmd==="end"){
+    await p.goto(id+"/realms/portfolio-mcp-test/protocol/openid-connect/logout?client_id=portfolio-bff");
+    await p.locator('#kc-logout').click();
+    await p.waitForLoadState("networkidle");
+    await p.goto(page);
+    await p.locator("[data-session-focus]").first().click();
+    await p.locator("#username").waitFor();
+    console.log("interactive authentication required");
+  }else if(cmd==="activity"){
+    const status=await p.evaluate(async()=>(await fetch("/api/auth/activity",{method:"POST",headers:{"X-Console-Action":"session"}})).status);
+    console.log("activity",status);
+    assert.equal(status,204);
+  }else if(cmd==="parallel"){
+    await p.waitForLoadState("networkidle");
+    await new Promise(resolve=>setTimeout(resolve,27000));
+    await Promise.all(Array.from({length:8},()=>check(ctx,200)));
+  }else await check(ctx,Number(cmd));
+}
+try{
+  for(const arg of process.argv.slice(2))await run(arg);
+}catch(e){console.error(e.name,e.stack?.match(/sessions.mjs:\d+/)?.[0],String(e.message).match(/SEC_ERROR_\w+|NS_ERROR_\w+|ECONNREFUSED/)?.[0]);process.exitCode=1;}
+finally{for(const {ctx} of Object.values(contexts))await ctx.close();}
