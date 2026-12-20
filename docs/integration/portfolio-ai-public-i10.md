@@ -60,7 +60,7 @@ O `@McpToolBox("portfolio-server")` aponta ao catálogo interno. A tabela cobre 
 3. Para recuperação vetorial pública, gerar documentos novos somente das projeções autorizadas. Separar índice, geração, manifesto, credenciais e memória. Vincular cada documento à revisão de publicação e ao conjunto de campos e relações aprovados. Filtrar obrigatoriamente pela geração pública ativa e negar respostas e caches de revisões retiradas enquanto a atualização está pendente. Um filtro de visibilidade em corpus misto só seria viável com projeções distintas e autorização verificada por chunk. Não há esses requisitos no índice atual.
 4. Homologar com canários sintéticos em conteúdo, relações, agregados, histórico e Tools. Cobrir ausência de autorização, revogação, concorrência, resposta atrasada e tentativa de acesso direto. A aprovação das projeções para o Studio precede a revisão específica de uso pelo modelo e pelo provedor.
 
-Essa proposta requer aprovação antes de alterar o Java. O ensaio atual preserva o corpus interno e seu manifesto de referência.
+O primeiro recorte de recuperação estruturada foi autorizado para TEST. Consulte [evidências das duas Tools públicas de projetos](evidence/i10-public-projects-java-test.md) e [próximo recorte de RAG público segregado](portfolio-ai-public-rag-plan.md). O corpus interno e seu manifesto de referência permanecem preservados.
 
 ## Sessão anônima proposta
 

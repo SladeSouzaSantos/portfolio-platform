@@ -66,6 +66,10 @@ O [ensaio](../evidence/i10-chat-trial.md) liga o compositor e o histórico visua
 
 A [auditoria](../portfolio-ai-public-i10.md) mostra a diferença entre o corpus interno e as projeções públicas. Sessão anônima distribuída, autorização no AI, recuperação pública, privacidade das Tools, TTL/limpeza da memória, orçamento cumulativo e contrato de erros ainda precisam de aprovação e verificação integrada.
 
+## I-10 · Recuperação estruturada de projetos em TEST
+
+O contexto público usa o cliente Streamable HTTP do LangChain4j e exige exatamente as duas Tools do servidor MCP público. Um modelo determinístico escolhe uma Tool e recebe o resultado validado por uma única execução. A segunda resposta não oferece Tools. A separação desse contexto mantém fora dele o retriever, a memória e o cliente MCP do agente interno. O endpoint conversacional existente e o adapter I-05.3 permanecem com seus contratos. Uma futura ligação ao BFF depende de rota autenticada própria, política de sessão e memória e prazos e quotas distribuídos. Consulte [evidências](../evidence/i10-public-projects-java-test.md) e [proposta de RAG público](../portfolio-ai-public-rag-plan.md).
+
 ## Testes e qualidade
 
 **I-05.3.** O [adapter server-side](../../../src/server/portfolio-ai/chat.ts) devolve texto integral e mantém IDs distintos para a conversa e a memória Java. O vínculo local recebe a identidade que uma fronteira futura terá de validar no servidor. Os testes simulam dois usuários, duas conversas, TTL, capacidade, uma espera por conversa, timeout, cancelamento, erros e descarte de respostas tardias. Quando a execução remota fica incerta, o adapter aposenta o vínculo local e não reaproveita a chave da memória. A sonda real na 8081 confirmou `400` para pergunta vazia e `413` acima de 4.000 unidades UTF-16, antes do modelo. As respostas de sucesso foram simuladas.

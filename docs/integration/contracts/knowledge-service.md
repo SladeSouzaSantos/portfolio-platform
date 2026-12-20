@@ -69,6 +69,8 @@ As falhas usam os códigos e traduções existentes do catálogo `integration.pt
 
 O Next oferece `GET /api/knowledge/public/projects/v2` na mesma origem. A variante `?id=…` consulta o detalhe. O BFF recebe página iniciada em 1, valida parâmetros e projeções em runtime e usa `no-store` também nas falhas. A UI reutiliza filtros, tabela, paginação e o comportamento de foco do inspetor. Campos adicionais sem revisão aparecem como indisponíveis. O contrato v1 continua independente. [Homologação e etapas para ativação](../evidence/i07-public-projects-v2.md).
 
+O [perfil MCP do I-10](../evidence/i10-public-projects-java-test.md) reutiliza v1 para a listagem mínima e v2 para os detalhes. Cada Tool consulta a projeção vigente, com filtro de publicação no Knowledge. Ausência, retirada ou falta de publicação têm a mesma resposta 404 `application/problem+json` com `RESOURCE_NOT_FOUND`. Nenhuma migration ou mudança no contrato v1/v2 foi necessária.
+
 ### Experiências profissionais e formação acadêmica
 
 O Knowledge fornece `GET /api/v1/public/experiences` e `GET /api/v1/public/education`, com detalhe em `/{id}` e o leitor JDBC restrito compartilhado com Projetos. A V9 cria duas tabelas vazias de valores revisados e duas views com barreira de segurança. Cada registro exige aprovação e publicação explícitas. As views não incluem fontes, caminhos, evidências, emissores internos ou níveis de comprovação.

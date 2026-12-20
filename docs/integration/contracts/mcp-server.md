@@ -36,6 +36,12 @@ O [ensaio de endurecimento](../evidence/g01-hardening-test.md) trata 35 s como a
 
 Medir separadamente revogação local, retirada da role, fim do SSO e validade do JWT já emitido. Avaliar introspecção sem cache positivo e negar em falha. Confirmar a capacidade vigente mesmo com token ativo. A identidade do AI mantém seu contrato próprio. Execução e administração permanecem fora deste aceite.
 
+## Perfil de projetos públicos do Portfolio AI em TEST
+
+O servidor nomeado `public-projects` usa `/mcp-public` na mesma JVM e conserva `/mcp` para o catálogo interno. A cópia com perfil `public-project-test` vincula consumidores a certificados mTLS verificados. A identidade pública acessa somente POST na superfície dedicada e a identidade interna mantém o catálogo das 17 Tools. O público recebe apenas `listPublicProjects(page)` e `getPublicProjectDetails(id)`. O perfil não aceita seleção de destino pelo chamador.
+
+A listagem consulta `GET /api/v1/public/projects`, com páginas iniciadas em zero, tamanho fixo de 20 e saída contendo ID, nome e total público. O detalhe consulta `GET /api/v2/public/projects/{id}` e retorna ID, nome, resumo e tecnologias, quando aprovados na origem. O mesmo `found=false` cobre objeto inexistente, não publicado ou retirado. As Tools internas continuam com seus contratos e visibilidade próprios. [Evidências do I-10](../evidence/i10-public-projects-java-test.md).
+
 ## Transporte, descoberta e compatibilidade
 
 O servidor usa Streamable HTTP no caminho `/mcp`; endereço e credenciais serão configuração exclusiva do BFF. A suíte [test_backend_e2e.py](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/scripts/test_backend_e2e.py) e a [homologação fixada](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/docs/HOMOLOGACAO-END-TO-END.md) registram este contrato:
