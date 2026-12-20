@@ -2,6 +2,8 @@
 
 A recuperação estruturada de projetos é o primeiro recorte do perfil público. A arquitetura de destino preserva a orquestração LangChain4j, a recuperação RAG por PGVector, as Tools MCP, a memória e os guardrails. A geração interna e seu manifesto de 392 documentos e 545 chunks permanecem no consumidor interno. O corpus público será uma publicação própria.
 
+O [contrato de snapshot público v1](contracts/public-project-snapshot.md) define o recorte de projetos, a proveniência e a revisão verificada em TEST. Para a futura indexação, persistir a época, revisão e ETag no manifesto público e registrar a configuração de embeddings e segmentação separadamente. Antes de cada entrega, validar a vigência da revisão diante do Knowledge. Em 412 ou falha dessa validação, bloquear a geração vetorial e usar somente recuperação estruturada autorizada, se disponível.
+
 ## Fonte e versionamento
 
 1. Montar um snapshot público exclusivamente das projeções homologadas do Knowledge, com um contrato independente do snapshot interno. A primeira versão abrangerá projetos e relações de tecnologia explicitamente aprovadas. O conteúdo deve usar somente os campos aprovados para o assistente, com política e esquema versionados. Campos desconhecidos falham fechados. Os IDs, relações e campos presentes precisam ser rastreáveis até sua aprovação vigente.

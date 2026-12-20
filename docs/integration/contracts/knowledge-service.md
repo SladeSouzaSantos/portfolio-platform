@@ -89,6 +89,10 @@ O catálogo de competências e tecnologias exige um vínculo existente com o per
 
 Os GET de lista aplicam pesquisa literal, filtros, ordenação estável e facetas ao conjunto publicado antes de paginar. O filtro principal seleciona situação do curso ou tipo do registro. O segundo seleciona trilha ou contexto. O Next serve a lista e o detalhe por `/api/knowledge/public/learning/{courses|competencies}` e `?id=…`. Os opt-ins `knowledge.public-learning.enabled` e `BFF_KNOWLEDGE_PUBLIC_LEARNING_DEV_ENABLED` ficam desligados por padrão e foram habilitados na [configuração local homologada em DEV](../evidence/i07-public-learning-dev.md).
 
+### Snapshot para RAG público em TEST
+
+O I-10 introduz um [contrato de snapshot segregado](public-project-snapshot.md) baseado somente nos campos e relações aprovados da projeção de projetos v2. O certificado e o papel JDBC são distintos dos consumidores internos e administrativos. A validação de vigência protege contra reuso de versões retiradas. A V13 fica em localização Flyway opt-in. Nenhuma rota do Studio ou contrato interno foi alterado.
+
 ## Adapter I-05.1
 
 O [adapter server-side](../../../src/server/knowledge/projects.ts) implementa apenas a leitura paginada de projetos com o contrato fixado acima. A entrada do BFF é 1-based, com padrões 1/50 e limites de 1 a 10001 para página e 1 a 100 para tamanho. O [registro de operações](../../../src/server/http/upstreams.ts) serializa somente `page` e `size` para o GET fixo. O Java recebe a página zero-based.
