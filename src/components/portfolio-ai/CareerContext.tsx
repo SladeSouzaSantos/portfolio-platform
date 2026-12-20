@@ -2,7 +2,10 @@ import Link from "next/link";
 import messages from "@/utils/pt-BR.json";
 import { AssistantIcon } from "./AssistantIcon";
 
-export function CareerContext() {
+export function CareerContext({ trial = false }: { trial?: boolean }) {
+  const title = trial ? messages.AI_TRIAL_TITLE : messages.AI_DEMO_TITLE;
+  const notice = trial ? messages.AI_TRIAL_NOTICE : messages.AI_DEMO_MESSAGE;
+  const description = trial ? messages.AI_TRIAL_DESCRIPTION : messages.AI_COMPOSER_DEMO_DESCRIPTION;
   return (
     <div className="min-w-0 space-y-ds-lg xl:max-w-[calc(var(--ds-space-4xl)*6)] xl:space-y-ds-2xl">
       <header data-intro-block className="flex items-start gap-ds-lg xl:block xl:space-y-ds-md">
@@ -14,7 +17,7 @@ export function CareerContext() {
             {messages.AI_NAME}
           </h1>
           <p lang="en" className="text-caption text-muted-foreground">{messages.AI_SUBTITLE}</p>
-          <p className="text-caption font-medium text-primary xl:hidden">{messages.AI_DEMO_TITLE}</p>
+          <p className="text-caption font-medium text-primary xl:hidden">{title}</p>
         </div>
       </header>
 
@@ -23,8 +26,8 @@ export function CareerContext() {
         <p className="font-mono text-metadata">{messages.AI_AUDIENCE}</p>
         <p className="text-body">{messages.AI_DESCRIPTION}</p>
         <div className="space-y-ds-sm text-caption xl:hidden">
-          <p>{messages.AI_DEMO_MESSAGE}</p>
-          <p>{messages.AI_COMPOSER_DEMO_DESCRIPTION}</p>
+          <p>{notice}</p>
+          <p>{description}</p>
         </div>
       </details>
 
@@ -34,10 +37,10 @@ export function CareerContext() {
         className="hidden space-y-ds-sm rounded-panel border-border bg-surface p-ds-lg [border-width:var(--ds-border-width)] xl:block"
       >
         <h2 id="career-demo-title" className="text-body font-medium text-primary">
-          {messages.AI_DEMO_TITLE}
+          {title}
         </h2>
-        <p className="text-caption text-muted-foreground">{messages.AI_DEMO_MESSAGE}</p>
-        <p className="text-caption text-muted-foreground">{messages.AI_COMPOSER_DEMO_DESCRIPTION}</p>
+        <p className="text-caption text-muted-foreground">{notice}</p>
+        <p className="text-caption text-muted-foreground">{description}</p>
       </aside>
 
       <Link
