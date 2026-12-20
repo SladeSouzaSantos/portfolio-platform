@@ -92,12 +92,12 @@ O [ensaio de descoberta em TEST](../evidence/i03-i09-discovery-test.md) sustenta
 
 ## Revisão de D-06 após o ensaio de sessões
 
-**Proposta para revisão, sem adoção.** Permitir sessões simultâneas independentes. Cada novo contexto de Login deve vincular a sessão local ao sujeito e à sua própria concessão. Compartilhar uma concessão por conta não atende à revogação individual. Abas com o mesmo cookie pertencem ao mesmo contexto. O [ensaio G-01](../evidence/g01-session-test.md) demonstrou o recorte em uma instância.
+**Política aprovada para homologação em TEST.** Sessões simultâneas independentes, com sessão local e concessão OAuth próprias por contexto de Login. Abas com o mesmo cookie compartilham a sessão. Usar PostgreSQL independente, 15 minutos sem atividade explícita, 8 horas absolutas, renovação sob demanda, rotação obrigatória do refresh e revogação individual ou global. O [ensaio OIDC](../evidence/g01-session-test.md) usou um BFF. A [extensão distribuída](../evidence/g01-hardening-test.md) avaliou dois processos e falhas com um emissor simulado. Diante de emissão incerta, invalidar a sessão e exigir novo Login. Os 35 s de descoberta são alvo experimental sem aceite do risco.
 
 Manter Better Auth como candidata para OIDC e sessões, com armazenamento por sessão, serialização e autorização explícitas. O comportamento padrão por conta é insuficiente. A extensão precisa de revisão e ensaios de falha antes de adoção. Não há indicação de substituir a biblioteca nesta etapa. A seleção final, a aceitação da janela de revogação e a topologia de DEV continuam pendentes.
 
 ## Gates pendentes e decisão necessária
 
-P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. D-04 define DEV, PROD e o contexto TEST. P-06 mantém abertas a topologia aprovada, a hospedagem e a homologação de segurança. G-03 permanece aberto.
+P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e comprovação integrada da política de sessão. P-05 depende do contrato de domínio e revogação. D-04 define DEV, PROD e o contexto TEST. P-06 mantém abertas a topologia aprovada, a hospedagem e a homologação de segurança. G-03 permanece aberto.
 
 I-01 permanece **parcial**. I-02 tem a fundação offline validada. O aceite integrado depende das aprovações de ambiente e contratos descritas no [roadmap](../roadmap.md).

@@ -12,6 +12,12 @@ O [ensaio G-01](../evidence/g01-session-test.md) acrescentou uma identidade de s
 
 O observador recebeu apenas uma role auxiliar de audiência em TEST. O JWT assinado e vigente com audiência `mcp-api` e escopo correto recebeu 403 no MCP. Isso fecha a negativa pendente do primeiro ensaio. A verificação local do JWT continua aceitando uma delegação válida após revogação no provedor até expirar. O contrato interno real de execução do AI não foi alterado ou homologado por esta prova de descoberta.
 
+### Validade de uma descoberta após revogação
+
+O [ensaio de endurecimento](../evidence/g01-hardening-test.md) trata 35 s como alvo para `mcp.discover` em TEST. O protótipo anterior admite `exp - iat` até 60 s no BFF. A política proposta exige teto também no recurso, tolerância e relógios medidos, vínculo à sessão ativa e autorização atual antes de trocar, enviar e entregar a resposta. Sem nova delegação quando a sessão ou concessão ficar incerta. Descartar respostas tardias e exigir novo Login.
+
+Medir separadamente revogação local, retirada da role, fim do SSO e validade do JWT já emitido. Avaliar introspecção sem cache positivo e negar em falha. Confirmar a capacidade vigente mesmo com token ativo. A identidade do AI mantém seu contrato próprio. Execução e administração permanecem fora deste aceite.
+
 ## Transporte, descoberta e compatibilidade
 
 O servidor usa Streamable HTTP no caminho `/mcp`; endereço e credenciais serão configuração exclusiva do BFF. A suíte [test_backend_e2e.py](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/scripts/test_backend_e2e.py) e a [homologação fixada](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/docs/HOMOLOGACAO-END-TO-END.md) registram este contrato:

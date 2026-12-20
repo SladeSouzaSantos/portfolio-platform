@@ -4,7 +4,7 @@
 
 **Atualização de 19/12/2026** · O [ensaio restrito de I-03/I-09](evidence/i03-i09-discovery-test.md) demonstrou Login real, sessão em PostgreSQL e autorização de descoberta, somente em cópias de TEST. A autorização de avaliação não inclui adoção. A sessão BFF foi revogável, mas a concessão OAuth é mantida por conta. Não há garantia de exclusão entre sessões, revogação do SSO ou rotação concorrente. Os critérios abaixo continuam valendo para G-01.
 
-**Revisão do G-01** · No [segundo ensaio](evidence/g01-session-test.md), uma extensão de TEST separou as concessões. A recomendação é permitir sessões simultâneas independentes. O resultado anterior descreve a configuração por conta. A decisão definitiva continua pendente.
+**Revisão do G-01** · O [segundo ensaio](evidence/g01-session-test.md) separou as concessões por contexto de Login. Política aprovada para TEST com expiração em 15 min de inatividade ou 8 h absolutas, rotação obrigatória sob demanda e revogação individual e global. O [terceiro ensaio](evidence/g01-hardening-test.md) isolou a concorrência e as falhas entre dois processos Next. Distribuição corrigida do IdP, prova integrada e aceite do risco seguem pendentes.
 
 ## Topologia proposta para DEV
 
@@ -12,6 +12,12 @@
 - Reutilizar o Keycloak e os bancos separados de identidade e sessões previstos para DEV apenas após aprovação da topologia e verificação do isolamento. Separar os volumes e as credenciais de migração e runtime. Não misturar dados com Knowledge ou Vector. TEST continua descartável. Não iniciar a pilha bloqueada.
 - O navegador acessa o BFF e o IdP. O BFF troca tokens somente para o recurso autorizado. O MCP exige HTTPS e autorização por consumidor e método. A identidade interna do AI permanece independente. Não importar o cliente de controle, a role auxiliar de audiência, usuários, certificados ou chaves de TEST.
 - Antes de ativar, revisar imagem e dependências, aprovar os limites de revogação, homologar isolamento, rotação e recuperação, e comprovar compatibilidade dos consumidores. Em uma futura troca, iniciar com a descoberta desabilitada. O retorno deve fechar o opt-in, invalidar sessões e concessões afetadas e preservar os volumes.
+
+### Ordem de inicialização proposta após aprovação
+
+1. Em DEV na `dev`, iniciar uma única pilha de identidade. PostgreSQL do Keycloak e PostgreSQL de sessões ficam em segmentos próprios sem publicação dos bancos à LAN. Prever um caminho TLS privado e exclusivo do Next local para o segundo banco. Homologar o acesso pelo host, os consumidores autorizados e as negativas entre segmentos antes de escolher a forma de acesso. Preservar `ISOLATION_REVIEW_REQUIRED`. Usar credenciais específicas por serviço, material privado versionado fora do Git e regras de retorno verificadas.
+2. Com saúde, certificados, emissor e descoberta OIDC verificados, executar a tarefa **Portfolio: Iniciar Backends**. O MCP só deve aceitar o ator e método próprios de cada cliente. Não dar ao navegador acesso ao MCP nem ao plano de gestão.
+3. Executar `yarn dev` com a confiança da CA carregada antes do Node e a origem HTTPS aprovada. Conferir as oito áreas públicas com o opt-in administrativo desligado. Ativá-lo exigirá autorização separada. TEST nasce sob demanda sem portas no host e é descartado após a prova. PROD na `main` continua sem ativação.
 
 ## Limites da confiança
 
