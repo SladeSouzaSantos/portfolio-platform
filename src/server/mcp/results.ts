@@ -61,9 +61,12 @@ const listResults: Partial<Record<ToolName, Decoder<unknown>>> = {
   listCompletedCourses: fields({ id: nonblank, title: nonblank, provider: nonblank, status: oneOf("COMPLETED"),
     hours: nullable(count), verification: nonblank, skills: strings, evidenceVisibility: nonblank }),
 };
+export const readProjectDetailsData = fields({
+  ...project, description: nonblank, sourceType: oneOf("project", "platform"), role: nullable(text),
+  repositoryUrl: nullable(text), demoUrl: nullable(text), sourceUrl: nullable(text),
+});
 const detailResults: Partial<Record<ToolName, Decoder<unknown>>> = {
-  getProjectDetails: fields({ ...project, description: nonblank, sourceType: oneOf("project", "platform"), role: nullable(text),
-    repositoryUrl: nullable(text), demoUrl: nullable(text), sourceUrl: nullable(text) }),
+  getProjectDetails: readProjectDetailsData,
   getExperienceDetails: fields({ ...experience, description: nullable(text), areas: strings, technologies: strings,
     relatedProjectIds: strings, sourceUrl: nullable(text) }),
   getEducationDetails: fields({ ...education, issuer: nonblank,

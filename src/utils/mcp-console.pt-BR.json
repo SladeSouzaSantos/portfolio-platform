@@ -45,6 +45,18 @@
       }
     }
   },
+  "projectTrial": {
+    "notice": "Ensaio de TEST com identidade e dados sintéticos.",
+    "execute": "Executar ensaio",
+    "sent": "Argumentos enviados",
+    "pending": "Aguardando resultado do ensaio…",
+    "cancel": "Parar espera",
+    "cancelled": "Espera cancelada. A interrupção do processamento não foi confirmada.",
+    "correlation": "Identificador de correlação",
+    "notFound": "O projeto solicitado não foi encontrado.",
+    "found": "Detalhes do projeto recebidos.",
+    "view": "Visualização do resultado"
+  },
   "execution": "Execução",
   "waiting": "Aguardando demonstração",
   "nav": {

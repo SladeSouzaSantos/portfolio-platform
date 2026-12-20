@@ -7,7 +7,11 @@ import text from "@/utils/mcp-console.pt-BR.json";
 
 const copy = text.discovery.arguments;
 
-export function DiscoveredArguments({ tool }: { tool: McpCatalogTool }) {
+export function DiscoveredArguments({ tool, onExecute, pending = false }: {
+  tool: McpCatalogTool;
+  onExecute?: (draft: Readonly<Record<string, string>>) => void;
+  pending?: boolean;
+}) {
   const id = useId();
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
@@ -23,7 +27,7 @@ export function DiscoveredArguments({ tool }: { tool: McpCatalogTool }) {
 
   return <section aria-labelledby={`${id}-title`} className="space-y-ds-md border-border pt-ds-lg [border-block-start-width:var(--ds-border-width)]">
     <h3 id={`${id}-title`} className="text-body font-medium">{copy.title}</h3>
-    <p className="text-caption text-muted-foreground">{copy.notice}</p>
+    <p className="text-caption text-muted-foreground">{onExecute ? text.projectTrial.notice : copy.notice}</p>
     {fields.length ? <fieldset className="min-w-0 space-y-ds-md">
       <legend className="sr-only">{text.parameters}</legend>
       {fields.map(([name, schema], index) => {
@@ -60,7 +64,13 @@ export function DiscoveredArguments({ tool }: { tool: McpCatalogTool }) {
         </div>;
       })}
     </fieldset> : <p className="rounded-card bg-background p-ds-md text-caption text-muted-foreground">{copy.empty}</p>}
-    <button type="button" className="mcp-button" onClick={() => setChecked(true)}>{text.validate}</button>
+    <div className="flex flex-wrap gap-ds-sm">
+      <button type="button" className="mcp-button" onClick={() => setChecked(true)}>{text.validate}</button>
+      {onExecute && <button type="button" disabled={pending} className="mcp-button mcp-primary" onClick={() => {
+        setChecked(true);
+        if (validateMcpArguments(tool, draft).length === 0) onExecute({ ...draft });
+      }}>{text.projectTrial.execute}</button>}
+    </div>
     <div role="status" className={`text-caption ${issues.length ? "text-error" : "text-success"}`}>
       {checked && (issues.length ? `${text.invalid}. ${copy.issues[issues[0].code]}` : copy.valid)}
     </div>

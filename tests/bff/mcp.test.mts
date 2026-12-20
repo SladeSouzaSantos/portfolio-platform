@@ -13,8 +13,7 @@ import { mcpVersion } from "../../src/server/mcp/protocol.ts";
 
 const config = readServerConfig({ BFF_ENV: "dev" });
 const context = createRequestContext();
-const codes = { category: ["PERSONAL", "PROFESSIONAL", "STUDY", "CONTRIBUTION", "UNKNOWN"],
-  status: ["COMPLETED", "IN_PROGRESS", "PENDING_COMPLETION", "INTERRUPTED", "UNKNOWN", "PLANNED", "ABANDONED"] };
+import { mcpCatalogFixture as tools } from "../fixtures/mcp-catalog.ts";
 const project = { id: "sample", title: "Synthetic project", category: "PERSONAL", technologies: [], visibility: "PRIVATE" };
 const experience = { id: "sample", title: "Synthetic experience", role: "Synthetic", startDate: "2025-01", endDate: null,
   currentAsOf: "2025-12-31", status: "CURRENT_AS_OF" };
@@ -45,14 +44,7 @@ const cases = [
   ["getSkillEvidence", { skill: "java" }, [detail({ skill: "Java", professional: [], projects: [], education: [], courseTracks: [] })], "detail"],
 ] as const;
 
-const tools = cases.map(([name, args]) => {
-  const keys = Object.keys(args);
-  return { name, description: "Synthetic", inputSchema: {
-    type: "object", properties: Object.fromEntries(keys.map(key => [key, {
-      type: "string", ...((key === "category" || key === "status") ? { enum: codes[key] } : {}),
-    }])), required: keys,
-  } };
-});
+
 const ok = (id: number, result: unknown) => Response.json({ jsonrpc: "2.0", id, result });
 const discovery = { supportedVersions: [mcpVersion], capabilities: { tools: {} } };
 function provider(run: (id: number, method: string, args: Record<string, unknown>) => Response): HttpFetch {
