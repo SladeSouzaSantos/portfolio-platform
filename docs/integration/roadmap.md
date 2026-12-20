@@ -87,7 +87,7 @@ O grafo expressa precedências, não execução paralela autorizada. I-11 pode s
 | I-03.1 · Preparação | **Documentada.** [Contrato e critérios de aceite](identity-i03.md), [versões e laboratório](identity-lab-i03.md). Sem instalação, provisionamento, Login, mudança Java ou adaptação da UI |
 | I-03.2 · Preparação local | **Parcial.** [Compose e operação](../../infra/identity/README.md), imagens fixadas, importação e ensaio OIDC anterior em DEV. Faltam validação conjunta nos dois perfis, testes de reinício e persistência |
 | I-03.2 · Segurança de rede | **Evidência NAT Linux obtida. Homologação integrada pendente.** O [comparativo Linux](evidence/i03-2-linux-comparison.md) completou 6/6 positivos em cada rodada. Com roteamento direto ativado, 4/12 conexões negativas abriram. Com a opção desativada, 12/12 foram bloqueadas. O controle separado de publicação em bridge exclusivamente interna em Linux ficou inconclusivo. No [Docker Desktop](evidence/i03-2-maintenance-result.md), o bloqueio local continua vigente. A [proposta de ambientes](incremental-ci-plan.md) prioriza TEST no CI e não depende de nova investigação do Desktop. |
-| I-03.3 a I-03.5 · Homologação | **Parcial.** [Ensaio isolado de descoberta](evidence/i03-i09-discovery-test.md) com Keycloak, Better Auth, PostgreSQL, Token Exchange e Quarkus OIDC. G-01 continua aberto para concorrência, revogação remota, auditoria, isolamento de DEV e decisão de adoção. I-06 depende desse aceite e de I-02 |
+| I-03.3 a I-03.5 · Homologação | **G-01 aberto.** [Descoberta](evidence/i03-i09-discovery-test.md) e [sessões por contexto](evidence/g01-session-test.md) verificadas em TEST. Oito GETs, uma rotação, revogação individual e por conta, SSO, remoção de role e negação por JWT legítimo sem permissão. Pendem risco residual, SCA do IdP, concorrência distribuída, auditoria, isolamento de DEV e aprovação de adoção. I-06 continua condicionado a I-02 e G-01 |
 
 ## Backlog com critérios de aceite
 
@@ -128,7 +128,7 @@ Após I-05.2 e I-05.3, manter no roadmap a substituição progressiva dos dados 
 
 Reutilizar os [endpoints existentes](contracts/knowledge-service.md) quando atenderem à semântica e às permissões da área. Evoluir os contratos Java somente diante de uma lacuna comprovada e homologar a projeção correspondente antes de substituir os dados demonstrativos. Visitantes consultam os registros, campos e relações destinados ao portfólio. Cada entrega segue as dependências e os critérios de aceite existentes.
 
-O próximo checkpoint do **MCP Console (I-09)** é revisar o ciclo de vida das sessões e concessões no TEST, o isolamento operacional e o acesso dos consumidores internos antes de decidir sobre a adoção das dependências. A ativação em DEV exige autorização posterior. A execução de Tools exige revisão separada por operação e objeto.
+O próximo checkpoint de **I-03 antes do MCP Console (I-09)** é decidir a janela residual aceitável, selecionar uma imagem do IdP com correção comprovada e revisar a extensão de sessões. Depois, validar dois BFFs, falhas de renovação e revogação concorrente em TEST. A ativação em DEV exige autorização posterior. Execução de Tools, CRUD e integração funcional do AI permanecem fora deste recorte.
 
 ### Projetos do visitante · projeção enriquecida
 

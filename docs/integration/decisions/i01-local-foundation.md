@@ -90,6 +90,12 @@ As portas são definidas pelo servidor em configuração confiável. Portas dife
 
 O [ensaio de descoberta em TEST](../evidence/i03-i09-discovery-test.md) sustenta manter Better Auth como candidata e Token Exchange padrão como alternativa verificada para `mcp-api`. A autorização por capacidade cabe ao BFF e a de operação também ao Java. O ensaio não decide a adoção de bibliotecas, a topologia de DEV nem a autorização de outras audiências. Sessões concorrentes e retenção de concessões após Logout exigem revisão antes da adoção. O bloqueio `ISOLATION_REVIEW_REQUIRED` continua vigente.
 
+## Revisão de D-06 após o ensaio de sessões
+
+**Proposta para revisão, sem adoção.** Permitir sessões simultâneas independentes. Cada novo contexto de Login deve vincular a sessão local ao sujeito e à sua própria concessão. Compartilhar uma concessão por conta não atende à revogação individual. Abas com o mesmo cookie pertencem ao mesmo contexto. O [ensaio G-01](../evidence/g01-session-test.md) demonstrou o recorte em uma instância.
+
+Manter Better Auth como candidata para OIDC e sessões, com armazenamento por sessão, serialização e autorização explícitas. O comportamento padrão por conta é insuficiente. A extensão precisa de revisão e ensaios de falha antes de adoção. Não há indicação de substituir a biblioteca nesta etapa. A seleção final, a aceitação da janela de revogação e a topologia de DEV continuam pendentes.
+
 ## Gates pendentes e decisão necessária
 
 P-01 a P-04 têm direção local aprovada por D-06. Faltam validação da candidata, delegação por ator e política final de sessão. P-05 depende do contrato de domínio e revogação. D-04 define DEV, PROD e o contexto TEST. P-06 mantém abertas a topologia aprovada, a hospedagem e a homologação de segurança. G-03 permanece aberto.

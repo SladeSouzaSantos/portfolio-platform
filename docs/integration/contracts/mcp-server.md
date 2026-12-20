@@ -6,6 +6,12 @@ Referência: `pos-ia`, commit `3ded6b0c47ce73e4b146046f135e1c695b75728d`. Java 2
 
 Na [cópia de homologação](../evidence/i03-i09-discovery-test.md), o GET de mesma origem exige sessão válida e `mcp.discover`. O BFF aceita apenas a identidade vinculada à sessão e troca o token por ator. O MCP aceita somente POST HTTPS em `/mcp`, com JWT do emissor de TEST, audiência exclusiva `mcp-api`, `azp=portfolio-bff`, role `tool-discoverer` e escopo `mcp-console`. A guarda exige concordância de método e versão para `server/discover` e `tools/list`. Não há autorização de execução. O token inicial e os headers do visitante não são encaminhados. O checkout Java original, o cliente AI e o transporte DEV permanecem inalterados. A rota do checkout Next permanece desabilitada.
 
+### Dois consumidores em TEST
+
+O [ensaio G-01](../evidence/g01-session-test.md) acrescentou uma identidade de serviço `portfolio-ai-test` com escopo `ai-read` e role `ai-catalog`. O cliente LangChain4j usado pelo AI inicializa o canal Streamable HTTP e lista as Tools. A guarda aceita para ele apenas `initialize`, `notifications/initialized` e `tools/list`. A tentativa do método de descoberta do Console retornou 403. A política do Console permanece limitada a `server/discover` e `tools/list` e exige o iniciador, role e escopo próprios. O cliente de controle do realm é separado de ambos.
+
+O observador recebeu apenas uma role auxiliar de audiência em TEST. O JWT assinado e vigente com audiência `mcp-api` e escopo correto recebeu 403 no MCP. Isso fecha a negativa pendente do primeiro ensaio. A verificação local do JWT continua aceitando uma delegação válida após revogação no provedor até expirar. O contrato interno real de execução do AI não foi alterado ou homologado por esta prova de descoberta.
+
 ## Transporte, descoberta e compatibilidade
 
 O servidor usa Streamable HTTP no caminho `/mcp`; endereço e credenciais serão configuração exclusiva do BFF. A suíte [test_backend_e2e.py](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/scripts/test_backend_e2e.py) e a [homologação fixada](https://github.com/SladeSouzaSantos/portfolio-ai/blob/b2bb933eb5faaeabddd8d605744aed8a58c30a64/docs/HOMOLOGACAO-END-TO-END.md) registram este contrato:
