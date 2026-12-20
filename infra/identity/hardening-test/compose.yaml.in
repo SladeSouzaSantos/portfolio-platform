@@ -1,0 +1,61 @@
+name: g01-hardening
+x-net: &net
+  internal: true
+  driver_opts: {com.docker.network.bridge.gateway_mode_ipv4: isolated}
+networks:
+  sessions: *net
+  front: *net
+services:
+  session-db:
+    image: postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    networks: [sessions]
+    entrypoint: ["/bin/bash","/lab/start-db.sh"]
+    tmpfs: [/run/lab:mode=0755, /var/lib/postgresql:mode=0755]
+    security_opt: [no-new-privileges:true]
+    environment:
+      POSTGRES_DB: sessions_test
+      LAB_ROLE: sessions
+      POSTGRES_PASSWORD_FILE: /run/secrets/root
+    healthcheck:
+      test: ["CMD","bash","/lab/check-db.sh"]
+      interval: 4s
+      retries: 30
+    volumes:
+      - ../../db:/lab:ro
+      - ./secrets/session-root:/run/secrets/root:ro
+      - ./secrets/session-password:/run/secrets/app-password:ro
+      - ./secrets/session.key:/run/secrets/server.key:ro
+      - ./secrets/session.crt:/run/secrets/server.crt:ro
+      - ./secrets/ca.pem:/run/secrets/ca:ro
+  app:
+    image: node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+    user: node
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      sessions: {}
+      front: {aliases: [app.test.portfolio.test]}
+    environment:
+      NODE_EXTRA_CA_CERTS: /cert/ca.pem
+      NEXT_TELEMETRY_DISABLED: "1"
+    working_dir: /tmp
+    command: ["sleep","7200"]
+    volumes:
+      - ./secrets/app.key:/cert/app.key:ro
+      - ./secrets/app.crt:/cert/app.crt:ro
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+      - ./secrets/auth:/cert/auth:ro
+      - ./secrets/session-password:/cert/db:ro
+      - ./secrets/ring:/cert/ring:ro
+  browser:
+    image: mcr.microsoft.com/playwright@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+    user: pwuser
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [front]
+    working_dir: /tmp
+    command: ["sleep","7200"]
+    volumes:
+      - ./secrets/ca.pem:/cert/ca.pem:ro
+      - ./secrets/reader:/cert/reader:ro
+      - ./secrets/observer:/cert/observer:ro

@@ -1,0 +1,44 @@
+// Internal TEST driver. Never exposed by Next.
+import {db,pool,unseal} from "./auth.mjs";
+import {readFileSync} from "node:fs";
+import {setTimeout as wait} from "node:timers/promises";
+const [action,arg]=process.argv.slice(2);
+function kill(port){
+  if(!["3100","3101"].includes(port))throw Error();
+  const pid=Number(readFileSync(port+".pid"));
+  if(!Number.isInteger(pid)||pid<=1||!readFileSync("/proc/"+pid+"/cmdline","utf8").includes("server.mjs"))throw Error();
+  process.kill(pid,"SIGKILL");
+}
+try{
+  if(action==="kill")kill(arg);
+  else if(action==="interrupt"){
+    let ok=false;
+    for(let i=0;i<500;i++){
+      if((await db("select 1 from lease where ticket is not null and fault=$1",[arg])).rowCount===1){
+        await wait(450);kill("3100");ok=true;break;
+      }
+      await wait(60);
+    }
+    if(!ok)throw Error();
+  }else{
+    const {rows}=await db(`select l.*,u.name,extract(epoch from (s."expiresAt"-s."createdAt")) as lifetime
+      from lease l join session s on s.id=l.id join "user" u on u.id=s."userId" and u.id=l.owner
+      where s."expiresAt">clock_timestamp() order by s."createdAt"`);
+    const readers=rows.filter(r=>r.name==="reader");
+    const r=readers[0];
+    if(action==="inspect"){
+      const values=await Promise.all(rows.map(g=>unseal(g.cipher)));
+      if(new Set(values).size!==rows.length || rows.some((g,i)=>g.cipher.includes(values[i])||Math.abs(g.lifetime-28800)>1))throw Error();
+      console.log("distinct encrypted grants, 8h",rows.map(g=>[g.name,g.key_no,g.rotations,!!g.ticket]));
+    }else if(action==="arm" && ["before","after","write","normal"].includes(arg)){
+      if((await db("update lease set due=true,fault=$2 where id=$1 and ticket is null",[r.id,arg==="normal"?null:arg])).rowCount!==1)throw Error();
+    }else if(action==="idle")await db("update lease set last_use=now()-interval '16 minutes' where id=$1",[r.id]);
+    else if(action==="absolute")await db('update session set "expiresAt"=now() - interval \'1 second\' where id=$1',[r.id]);
+    else if(action==="age")await db("update lease set last_use=now()-interval '14 minutes' where id=$1",[r.id]);
+    else if(action==="recent"){
+      if(!(await db("select 1 from lease where id=$1 and last_use>now()-interval '1 minute'",[r.id])).rowCount)throw Error();
+    }else throw Error();
+  }
+  console.log("OK",action,arg||"");
+}catch(e){console.error("DRIVER_FAILURE",action,e.name,e.code);process.exitCode=1;}
+finally{await pool.end()}

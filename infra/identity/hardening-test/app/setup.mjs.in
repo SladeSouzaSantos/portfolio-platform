@@ -1,0 +1,25 @@
+import {auth,options,pool,db} from "./auth.mjs";
+import {getMigrations} from "better-auth/db/migration";
+import {writeFileSync,readFileSync} from "node:fs";
+try {
+ if(process.argv[2]==="schema"){
+  const sql=await (await getMigrations(options)).compileMigrations();
+  if(/\b(drop|alter|truncate|grant)\b/i.test(sql))throw Error();
+  writeFileSync("/tmp/schema.sql",`begin;set local role session_migrator;
+  ${sql}
+  create table lease(id text primary key references session(id) on delete cascade, owner text not null references "user"(id),
+    cipher text not null,key_no int not null,ticket uuid,started timestamptz, last_use timestamptz not null default now(),
+    rotations int not null default 0,due boolean not null default false,fault text);
+  create table events(kind text not null,tx uuid not null,instance integer not null,at timestamptz default clock_timestamp());
+  revoke update,delete,select on events from sessions;
+  revoke insert,update,delete on "user",account from sessions;
+  commit;`);
+ }else{
+  for(const name of ["reader","observer"]){
+    await auth.api.signUpEmail({body:{name,email:name+"@portfolio.invalid",password:readFileSync("/tmp/"+name,"utf8")}});
+  }
+  await db("delete from session");
+  console.log("seeded", (await db('select count(*) from "user"')).rows[0].count);
+ }
+}catch(e){console.error(e.name,e.code,e.cause?.code);process.exitCode=1;}
+finally{await pool.end();}

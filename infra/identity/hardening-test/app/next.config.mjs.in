@@ -1,0 +1,1 @@
+export default {logging:false,serverExternalPackages:["better-auth","pg"],experimental:{cpus:2}};

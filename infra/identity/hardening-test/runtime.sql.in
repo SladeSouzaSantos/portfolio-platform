@@ -1,0 +1,5 @@
+REVOKE ALL ON verification FROM sessions;
+REVOKE DELETE ON lease FROM sessions;
+REVOKE UPDATE ON session FROM sessions;
+-- SELECT FOR UPDATE requires UPDATE on at least one column.
+GRANT UPDATE ("updatedAt") ON session TO sessions;

@@ -1,0 +1,43 @@
+import {randomUUID} from "node:crypto";
+export const dynamic="force-dynamic";
+export async function POST(request,{params}){
+  const {auth,port,origin,use,event,db,active}=await import("../../../auth.mjs");
+  const {op}=await params;
+  const tx=randomUUID();
+  const headers=request.headers;
+  const respond=async(status,kind,result)=>{
+    await event(kind,tx);
+    const r=new Response(status===200?"1":null,{status,headers:{"Cache-Control":"private, no-store","X-Correlation-ID":tx,"X-Instance":String(port)}});
+    for(const cookie of result?.headers.getSetCookie()??[])r.headers.append("Set-Cookie",cookie);
+    return r;
+  };
+  try {
+    if(headers.get("origin")!==origin || headers.get("sec-fetch-site")!=="same-origin" ||
+      headers.get("x-session-test")!=="1" || new URL(request.url).search)return await respond(403,"blocked");
+    if(op==="login"){
+      const {name,password}=await request.json();
+      if(!["reader","observer"].includes(name))return await respond(401,"invalid");
+      const result=await auth.api.signInEmail({headers,body:{email:name+"@portfolio.invalid",password},asResponse:true});
+      return await respond(result.ok?200:401,result.ok?"login":"invalid",result);
+    }
+    const state=await auth.api.getSession({headers,query:{disableCookieCache:true}});
+    if(!state)return await respond(401,"missing");
+    const s=state.session;
+    if(op==="logout"||op==="global"){
+      if(op==="global"){
+        if(!await active(s))return await respond(401,"missing");
+        await auth.api.revokeSessions({headers});
+      }
+      const out=await auth.api.signOut({headers,asResponse:true});
+      if((await db("select 1 from session where id=$1",[s.id])).rowCount)return await respond(503,"logout_error");
+      return await respond(200,op,out);
+    }
+    if(!["read","status"].includes(op))return await respond(404,"blocked");
+    if(state.user.name!=="reader")return await respond(403,"denied");
+    if(op==="read" && !await use(s,tx))return await respond(401,"invalidated");
+    return await active(s)?await respond(200,op):await respond(401,"missing");
+  }catch{
+    await event("error",tx).catch(()=>{});
+    return new Response(null,{status:503,headers:{"Cache-Control":"no-store","X-Correlation-ID":tx}});
+  }
+}

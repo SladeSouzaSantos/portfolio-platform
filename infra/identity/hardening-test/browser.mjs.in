@@ -1,0 +1,98 @@
+import {firefox} from "playwright";
+import {cpSync,existsSync,readFileSync} from "node:fs";
+const mode=process.argv[2],contexts=[];
+let step="start";
+function check(ok,code){if(!ok)throw Error(code)}
+async function profile(id){
+  const path="/tmp/profile-"+id;
+  if(!existsSync(path))cpSync("/tmp/ff",path,{recursive:true});
+  const c=await firefox.launchPersistentContext(path,{headless:true});
+  contexts.push(c);return c;
+}
+async function page(c,port){
+  const p=await c.newPage();
+  p.setDefaultTimeout(9000);
+  await p.goto("https://app.test.portfolio.test:"+port);
+  await p.waitForFunction(()=>typeof window.endTest==="function");
+  return p;
+}
+async function call(p,op,expected,name){
+  const body=name?{name,password:readFileSync("/cert/"+name,"utf8")}:undefined;
+  const result=await p.evaluate(async({op,body})=>{
+    const r=await fetch("/api/"+op,{method:"POST",headers:{"Content-Type":"application/json","X-Session-Test":"1"},body:JSON.stringify(body)});
+    return [r.status,r.headers.get("x-instance")===location.port||(r.status===503&&!r.headers.has("x-instance")),
+      r.headers.get("cache-control")?.includes("no-store"),(await r.text())===(r.ok?"1":""),
+      /^[a-f0-9-]{36}$/.test(r.headers.get("x-correlation-id")),!document.cookie.includes("__Host-hardening")];
+  },{op,body});
+  check(result[0]===expected && result.slice(1).every(Boolean),op+" "+result.join(","));
+}
+async function view(p,active){
+  await p.locator("[data-private]").waitFor({state:active?"visible":"detached"});
+}
+async function end(p,global=false){
+  const done=p.waitForResponse(r=>r.url().endsWith(global?"/global":"/logout"));
+  await p.locator("button").nth(global?1:0).click();
+  check((await done).status()===200,"logout");
+}
+async function login(p,user="reader"){
+  await call(p,"login",200,user);
+  const cookie=(await p.context().cookies()).find(c=>c.name==="__Host-hardening");
+  check(cookie?.secure&&cookie.httpOnly&&cookie.sameSite==="Lax"&&cookie.path==="/","cookie");
+  if(user==="reader")await view(p,true);
+}
+try{
+  const a=await profile("a"),x=await page(a,3100),y=await page(a,3101);
+  step=mode;
+  if(mode==="init"){
+    await call(x,"read",401);await login(x);await call(y,"read",200);
+    const b=await page(await profile("b"),3101);await login(b);
+    const o=await page(await profile("o"),3100);await login(o,"observer");await call(o,"read",403);
+  }else if(mode==="login")await login(x);
+  else if(mode==="second")await login(await page(await profile("b"),3101));
+  else if(mode==="denied"){
+    await call(y,"read",503);
+    await view(y,false);
+  }
+  else if(mode==="burst"){
+    await Promise.all(Array.from({length:12},(_,i)=>call(i%2?x:y,"read",200)));
+  }else if(mode==="check")await call(y,"read",200);
+  else if(mode==="expired"){await call(y,"read",401);await view(x,false);await view(y,false);}
+  else if(mode==="restart"){await call(x,"read",200);await call(y,"read",200);}
+  else if(mode==="key"){
+    await call(x,"read",200);
+    const stale=await page(await profile("b"),3100);
+    await call(stale,"status",401);
+    await call(stale,"read",401);
+    await view(stale,false);
+  }else if(mode==="fault"){
+    await view(y,true);
+    let failed=false;
+    try{await call(x,"read",200)}catch(e){failed=e.message.includes("NetworkError")||e.message.includes("fetch")}
+    check(failed,"worker");
+    await y.waitForTimeout(5300);
+    await call(y,"read",401);await view(y,false);
+  }else if(["single","global","race"].includes(mode)){
+    const z=await page(a,3101);
+    await Promise.all([x,y,z].map(p=>view(p,true)));
+    const old=await a.cookies();
+    const b=await page(await profile("b"),3101);
+    if(mode==="global"){await view(b,true);}
+    if(mode==="race"){
+      await x.evaluate(()=>{window.pending=fetch("/api/read",{method:"POST",headers:{"X-Session-Test":"1"}}).then(r=>r.status)});
+      await x.waitForTimeout(650);
+    }
+    await end(y,mode==="global");
+    if(mode==="race")check(await x.evaluate(()=>window.pending)===401,"race");
+    await Promise.all([x,y,z].map(p=>view(p,false)));
+    await a.addCookies(old);
+    await call(x,"read",401);await call(y,"read",401);
+    await a.clearCookies();
+    if(mode==="global"){await view(b,false);await call(b,"read",401)}
+    if(mode==="single")await call(b,"read",200);
+    await call(await page(await profile("o"),3101),"read",403);
+  }else throw Error("mode");
+  console.log("PASS",mode);
+}catch(e){
+  console.error("FAIL",step,e.name,/^(login|status|read|race|worker|cookie|logout|mode)\b/.test(e.message)?e.message.slice(0,90):e.message.split("\n")[0].split(" at ")[0].slice(0,80));
+  process.exitCode=1;
+}finally{await Promise.all(contexts.map(c=>c.close()))}

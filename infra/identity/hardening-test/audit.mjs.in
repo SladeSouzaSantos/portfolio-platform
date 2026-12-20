@@ -1,0 +1,24 @@
+import {readFileSync,readdirSync} from "node:fs";
+import {pool,db,read,unseal} from "./auth.mjs";
+try{
+  const secrets=["auth","db","ring/1","ring/2","app.key"].map(read);
+  for(const {cipher,token} of (await db("select cipher,token from lease join session using(id)")).rows){
+    secrets.push(cipher,token,await unseal(cipher));
+  }
+  const files=readdirSync(".next/static",{recursive:true,withFileTypes:true})
+    .filter(f=>f.isFile()).map(f=>f.parentPath+"/"+f.name);
+  if(!files.length||secrets.some(s=>!s))throw Error();
+  for(const path of [...files,"b3100.log","b3101.log"]){
+    const data=readFileSync(path,"utf8");
+    if(secrets.some(s=>data.includes(s))||/-----BEGIN .*PRIVATE KEY|Bearer [\w.-]{12,}|__Host-hardening=|eyJ[\w-]{15,}\.|postgres(?:ql)?:\/\//i.test(data))throw Error();
+  }
+  const r=await db(`select has_schema_privilege(current_user,'public','create') as ddl,
+    has_table_privilege(current_user,'events','update,delete,select,truncate') as change,
+    has_table_privilege(current_user,'account','insert,update,delete') as accounts,
+    has_table_privilege(current_user,'public.user','insert,update,delete') as users,
+    (select ssl from pg_stat_ssl where pid=pg_backend_pid()) as tls`);
+  const {ddl,change,accounts,users,tls}=r.rows[0];
+  if(ddl||change||accounts||users||!tls)throw Error();
+  console.log("PASS static",files.length,"logs 2, TLS, limited ACL");
+}catch{console.error("AUDIT_FAILED");process.exitCode=1}
+finally{await pool.end()}

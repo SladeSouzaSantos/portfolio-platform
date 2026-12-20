@@ -1,0 +1,17 @@
+-- Only the throwaway database, after the driver arms a single reader.
+DO $$
+BEGIN
+  IF current_database() <> 'sessions_test' OR current_user <> 'postgres' THEN
+    RAISE EXCEPTION 'not the disposable database';
+  END IF;
+  FOR i IN 1..800 LOOP
+    IF EXISTS (SELECT 1 FROM lease l JOIN events e ON e.at>=l.started
+      WHERE e.kind='issued' AND l.ticket IS NOT NULL AND l.fault='after') THEN
+      REVOKE UPDATE ON lease FROM sessions;
+      UPDATE lease SET fault=NULL WHERE ticket IS NOT NULL AND fault='after';
+      RETURN;
+    END IF;
+    PERFORM pg_sleep(0.05);
+  END LOOP;
+  RAISE EXCEPTION 'no matching issuance';
+END $$;

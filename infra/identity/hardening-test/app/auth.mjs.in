@@ -1,0 +1,103 @@
+// TEST only. No identity provider, business endpoints or real token material.
+import {betterAuth} from "better-auth";
+import {symmetricEncrypt,symmetricDecrypt} from "better-auth/crypto";
+import {Pool} from "pg";
+import {readFileSync} from "node:fs";
+import {randomUUID} from "node:crypto";
+import {setTimeout as delay} from "node:timers/promises";
+
+export const read=name=>readFileSync("/cert/"+name,"utf8");
+export const port=Number(process.env.G01_PORT||3100);
+if(![3100,3101].includes(port))throw Error("INVALID_TEST_PORT");
+export const origin="https://app.test.portfolio.test:"+port;
+export const pool=new Pool({host:"session-db",user:"sessions",database:"sessions_test",password:read("db"),
+  ssl:{ca:read("ca.pem"),rejectUnauthorized:true},connectionTimeoutMillis:3000,max:5});
+export const db=(sql,values)=>pool.query(sql,values);
+const version=Number(process.env.KEY_VERSION||1);
+const ring={currentVersion:version,keys:new Map([1,2].filter(i=>i<=Number(process.env.MAX_VERSION||version) && i>=Number(process.env.MIN_VERSION||1))
+  .map(i=>[i,read("ring/"+i)]))};
+if(!ring.keys.has(version))throw Error("INVALID_TEST_RING");
+export const seal=data=>symmetricEncrypt({key:ring,data});
+export async function active(s){
+  const {rows:[g]}=await db(`select cipher,key_no from lease l join session s on s.id=l.id
+    where l.id=$1 and l.owner=$2 and s."userId"=l.owner and s."expiresAt">clock_timestamp()
+    and l.last_use>clock_timestamp()-interval '15 minutes'
+    and (l.ticket is null or l.started>clock_timestamp()-interval '5 seconds')`,[s.id,s.userId]);
+  if(!g||!ring.keys.has(g.key_no))return false;
+  try{await unseal(g.cipher);return true;}catch{return false;}
+}
+export const unseal=data=>symmetricDecrypt({key:ring,data});
+export const options={
+  secret:read("auth"),baseURL:origin,database:pool,trustedOrigins:[origin],
+  telemetry:{enabled:false},logger:{disabled:true},
+  emailAndPassword:{enabled:true,disableSignUp:process.env.G01_SEED!=="1"},
+  session:{expiresIn:28800,disableSessionRefresh:true,cookieCache:{enabled:false}},
+  advanced:{useSecureCookies:false,defaultCookieAttributes:{secure:true,httpOnly:true,path:"/",sameSite:"lax"},
+    cookies:{session_token:{name:"__Host-hardening",attributes:{secure:true,path:"/",httpOnly:true,sameSite:"lax"}}}},
+  databaseHooks:{session:{create:{after:async s=>{
+    await db("insert into lease(id,owner,cipher,key_no) values ($1,$2,$3,$4)",[s.id,s.userId,await seal(randomUUID()),version]);
+  }}}}
+};
+export const auth=betterAuth(options);
+export async function event(kind,tx){
+  await db("insert into events(kind,tx,instance) values($1,$2,$3)",[kind,tx,port]);
+}
+export async function use(s,tx){
+  // A committed intent survives loss of the worker. No second use of a refresh in doubt.
+  const id=s.id, owner=s.userId;
+  for(let i=0;i<90;i++){
+    const c=await pool.connect();
+    let ticket, fault;
+    try{
+      await c.query("begin");
+      const {rows:[session]}=await c.query('select "expiresAt">clock_timestamp() as live from session where id=$1 and "userId"=$2 for update',[id,owner]);
+      const {rows:[g]}=await c.query("select *,last_use>clock_timestamp()-interval '15 minutes' as live,started<clock_timestamp()-interval '5 seconds' as stale from lease where id=$1 and owner=$2 for update",[id,owner]);
+      if(!session?.live || !g?.live || g.stale){
+        if(session)await c.query('delete from session where id=$1',[id]);
+        await c.query("commit");return false;
+      }
+      if(!g.ticket){
+        let value;
+        try{value=await unseal(g.cipher);}catch{
+          await c.query('delete from session where id=$1',[id]);await c.query("commit");return false;
+        }
+        if(!g.due){
+          if(g.key_no<version)await c.query("update lease set cipher=$2,key_no=$3 where id=$1",[id,await seal(value),version]);
+          await c.query("update lease set last_use=clock_timestamp() where id=$1",[id]);
+          await c.query("commit");return true;
+        }
+        ticket=randomUUID();fault=g.fault;
+        await c.query("update lease set ticket=$2,started=clock_timestamp() where id=$1",[id,ticket]);
+      }
+      await c.query("commit");
+    }catch{await c.query("rollback");throw Error("STORE");}finally{c.release();}
+    if(!ticket){await delay(80);continue;}
+    await event("reserved",tx);
+    // Issuer simulator. Gates are controlled only via the TEST database.
+    if(fault==="before")await pause(id);
+    const next=randomUUID();
+    await event("issued",tx);
+    if(fault==="after")await pause(id);
+    try{
+      if(fault==="write")throw Error("AMBIGUOUS");
+      const changed=await db(`update lease set due=false,ticket=null,started=null,fault=null,rotations=rotations+1,
+        cipher=$3,key_no=$4,last_use=clock_timestamp() where id=$1 and ticket=$2 and owner=$5 and started>clock_timestamp()-interval '5 seconds'
+        and last_use>clock_timestamp()-interval '15 minutes'
+        and exists(select 1 from session where id=$1 and "userId"=$5 and "expiresAt">clock_timestamp())`,
+        [id,ticket,await seal(next),version,owner]);
+      await event(changed.rowCount?"persisted":"discarded",tx);
+      return changed.rowCount===1;
+    }catch{
+      await db("delete from session where id=$1 and exists(select 1 from lease where id=$1 and ticket=$2)",[id,ticket]);
+      await event("uncertain",tx);return false;
+    }
+  }
+  return false;
+}
+async function pause(id){
+  for(let j=0;j<130;j++){
+    const r=await db("select fault from lease where id=$1",[id]);
+    if(!r.rows[0]?.fault)return;
+    await delay(60);
+  }
+}
