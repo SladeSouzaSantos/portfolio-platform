@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { request as httpsRequest, type RequestOptions } from "node:https";
 import { Readable } from "node:stream";
 import { readServerConfig } from "../../src/server/config/environment.ts";
@@ -12,13 +12,22 @@ import { readChatTrialBody } from "./portfolio-ai-chat.ts";
 
 export const anonymousTestCookie = "__Host-portfolio-ai-test";
 const cookieAttributes = "Path=/; Secure; HttpOnly; SameSite=Strict";
-const budgetMs = 1800;
+const budgetMs = 3000;
 const responseStatuses = {
   REQUEST_INVALID: 400, ACCESS_DENIED: 403, CONVERSATION_UNAVAILABLE: 404, REQUEST_CANCELLED: 408,
   CAPACITY_EXCEEDED: 429, UPSTREAM_RESPONSE_INVALID: 502, UPSTREAM_UNAVAILABLE: 503, UPSTREAM_TIMEOUT: 504,
 } as const;
 
 type Credentials = Pick<RequestOptions, "ca" | "cert" | "key">;
+
+// Bind a browser's idempotency key to the authenticated visitor and conversation.
+function turnTicket(owner: string, conversation: string, turn: string) {
+  const bytes = createHash("sha256").update(`i10-test-turn:${owner}:${conversation}:${turn}`).digest().subarray(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 function browserToken(request: Request) {
   const values = (request.headers.get("Cookie") ?? "").split(";").map(part => part.trim())
@@ -63,6 +72,8 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
         if (typeof incoming.headers["x-correlation-id"] === "string") {
           metadata.set("X-Correlation-ID", incoming.headers["x-correlation-id"]);
         }
+        if (typeof incoming.headers["retry-after"] === "string") metadata.set("Retry-After", incoming.headers["retry-after"]);
+        if (incoming.headers["x-test-replayed-turn"] === "1") metadata.set("X-Test-Replayed-Turn", "1");
         if (status === 204) incoming.resume();
         resolve(new Response(status === 204 ? null : Readable.toWeb(incoming) as ReadableStream<Uint8Array>,
           { status, headers: metadata }));
@@ -80,6 +91,13 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
     const headers = new Headers({ "Cache-Control": "private, no-store", "X-Correlation-ID": context.correlationId });
     let owner: string | undefined;
     let dispatchedId: string | undefined;
+    let retryAfter: string | undefined;
+    let replay = false;
+    const captureRetry = (response: Response) => {
+      const value = response.headers.get("Retry-After");
+      if (response.status === 429 && response.headers.get("X-Correlation-ID") === context.correlationId &&
+          value && /^[1-9]\d{0,3}$/.test(value) && Number(value) <= 3600) retryAfter = value;
+    };
     const checkTime = () => {
       if (deadline.aborted || performance.now() - started >= budgetMs) throw new BffFault("UPSTREAM_TIMEOUT", "unknown");
       if (request.signal.aborted) throw new BffFault("REQUEST_CANCELLED", "unknown");
@@ -89,6 +107,7 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
       const response = await upstream("/sessions", new Headers({
         "Content-Type": "application/json", "X-Correlation-ID": context.correlationId, "X-Visitor-SHA256": owner,
       }), JSON.stringify(command), controlSignal);
+      captureRetry(response);
       if (response.status !== 200 && response.status !== 204) {
         void response.body?.cancel().catch(() => {});
         deny(response.status);
@@ -144,9 +163,9 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
         checkTime();
         return new Response(null, { status: 204, headers });
       }
-      if (body.kind !== "send" || size !== 3) throw new BffFault("REQUEST_INVALID");
+      if (body.kind !== "send" || size !== 4 || !isCorrelationId(body.turnId)) throw new BffFault("REQUEST_INVALID");
       const question = readQuestion(body.question);
-      const receipt = randomUUID();
+      const receipt = turnTicket(owner, conversationId, body.turnId);
       const response = await executeHttpRequest(config, { operation: "assistant.message", question, sessionId: receipt },
         context, async (url, init) => {
           if (url !== base + "/portfolio" || init.method !== "POST" || !init.signal) {
@@ -158,7 +177,11 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
           peer.set("X-Visitor-SHA256", owner!);
           peer.set("X-Test-Conversation", conversationId);
           peer.set("X-Turn-Budget-Ms", String(Math.max(1, Math.floor(budgetMs - (performance.now() - started)))));
-          return upstream("/portfolio", peer, question, init.signal);
+          const result = await upstream("/portfolio", peer, question, init.signal);
+          captureRetry(result);
+          replay = result.status === 409 && result.headers.get("X-Test-Replayed-Turn") === "1" &&
+            result.headers.get("X-Correlation-ID") === context.correlationId;
+          return result;
         }, signal);
       if (response.status !== 200 || response.contentType !== "text/plain" || !response.body.trim() ||
           response.upstreamCorrelationId !== context.correlationId) throw new BffFault("UPSTREAM_RESPONSE_INVALID", "unknown");
@@ -177,17 +200,20 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
       if (deadline.aborted) failure = new BffFault("UPSTREAM_TIMEOUT", dispatchedId ? "unknown" : "not-started");
       else if (request.signal.aborted) failure = new BffFault("REQUEST_CANCELLED", dispatchedId ? "unknown" : "not-started");
       else if (error instanceof BffFault && error.code === "UPSTREAM_HTTP_ERROR" && error.upstreamStatus) {
-        try { deny(error.upstreamStatus); } catch (mapped) { failure = mapped; }
+        if (replay) failure = new BffFault("CONVERSATION_UNAVAILABLE");
+        else try { deny(error.upstreamStatus); } catch (mapped) { failure = mapped; }
       } else if (!(error instanceof BffFault)) {
         failure = new BffFault("UPSTREAM_UNAVAILABLE", "unknown");
       }
       const result = toSafeBffError(failure, context);
+      if (result.code === "CAPACITY_EXCEEDED" && retryAfter) headers.set("Retry-After", retryAfter);
       if (dispatchedId && result.outcome === "unknown") {
         // A separate, bounded cleanup attempt. The Java lease and sweeper cover unconfirmed cleanup.
         void control({ kind: "close", conversationId: dispatchedId }, AbortSignal.timeout(600)).catch(() => {});
       }
-      return Response.json(result, { headers,
-        status: Object.hasOwn(responseStatuses, result.code) ? responseStatuses[result.code as keyof typeof responseStatuses] : 500 });
+      const status = replay && result.outcome === "not-started" && result.code === "CONVERSATION_UNAVAILABLE" ? 409 :
+        Object.hasOwn(responseStatuses, result.code) ? responseStatuses[result.code as keyof typeof responseStatuses] : 500;
+      return Response.json(result, { headers, status });
     }
   };
 }

@@ -6,13 +6,15 @@ import { createServer, request as httpsRequest, type RequestOptions } from "node
 import { resolve } from "node:path";
 import { Readable } from "node:stream";
 import { setTimeout as pause } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 import { anonymousTestCookie, createAnonymousChatTest } from "../fixtures/portfolio-ai-anonymous.ts";
 
 assert.equal(process.env.ANON_SESSION_TEST_RUN, "true");
-const root = resolve("infra/identity/.local/i10-sessions");
+const quotas = process.env.ANON_SESSION_TEST_LAB === "quotas";
+export const root = resolve("infra/identity/.local", quotas ? "i10-quotas" : "i10-sessions");
 const keys = resolve(root, "tls");
 const ca = readFileSync(resolve(keys, "ca.crt"));
-const material = (name: string) => ({
+export const material = (name: string) => ({
   ca, cert: readFileSync(resolve(keys, name + ".crt")), key: readFileSync(resolve(keys, name + ".key")),
 });
 const uri = (port: number) => `https://127.0.0.1:${port}`;
@@ -48,10 +50,11 @@ interface Reply {
   status: number;
   cookie?: string;
   correlation?: string;
+  retryAfter?: string;
   payload?: { conversationId?: string; text?: string; correlationId?: string; code?: string; outcome?: string };
 }
 
-function call(port: number, input: object, cookie?: string, extra: RequestOptions = {}, path = "/api/chat-session-trial") {
+export function call(port: number, input: object, cookie?: string, extra: RequestOptions = {}, path = "/api/chat-session-trial") {
   const body = JSON.stringify(input);
   return new Promise<Reply>((done, fail) => {
     const request = httpsRequest(uri(port) + path, {
@@ -67,6 +70,7 @@ function call(port: number, input: object, cookie?: string, extra: RequestOption
           const text = Buffer.concat(chunks).toString("utf8");
           done({ status: response.statusCode ?? 502, cookie: response.headers["set-cookie"]?.[0],
             correlation: typeof response.headers["x-correlation-id"] === "string" ? response.headers["x-correlation-id"] : undefined,
+            retryAfter: typeof response.headers["retry-after"] === "string" ? response.headers["retry-after"] : undefined,
             ...(text ? { payload: JSON.parse(text) } : {}) });
         } catch { fail(new Error("Invalid TEST response")); }
       });
@@ -76,20 +80,27 @@ function call(port: number, input: object, cookie?: string, extra: RequestOption
   });
 }
 
-async function matrix() {
+export function databaseTrial() {
   const container = readFileSync(resolve(root, "container.id"), "utf8").trim();
   assert.match(container, /^[a-f0-9]{64}$/);
   const docker = (args: string[]) => execFileSync("docker", args, { encoding: "utf8", windowsHide: true, timeout: 5000 });
   const [resource] = JSON.parse(docker(["inspect", container]));
-  assert.equal(resource.Name, "/i10-session-pg");
-  assert.equal(resource.Config.Labels["io.portfolio.trial"], "i10-sessions");
+  assert.equal(resource.Name, quotas ? "/i10-quota-pg" : "/i10-session-pg");
+  assert.equal(resource.Config.Labels["io.portfolio.trial"], quotas ? "i10-quotas" : "i10-sessions");
   assert.ok(resource.Mounts.every((mount: { Type: string }) => mount.Type !== "volume"));
   const db = (sql: string) => docker(["exec", container, "psql", "-XAtq", "-v", "ON_ERROR_STOP=1",
     "-U", "postgres", "-d", "i10_session_test", "-c", sql]).trim();
+  return { db, pause: () => docker(["pause", container]), unpause: () => docker(["unpause", container]) };
+}
+
+export const visitorHash = (cookie: string) => createHash("sha256").update(cookie.substring(cookie.indexOf("=") + 1)).digest("hex");
+export const send = (port: number, cookie: string, id: string, question: string, extra?: RequestOptions, turnId = randomUUID()) =>
+  call(port, { kind: "send", conversationId: id, question, turnId }, cookie, extra);
+
+async function matrix() {
+  const {db} = databaseTrial();
   const existing = (id: string) => db(`SELECT count(*) FROM public_session.conversations WHERE id='${id}'`);
-  const owner = (cookie: string) => createHash("sha256").update(cookie.substring(cookie.indexOf("=") + 1)).digest("hex");
-  const send = (port: number, cookie: string, id: string, question: string, extra?: RequestOptions) =>
-    call(port, { kind: "send", conversationId: id, question }, cookie, extra);
+  const owner = visitorHash;
   const until = async (condition: () => boolean) => {
     const end = Date.now() + 5000;
     do {
@@ -134,7 +145,7 @@ async function matrix() {
   assert.equal((await send(19622, b.cookie, a.id, "fixture:cross", { headers: {
     "X-Visitor-SHA256": owner(a.cookie), "Session-Id": randomUUID(),
   } })).status, 404);
-  assert.equal((await call(19621, { kind: "send", conversationId: a.id, question: "forged", owner: "x" }, a.cookie)).status, 400);
+  assert.equal((await call(19621, { kind: "send", conversationId: a.id, question: "forged", turnId: randomUUID(), owner: "x" }, a.cookie)).status, 400);
   await assert.rejects(call(19624, { kind: "open" }, undefined, {}, "/sessions"));
   assert.equal((await call(19624, { kind: "open" }, undefined, material("session-test-observer"), "/sessions")).status, 403);
   console.log("PASS cookie seguro, origem, titularidade e fronteira mTLS");
@@ -173,7 +184,7 @@ async function matrix() {
   const timeout = await send(19621, b.cookie, delayed.id, "fixture:late");
   assert.equal(timeout.status, 504);
   assert.equal(timeout.payload?.outcome, "unknown");
-  assert.ok(performance.now() - started < 2600, "Cumulative deadline exceeded");
+  assert.ok(performance.now() - started < 3950, "Cumulative deadline exceeded");
   await until(() => existing(delayed.id) === "0");
   const canceled = await open(19622, b.cookie);
   const abort = new AbortController();
@@ -182,7 +193,7 @@ async function matrix() {
   abort.abort();
   await aborted;
   await until(() => existing(canceled.id) === "0");
-  await pause(2450);
+  await pause(4300);
   assert.equal(existing(delayed.id), "0");
   assert.equal(existing(canceled.id), "0");
   const orphan = await open(19621, b.cookie);
@@ -201,7 +212,7 @@ async function matrix() {
   await until(() => db(`SELECT (ticket IS NOT NULL)::int FROM public_session.conversations WHERE id='${orphan.id}'`) === "1");
   direct.destroy();
   await until(() => existing(orphan.id) === "0");
-  assert.ok(performance.now() - sentAt < 2400, "Orphan cleanup must precede the late worker");
+  assert.ok(performance.now() - sentAt < 3500, "Orphan cleanup must precede the late worker");
   const unconfirmed = await open(19622, b.cookie);
   await new Promise<void>((done, failure) => {
     const request = httpsRequest(uri(19625) + "/portfolio", {
@@ -209,7 +220,7 @@ async function matrix() {
       headers: {
         "Content-Type": "text/plain; charset=utf-8", "X-Correlation-ID": randomUUID(),
         "Session-Id": randomUUID(), "X-Visitor-SHA256": owner(b.cookie), "X-Test-Conversation": unconfirmed.id,
-        "X-Turn-Budget-Ms": "1800",
+        "X-Turn-Budget-Ms": "3000",
       },
     }, response => {
       assert.equal(response.statusCode, 200);
@@ -252,6 +263,8 @@ async function matrix() {
   console.log("PASS expiração por inatividade e absoluta com exclusão efetiva da memória");
 }
 
-if (process.argv[2] === "serve") serve(Number(process.argv[3]));
-else if (process.argv[2] === "test") await matrix();
-else throw new Error("TEST mode required");
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv[2] === "serve") serve(Number(process.argv[3]));
+  else if (process.argv[2] === "test") await matrix();
+  else throw new Error("TEST mode required");
+}

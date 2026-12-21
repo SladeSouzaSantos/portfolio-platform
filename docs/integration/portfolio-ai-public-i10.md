@@ -71,6 +71,8 @@ O primeiro recorte de recuperação estruturada foi autorizado para TEST. Consul
 
 O primeiro laboratório usou cookie efêmero, store em memória, limites curtos e respostas determinísticas. O [segundo ensaio](evidence/i10-anonymous-sessions-test.md) usa HTTPS, mTLS, PostgreSQL descartável e uma janela LangChain4j compartilhada por duas réplicas Java e BFF. O ensaio cobre descarte lógico após expiração, revogação e troca da revisão simulada. Contrato de publicação com o Knowledge real, retenção física e orçamento com quotas entre os serviços seguem para revisão.
 
+A configuração aprovada para o [ensaio de quotas](evidence/i10-quotas-test.md) substitui a proposta inicial de turnos por conversa. O máximo é de três conversas ativas e 24 turnos admitidos por sessão. O ensaio prova a reserva e a contabilização simulada entre réplicas. Tarifário real, quotas de rede e validação com executores reais seguem para revisão.
+
 ## Checkpoint para DEV
 
 Aprovar o recorte e as mudanças Java para fronteira autenticada do BFF, origem e geração públicas, Tools de menor privilégio, TTL/limpeza da memória, budgets e códigos de erro estáveis. Homologar primeiro com fixtures e verificações de corpus sintético, seguidas de autorização explícita para inferência e custos reais. O G-01 administrativo segue aberto no I-03/I-09. O visitante do Portfolio AI terá política própria de sessão e acesso a dados.
