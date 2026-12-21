@@ -1,0 +1,2 @@
+quarkus.tls.public-knowledge.key-store.pem.0.cert=${PUBLIC_PROJECT_TEST_TLS}/snapshot-catalog-test.crt
+quarkus.tls.public-knowledge.key-store.pem.0.key=${PUBLIC_PROJECT_TEST_TLS}/snapshot-catalog-test.key

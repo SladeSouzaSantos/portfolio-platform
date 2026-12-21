@@ -82,6 +82,10 @@ O consumidor Java de TEST lê apenas o [snapshot de projetos públicos](public-p
 
 O benchmark do índice público usa apenas `/api/embed` do Ollama temporário e conserva dimensões e versão do modelo na configuração da geração. A avaliação usa a ordem dos 10 chunks do PGVector, com deduplicação por projeto, e compara consultas diretas e instruídas no mesmo índice. O resultado é específico aos projetos sintéticos de TEST e não expande a superfície HTTP de chat. [Evidências da recuperação semântica](../evidence/i10-public-semantic-test.md).
 
+## I-10 · Inferência conversacional local em TEST
+
+O [ensaio local](../evidence/i10-local-conversation-test.md) usa requisições e mensagens do LangChain4j, embeddings e chat reais no Ollama, PGVector, MCP público e a confirmação da revisão contra o Knowledge por mTLS. Uma chamada de decisão pode solicitar uma Tool permitida e a síntese tem recibo próprio, sem oferecer nova Tool. O ledger distingue consumo confirmado do débito conservador para timeout. As guardas adicionais e a versão espelhada no banco de sessões pertencem ao ensaio. A matriz deixou em aberto a qualidade da resposta combinada, a continuidade com modelo real e a entrega pelo BFF. O contrato do produto `POST /portfolio` continua separado.
+
 ## Testes e qualidade
 
 **I-05.3.** O [adapter server-side](../../../src/server/portfolio-ai/chat.ts) devolve texto integral e mantém IDs distintos para a conversa e a memória Java. O vínculo local recebe a identidade que uma fronteira futura terá de validar no servidor. Os testes simulam dois usuários, duas conversas, TTL, capacidade, uma espera por conversa, timeout, cancelamento, erros e descarte de respostas tardias. Quando a execução remota fica incerta, o adapter aposenta o vínculo local e não reaproveita a chave da memória. A sonda real na 8081 confirmou `400` para pergunta vazia e `413` acima de 4.000 unidades UTF-16, antes do modelo. As respostas de sucesso foram simuladas.

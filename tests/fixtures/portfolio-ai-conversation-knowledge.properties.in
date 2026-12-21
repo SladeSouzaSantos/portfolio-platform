@@ -1,0 +1,15 @@
+# Combined disposable profile for the public MCP client.
+knowledge.public-projects-api.enabled=true
+knowledge.public-project-details.enabled=true
+quarkus.datasource.public-projects.db-kind=postgresql
+quarkus.datasource.public-projects.devservices.enabled=false
+quarkus.datasource.public-projects.jdbc.url=${SNAPSHOT_TEST_DB_URL}
+quarkus.datasource.public-projects.username=knowledge_studio_reader
+quarkus.datasource.public-projects.password=${I10_CATALOG_PASSWORD}
+quarkus.datasource.public-projects.jdbc.transactions=disabled
+quarkus.datasource.public-projects.jdbc.read-only=true
+quarkus.http.auth.permission.catalog-trial.paths=/api/v1/public/projects,/api/v2/public/projects/*
+quarkus.http.auth.permission.catalog-trial.methods=GET
+quarkus.http.auth.permission.catalog-trial.auth-mechanism=x509
+quarkus.http.auth.permission.catalog-trial.policy=catalog-trial-role
+quarkus.http.auth.policy.catalog-trial-role.roles-allowed=knowledge-catalog
