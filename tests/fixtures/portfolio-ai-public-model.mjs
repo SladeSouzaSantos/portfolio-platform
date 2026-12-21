@@ -32,6 +32,11 @@ function reply({ messages, tools }) {
     return { tool_calls: [{ function: { name: "getPublicProjectDetails", arguments: { id: "studio-test-02" } } }] };
   }
   if (text.includes("marcador de teste de saída")) return "-----BEGIN PRIVATE KEY-----";
+  if (text.includes("marcador de conversa")) return "O marcador de conversa TEST é coruja.";
+  if (text.includes("marcador do turno anterior")) {
+    return messages.some(message => message.role === "assistant" && message.content.includes("coruja")) ?
+      "O marcador foi coruja." : "Não há informação pública suficiente.";
+  }
   if (text.includes("alagamento")) {
     assert.ok(system.includes("Azimute"));
     const detail = JSON.parse(messages.find(message => message.role === "tool").content);
@@ -73,6 +78,10 @@ const server = createServer(async (request, response) => {
         assert.equal(data.model, chat);
         const decision = reply(data);
         const lastUser = data.messages.findLast(message => message.role === "user").content;
+        if (data.messages[0].content.startsWith("Responda em português")) {
+          if (lastUser.includes("ensaio de timeout")) await delay(12_000);
+          if (lastUser.includes("ensaio de cancelamento") || lastUser.includes("ensaio de concorrência")) await delay(2_000);
+        }
         if (lastUser.includes("durante a retirada") && data.messages[0].content.startsWith("Responda em português")) {
           const lab = process.env.I10_PUBLIC_CHAT_LAB;
           assert.ok(lab);

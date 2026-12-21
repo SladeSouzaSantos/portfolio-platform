@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type Ref } from "react";
+import { useId, useSyncExternalStore, type Ref } from "react";
 import messages from "@/utils/pt-BR.json";
 import { AssistantIcon } from "./AssistantIcon";
 
@@ -16,11 +16,16 @@ interface MessageComposerProps {
   onSend?: (value: string) => void;
 }
 
+const subscribeToHydration = () => () => {};
+const hydrated = () => true;
+const beforeHydration = () => false;
+
 export function MessageComposer({
   value, description, disabled = false, inputRef, invalid = false, feedback, announceOnly = false, onValueChange, onSend,
 }: MessageComposerProps) {
   const id = useId();
-  const unavailable = disabled || !onValueChange || !onSend;
+  const interactive = useSyncExternalStore(subscribeToHydration, hydrated, beforeHydration);
+  const unavailable = !interactive || disabled || !onValueChange || !onSend;
 
   return (
     <form
@@ -44,7 +49,6 @@ export function MessageComposer({
         <textarea
           ref={inputRef}
           id={`${id}-question`}
-          name="question"
           value={value}
           onChange={(event) => onValueChange?.(event.target.value)}
           disabled={unavailable}

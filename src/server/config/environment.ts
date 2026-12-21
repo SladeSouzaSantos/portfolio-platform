@@ -45,6 +45,10 @@ export function isServerConfig(value: ServerConfig): boolean {
   return validatedConfigs.has(value);
 }
 
+export function isPublicChatTestEnabled(env: EnvironmentValues = process.env): boolean {
+  return env.BFF_ENV === "test" && env.BFF_PUBLIC_CHAT_TEST_ENABLED === "true";
+}
+
 export function isPublicProjectsDevEnabled(env: EnvironmentValues = process.env): boolean {
   return env.NODE_ENV === "development" && env.BFF_ENV === "dev" &&
     env.BFF_KNOWLEDGE_PUBLIC_PROJECTS_DEV_ENABLED === "true";

@@ -49,6 +49,8 @@
   "AI_TRIAL_TITLE": "Conversa em TEST",
   "AI_TRIAL_NOTICE": "As respostas são sintéticas e o assistente real está desabilitado.",
   "AI_TRIAL_DESCRIPTION": "Envie uma pergunta para testar a interação com dados sintéticos. O histórico desta conversa fica nesta página.",
+  "AI_PUBLIC_TEST_NOTICE": "Este ambiente de teste usa um catálogo sintético de projetos.",
+  "AI_PUBLIC_TEST_DESCRIPTION": "Faça perguntas sobre os projetos deste catálogo. O histórico é mantido durante a sessão de teste e descartado ao iniciar uma nova conversa.",
   "AI_TRIAL_VISITOR": "Você",
   "AI_TRIAL_STOP": "Parar espera",
   "AI_TRIAL_STOPPED": "Espera interrompida. O encerramento do processamento remoto não foi confirmado.",

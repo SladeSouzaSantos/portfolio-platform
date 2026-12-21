@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { maxQuestionLength, questionIssue, type ChatTransport } from "@/contracts/bff/portfolio-ai-chat";
 import { integrationErrorMessage } from "@/lib/integration-messages";
+import { publicChatTransport } from "@/lib/public-chat-transport";
 import messages from "@/utils/pt-BR.json";
 import { AssistantBubble } from "./AssistantBubble";
 import { AssistantIcon } from "./AssistantIcon";
@@ -15,13 +16,15 @@ import { UserMessage } from "./UserMessage";
 type Turn = { id: string; question: string; reply?: string; correlationId?: string };
 type Feedback = { text: string; invalid?: boolean; correlationId?: string };
 
-export function ConversationTrial({ transport }: { transport: ChatTransport }) {
+export function ConversationTrial({ transport = publicChatTransport, connected = false }: { transport?: ChatTransport; connected?: boolean }) {
   const id = useId();
   const input = useRef<HTMLTextAreaElement>(null);
   const resetButton = useRef<HTMLButtonElement>(null);
   const focusAfterReset = useRef(false);
+  const allowNewVisitor = useRef(false);
   const conversation = useRef<string | undefined>(undefined);
   const active = useRef<AbortController | null>(null);
+  const retired = useRef<Promise<void> | undefined>(undefined);
   const sequence = useRef(0);
   const [draft, setDraft] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -32,16 +35,17 @@ export function ConversationTrial({ transport }: { transport: ChatTransport }) {
   function closeConversation() {
     const current = conversation.current;
     conversation.current = undefined;
-    if (current) void transport.close(current).catch(() => {});
+    if (current) retired.current = transport.close(current).catch(() => {});
   }
 
   useEffect(() => {
     function release() {
       active.current?.abort();
       active.current = null;
+      allowNewVisitor.current = false;
       const current = conversation.current;
       conversation.current = undefined;
-      if (current) void transport.close(current).catch(() => {});
+      if (current) retired.current = transport.close(current).catch(() => {});
     }
     function onHide() {
       release();
@@ -67,6 +71,7 @@ export function ConversationTrial({ transport }: { transport: ChatTransport }) {
 
   function reset() {
     focusAfterReset.current = true;
+    allowNewVisitor.current = connected;
     active.current?.abort();
     active.current = null;
     closeConversation();
@@ -105,9 +110,18 @@ export function ConversationTrial({ transport }: { transport: ChatTransport }) {
 
     try {
       if (!conversation.current) {
-        const opened = await transport.open(controller.signal);
+        await retired.current;
+        if (controller.signal.aborted) return;
+        const mayReplace = allowNewVisitor.current;
+        allowNewVisitor.current = false;
+        let opened = await transport.open(controller.signal);
+        // An explicitly reset visitor may open a fresh session after the BFF clears an expired cookie.
+        if (!controller.signal.aborted && mayReplace && "code" in opened &&
+            opened.code === "CONVERSATION_UNAVAILABLE" && opened.outcome === "not-started") {
+          opened = await transport.open(controller.signal);
+        }
         if (controller.signal.aborted) {
-          if ("conversationId" in opened) void transport.close(opened.conversationId).catch(() => {});
+          if ("conversationId" in opened) retired.current = transport.close(opened.conversationId).catch(() => {});
           return;
         }
         if ("code" in opened) {
@@ -142,6 +156,7 @@ export function ConversationTrial({ transport }: { transport: ChatTransport }) {
     } finally {
       if (active.current === controller) {
         active.current = null;
+        focusAfterReset.current = true;
         setPending(false);
       }
     }
@@ -178,7 +193,7 @@ export function ConversationTrial({ transport }: { transport: ChatTransport }) {
     </div>}
     {mustReset && <p className="text-caption text-muted-foreground">{messages.AI_TRIAL_FRESH_REQUIRED}</p>}
     {feedback?.correlationId && <p className="break-all text-caption text-muted-foreground">{messages.AI_TRIAL_CORRELATION} · <code>{feedback.correlationId}</code></p>}
-    <MessageComposer value={draft} description={messages.AI_TRIAL_DESCRIPTION} inputRef={input}
+    <MessageComposer value={draft} description={connected ? messages.AI_PUBLIC_TEST_DESCRIPTION : messages.AI_TRIAL_DESCRIPTION} inputRef={input}
       disabled={pending || mustReset} invalid={feedback?.invalid} feedback={feedback?.text}
       onValueChange={value => { setDraft(value); setFeedback(undefined); }} onSend={send} />
   </div>;

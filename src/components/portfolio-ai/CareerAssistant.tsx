@@ -10,13 +10,13 @@ interface CareerAssistantProps {
   conversation: CareerConversation;
 }
 
-export function CareerWorkspace({ children, trial = false }: { children: ReactNode; trial?: boolean }) {
+export function CareerWorkspace({ children, trial = false, connected = false }: { children: ReactNode; trial?: boolean; connected?: boolean }) {
   return (
     <CareerMotion
       kind="workspace"
       className={`${careerSans.variable} ${careerMono.variable} mx-auto grid w-full max-w-[calc(var(--ds-space-4xl)*12)] gap-ds-2xl font-sans [overflow-wrap:anywhere] lg:-mt-ds-lg xl:max-w-[calc(var(--ds-space-4xl)*18)] xl:grid-cols-[minmax(0,1fr)_minmax(0,min(70%,calc(var(--ds-space-4xl)*12)))] xl:items-start xl:gap-ds-4xl`}
     >
-      <CareerContext trial={trial} />
+      <CareerContext trial={trial} connected={connected} />
       {children}
     </CareerMotion>
   );

@@ -2,10 +2,11 @@ import Link from "next/link";
 import messages from "@/utils/pt-BR.json";
 import { AssistantIcon } from "./AssistantIcon";
 
-export function CareerContext({ trial = false }: { trial?: boolean }) {
-  const title = trial ? messages.AI_TRIAL_TITLE : messages.AI_DEMO_TITLE;
-  const notice = trial ? messages.AI_TRIAL_NOTICE : messages.AI_DEMO_MESSAGE;
-  const description = trial ? messages.AI_TRIAL_DESCRIPTION : messages.AI_COMPOSER_DEMO_DESCRIPTION;
+export function CareerContext({ trial = false, connected = false }: { trial?: boolean; connected?: boolean }) {
+  const title = trial || connected ? messages.AI_TRIAL_TITLE : messages.AI_DEMO_TITLE;
+  const notice = connected ? messages.AI_PUBLIC_TEST_NOTICE : trial ? messages.AI_TRIAL_NOTICE : messages.AI_DEMO_MESSAGE;
+  const description = connected ? messages.AI_PUBLIC_TEST_DESCRIPTION :
+    trial ? messages.AI_TRIAL_DESCRIPTION : messages.AI_COMPOSER_DEMO_DESCRIPTION;
   return (
     <div className="min-w-0 space-y-ds-lg xl:max-w-[calc(var(--ds-space-4xl)*6)] xl:space-y-ds-2xl">
       <header data-intro-block className="flex items-start gap-ds-lg xl:block xl:space-y-ds-md">

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { request as httpsRequest, type RequestOptions } from "node:https";
 import { join } from "node:path";
 import { Readable } from "node:stream";
-import { readServerConfig } from "../config/environment.ts";
+import { isPublicChatTestEnabled, readServerConfig } from "../config/environment.ts";
 import { createRequestContext, isCorrelationId } from "../http/context.ts";
 import { BffFault, toSafeBffError } from "../http/errors.ts";
 import { isRecord } from "../http/payload.ts";
@@ -45,7 +45,8 @@ function mtls(credentials: Credentials, url: string, init: RequestInit): Promise
 }
 
 function javaFault(status: number): BffFault {
-  if (status === 400 || status === 413 || status === 422) return new BffFault("REQUEST_INVALID");
+  if (status === 422) return new BffFault("REQUEST_INVALID", "unknown");
+  if (status === 400 || status === 413) return new BffFault("REQUEST_INVALID");
   if (status === 401 || status === 403) return new BffFault("ACCESS_DENIED");
   if (status === 404 || status === 409) return new BffFault("CONVERSATION_UNAVAILABLE");
   if (status === 408) return new BffFault("UPSTREAM_TIMEOUT", "unknown");
@@ -58,7 +59,7 @@ export async function publicChat(request: Request): Promise<Response> {
   const context = createRequestContext();
   const headers = new Headers({ "Cache-Control": "private, no-store", "X-Correlation-ID": context.correlationId });
   const env = process.env;
-  if (env.BFF_ENV !== "test" || env.BFF_PUBLIC_CHAT_TEST_ENABLED !== "true") {
+  if (!isPublicChatTestEnabled(env)) {
     return Response.json(toSafeBffError(new BffFault("CONVERSATION_UNAVAILABLE"), context), { status: 404, headers });
   }
   const started = performance.now();
