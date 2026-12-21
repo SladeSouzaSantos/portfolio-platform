@@ -1,0 +1,145 @@
+{
+  "fixtureSha256": "8522019225178b6f34030fa91e3ef232866adbc50eb8e33dd4d5a61092c3d608",
+  "ollamaVersion": "0.40.22",
+  "quantization": "Q8_0",
+  "config": {
+    "context": 512,
+    "dimensions": 1024,
+    "instruction": "Instruct: Retrieve portfolio projects that answer this Portuguese question.\nQuery:",
+    "digest": "d84267e5df12e19a8be357ab23b88966d61137226724f399707dee270cebccd3",
+    "model": "qwen3-embedding:0.6b",
+    "distance": "L2",
+    "candidateChunks": 10
+  },
+  "catalog": {
+    "queries": 24,
+    "chunks": 72,
+    "projects": 24
+  },
+  "milliseconds": {
+    "indexing": 43413.1946,
+    "coldEmbedding": 5679.8956,
+    "reindexingAfterWithdrawal": 4934.9325
+  },
+  "retiredChunksBeforeRebuild": 3,
+  "raw": {
+    "scores": [
+      {
+        "k": 1,
+        "recall": 0.8541666666666666,
+        "precision": 0.9583333333333334,
+        "mrr": 0.9583333333333334,
+        "hitRate": 0.9583333333333334,
+        "shortLists": 0
+      },
+      {
+        "k": 3,
+        "recall": 0.9583333333333334,
+        "precision": 0.3888888888888888,
+        "mrr": 0.9583333333333334,
+        "hitRate": 0.9583333333333334,
+        "shortLists": 0
+      },
+      {
+        "k": 5,
+        "recall": 0.9583333333333334,
+        "precision": 0.23333333333333342,
+        "mrr": 0.9583333333333334,
+        "hitRate": 0.9583333333333334,
+        "shortLists": 0
+      }
+    ],
+    "p50Ms": 656.7425,
+    "p95Ms": 854.3624
+  },
+  "instruction": {
+    "scores": [
+      {
+        "k": 1,
+        "recall": 0.8125,
+        "precision": 0.9166666666666666,
+        "mrr": 0.9166666666666666,
+        "hitRate": 0.9166666666666666,
+        "shortLists": 0
+      },
+      {
+        "k": 3,
+        "recall": 0.9583333333333334,
+        "precision": 0.3888888888888888,
+        "mrr": 0.9375,
+        "hitRate": 0.9583333333333334,
+        "shortLists": 0
+      },
+      {
+        "k": 5,
+        "recall": 0.9583333333333334,
+        "precision": 0.23333333333333342,
+        "mrr": 0.9375,
+        "hitRate": 0.9583333333333334,
+        "shortLists": 0
+      }
+    ],
+    "p50Ms": 654.8302,
+    "p95Ms": 956.4301
+  },
+  "telemetry": {
+    "baselineSamples": 54,
+    "loadedSamples": 27,
+    "baselineGpuMiB": 888,
+    "peakGpuMiB": 1645,
+    "modelVramMiB": 688.39,
+    "baselineWorkingMiB": 62.56,
+    "peakWorkingMiB": 854.21,
+    "peakPrivateMiB": 1737.68
+  },
+  "rankings": [
+    {"query":"q01","variant":"raw","projects":["aurora","frevo","cedro","arca","manaca","vetor","vela","amora","trilha"],"elapsedMs":748.2171},
+    {"query":"q01","variant":"instruction","projects":["aurora","frevo","arca","trilha","orla","vetor","cedro","vela","manaca"],"elapsedMs":838.8444},
+    {"query":"q02","variant":"instruction","projects":["azimute","ponte","brisa","duna","manaca","trilha","tessela","vela","mirante"],"elapsedMs":973.7284},
+    {"query":"q02","variant":"raw","projects":["azimute","brisa","ponte","duna","manaca","trilha","lume","mirante","nascente"],"elapsedMs":651.6955},
+    {"query":"q03","variant":"raw","projects":["nascente","trilha","vetor","lume","tessela","azimute","vela","mirante","frevo"],"elapsedMs":783.7278},
+    {"query":"q03","variant":"instruction","projects":["nascente","trilha","vetor","mosaico","frevo","tessela","vela","mirante","azimute"],"elapsedMs":646.9044},
+    {"query":"q04","variant":"instruction","projects":["tessela","mirante","mosaico","orla","vetor","trilha","nascente","farol","guara"],"elapsedMs":595.579},
+    {"query":"q04","variant":"raw","projects":["mirante","tessela","orla","farol","mosaico","vetor","pequi","trilha"],"elapsedMs":644.3874},
+    {"query":"q05","variant":"raw","projects":["farol","duna","orla","lume","mirante","manaca","arca","tessela","vetor"],"elapsedMs":572.417},
+    {"query":"q05","variant":"instruction","projects":["farol","orla","duna","lume","manaca","frevo","amora","trilha","tessela"],"elapsedMs":608.7571},
+    {"query":"q06","variant":"instruction","projects":["orla","lume","mirante","tessela","farol","mosaico"],"elapsedMs":659.8167},
+    {"query":"q06","variant":"raw","projects":["orla","mirante","lume","tessela","farol"],"elapsedMs":685.4058},
+    {"query":"q07","variant":"raw","projects":["amora","lume","nascente","ponte","mirante","duna","azimute","pequi","manaca"],"elapsedMs":562.7633},
+    {"query":"q07","variant":"instruction","projects":["lume","amora","nascente","mirante","orla","ponte","azimute","duna","pequi","manaca"],"elapsedMs":605.0078},
+    {"query":"q08","variant":"instruction","projects":["nascente","lume","amora","mosaico","vetor","vela","trilha","guara","farol"],"elapsedMs":616.9289},
+    {"query":"q08","variant":"raw","projects":["nascente","lume","amora","mosaico","vela","vetor","aurora","mirante","trilha"],"elapsedMs":730.9421},
+    {"query":"q09","variant":"raw","projects":["lume","amora","vetor","farol","orla","vela","guara","trilha"],"elapsedMs":584.3654},
+    {"query":"q09","variant":"instruction","projects":["lume","amora","vetor","vela","orla","guara","farol"],"elapsedMs":778.0451},
+    {"query":"q10","variant":"instruction","projects":["guara","vetor","lume","amora","mirante","trilha","nascente","vela","frevo"],"elapsedMs":956.4301},
+    {"query":"q10","variant":"raw","projects":["guara","vetor","lume","amora","mirante","nascente","trilha","arca","orla"],"elapsedMs":684.6534},
+    {"query":"q11","variant":"raw","projects":["vetor","lume","nascente","guara","orla","manaca","amora","azimute","trilha","mirante"],"elapsedMs":749.352},
+    {"query":"q11","variant":"instruction","projects":["vetor","nascente","lume","orla","manaca","amora","mirante","pequi","brisa","tessela"],"elapsedMs":945.3496},
+    {"query":"q12","variant":"instruction","projects":["cedro","ponte","lume","vela","trilha","manaca","mirante","orla","azimute"],"elapsedMs":836.4692},
+    {"query":"q12","variant":"raw","projects":["cedro","manaca","ponte","mirante","vela","lume","aurora","trilha","vetor"],"elapsedMs":604.935},
+    {"query":"q13","variant":"raw","projects":["trilha","arca","amora","lume","guara","frevo","orla","brisa","vetor","nascente"],"elapsedMs":720.2669},
+    {"query":"q13","variant":"instruction","projects":["trilha","arca","amora","lume","guara","frevo","vela","tessela","orla"],"elapsedMs":860.3105},
+    {"query":"q14","variant":"instruction","projects":["arca","trilha","aurora","manaca","ponte","amora","vetor","mirante","vela"],"elapsedMs":551.4037},
+    {"query":"q14","variant":"raw","projects":["arca","trilha","ponte","manaca","amora","aurora","cedro","vetor","guara"],"elapsedMs":562.8901},
+    {"query":"q15","variant":"raw","projects":["girassol","farol","aurora","vela","mosaico","seiva","brisa","cedro","ponte"],"elapsedMs":622.351},
+    {"query":"q15","variant":"instruction","projects":["girassol","farol","mosaico","tessela","ponte","mirante","vela","trilha","lume","pequi"],"elapsedMs":885.5633},
+    {"query":"q16","variant":"instruction","projects":["vela","frevo","girassol","duna","lume","mosaico","azimute"],"elapsedMs":663.8481},
+    {"query":"q16","variant":"raw","projects":["vela","lume","frevo","girassol","duna","mirante","farol","mosaico"],"elapsedMs":1044.8958},
+    {"query":"q17","variant":"raw","projects":["duna","amora","vela","ponte","manaca","nascente","lume"],"elapsedMs":656.7425},
+    {"query":"q17","variant":"instruction","projects":["duna","amora","vela","orla","lume","frevo","manaca","nascente","ponte"],"elapsedMs":660.983},
+    {"query":"q18","variant":"instruction","projects":["mosaico","mirante","orla","amora","girassol","vela","frevo","lume","tessela"],"elapsedMs":544.2735},
+    {"query":"q18","variant":"raw","projects":["mosaico","mirante","orla","vela","amora","lume","girassol","frevo","trilha","vetor"],"elapsedMs":659.1934},
+    {"query":"q19","variant":"raw","projects":["pequi","vetor","mirante","lume","trilha","tessela","orla","aurora","cedro","frevo"],"elapsedMs":579.0782},
+    {"query":"q19","variant":"instruction","projects":["pequi","trilha","orla","mirante","lume","vela","tessela","mosaico"],"elapsedMs":654.8302},
+    {"query":"q20","variant":"instruction","projects":["manaca","ponte","arca","amora","vela","orla","lume","trilha","aurora"],"elapsedMs":604.6405},
+    {"query":"q20","variant":"raw","projects":["manaca","arca","ponte","amora","aurora","mirante","vela","trilha","cedro"],"elapsedMs":854.3624},
+    {"query":"q21","variant":"raw","projects":["seiva","azimute","farol","nascente","girassol","lume","guara","brisa","cedro"],"elapsedMs":642.7963},
+    {"query":"q21","variant":"instruction","projects":["seiva","azimute","nascente","farol","guara","tessela","lume","trilha","girassol"],"elapsedMs":582.9618},
+    {"query":"q22","variant":"instruction","projects":["azimute","brisa","seiva","ponte","trilha","farol","vela","mirante","duna","pequi"],"elapsedMs":606.451},
+    {"query":"q22","variant":"raw","projects":["azimute","brisa","seiva","frevo","cedro","ponte","trilha","vela","farol"],"elapsedMs":694.3544},
+    {"query":"q23","variant":"raw","projects":["vela","duna","frevo","girassol","lume","azimute","nascente"],"elapsedMs":809.7119},
+    {"query":"q23","variant":"instruction","projects":["vela","frevo","duna","girassol","lume","azimute","cedro"],"elapsedMs":668.3298},
+    {"query":"q24","variant":"instruction","projects":["ponte","arca","manaca","trilha","aurora","lume","vela","orla"],"elapsedMs":581.2189},
+    {"query":"q24","variant":"raw","projects":["arca","ponte","manaca","trilha","aurora","lume","tessela","mirante","orla"],"elapsedMs":518.1492}
+  ]
+}
