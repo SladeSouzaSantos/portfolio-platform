@@ -84,7 +84,9 @@ O benchmark do índice público usa apenas `/api/embed` do Ollama temporário e 
 
 ## I-10 · Inferência conversacional local em TEST
 
-O [ensaio local](../evidence/i10-local-conversation-test.md) usa requisições e mensagens do LangChain4j, embeddings e chat reais no Ollama, PGVector, MCP público e a confirmação da revisão contra o Knowledge por mTLS. Uma chamada de decisão pode solicitar uma Tool permitida e a síntese tem recibo próprio, sem oferecer nova Tool. O ledger distingue consumo confirmado do débito conservador para timeout. As guardas adicionais e a versão espelhada no banco de sessões pertencem ao ensaio. A matriz deixou em aberto a qualidade da resposta combinada, a continuidade com modelo real e a entrega pelo BFF. O contrato do produto `POST /portfolio` continua separado.
+O [ensaio local](../evidence/i10-local-conversation-test.md) usa requisições e mensagens do LangChain4j, embeddings e chat reais no Ollama, PGVector, MCP público e a confirmação da revisão contra o Knowledge por mTLS. Uma chamada de decisão pode solicitar uma Tool permitida e a síntese tem recibo próprio, sem oferecer nova Tool. O ledger distingue consumo confirmado do débito conservador para timeout.
+
+A [continuação](../evidence/i10-local-conversation-continuation-test.md) separou a consulta vetorial dos argumentos MCP e comprovou síntese combinada, continuidade e reconciliação idempotente, incluindo a contabilização de uma resposta descartada. A retirada real no Knowledge invalidou o snapshot antigo durante o turno. A fixture espelhou a revisão no banco de sessões, o executor recusou a entrega e removeu a memória antiga. A propagação distribuída da revisão, os guardrails do produto e a entrega pela fronteira BFF seguem pendentes. O contrato do produto `POST /portfolio` continua separado.
 
 ## Testes e qualidade
 
