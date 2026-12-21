@@ -69,7 +69,7 @@ O primeiro recorte de recuperação estruturada foi autorizado para TEST. Consul
 - Aplicar no servidor uma geração por conversa e quotas por sessão, contexto de rede e capacidade global. Propor 12 turnos por conversa para avaliação. Usar contadores compartilhados e limite de custo cumulativo antes da chamada, incluindo tokens, Tools e reprompts. Confirmar rate limit, orçamento diário, retenção, boa experiência sob NAT e recuperação com concorrência real. Suspender admissão em falha de capacidade, guarda ou store. Evitar replay automático de chamadas incertas.
 - Preservar o histórico visual em memória da página no recorte inicial. Parar a espera descarta o retorno local. Uma política de memória remota e prazo de execução verificáveis continuam pendentes. Evitar persistir perguntas e respostas em logs ou armazenamento do navegador.
 
-O laboratório usa cookie efêmero de loopback, store em memória, limites curtos e respostas determinísticas. Ele verifica ownership, expiração e separação sem servir de política de DEV ou PROD.
+O primeiro laboratório usou cookie efêmero, store em memória, limites curtos e respostas determinísticas. O [segundo ensaio](evidence/i10-anonymous-sessions-test.md) usa HTTPS, mTLS, PostgreSQL descartável e uma janela LangChain4j compartilhada por duas réplicas Java e BFF. O ensaio cobre descarte lógico após expiração, revogação e troca da revisão simulada. Contrato de publicação com o Knowledge real, retenção física e orçamento com quotas entre os serviços seguem para revisão.
 
 ## Checkpoint para DEV
 

@@ -66,6 +66,10 @@ O [ensaio](../evidence/i10-chat-trial.md) liga o compositor e o histórico visua
 
 A [auditoria](../portfolio-ai-public-i10.md) mostra a diferença entre o corpus interno e as projeções públicas. Sessão anônima distribuída, autorização no AI, recuperação pública, privacidade das Tools, TTL/limpeza da memória, orçamento cumulativo e contrato de erros ainda precisam de aprovação e verificação integrada.
 
+## I-10 · Sessão anônima compartilhada em TEST
+
+O [ensaio de sessões](../evidence/i10-anonymous-sessions-test.md) monta uma fronteira HTTPS exclusiva da fixture, sem Keycloak. O cookie opaco identifica o visitante. O BFF deriva seu digest e chama a autoridade Java usando mTLS. O PostgreSQL do ensaio verifica dono, TTL e ticket em operações de conversa entre réplicas. Uma reserva só é concluída para o BFF se a revisão e o prazo ainda estiverem vigentes. A rotação de conversa e a revogação excluem a memória compartilhada. A revisão do snapshot e as respostas são determinísticas em TEST. O contrato legado `POST /portfolio` e a memória do agente interno permanecem com suas configurações atuais.
+
 ## I-10 · Recuperação estruturada de projetos em TEST
 
 O contexto público usa o cliente Streamable HTTP do LangChain4j e exige exatamente as duas Tools do servidor MCP público. Um modelo determinístico escolhe uma Tool e recebe o resultado validado por uma única execução. A segunda resposta não oferece Tools. A separação desse contexto mantém fora dele o retriever, a memória e o cliente MCP do agente interno. O endpoint conversacional existente e o adapter I-05.3 permanecem com seus contratos. Uma futura ligação ao BFF depende de rota autenticada própria, política de sessão e memória e prazos e quotas distribuídos. Consulte [evidências](../evidence/i10-public-projects-java-test.md) e [proposta de RAG público](../portfolio-ai-public-rag-plan.md).
