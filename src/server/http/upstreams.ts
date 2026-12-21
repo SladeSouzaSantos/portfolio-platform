@@ -33,6 +33,7 @@ const operations = {
   "mcp.list": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "discovery", rpc: "tools/list" },
   "mcp.call": { service: "mcp", path: "", method: "POST", accept: "application/json, text/event-stream", contentType: "application/json", deadline: "execution", rpc: "tools/call" },
   "assistant.message": { service: "assistant", path: "/portfolio", method: "POST", accept: "text/plain", contentType: "text/plain; charset=utf-8", deadline: "chat" },
+  "assistant.public": { service: "assistant", path: "/api/v1/public-chat", method: "POST", accept: "application/json", contentType: "application/json", deadline: "chat" },
 } as const;
 export type UpstreamOperation = keyof typeof operations;
 
@@ -56,7 +57,8 @@ export type UpstreamRequest = KnowledgeProjectsRequest | KnowledgePublicProjects
   { readonly operation: "knowledge.public.sources" | "knowledge.public.documents"; readonly selection: PublicCareerSelection } |
   { readonly operation: "knowledge.summary" | "knowledge.public.summary" | "mcp.discover" | "mcp.list" } |
   { readonly operation: "mcp.call"; readonly tool: unknown; readonly arguments: unknown } |
-  { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string };
+  { readonly operation: "assistant.message"; readonly question: string; readonly sessionId: string } |
+  { readonly operation: "assistant.public"; readonly owner: string; readonly command: Readonly<Record<string, unknown>> };
 
 const operationFields = {
   "knowledge.summary": [],
@@ -75,6 +77,7 @@ const operationFields = {
   "mcp.list": [],
   "mcp.call": ["tool", "arguments"],
   "assistant.message": ["question", "sessionId"],
+  "assistant.public": ["owner", "command"],
 } satisfies Record<UpstreamOperation, readonly string[]>;
 
 function projectsSearch(query: unknown): string {
@@ -126,6 +129,12 @@ export function prepareUpstreamRequest(config: ServerConfig, request: UpstreamRe
     }
     headers.set("Session-Id", request.sessionId);
     body = readQuestion(request.question);
+  }
+  if (request.operation === "assistant.public") {
+    if (config.environment !== "test" || !/^https:\/\/127\.0\.0\.1:1972[69]$/.test(destination) ||
+        !/^[a-f0-9]{64}$/.test(request.owner)) throw new BffFault("CONFIGURATION_INVALID");
+    headers.set("X-Visitor-SHA256", request.owner);
+    body = JSON.stringify(request.command);
   }
   if (body !== undefined && Buffer.byteLength(body, "utf8") > config.limits.requestBytes) throw new BffFault("REQUEST_INVALID");
   let suffix = acceptsQuery ? projectsSearch(request.query) : "";

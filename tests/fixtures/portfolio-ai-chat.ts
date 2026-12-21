@@ -1,50 +1,19 @@
+import { readChatObject as readChatTrialBody } from "../../src/server/portfolio-ai/chat-body.ts";
+export { readChatTrialBody };
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { readServerConfig } from "../../src/server/config/environment.ts";
 import { createRequestContext, isCorrelationId } from "../../src/server/http/context.ts";
 import { BffFault, toSafeBffError } from "../../src/server/http/errors.ts";
-import { isRecord } from "../../src/server/http/payload.ts";
 import { executeHttpRequest } from "../../src/server/http/transport.ts";
 import { createPortfolioChat } from "../../src/server/portfolio-ai/chat.ts";
 
 const COOKIE = "portfolio-ai-trial";
 const ownerLifetime = 10 * 60_000;
-const maxBytes = 32_768;
 const statuses = {
   REQUEST_INVALID: 400, ACCESS_DENIED: 403, CONVERSATION_UNAVAILABLE: 404, REQUEST_CANCELLED: 408,
   CAPACITY_EXCEEDED: 429, UPSTREAM_RESPONSE_INVALID: 502, UPSTREAM_UNAVAILABLE: 503, UPSTREAM_TIMEOUT: 504,
 } as const;
-
-export async function readChatTrialBody(request: Request, signal?: AbortSignal) {
-  if (request.headers.get("content-type") !== "application/json" || !request.body) throw new BffFault("REQUEST_INVALID");
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder("utf-8", { fatal: true });
-  const abort = () => { void reader.cancel().catch(() => {}); };
-  signal?.addEventListener("abort", abort, { once: true });
-  let data = "";
-  let bytes = 0;
-  try {
-    for (;;) {
-      if (signal?.aborted) throw new BffFault("REQUEST_CANCELLED");
-      const chunk = await reader.read();
-      if (signal?.aborted) throw new BffFault("REQUEST_CANCELLED");
-      if (chunk.done) break;
-      bytes += chunk.value.byteLength;
-      if (bytes > maxBytes) throw new BffFault("REQUEST_INVALID");
-      data += decoder.decode(chunk.value, { stream: true });
-    }
-    const payload: unknown = JSON.parse(data + decoder.decode());
-    if (!isRecord(payload)) throw new BffFault("REQUEST_INVALID");
-    return payload;
-  } catch (error) {
-    if (error instanceof BffFault) throw error;
-    throw new BffFault("REQUEST_INVALID");
-  } finally {
-    signal?.removeEventListener("abort", abort);
-    void reader.cancel().catch(() => {});
-    reader.releaseLock();
-  }
-}
 
 /** TEST only. It owns anonymous sessions locally and never calls the Java service. */
 export function createChatFixture(origin: string, options: {

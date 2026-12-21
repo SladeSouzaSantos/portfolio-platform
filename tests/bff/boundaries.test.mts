@@ -26,7 +26,7 @@ test("Somente as entradas server-side aprovadas importam a integração", () => 
   const documents = "src/app/api/knowledge/public/documents/route.ts";
   const summary = "src/app/api/knowledge/public/summary/route.ts";
   const mcpCatalog = "src/app/api/mcp/catalog/route.ts";
-  const routes = [career, documents, learning, route, v2, sources, summary, mcpCatalog];
+  const routes = [career, documents, learning, route, v2, sources, summary, mcpCatalog, "src/app/api/portfolio-ai/chat/route.ts"];
   const approved = new Set([...routes, "src/app/portfolio-knowledge-service/page.tsx"]);
   const relative = (file: string) => path.relative(root, file).replaceAll("\\", "/");
   for (const directory of ["src/app", "src/components", "src/lib", "src/data"]) for (const file of walk(path.join(root, directory)).filter(file => /\.[cm]?[jt]sx?$/.test(file))) {

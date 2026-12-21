@@ -1,3 +1,4 @@
+import { anonymousTurnReceipt, protectedCookieAttributes, readOpaqueVisitor } from "../../src/server/portfolio-ai/anonymous-cookie.ts";
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { request as httpsRequest, type RequestOptions } from "node:https";
@@ -11,7 +12,7 @@ import { readQuestion } from "../../src/server/portfolio-ai/message.ts";
 import { readChatTrialBody } from "./portfolio-ai-chat.ts";
 
 export const anonymousTestCookie = "__Host-portfolio-ai-test";
-const cookieAttributes = "Path=/; Secure; HttpOnly; SameSite=Strict";
+const cookieAttributes = protectedCookieAttributes;
 const budgetMs = 3000;
 const responseStatuses = {
   REQUEST_INVALID: 400, ACCESS_DENIED: 403, CONVERSATION_UNAVAILABLE: 404, REQUEST_CANCELLED: 408,
@@ -19,24 +20,6 @@ const responseStatuses = {
 } as const;
 
 type Credentials = Pick<RequestOptions, "ca" | "cert" | "key">;
-
-// Bind a browser's idempotency key to the authenticated visitor and conversation.
-function turnTicket(owner: string, conversation: string, turn: string) {
-  const bytes = createHash("sha256").update(`i10-test-turn:${owner}:${conversation}:${turn}`).digest().subarray(0, 16);
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = bytes.toString("hex");
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-}
-
-function browserToken(request: Request) {
-  const values = (request.headers.get("Cookie") ?? "").split(";").map(part => part.trim())
-    .filter(part => part.startsWith(anonymousTestCookie + "="));
-  if (!values.length) return undefined;
-  const value = values[0].slice(anonymousTestCookie.length + 1);
-  if (values.length !== 1 || !/^[A-Za-z0-9_-]{43}$/.test(value)) throw new BffFault("ACCESS_DENIED");
-  return value;
-}
 
 function deny(status: number): never {
   if (status === 400 || status === 413) throw new BffFault("REQUEST_INVALID");
@@ -125,7 +108,7 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
       }
       const body = await readChatTrialBody(request, signal);
       checkTime();
-      const supplied = browserToken(request);
+      const supplied = readOpaqueVisitor(request, anonymousTestCookie);
       const size = Object.keys(body).length;
       const opening = body.kind === "open" && size === 1;
       if (!supplied && !opening) throw new BffFault("CONVERSATION_UNAVAILABLE");
@@ -165,7 +148,7 @@ export function createAnonymousChatTest(origin: string, javaPort: number, creden
       }
       if (body.kind !== "send" || size !== 4 || !isCorrelationId(body.turnId)) throw new BffFault("REQUEST_INVALID");
       const question = readQuestion(body.question);
-      const receipt = turnTicket(owner, conversationId, body.turnId);
+      const receipt = anonymousTurnReceipt("i10-test-turn", owner, conversationId, body.turnId);
       const response = await executeHttpRequest(config, { operation: "assistant.message", question, sessionId: receipt },
         context, async (url, init) => {
           if (url !== base + "/portfolio" || init.method !== "POST" || !init.signal) {
